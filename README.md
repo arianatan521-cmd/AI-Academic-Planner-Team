@@ -44,7 +44,7 @@
 
 **https://htmlpreview.github.io/?https://github.com/arianatan521-cmd/ai-/blob/main/app/index.html**
 
-> 该方式通过第三方代理渲染 GitHub 上的原始 HTML。项目库/资源库数据已内嵌在 index.html 里，所以浏览、匹配、资源检索都能正常用；**AI 顾问和简历解析依赖本地 Python 服务，网页版不可用**。
+> 该方式通过第三方代理渲染 GitHub 上的原始 HTML。项目库/资源库数据已内嵌在 index.html 里；**AI 顾问与简历/成绩单解析也已改为浏览器内运行**（AI 直连厂商 API，PDF 用 pdf.js、DOCX 用 JSZip），无需本地 Python。仅「项目库导出 Excel/CSV、导入 xlsx」仍需本地服务。
 
 ### 方式 C：本地双击（功能最全的前端）
 
