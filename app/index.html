@@ -25904,29 +25904,142 @@ function downloadBlob(data, filename, mime) {
   a.href = url; a.download = filename; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 300);
 }
+/* ---------- 6. 项目库导入/导出（纯前端，Excel 用 SheetJS） ---------- */
+const PROGRAM_EXPORT_COLS = ['id', 'university', 'university_en', 'program_name', 'region', 'country', 'country_zh',
+  'degree', 'degree_zh', 'field', 'description', 'duration', 'tuition', 'application_deadline',
+  'official_url', 'source_url', 'verification_status', 'last_verified', 'notes', 'prerequisites',
+  'academic_background', 'conditions'];
+
+let _xlsxPromise = null;
+function ensureXLSX() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  if (_xlsxPromise) return _xlsxPromise;
+  const CDNS = [
+    'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+    'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+    'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'
+  ];
+  _xlsxPromise = CDNS.reduce((p, url) => p.catch(() => loadExternalScript(url)), Promise.reject())
+    .then(() => window.XLSX)
+    .catch(() => {
+      _xlsxPromise = null;
+      throw new Error(t('Excel 库加载失败（需要联网）。可改用 CSV / JSON 导出。', 'Failed to load the Excel library (needs internet). Use CSV or JSON instead.'));
+    });
+  return _xlsxPromise;
+}
+
+function programRows() {
+  return DB.programs.map(p => {
+    const raw = p.raw || {};
+    const row = {};
+    PROGRAM_EXPORT_COLS.forEach(k => {
+      const v = raw[k];
+      row[k] = (k === 'conditions') ? (Array.isArray(v) ? JSON.stringify(v) : (v == null ? '' : String(v)))
+        : (v == null ? '' : String(v));
+    });
+    return row;
+  });
+}
+
+function csvCell(v) {
+  const s = v == null ? '' : String(v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function parseCsvText(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  const s = String(text || '').replace(/^\uFEFF/, '');
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) {
+      if (c === '"') { if (s[i + 1] === '"') { cur += '"'; i++; } else { q = false; } }
+      else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (c !== '\r') cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(x => String(x).trim() !== ''));
+}
+
+const VALID_REGIONS_SET = new Set(['UK', 'US', 'SG', 'HK', 'CN', 'EU', 'CA', 'AU', 'KR', 'MO']);
+const VALID_VERIFY_SET = new Set(['Verified', 'Pending', 'Outdated']);
+
+function rowsToPrograms(rows, fileName, meta) {
+  const errors = [], warnings = [];
+  if (!rows.length) {
+    return { fileName: fileName, programs: [], conditionCount: 0, meta: meta || {}, errors: [{ level: 'error', zh: '文件内容为空', en: 'The file is empty' }], warnings: [] };
+  }
+  const head = rows[0].map(h => String(h).trim());
+  const out = [], seen = new Set();
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const obj = {};
+    head.forEach((h, j) => {
+      if (!h) return;
+      const v = r[j] == null ? '' : String(r[j]).trim();
+      if (v !== '') obj[h] = v;
+    });
+    if (!Object.keys(obj).length) continue;
+
+    if (typeof obj.conditions === 'string') {
+      try { obj.conditions = JSON.parse(obj.conditions); }
+      catch (e) { warnings.push({ level: 'warn', zh: `第 ${i + 1} 行 conditions 不是合法 JSON，已忽略`, en: `Row ${i + 1}: conditions is not valid JSON — ignored` }); delete obj.conditions; }
+    }
+
+    const miss = ['id', 'university', 'program_name'].filter(k => !obj[k]);
+    if (miss.length) {
+      errors.push({ level: 'error', zh: `第 ${i + 1} 行缺少必填列：${miss.join(' / ')}`, en: `Row ${i + 1}: missing required column(s): ${miss.join(' / ')}` });
+      continue;
+    }
+    if (!/^(RES|COM|INT|LANG)-[0-9]{3}$/.test(obj.id) && !/^[A-Za-z0-9_-]{1,40}$/.test(obj.id)) {
+      errors.push({ level: 'error', zh: `第 ${i + 1} 行 id 格式不合法：${obj.id}`, en: `Row ${i + 1}: invalid id: ${obj.id}` });
+      continue;
+    }
+    if (seen.has(obj.id)) {
+      errors.push({ level: 'error', zh: `第 ${i + 1} 行 id 重复：${obj.id}`, en: `Row ${i + 1}: duplicate id: ${obj.id}` });
+      continue;
+    }
+    seen.add(obj.id);
+
+    if (obj.region && !VALID_REGIONS_SET.has(obj.region)) {
+      warnings.push({ level: 'warn', zh: `第 ${i + 1} 行 region 不在推荐取值内：${obj.region}`, en: `Row ${i + 1}: region not in the recommended set: ${obj.region}` });
+    }
+    if (obj.verification_status && !VALID_VERIFY_SET.has(obj.verification_status)) {
+      warnings.push({ level: 'warn', zh: `第 ${i + 1} 行核验状态不在枚举内，将按 Pending 处理：${obj.verification_status}`, en: `Row ${i + 1}: unknown verification status, treated as Pending: ${obj.verification_status}` });
+      obj.verification_status = 'Pending';
+    }
+    if (!obj.verification_status) obj.verification_status = 'Pending';
+    out.push(obj);
+  }
+  if (!out.length && !errors.length) {
+    errors.push({ level: 'error', zh: '没有解析出任何有效项目行', en: 'No valid program rows parsed' });
+  }
+  const conditionCount = out.reduce((n, p) => n + (Array.isArray(p.conditions) ? p.conditions.length : 0), 0);
+  return { fileName: fileName, programs: out, conditionCount: conditionCount, meta: meta || {}, errors: errors, warnings: warnings };
+}
+
 async function exportPrograms(fmt) {
   if (!DB.programs.length) { toast(t('项目库为空，没有可导出的内容', 'Library is empty')); return; }
-  const raw = DB.programs.map(p => p.raw);
+  const rows = programRows();
   try {
-    const base = apiBase === null ? await findApi() : apiBase;
-    if (base === null) {
-      /* 服务未启动时，xlsx/csv 无法生成，退回 JSON 并明确提示 */
-      downloadBlob(JSON.stringify({ _meta: { dataset: 'AI Academic Planner 项目库' }, programs: raw }, null, 2), 'programs.json', 'application/json');
-      toast(t('本地服务未启动，已改为导出 JSON。启动 python3 server.py 后可导出 Excel / CSV。', 'Service not running — exported JSON instead.'));
-      return;
+    if (fmt === 'json') {
+      downloadBlob(JSON.stringify({ _meta: DB.meta || { dataset: 'AI Academic Planner 项目库' }, programs: DB.programs.map(p => p.raw) }, null, 2), 'programs.json', 'application/json');
+    } else if (fmt === 'csv') {
+      const head = PROGRAM_EXPORT_COLS.join(',');
+      const body = rows.map(r => PROGRAM_EXPORT_COLS.map(c => csvCell(r[c])).join(','));
+      downloadBlob('\uFEFF' + [head].concat(body).join('\r\n'), 'programs.csv', 'text/csv;charset=utf-8');
+    } else {
+      const XLSX = await ensureXLSX();
+      const ws = XLSX.utils.json_to_sheet(rows, { header: PROGRAM_EXPORT_COLS });
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'programs');
+      const buf = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+      downloadBlob(buf, 'programs.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     }
-    const r = await fetch(base + '/api/programs/export', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ format: fmt, programs: raw })
-    });
-    if (!r.ok) { const j = await r.json().catch(() => ({})); toast((j.error && (j.error.zh || j.error.en)) || t('导出失败', 'Export failed')); return; }
-    const blob = await r.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'programs.' + fmt; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 300);
     toast(t(`已导出 ${DB.programs.length} 个项目（${fmt}）`, `Exported ${DB.programs.length} programs (${fmt})`));
-  } catch (e) { toast(t('导出失败：', 'Export failed: ') + e.message); }
+  } catch (e) { toast(t('导出失败：', 'Export failed: ') + (e && e.message ? e.message : '')); }
 }
 function exportBackup() {
   const payload = {
@@ -25980,18 +26093,40 @@ async function importProgramFile(file) {
   if (!['xlsx', 'csv', 'json'].includes(ext)) {
     toast(t('不支持该格式，请另存为 .xlsx / .csv / .json', 'Unsupported format — save as .xlsx / .csv / .json')); return;
   }
-  if (location.protocol === 'file:') {
-    toast(t('导入需要先启动本地服务：python3 server.py', 'Import needs the local service: python3 server.py')); return;
-  }
-  const fd = new FormData(); fd.append('file', file);
+  if (file.size > 10 * 1024 * 1024) { toast(t('文件超过 10 MB 上限', 'File exceeds the 10 MB limit')); return; }
+  if (file.size === 0) { toast(t('文件内容为空', 'The file is empty')); return; }
   try {
-    const base = apiBase === null ? await findApi() : apiBase;
-    if (base === null) { toast(t('本地服务未启动，请先运行 python3 server.py', 'Local service not running')); return; }
-    const r = await fetch(base + '/api/programs/import', { method: 'POST', body: fd });
-    const j = await r.json();
-    if (!r.ok) { toast((j.error && (j.error.zh || j.error.en)) || t('导入失败', 'Import failed')); return; }
-    state.importPreview = j; render(true);
-  } catch (e) { toast(t('导入失败：', 'Import failed: ') + e.message); }
+    let rows = null, meta = {};
+    if (ext === 'json') {
+      let j;
+      try { j = JSON.parse(await file.text()); }
+      catch (e) { toast(t('JSON 格式错误，无法解析', 'Invalid JSON')); return; }
+      let arr = [];
+      if (Array.isArray(j)) arr = j;
+      else if (j && Array.isArray(j.programs)) { arr = j.programs; meta = j._meta || {}; }
+      else if (j && Array.isArray(j.records)) arr = j.records;
+      if (!arr.length) { toast(t('JSON 里没有找到 programs 数组', 'No programs array found in the JSON')); return; }
+      // 用对象全部键构造二维表，conditions 等嵌套字段序列化为 JSON
+      const keys = [];
+      arr.forEach(o => Object.keys(o || {}).forEach(k => { if (keys.indexOf(k) === -1) keys.push(k); }));
+      rows = [keys].concat(arr.map(o => keys.map(k => {
+        const v = (o || {})[k];
+        if (v == null) return '';
+        return (typeof v === 'object') ? JSON.stringify(v) : String(v);
+      })));
+    } else if (ext === 'csv') {
+      rows = parseCsvText(await file.text());
+    } else {
+      const XLSX = await ensureXLSX();
+      const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' });
+    }
+    state.importPreview = rowsToPrograms(rows, file.name, meta);
+    render(true);
+  } catch (e) {
+    toast(t('导入失败：', 'Import failed: ') + (e && e.message ? e.message : ''));
+  }
 }
 
 async function parseTranscript(file) {
