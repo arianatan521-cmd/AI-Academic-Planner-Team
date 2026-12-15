@@ -25118,9 +25118,12 @@ async function askAi(question) {
   state.advisorMessages.push({ role: 'ai', pending: true });
   render(true);
   try {
+    // 上下文长度上限：避免画像 / 课程 / 项目过多导致服务商返回 400（上下文过长）
+    let ctx = buildAiContext();
+    if (ctx.length > 6000) ctx = ctx.slice(0, 6000) + '\n…（上下文过长，已截断以保证请求成功）';
     const j = await callAiChat([
       { role: 'system', content: aiSystemPrompt() },
-      { role: 'user', content: '【上下文】\n' + buildAiContext() + '\n\n【用户问题】\n' + question }
+      { role: 'user', content: '【上下文】\n' + ctx + '\n\n【用户问题】\n' + question }
     ]);
     state.advisorMessages.pop();
     if (j && j.ok) {
@@ -25133,9 +25136,10 @@ async function askAi(question) {
     }
   } catch (e) {
     state.advisorMessages.pop();
-    state.aiError = e && e.message === 'NO_SERVICE'
+    const emsg = e && e.message ? String(e.message) : '';
+    state.aiError = emsg === 'NO_SERVICE'
       ? t('本地服务未启动，请先运行 python3 server.py', 'Local service not running — start python3 server.py')
-      : t('网络异常，请重试', 'Network error — retry');
+      : t('处理出错：', 'Error: ') + (emsg || t('未知异常', 'unknown')) + t('（请重试；若仍失败，请把这段报错发给维护者）', ' (retry; if it persists, send this error to the maintainer)');
     state.advisorMessages.push({ role: 'ai', error: state.aiError });
   } finally {
     state.aiBusy = false; render(true);
@@ -26270,6 +26274,9 @@ async function aiDirectChat(messages, opts) {
   const cfg = loadLocalAiKey();
   if (!cfg || !cfg.key) return { ok: false, code: 'not_configured', zh: '尚未填写 API Key', en: 'No API key configured' };
   const o = opts || {};
+  // 90s 超时：避免服务商慢 / 被网络拦截时永远停在「正在生成…」
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 90000);
   let r;
   try {
     r = await fetch(aiEndpoint(cfg.baseUrl), {
@@ -26279,26 +26286,50 @@ async function aiDirectChat(messages, opts) {
         model: cfg.model, messages, stream: false,
         temperature: o.temperature == null ? 0.3 : o.temperature,
         max_tokens: o.maxTokens || 2000
-      })
+      }),
+      signal: ctrl.signal
     });
   } catch (e) {
+    clearTimeout(timer);
+    if (e && e.name === 'AbortError') {
+      return { ok: false, code: 'timeout', zh: '请求超时（90 秒未响应）：服务商可能响应慢或被网络拦截。可稍后重试，或换用 DeepSeek / MiniMax / 通义千问 / 豆包 / SiliconFlow。', en: 'Timed out (90s): provider may be slow or blocked. Retry later, or switch to DeepSeek / MiniMax / Qwen / Doubao / SiliconFlow.' };
+    }
     return {
       ok: false, code: 'cors',
       zh: '浏览器直连失败：该厂商可能不允许网页直接调用（CORS）。建议改用 DeepSeek / MiniMax / 通义千问 / Kimi / 豆包 / SiliconFlow，或在本地运行 server.py。',
       en: 'Direct browser call blocked (CORS). Try DeepSeek / MiniMax / Qwen / Moonshot / Doubao / SiliconFlow, or run server.py locally.'
     };
   }
+  clearTimeout(timer);
+  // 用 text() + 手动 JSON.parse：服务商若返回 HTML 错误页 / 流式文本，也能拿到原始片段用于诊断
+  let rawText = '';
+  try { rawText = await r.text(); } catch (e) { rawText = ''; }
   let j = null;
-  try { j = await r.json(); } catch (e) { j = null; }
+  try { j = JSON.parse(rawText); } catch (e) { j = null; }
   if (!r.ok) {
-    const detail = (j && j.error && (j.error.message || j.error.code)) || ('HTTP ' + r.status);
+    const detail = (j && j.error && (j.error.message || j.error.code)) || ('HTTP ' + r.status + (rawText ? '：' + rawText.slice(0, 160) : ''));
     if (r.status === 401 || r.status === 403) return { ok: false, code: 'auth', zh: 'API Key 无效或无权限：' + detail, en: 'Invalid API key: ' + detail };
     if (r.status === 404) return { ok: false, code: 'endpoint', zh: '接口地址或模型名不正确：' + detail, en: 'Wrong endpoint or model: ' + detail };
     if (r.status === 429) return { ok: false, code: 'rate', zh: '请求过于频繁或余额不足：' + detail, en: 'Rate limited or out of quota: ' + detail };
-    return { ok: false, code: 'http', zh: '请求失败：' + detail, en: 'Request failed: ' + detail };
+    if (r.status === 400) return { ok: false, code: 'bad_request', zh: '请求被服务商拒绝（常见原因：模型名不对、上下文过长、或参数不被支持）：' + detail, en: 'Request rejected (common: wrong model name, context too long, or unsupported param): ' + detail };
+    return { ok: false, code: 'http', zh: '请求失败（HTTP ' + r.status + '）：' + detail, en: 'Request failed (HTTP ' + r.status + '): ' + detail };
   }
-  const txt = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
-  if (!txt) return { ok: false, code: 'empty', zh: '模型没有返回内容', en: 'Empty response from model' };
+  // 兼容多种响应结构：优先 message.content；为空则回退 reasoning_content / text / output
+  const ch = (j && j.choices && j.choices[0]) || null;
+  const msg = ch && ch.message;
+  let txt = '';
+  if (msg) {
+    const c = msg.content;
+    if (typeof c === 'string') txt = c;
+    else if (Array.isArray(c)) txt = c.map(x => (x && (x.text || x.content)) || '').join('');
+    if (!String(txt).trim() && typeof msg.reasoning_content === 'string') txt = msg.reasoning_content;
+  }
+  if (!txt && ch && typeof ch.text === 'string') txt = ch.text;
+  if (!txt && j && typeof j.output === 'string') txt = j.output;
+  if (!String(txt).trim()) {
+    const rawSnippet = rawText ? rawText.slice(0, 300) : '(空响应)';
+    return { ok: false, code: 'empty', zh: '模型没有返回可显示的内容（可能选了推理模型、回答在 reasoning_content 中未取到，或响应结构不同）。原始响应片段：' + rawSnippet, en: 'No displayable content (maybe a reasoning model put the answer in reasoning_content, or a different response shape). Raw snippet: ' + rawSnippet };
+  }
   return { ok: true, reply: String(txt).trim() };
 }
 
