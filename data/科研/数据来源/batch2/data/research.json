@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner 第二批资源数据",
+    "category": "research",
+    "batch": 2,
+    "version": "0.2.0",
+    "generated_at": "2026-12-02",
+    "verified_at": "2026-12-02",
+    "record_count": 3,
+    "quality_rule": "仅收录 A/B 级；C 级进入待核实清单",
+    "status_code_enum": ["open", "closed", "upcoming", "rolling", "unknown"]
+  },
+  "records": [
+    {
+      "id": "RES-101",
+      "category": "research",
+      "name": "Mitacs Globalink Research Internship（GRI）",
+      "organization": "Mitacs（加拿大）与中国国家留学基金委（CSC）合作",
+      "description": "面向合作国家本科生的加拿大暑期科研实习，为期 12 周，覆盖 70 多所加拿大高校，学科从理工科到人文社科均可申请。资助包含往返机票、住宿、餐饮与医疗保险等，中国申请者需同时通过 Mitacs 与 CSC 两套流程。",
+      "target_audience": "中国籍全日制本科生，且所在高校在 CSC/Mitacs 公布的中国 eligible institutions 名单内",
+      "eligibility": [
+        "申请时年满 18 岁",
+        "在 eligible institution 全日制本科或本硕连读项目在读",
+        "已完成至少两年本科学习，或处于当前项目第二年在读",
+        "2027 年秋季时距毕业还有 1–3 个学期",
+        "中国申请者最低累计 GPA 为 85%",
+        "申请 3–10 个项目，且至少覆盖 3 个加拿大省份",
+        "英语或法语口语与写作流利，能满足项目工作要求",
+        "可在 2027-05-01 至 2027-10-31 之间连续完成 12 周实习，且开始时间在 5 月 1 日至 7 月 31 日之间",
+        "未获得过 Globalink Research Internship",
+        "中国申请者须为中国公民，且预计在 2028-01-01 至 2028-12-30 之间毕业"
+      ],
+      "requirements": [
+        "语言要求（中国申请者）：雅思学术类 6.5 或 TOEFL 95 以上，或英语专业大二以上、英语国家学习 8 个月以上、通过 WSK、完成教育部指定高级英语课程等",
+        "获得 Mitacs 录取后，须在 2026-12-30 24:00 前在 CSC 国家公派留学管理信息平台注册",
+        "同时满足 Mitacs 与 CSC 资格要求并完成两套申请",
+        "提交学生证等材料"
+      ],
+      "application_method": "通过 Mitacs GRI 申请系统选择项目，并在 CSC 国家公派留学管理信息平台完成注册；两套流程缺一不可。",
+      "deadline": null,
+      "status": "2027 年暑期批次申请已结束（官网：call for Summer 2027 has now concluded）；2028 批次尚未开放",
+      "status_code": "closed",
+      "official_url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+      "source_urls": [
+        "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+        "https://www.csc.edu.cn/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 Mitacs GRI 学生页。页面确认 2027 暑期申请已结束、12 周实习、资助构成、通用资格，以及中国专属条款（CSC 合作、中国公民、GPA 85%、雅思 6.5/托福 95、2028 年毕业、CSC 注册截止 2026-12-30）。官网未给出 2027 申请截止日，故 deadline 置 null。",
+      "applicability": "少数明确向中国本科生开放、且覆盖人文社科与商科的加拿大暑研项目；对申请海外硕士有较强背景提升价值，但门槛较高（GPA 85%、语言、CSC 双申请）。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "加拿大",
+      "language": "英语/法语",
+      "research_field": ["全学科（含人文社科）"],
+      "duration": "12 周（2027-05-01 至 2027-10-31 之间）",
+      "funding": "往返机票、住宿、餐饮、医疗保险等，金额随来源国与host institution而异",
+      "gpa_requirement": "85%（中国申请者）",
+      "language_requirement": "IELTS Academic 6.5 或 TOEFL 95，或其他等效证明",
+      "undergraduate_eligible": true
+    },
+    {
+      "id": "RES-102",
+      "category": "research",
+      "name": "Amgen Scholars Program – Asia",
+      "organization": "Amgen Foundation 与亚洲五所 host institutions（含清华大学）",
+      "description": "面向亚洲高校本科生的暑期科研项目，在清华大学、东京大学、京都大学、新加坡国立大学、印度 IIIT Hyderabad 五个 host institutions 开展。2027 年项目集中在 5 月底至 8 月初，申请截止 2027-02-01。",
+      "target_audience": "亚洲高校在读本科生（含中国高校学生）",
+      "eligibility": [
+        "在亚洲地区授予学士学位的大学/学院在读",
+        "项目开始时至少已完成本科第一年",
+        "项目开始前未毕业，项目结束后仍将回校完成至少一个学期或学季",
+        "学业表现优秀",
+        "英语工作能力：TOEFL iBT 72 / IELTS 5.5 / Cambridge FCE / TOEIC 1095（或 L&R 785、S&W 310）等，非英语母语者需提供"
+      ],
+      "requirements": [
+        "通过目标 host institution 的申请流程提交",
+        "至少提交官方成绩单、推荐信、个人陈述/短文",
+        "各 host institution 可能有额外要求"
+      ],
+      "application_method": "选择五个 host institutions 之一，按其官网申请流程提交；各校独立审核。",
+      "deadline": "2027-02-01",
+      "status": "2027 年申请开放，截止 2027-02-01；清华大学项目时间 2027-06-04 至 2027-08-05",
+      "status_code": "open",
+      "official_url": "https://amgenscholars.com/asia/",
+      "source_urls": [
+        "https://amgenscholars.com/asia/",
+        "https://amgenscholars.com/university/tsinghua-university/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 Amgen Scholars Asia 页与清华大学 host 页入口。确认五个 host institutions、2027 项目日期、2027-02-01 截止、亚洲高校本科生资格、英语门槛（TOEFL 72/IELTS 5.5）及最低材料。资助与住宿细节因 host 而异，未统一填写金额。",
+      "applicability": "中国本科生可直接申请、且 host 包含清华大学的科研项目；适合生命科学/生物医学及相关理工方向，对海外或国内研究生申请均有帮助。",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "region": "亚洲（中国北京、日本、新加坡、印度）",
+      "language": "英语",
+      "research_field": ["生命科学", "生物医学", "相关理工方向（以各 host 为准）"],
+      "duration": "约 8–10 周（各 host 不同；清华 2027-06-04 至 2027-08-05）",
+      "funding": "各 host 提供不同形式资助；官网说明 financial support 是项目重要组成部分，细节见各 host 页面",
+      "gpa_requirement": null,
+      "language_requirement": "TOEFL iBT 72 或 IELTS 5.5 等",
+      "undergraduate_eligible": true
+    },
+    {
+      "id": "RES-103",
+      "category": "research",
+      "name": "UTSIP Kashiwa 2027（东京大学夏季科研实习）",
+      "organization": "东京大学大学院新领域创成科学研究科",
+      "description": "东京大学新领域创成科学研究科自 2013 年举办的夏季科研实习，2027 年项目期为 2027-06-21 至 2027-08-06（47 天），招收约 14 名海外本科生，研究方向覆盖物质系、能源、复杂理工、生命科学、医学生物信息、环境系统、人间环境、国际协力与可持续学。",
+      "target_audience": "海外大学在读本科生",
+      "eligibility": [
+        "项目期间在海外大学本科课程（或同等学历）在读",
+        "有考虑进入东京大学新领域创成科学研究科等日本研究生院的意愿",
+        "能全程参加所有课程、实验室工作与活动"
+      ],
+      "requirements": [
+        "Cover Letter（英文，500–800 字，回答选择实验室理由与自身适配度）",
+        "CV（2–3 页 A4）",
+        "本科一年级至最近学期的成绩单（日文或英文）",
+        "推荐信（所在大学指导教师）",
+        "在学证明",
+        "英语能力证明（TOEFL/IELTS/TOEIC；英语授课可免）",
+        "护照复印件与照片",
+        "通过 UTSIP 在线系统上传全部材料"
+      ],
+      "application_method": "通过 UTSIP 在线申请系统提交；最多选择 3 个希望加入的实验室。",
+      "deadline": "2027-01-13",
+      "status": "2027 年申请开放（2026-11-25 更新），截止 2027-01-13 17:00（日本时间）",
+      "status_code": "open",
+      "official_url": "https://www.k.u-tokyo.ac.jp/education/for_undergraduate/utsip/",
+      "source_urls": [
+        "https://www.k.u-tokyo.ac.jp/education/for_undergraduate/utsip/",
+        "https://www.he.k.u-tokyo.ac.jp/education/for_undergraduate/how_to_apply/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 UTSIP 项目页与申请页。确认 2027 项目期、约 14 人、参加费 70,000 日元、奖学金 130,000 日元及住宿、申请材料清单、2027-01-13 17:00 截止。页面为日文，未发现英文版同等细节。",
+      "applicability": "日本顶尖高校的暑期科研实习，对中国本科生开放；适合考虑赴日读研的理工科学生，奖学金可覆盖大部分参加费。",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "region": "日本",
+      "language": "英语/日语（项目以英语为主，提供日语课程）",
+      "research_field": ["物质系", "先端能源工程", "复杂理工", "先端生命科学", "医学生物信息", "环境系统", "人间环境", "国际协力", "可持续学"],
+      "duration": "47 天（2027-06-21 至 2027-08-06）",
+      "funding": "UTSIP 奖学金 130,000 日元 + 宿舍；参加费 70,000 日元",
+      "gpa_requirement": null,
+      "language_requirement": "TOEFL/IELTS/TOEIC（英语授课可免）",
+      "undergraduate_eligible": true
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner 第二批资源数据",
+    "category": "competition",
+    "batch": 2,
+    "version": "0.2.0",
+    "generated_at": "2026-12-02",
+    "verified_at": "2026-12-02",
+    "record_count": 2,
+    "quality_rule": "仅收录 A/B 级；往届信息必须明确标注",
+    "status_code_enum": ["open", "closed", "upcoming", "rolling", "unknown"]
+  },
+  "records": [
+    {
+      "id": "COM-101",
+      "category": "competition",
+      "name": "第十七届全国大学生市场调查与分析大赛（益普索杯）",
+      "organization": "中国商业统计学会",
+      "description": "创办于 2010 年的全国性市场调查与统计分析竞赛，已举办 16 届，覆盖 34 个省级行政区、1,400 余所高校。第十七届于 2026 年 9 月启动，分为知识赛（个人）与实践赛（团队），设专科组、本科组、研究生组、在华留学生组。",
+      "target_audience": "全日制在校专科生、本科生、研究生及在华留学生，专业不限",
+      "eligibility": [
+        "全日制在校专科生、本科生、研究生或在华留学生",
+        "以学校为单位统一组织报名",
+        "团队 3–5 人，所有成员须来自同一所高校",
+        "专科组、本科组须先通过知识赛才能组队参加实践赛"
+      ],
+      "requirements": [
+        "按本校通知完成报名",
+        "参加知识赛（个人在线理论考试，60 分及以上通过）",
+        "实践赛提交调研报告并参加答辩",
+        "校赛、企业命题赛、省赛、全国总决赛逐级选拔"
+      ],
+      "application_method": "由各高校相关部门统一组织报名，具体入口与安排见中国商业统计学会官网及本校通知。",
+      "deadline": "2026-10-31",
+      "status": "第十七届报名已于 2026-10-31 截止；知识赛 2026-11-01 至 11-20 已进行；实践赛与校赛安排在 2027 年；第十八届尚未公布",
+      "status_code": "closed",
+      "official_url": "http://www.china-cssc.org/list-60-1.html",
+      "source_urls": [
+        "http://www.china-cssc.org/show-304-2179-1.html",
+        "http://www.china-cssc.org/list-60-1.html",
+        "http://www.china-cssc.org/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问中国商业统计学会官网与第十七届大赛通知。确认主办方、参赛对象、3–5 人组队、知识赛+实践赛流程、报名截止 2026-10-31、知识赛 2026-11-01 至 11-20。奖项设置未在已读段落中列明，故未填写。",
+      "applicability": "商业分析、市场研究、统计分析方向认可度较高的全国性竞赛；适合金融、商科、统计、数据科学学生作为调研与数据分析能力证明。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国",
+      "language": "中文",
+      "field": ["市场调查", "统计分析", "商业分析", "数据研究"],
+      "team_size": "3–5 人",
+      "format": "知识赛（个人在线考试）+ 实践赛（团队调研报告与答辩；校赛—企业命题赛—省赛—全国总决赛）",
+      "registration_time": "2026 年 9 月至 2026-10-31（第十七届）",
+      "competition_start": "2026-11-01",
+      "competition_end": null,
+      "awards": null,
+      "official_registration_url": "http://www.china-cssc.org/"
+    },
+    {
+      "id": "COM-102",
+      "category": "competition",
+      "name": "全国大学生统计建模大赛（2026 年第十二届）",
+      "organization": "中国统计教育学会",
+      "description": "面向全国高校本科生与研究生的统计建模竞赛，2026 年第十二届于 2026 年 3 月启动，主题为“服务国家战略 创新统计赋能”，参赛队围绕主题自拟题目撰写论文。设本科生组与研究生组，每队 3 人。",
+      "target_audience": "全国高校全日制在校本科生、研究生，专业不限",
+      "eligibility": [
+        "全日制在校本科生或研究生",
+        "本科生组与研究生组单独组队，不可跨组别",
+        "每队 3 人，不可跨校组队",
+        "每名参赛者限报一支队，每队 1 名指导教师"
+      ],
+      "requirements": [
+        "由本校组织老师统一组织",
+        "提交报名表、承诺书、AI 工具使用情况表、论文、知网查重报告、数据包等材料",
+        "通过校赛、省赛、国赛逐级选拔"
+      ],
+      "application_method": "由各高校组织，在国赛官方平台（tjjmds.ai-learning.net）注册报名并提交作品。",
+      "deadline": null,
+      "status": "2026 年第十二届已结束（国赛获奖名单于 2026-08-25 公布）；2027 年第十三届尚未发布通知",
+      "status_code": "upcoming",
+      "official_url": "http://tjjmds.ai-learning.net/",
+      "source_urls": [
+        "http://tjjmds.ai-learning.net/",
+        "http://tjjmds.ai-learning.net/dstz/37119.jhtml",
+        "http://tjjmds.ai-learning.net/dsdt/37144.jhtml"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问大赛官网、2026 年第十二届通知与获奖名单公告。确认主办方、参赛资格、3 人组队、材料清单与 2026-08-25 获奖名单。2027 年通知未发布，故 deadline 置 null，未将 2026 年时间当作当前报名。",
+      "applicability": "统计分析、计量、数据科学方向的高认可度竞赛；适合作为量化分析能力与论文写作能力的证明，对保研和海外申请均有参考价值。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国",
+      "language": "中文",
+      "field": ["统计建模", "数据分析", "计量经济", "数据科学"],
+      "team_size": "3 人",
+      "format": "校赛—省赛—国赛；提交统计建模论文与数据包",
+      "registration_time": "2026 年 3 月启动（第十二届）",
+      "competition_start": "2026-03-01",
+      "competition_end": null,
+      "awards": "2026 年国赛获奖名单于 2026-08-25 公布（具体等级未在抓取页面展开）",
+      "official_registration_url": "http://tjjmds.ai-learning.net/"
+    }
+  ]
+}

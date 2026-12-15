@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner 第一批资源数据",
+    "category": "language_test",
+    "version": "0.1.0",
+    "generated_at": "2026-12-02",
+    "verified_at": "2026-12-02",
+    "record_count": 4,
+    "quality_rule": "语言能力考试与研究生入学能力考试必须用 test_type 区分，不得混为一类",
+    "status_code_enum": ["open", "closed", "upcoming", "rolling", "unknown"],
+    "notes": "IELTS/TOEFL 为语言能力考试；GRE/GMAT 为研究生入学能力考试（is_language_test=false）。费用仅在官方来源可确认时填写。"
+  },
+  "records": [
+    {
+      "id": "LANG-001",
+      "category": "language_test",
+      "name": "IELTS Academic（学术类雅思）",
+      "organization": "British Council、IDP、Cambridge University Press & Assessment 共同拥有；中国大陆由英国文化教育协会与教育部教育考试院共同举办",
+      "description": "面向留学申请的学术英语考试，考查听力、阅读、写作、口语四项，可用于本科及研究生阶段申请。考试总时长 2 小时 45 分钟，纸笔与机考形式并行。",
+      "target_audience": "计划赴英语国家/地区攻读本科或研究生的学生",
+      "eligibility": [
+        "无公开学历限制",
+        "报名须使用有效身份证件，具体要求以报名系统为准"
+      ],
+      "requirements": [
+        "在官方报名网站注册并缴费",
+        "按考点要求携带身份证件参加考试"
+      ],
+      "application_method": "中国大陆通过雅思考试报名网站 https://ielts.neea.edu.cn/ 报名；全球信息见 ielts.org。",
+      "deadline": null,
+      "status": "长期考试；2026 年考位已于 2025-11-21 开放报名",
+      "status_code": "rolling",
+      "official_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test",
+      "source_urls": [
+        "https://ielts.org/take-a-test/test-types/ielts-academic-test",
+        "https://www.chinaielts.org/",
+        "https://news.neea.edu.cn/IELTS/zh_CN/4411D51FC3C4BAEFE0630746C80A3901.html",
+        "https://takeielts.britishcouncil.org/what-is-ielts/frequently-asked-questions"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 IELTS 官方 Academic 页面、BC 雅思中国官网、教育部教育考试院 2026 年报名/收费通知及 British Council FAQ。确认考试结构、2 小时 45 分钟总时长、2026 年中国大陆报名费 1990 元、成绩有效期 2 年。",
+      "applicability": "英联邦及多数英语授课项目最通用的语言成绩；申请英国、澳大利亚、香港、新加坡等方向时优先级高。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "全球/中国大陆",
+      "language": "英语",
+      "test_type": "language_proficiency",
+      "is_language_test": true,
+      "test_format": "听力约 30 分钟；阅读 60 分钟；写作 60 分钟；口语 11–14 分钟；纸笔或机考",
+      "score_scale": "1–9 分（0.5 分递增）",
+      "score_validity_years": 2,
+      "fee": "1990 CNY（中国大陆，2026-01-01 起）",
+      "fee_currency": "CNY",
+      "official_registration_url": "https://ielts.neea.edu.cn/",
+      "official_score_url": "https://ielts.neea.edu.cn/",
+      "preparation_note": "官方提供免费及付费备考资源；BC 雅思提供官方模考 PrepUp / WriteUp / SpeakUp。"
+    },
+    {
+      "id": "LANG-002",
+      "category": "language_test",
+      "name": "TOEFL iBT（托福网考）",
+      "organization": "ETS（美国教育考试服务中心）；中国大陆由教育部教育考试院与 ETS 合作举办",
+      "description": "学术英语能力考试，考查阅读、听力、写作、口语，模拟大学课堂环境。全程约 2 小时。自 2026-01-21 起采用与 CEFR 对齐的 1–6 分制，并在两年过渡期内同时提供与原 0–120 分制对应的可比成绩。",
+      "target_audience": "计划申请海外院校或机构的学生",
+      "eligibility": [
+        "无公开学历限制",
+        "报名须使用有效身份证件，具体要求以报名系统为准"
+      ],
+      "requirements": [
+        "在教育部教育考试院托福报名网站注册并缴费",
+        "按考点入校/入场要求参加考试"
+      ],
+      "application_method": "中国大陆通过 https://toefl.neea.cn 或 https://toefl.neea.edu.cn 报名。",
+      "deadline": null,
+      "status": "长期考试；2026 年考位安排已公布（2025-11-21 开放报名），2026-01-21 起启用新版考试与 1–6 分制",
+      "status_code": "rolling",
+      "official_url": "https://toefl-main.neea.cn/html1/folder/1507/1026-1.htm",
+      "source_urls": [
+        "https://toefl-main.neea.cn/html1/folder/1507/1026-1.htm",
+        "https://news.neea.cn/TOEFL/1/TOEFL_D65FA3139CD64041B3336898B5BBBB8E.html",
+        "https://www.ets.org/toefl/test-takers/ibt/about.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问教育部教育考试院托福考试介绍页与 2026 年报名安排通知。确认考试结构、约 2 小时时长、成绩 2 年有效、2026-01-21 起 1–6 分制及两年过渡期安排。第四阶段复核：考试介绍页、2026 年报名安排通知与 ETS 全球费用页均未直接列出中国大陆统一报名费；多家第三方来源一致称 2100 元，但无官方页面可核，故仍将 fee 置 null，未采用为确定数值。考生应以 NEEA 报名系统实际显示金额为准。",
+      "applicability": "美国及全球多数英语授课项目认可度最高的语言考试之一；适合主申美国、加拿大及部分欧洲/亚洲项目的学生。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "全球/中国大陆",
+      "language": "英语",
+      "test_type": "language_proficiency",
+      "is_language_test": true,
+      "test_format": "阅读约 30 分钟；听力约 29 分钟；写作约 23 分钟；口语约 8 分钟；全程约 2 小时，自适应",
+      "score_scale": "2026-01-21 起 1–6 分制（过渡期同时提供 0–120 可比成绩）",
+      "score_validity_years": 2,
+      "fee": null,
+      "fee_currency": null,
+      "official_registration_url": "https://toefl.neea.cn/",
+      "official_score_url": "https://toefl.neea.cn/",
+      "preparation_note": "官方提供 TOEFL iBT Sample Test、备考资源与 Information Bulletin。"
+    },
+    {
+      "id": "LANG-003",
+      "category": "language_test",
+      "name": "GRE General Test",
+      "organization": "ETS（美国教育考试服务中心）",
+      "description": "研究生院入学能力考试，被全球数千所研究生院、商学院和法学院接受。考试包含文字推理（Verbal Reasoning）、数量推理（Quantitative Reasoning）和分析性写作（Analytical Writing）三部分。",
+      "target_audience": "计划申请研究生院（含商科、法学）的学生",
+      "eligibility": [
+        "无公开学历限制",
+        "报名须使用有效身份证件，具体要求以 ETS 公告为准"
+      ],
+      "requirements": [
+        "通过 ETS 账户报名并缴费",
+        "按考试中心或家庭版考试要求参加考试"
+      ],
+      "application_method": "通过 ETS 官网 GRE 页面注册报名。",
+      "deadline": null,
+      "status": "长期考试；2026–27 版 GRE 公告适用于 2026-07-01 至 2027-06-30",
+      "status_code": "rolling",
+      "official_url": "https://www.ets.org/gre/test-takers/general-test/about.html",
+      "source_urls": [
+        "https://www.ets.org/gre/test-takers/general-test/about.html",
+        "https://www.ets.org/gre/test-takers/general-test/scores/get-scores.html",
+        "https://www.ets.org/gre/test-takers/general-test/register/fees.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 ETS GRE 总览页、成绩页与费用页。确认三部分考试结构、分数区间（V/Q 130–170，AW 0–6）、成绩可报告期 5 年、2026–27 公告有效期。第二批补充核验：ETS 费用页显示中国大陆考试费 237.86 美元（2026-08-01 生效）。",
+      "applicability": "美国及多国研究生院通用入学考试，适用于理工科、社科、商科等多方向；不等同于语言能力考试，申请时通常与 TOEFL/IELTS 并行准备。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "全球/中国大陆",
+      "language": "英语",
+      "test_type": "graduate_admission",
+      "is_language_test": false,
+      "test_format": "文字推理、数量推理、分析性写作三部分",
+      "score_scale": "Verbal 130–170；Quantitative 130–170；Analytical Writing 0–6（0.5 递增）",
+      "score_validity_years": 5,
+      "fee": "USD 237.86（中国大陆，2026-08-01 起生效）",
+      "fee_currency": "USD",
+      "fee_effective_date": "2026-08-01",
+      "official_registration_url": "https://www.ets.org/gre/test-takers/schedule.html",
+      "official_score_url": "https://www.ets.org/gre/test-takers/general-test/scores.html",
+      "preparation_note": "ETS 提供官方免费及低价备考资料；成绩 8–10 天可在 ETS 账户查询。"
+    },
+    {
+      "id": "LANG-004",
+      "category": "language_test",
+      "name": "GMAT Exam",
+      "organization": "GMAC（Graduate Management Admission Council）",
+      "description": "专为研究生商科教育设计的入学考试，被全球 7,700 多个项目和 2,400 多所商学院使用。考试包含数量推理、文字推理和数据洞察三部分，总时长 2 小时 15 分钟，共 64 题。",
+      "target_audience": "计划申请商学院、商科硕士或 MBA 的学生",
+      "eligibility": [
+        "无公开学历限制",
+        "报名须使用有效身份证件，具体要求以 mba.com 为准"
+      ],
+      "requirements": [
+        "通过 mba.com 注册并缴费",
+        "按考试中心或线上考试要求参加考试"
+      ],
+      "application_method": "通过 mba.com 的 GMAT 页面注册报名。",
+      "deadline": null,
+      "status": "长期考试；全年按考位安排开放",
+      "status_code": "rolling",
+      "official_url": "https://www.mba.com/exams/gmat-exam",
+      "source_urls": [
+        "https://www.mba.com/exams/gmat-exam",
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure",
+        "https://www.mba.com/exams/gmat-exam/scores"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 GMAT 总览、考试结构、成绩三页。确认三部分结构、2 小时 15 分钟、64 题、总分 205–805、成绩 5 年有效。第四阶段复核：GMAC 官方中文站 gmat.com.cn 的“考试缴费”页明确列出中国大陆 GMAT 考试费 250 美元，故补填 fee。",
+      "applicability": "商科硕士/MBA 申请的核心入学考试，尤其适合金融、商业分析、管理方向；不等同于语言能力考试，通常需与 TOEFL/IELTS 搭配。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "全球/中国大陆",
+      "language": "英语",
+      "test_type": "graduate_admission",
+      "is_language_test": false,
+      "test_format": "Quantitative Reasoning 21 题/45 分钟；Verbal Reasoning 23 题/45 分钟；Data Insights 20 题/45 分钟；总 2 小时 15 分钟",
+      "score_scale": "总分 205–805；单项 60–90",
+      "score_validity_years": 5,
+      "fee": "250 USD（中国大陆）",
+      "fee_currency": "USD",
+      "official_registration_url": "https://www.mba.com/exams/gmat-exam",
+      "official_score_url": "https://www.mba.com/exams/gmat-exam/scores",
+      "preparation_note": "官方提供 Official Prep 备考材料；考后 3–5 天可获 Official Score Report。"
+    }
+  ]
+}

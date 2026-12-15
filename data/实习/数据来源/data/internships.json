@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner 第一批资源数据",
+    "category": "internship",
+    "version": "0.1.0",
+    "generated_at": "2026-12-02",
+    "verified_at": "2026-12-02",
+    "record_count": 4,
+    "quality_rule": "只使用企业官网/官方招聘系统；无法确认开放状态的一律不标记为正在招聘",
+    "status_code_enum": ["open", "closed", "upcoming", "rolling", "unknown"],
+    "notes": "实习信息时效性强，status_code 与 availability 分别表示“当前开放状态”和“是否适合推荐”，不得混用。"
+  },
+  "records": [
+    {
+      "id": "INT-001",
+      "category": "internship",
+      "name": "2027 Summer Analyst Program（Asia Pacific）",
+      "organization": "Goldman Sachs（高盛）",
+      "description": "高盛亚太区面向本科/硕士倒数第二年在读学生的暑期分析师实习，时长 9–11 周，包含入职培训、业务培训和在真实项目中的工作职责。",
+      "target_audience": "本科或硕士倒数第二年在读学生（penultimate year）",
+      "eligibility": [
+        "当前为本科或硕士学位的倒数第二年在读学生",
+        "具体工作地点以申请页面为准"
+      ],
+      "requirements": [
+        "通过高盛官网提交在线申请",
+        "具体材料与筛选要求以申请页面为准"
+      ],
+      "application_method": "通过 Goldman Sachs 官方招聘网站提交在线申请。",
+      "deadline": null,
+      "status": "已截止：官网明确显示 “Applications are now closed.”（2027 暑期分析师项目，亚太区）",
+      "status_code": "closed",
+      "official_url": "https://www.goldmansachs.com/careers/students/programs-and-internships/asia-pacific/summer-analyst",
+      "source_urls": [
+        "https://www.goldmansachs.com/careers/students/programs",
+        "https://www.goldmansachs.com/careers/students/programs-and-internships/asia-pacific/summer-analyst"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问高盛学生项目列表与亚太区 2027 Summer Analyst 详情页。详情页显示申请已关闭，并写明面向本科/硕士倒数第二年在读学生、实习时长 9–11 周。页面未公布具体截止日期，deadline 置 null。",
+      "applicability": "顶级投行实习，对申请金融、商业分析、管理类硕士有较强背书；2027 批次已截止，可作为 2028 批次的时间规划参照。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "亚太",
+      "language": "英语",
+      "field": ["投资银行", "金融服务", "资本市场"],
+      "job_title": "Summer Analyst",
+      "work_location": "以申请页面为准（亚太区）",
+      "education_requirement": "本科或硕士倒数第二年在读",
+      "major_requirement": null,
+      "skills_requirement": null,
+      "language_requirement": null,
+      "duration": "9–11 周",
+      "accepts_undergraduate": true,
+      "application_open": false
+    },
+    {
+      "id": "INT-002",
+      "category": "internship",
+      "name": "腾讯 2027 校园招聘（含 2026 实习生招聘）",
+      "organization": "腾讯",
+      "description": "腾讯 2027 校园招聘包含应届生招聘、2026 实习生招聘、青云计划（应届生/实习生）及海外地区校招；官网当前提供各项目投递入口。",
+      "target_audience": "2027 届毕业生及符合毕业时间要求的实习生候选人",
+      "eligibility": [
+        "应届生招聘：毕业时间 2026-01-01 至 2027-12-31（官网 2027 应届生招聘说明）",
+        "实习生招聘：毕业时间 2026-09-01 至 2027-12-31（官网 2026 实习生招聘说明）",
+        "具体岗位的学历、专业与技能要求以岗位页面为准"
+      ],
+      "requirements": [
+        "在腾讯招聘官网选择项目并投递",
+        "按岗位要求提交简历及材料"
+      ],
+      "application_method": "通过腾讯招聘官网 https://join.qq.com/ 在线投递。",
+      "deadline": null,
+      "status": "招聘通道开放：官网显示 2027 应届生招聘、2026 实习生招聘等入口为“立即投递”；具体岗位与截止日期需在官网查询",
+      "status_code": "open",
+      "official_url": "https://join.qq.com/",
+      "source_urls": [
+        "https://join.qq.com/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问腾讯招聘官网。页面列出 2027 应届生招聘、2026 实习生招聘、青云计划、海外校招及各自毕业时间范围；未展示具体岗位清单与截止日期，故未编造岗位名称。",
+      "applicability": "互联网行业实习入口，适合计算机、数据、产品、设计等方向学生；可用于补充技术/产品类实习经历。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "中国（深圳等，具体以岗位为准）",
+      "language": "中文",
+      "field": ["互联网", "技术", "产品", "设计", "数据分析"],
+      "job_title": "实习生（多岗位，具体以官网为准）",
+      "work_location": "以岗位页面为准",
+      "education_requirement": "以岗位页面为准",
+      "major_requirement": "以岗位页面为准",
+      "skills_requirement": "以岗位页面为准",
+      "language_requirement": null,
+      "duration": "未公开",
+      "accepts_undergraduate": true,
+      "application_open": true
+    },
+    {
+      "id": "INT-003",
+      "category": "internship",
+      "name": "Associate Consultant Intern (ACI)",
+      "organization": "Bain & Company（贝恩公司）",
+      "description": "贝恩面向本科生的暑期咨询实习项目。实习生先接受一周强化培训，随后加入真实项目团队，承担客户访谈、数据收集与分析、向团队和客户汇报等工作；表现优秀者可获得毕业后的全职 Associate Consultant 录用机会。",
+      "target_audience": "本科生（bachelor's degree candidates）",
+      "eligibility": [
+        "本科在读（具体年级要求以各办公室为准）",
+        "需在官网选择目标办公室查看当地申请要求"
+      ],
+      "requirements": [
+        "简历/CV（仅 Word 或 PDF）",
+        "教育背景信息",
+        "工作/实习经历",
+        "相关考试成绩",
+        "各办公室可能追加当地要求"
+      ],
+      "application_method": "通过 Bain 官方招聘网站选择目标办公室提交申请。",
+      "deadline": null,
+      "status": "长期项目，按办公室年度开放；当前是否开放需在官网选择具体办公室查询",
+      "status_code": "rolling",
+      "official_url": "https://www.bain.com/careers/roles/aci/",
+      "source_urls": [
+        "https://www.bain.com/careers/roles/aci/",
+        "https://www.bain.com/careers/roles/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 Bain ACI 页面与角色总览页。确认 ACI 为本科生暑期实习、申请材料清单及“表现优秀可获全职录用”。页面未给出统一截止日期或当前开放状态，需按办公室查询，故 status_code 记为 rolling、deadline 置 null。",
+      "applicability": "顶级战略咨询实习，对申请商科、管理、公共政策等硕士有较强背书；适合有案例分析、数据分析与沟通能力的学生。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "全球（含大中华区办公室，具体以官网为准）",
+      "language": "英语/中文（按办公室）",
+      "field": ["管理咨询", "战略", "商业分析"],
+      "job_title": "Associate Consultant Intern",
+      "work_location": "以所选办公室为准",
+      "education_requirement": "本科在读",
+      "major_requirement": null,
+      "skills_requirement": "案例分析、数据分析、沟通表达",
+      "language_requirement": null,
+      "duration": "暑期实习（具体时长以办公室为准）",
+      "accepts_undergraduate": true,
+      "application_open": null
+    },
+    {
+      "id": "INT-004",
+      "category": "internship",
+      "name": "【2027】资产配置研究员岗（J19695）",
+      "organization": "中金公司（CICC）产品与解决方案总部-财富规划部",
+      "description": "中金公司 2027 年校园招聘/暑期实习岗位，负责战略与战术资产配置研究、资产配置内部研究报告与 CIO Letter 撰写、资产配置模型与数字化探索，以及客户配置建议与投资者教育。",
+      "target_audience": "硕士研究生及以上，经济、金融、数学、计算机等相关专业",
+      "eligibility": [
+        "硕士研究生及以上学历",
+        "经济、金融、数学、计算机等相关专业",
+        "拥有证券从业资格",
+        "不得有违反监管、行业自律、公司合规规定的历史情形"
+      ],
+      "requirements": [
+        "对投资研究有兴趣，了解资产配置一般规律",
+        "对宏观经济、资本市场、固收投资有独立分析框架和数据分析体系",
+        "出色的报告写作能力、团队协作与抗压能力",
+        "良好的金融市场数据运用能力与一定量化分析能力",
+        "具备业界实践经验者优先"
+      ],
+      "application_method": "通过中金公司招聘官网 http://cicc.zhiye.com 的校园招聘/暑期实习页面选择岗位投递。",
+      "deadline": null,
+      "status": "岗位已发布（发布时间 2026-09-03）；岗位页未显示截止日期，当前是否仍开放需在官网确认",
+      "status_code": "unknown",
+      "official_url": "https://cicc.zhiye.com/campus/detail?jobAdId=e9c61338-bb23-428e-85de-563370c5f8aa",
+      "source_urls": [
+        "https://cicc.zhiye.com/campus/detail?jobAdId=e9c61338-bb23-428e-85de-563370c5f8aa",
+        "https://cicc.zhiye.com/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问中金招聘官网岗位详情页。岗位职责、任职资格、工作地点（北京/深圳）、发布时间均来自页面；未显示截止日期与当前开放状态，故 status_code 记为 unknown。中金官网同时声明官网是简历投递唯一渠道，提醒警惕付费实习诈骗。",
+      "applicability": "金融硕士阶段的典型资产配置/研究岗位，可作为本科生的“目标岗位画像”，用于识别学历、专业、证书与量化能力差距；本科生当前不符合学历要求。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国（北京、深圳）",
+      "language": "中文",
+      "field": ["资产配置", "财富管理", "投资研究"],
+      "job_title": "资产配置研究员",
+      "work_location": "北京、深圳",
+      "education_requirement": "硕士研究生及以上",
+      "major_requirement": "经济、金融、数学、计算机等相关专业",
+      "skills_requirement": "宏观/资本市场/固收分析框架、报告写作、量化分析、证券从业资格",
+      "language_requirement": null,
+      "duration": "暑期实习（页面未明确时长）",
+      "accepts_undergraduate": false,
+      "application_open": null
+    }
+  ]
+}

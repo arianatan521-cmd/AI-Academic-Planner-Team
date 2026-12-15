@@ -1,0 +1,566 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner Master Database Provenance",
+    "generated_at": "2026-12-05",
+    "record_count": 31,
+    "note": "original_file/archive_file 路径相对本目录（数据来源/）；data/、batch2/、phase3/、phase4/ 均已随目录提供。",
+    "snapshot_note": "本目录为来源追溯与原始/归档快照；网站只读业务数据时可忽略。"
+  },
+  "records": [
+    {
+      "id": "RES-001",
+      "source_phase": "phase1",
+      "original_file": "data/research.json",
+      "original_id": "RES-001",
+      "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/surf",
+      "source_urls": [
+        "https://sfp.caltech.edu/undergraduate-research/programs/surf",
+        "https://sfp.caltech.edu/undergraduate-research/programs/surf/eligibility_requirements",
+        "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase1/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-002",
+      "source_phase": "phase1",
+      "original_file": "data/research.json",
+      "original_id": "RES-002",
+      "official_url": "https://inf.ethz.ch/studies/summer-research-fellowship.html",
+      "source_urls": [
+        "https://inf.ethz.ch/studies/summer-research-fellowship.html",
+        "https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html",
+        "https://inf.ethz.ch/studies/summer-research-fellowship/program-structure.html"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "open",
+      "archive_file": "data/archive/phase1/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-003",
+      "source_phase": "phase1",
+      "original_file": "data/research.json",
+      "original_id": "RES-003",
+      "official_url": "http://www.iscas.cas.cn/yjsjy/zsxx/202610/t20261028_8299649.html",
+      "source_urls": [
+        "http://www.iscas.cas.cn/yjsjy/zsxx/202610/t20261028_8299649.html",
+        "https://zxsq.ucas.ac.cn/login/index/ti"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase1/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-004",
+      "source_phase": "phase1",
+      "original_file": "data/research.json",
+      "original_id": "RES-004",
+      "official_url": "http://gjcxcy.bjtu.edu.cn/",
+      "source_urls": [
+        "http://gjcxcy.bjtu.edu.cn/",
+        "https://www.teach.ustc.edu.cn/wp-content/uploads/2026/04/%E6%95%99%E8%82%B2%E9%83%A8%E9%AB%98%E7%AD%89%E6%95%99%E8%82%B2%E5%8F%B8%E5%85%B3%E4%BA%8E%E5%BC%80%E5%B1%952026%E5%B9%B4%E5%9B%BD%E5%AE%B6%E7%BA%A7%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E7%AB%8B%E9%A1%B9%E5%92%8C%E7%BB%93%E9%A2%98%E9%AA%8C%E6%94%B6%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "upcoming",
+      "archive_file": "data/archive/phase1/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-005",
+      "source_phase": "phase1",
+      "original_file": "data/research.json",
+      "original_id": "RES-005",
+      "official_url": "https://www.tsinghua.edu.cn/jyjx/bksjy/sjjx.htm",
+      "source_urls": [
+        "https://www.tsinghua.edu.cn/jyjx/bksjy/sjjx.htm",
+        "https://learning.tsinghua.edu.cn/info/1340/2393.htm"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase1/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-101",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/research.json",
+      "original_id": "RES-101",
+      "official_url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+      "source_urls": [
+        "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+        "https://www.csc.edu.cn/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase2/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-102",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/research.json",
+      "original_id": "RES-102",
+      "official_url": "https://amgenscholars.com/asia/",
+      "source_urls": [
+        "https://amgenscholars.com/asia/",
+        "https://amgenscholars.com/university/tsinghua-university/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase2/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-103",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/research.json",
+      "original_id": "RES-103",
+      "official_url": "https://www.k.u-tokyo.ac.jp/education/for_undergraduate/utsip/",
+      "source_urls": [
+        "https://www.k.u-tokyo.ac.jp/education/for_undergraduate/utsip/",
+        "https://www.he.k.u-tokyo.ac.jp/education/for_undergraduate/how_to_apply/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase2/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-201",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-201",
+      "official_url": "http://www.dean.pku.edu.cn/web/notice_details.php?id=733",
+      "source_urls": [
+        "http://www.dean.pku.edu.cn/web/notice_details.php?id=733",
+        "https://dean.pku.edu.cn/web/rules_info.php?id=32"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-202",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-202",
+      "official_url": "https://www.jwc.sjtu.edu.cn/info/1030/127071.htm",
+      "source_urls": [
+        "https://www.jwc.sjtu.edu.cn/info/1030/127071.htm",
+        "https://cxcy.sjtu.edu.cn/pt/System/Home",
+        "https://uitp.sjtu.edu.cn/"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-203",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-203",
+      "official_url": "https://www.pbcsf.tsinghua.edu.cn/info/1143/10600.htm",
+      "source_urls": [
+        "https://www.pbcsf.tsinghua.edu.cn/info/1143/10600.htm",
+        "https://www.pbcsf.tsinghua.edu.cn/gywm/zpxx/zyzp.htm"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-204",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-204",
+      "official_url": "https://www.pbcsf.tsinghua.edu.cn/info/1143/10302.htm",
+      "source_urls": [
+        "https://www.pbcsf.tsinghua.edu.cn/info/1143/10302.htm",
+        "https://www.pbcsf.tsinghua.edu.cn/gywm/zpxx/zyzp.htm"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-205",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-205",
+      "official_url": "https://ug.hkubs.hku.hk/support-and-development/research-opportunities/undergraduate-research-fellowship-programme-urfp",
+      "source_urls": [
+        "https://ug.hkubs.hku.hk/support-and-development/research-opportunities/undergraduate-research-fellowship-programme-urfp",
+        "https://tl.hku.hk/urfp/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-206",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-206",
+      "official_url": "https://urop.hkust.edu.hk/For_Students",
+      "source_urls": [
+        "https://urop.hkust.edu.hk/For_Students",
+        "https://urop.hkust.edu.hk/schedule",
+        "https://urop.hkust.edu.hk/FAQ"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "unknown",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-207",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-207",
+      "official_url": "https://www.summer.cuhk.edu.hk/surp/",
+      "source_urls": [
+        "https://www.summer.cuhk.edu.hk/surp/",
+        "https://www.summer.cuhk.edu.hk/surp_faq/",
+        "https://www.cuhk.edu.hk/oal/CUHK_Summer_Brochure.pdf"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-208",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-208",
+      "official_url": "https://www.nus.edu.sg/undergraduate-research",
+      "source_urls": [
+        "https://www.nus.edu.sg/undergraduate-research",
+        "https://www.science.nus.edu.sg/undergraduates/undergraduate-research/urops/urops-registration-and-timeline/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-209",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-209",
+      "official_url": "https://www.epfl.ch/schools/sv/education/summer-research-program/",
+      "source_urls": [
+        "https://www.epfl.ch/schools/sv/education/summer-research-program/",
+        "https://www.epfl.ch/schools/sv/education/summer-research-program/faqs/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-210",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-210",
+      "official_url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/what-applicants-need-to-know/",
+      "source_urls": [
+        "https://www.daad.de/rise/en/rise-germany/find-an-internship/what-applicants-need-to-know/",
+        "https://www.daad.de/rise/en/rise-germany/find-an-internship/faq/"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-211",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-211",
+      "official_url": "https://www.federalreserve.gov/careers-research-assistants.htm",
+      "source_urls": [
+        "https://www.federalreserve.gov/careers-research-assistants.htm",
+        "https://www.fedeconjobs.org/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-212",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-212",
+      "official_url": "http://www.cec.zju.edu.cn/2026/0318/c36122a3141788/page.htm",
+      "source_urls": [
+        "http://www.cec.zju.edu.cn/2026/0318/c36122a3141788/page.htm",
+        "http://kyjs.zju.edu.cn/preview/detail?newsId=10253"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-213",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-213",
+      "official_url": "https://jwc.xmu.edu.cn/info/1951/69172.htm",
+      "source_urls": [
+        "https://jwc.xmu.edu.cn/info/1951/69172.htm",
+        "https://jwc.xmu.edu.cn/info/1951/69192.htm"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-214",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/research.json",
+      "original_id": "RES-214",
+      "official_url": "https://web.cs.toronto.edu/undergraduate/ugsrp",
+      "source_urls": [
+        "https://web.cs.toronto.edu/undergraduate/ugsrp",
+        "https://www.nserc-crsng.gc.ca/Students-Etudiants/UG-PC/USRA-BRPC_eng.asp"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase3/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-301",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/research.json",
+      "original_id": "RES-301",
+      "official_url": "https://www.physics.ox.ac.uk/research/subdepartment/rudolf-peierls-centre-theoretical-physics/undergraduate-research",
+      "source_urls": [
+        "https://www.physics.ox.ac.uk/research/subdepartment/rudolf-peierls-centre-theoretical-physics/undergraduate-research"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase4/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-302",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/research.json",
+      "original_id": "RES-302",
+      "official_url": "https://www.imperial.ac.uk/urop",
+      "source_urls": [
+        "https://www.imperial.ac.uk/urop",
+        "https://www.imperial.ac.uk/students/undergraduate-research-opportunities-programme/what-is-urop/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase4/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-303",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/research.json",
+      "original_id": "RES-303",
+      "official_url": "https://www.ucl.ac.uk/mathematical-physical-sciences/physics-living-systems/study-training/ipls-undergraduate-summer-research-studentships-2026",
+      "source_urls": [
+        "https://www.ucl.ac.uk/mathematical-physical-sciences/physics-living-systems/study-training/ipls-undergraduate-summer-research-studentships-2026"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase4/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-304",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/research.json",
+      "original_id": "RES-304",
+      "official_url": "https://www.econ.cam.ac.uk/teaching/gwalior-austin-robinson-fund",
+      "source_urls": [
+        "https://www.econ.cam.ac.uk/teaching/gwalior-austin-robinson-fund"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase4/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-305",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/research.json",
+      "original_id": "RES-305",
+      "official_url": "https://www.lse.ac.uk/international-relations/current-students/professional-development-opportunities/internships",
+      "source_urls": [
+        "https://www.lse.ac.uk/international-relations/current-students/professional-development-opportunities/internships"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase4/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-306",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/research.json",
+      "original_id": "RES-306",
+      "official_url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
+      "source_urls": [
+        "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "open",
+      "archive_file": "data/archive/phase4/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-307",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/research.json",
+      "original_id": "RES-307",
+      "official_url": "https://www.insc.tohoku.ac.jp/english/short/tssp/",
+      "source_urls": [
+        "https://www.insc.tohoku.ac.jp/english/short/tssp/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase4/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-308",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/research.json",
+      "original_id": "RES-308",
+      "official_url": "https://iapme.um.edu.mo/summer-camp-2026/",
+      "source_urls": [
+        "https://iapme.um.edu.mo/summer-camp-2026/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase4/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "RES-309",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/research.json",
+      "original_id": "RES-309",
+      "official_url": "https://college.mayo.edu/academics/biomedical-research-training/summer-undergraduate-research-fellowship-surf/",
+      "source_urls": [
+        "https://college.mayo.edu/academics/biomedical-research-training/summer-undergraduate-research-fellowship-surf/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "open",
+      "archive_file": "data/archive/phase4/data/research.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    }
+  ]
+}

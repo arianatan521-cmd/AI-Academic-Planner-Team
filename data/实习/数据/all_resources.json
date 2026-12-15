@@ -1,0 +1,3412 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner - 实习资源子包（规范化版）",
+    "version": "4.2.0-submission-v2-internship",
+    "generated_at": "2026-12-05",
+    "category": "internship",
+    "record_count": 37,
+    "note": "本文件仅包含本类别记录；可作为独立数据包上传。",
+    "normalization_version": "D1-D17",
+    "decision_ref": "DATA.md §8",
+    "notes": [
+      "D1：本数据集定位为科研/竞赛/实习/语言考试的拓展性资源数据库。",
+      "D2：正式提交版为 Submission；本子包为 v2 规范化副本。",
+      "D12：新增 source_reliability；quality_grade 保留为综合质量。",
+      "D13：语言考试 resource_nature=tool，前端单独分组。",
+      "D15：deadline 缺失时使用 deadline_status/deadline_display_text，并回链 official_url/source_urls。",
+      "D16：provenance 引用的 original_file/archive_file 已随子包提供。"
+    ],
+    "layout": {
+      "data_dir": "数据",
+      "source_dir": "数据来源"
+    }
+  },
+  "records": [
+    {
+      "id": "INT-001",
+      "category": "internship",
+      "name": "2027 Summer Analyst Program（Asia Pacific）",
+      "organization": "Goldman Sachs（高盛）",
+      "description": "高盛亚太区面向本科/硕士倒数第二年在读学生的暑期分析师实习，时长 9–11 周，包含入职培训、业务培训和在真实项目中的工作职责。",
+      "target_audience": "本科或硕士倒数第二年在读学生（penultimate year）",
+      "eligibility": [
+        "当前为本科或硕士学位的倒数第二年在读学生",
+        "具体工作地点以申请页面为准"
+      ],
+      "requirements": [
+        "通过高盛官网提交在线申请",
+        "具体材料与筛选要求以申请页面为准"
+      ],
+      "application_method": "通过 Goldman Sachs 官方招聘网站提交在线申请。",
+      "deadline": null,
+      "status": "已截止：官网明确显示 “Applications are now closed.”（2027 暑期分析师项目，亚太区）",
+      "status_code": "closed",
+      "official_url": "https://www.goldmansachs.com/careers/students/programs-and-internships/asia-pacific/summer-analyst",
+      "source_urls": [
+        "https://www.goldmansachs.com/careers/students/programs",
+        "https://www.goldmansachs.com/careers/students/programs-and-internships/asia-pacific/summer-analyst"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问高盛学生项目列表与亚太区 2027 Summer Analyst 详情页。详情页显示申请已关闭，并写明面向本科/硕士倒数第二年在读学生、实习时长 9–11 周。页面未公布具体截止日期，deadline 置 null。",
+      "applicability": "顶级投行实习，对申请金融、商业分析、管理类硕士有较强背书；2027 批次已截止，可作为 2028 批次的时间规划参照。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "亚太",
+      "language": "英语",
+      "field": [
+        "投资银行",
+        "金融服务",
+        "资本市场"
+      ],
+      "job_title": "Summer Analyst",
+      "work_location": "以申请页面为准（亚太区）",
+      "education_requirement": "本科或硕士倒数第二年在读",
+      "major_requirement": null,
+      "skills_requirement": null,
+      "language_requirement": null,
+      "duration": "9–11 周",
+      "accepts_undergraduate": true,
+      "application_open": false,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "亚太",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "closed_unknown_date",
+      "deadline_display_text": "已截止，具体日期官方未公布",
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "INT-002",
+      "category": "internship",
+      "name": "腾讯 2027 校园招聘（含 2026 实习生招聘）",
+      "organization": "腾讯",
+      "description": "腾讯 2027 校园招聘包含应届生招聘、2026 实习生招聘、青云计划（应届生/实习生）及海外地区校招；官网当前提供各项目投递入口。",
+      "target_audience": "2027 届毕业生及符合毕业时间要求的实习生候选人",
+      "eligibility": [
+        "应届生招聘：毕业时间 2026-01-01 至 2027-12-31（官网 2027 应届生招聘说明）",
+        "实习生招聘：毕业时间 2026-09-01 至 2027-12-31（官网 2026 实习生招聘说明）",
+        "具体岗位的学历、专业与技能要求以岗位页面为准"
+      ],
+      "requirements": [
+        "在腾讯招聘官网选择项目并投递",
+        "按岗位要求提交简历及材料"
+      ],
+      "application_method": "通过腾讯招聘官网 https://join.qq.com/ 在线投递。",
+      "deadline": null,
+      "status": "招聘通道开放：官网显示 2027 应届生招聘、2026 实习生招聘等入口为“立即投递”；具体岗位与截止日期需在官网查询",
+      "status_code": "open",
+      "official_url": "https://join.qq.com/",
+      "source_urls": [
+        "https://join.qq.com/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问腾讯招聘官网。页面列出 2027 应届生招聘、2026 实习生招聘、青云计划、海外校招及各自毕业时间范围；未展示具体岗位清单与截止日期，故未编造岗位名称。",
+      "applicability": "互联网行业实习入口，适合计算机、数据、产品、设计等方向学生；可用于补充技术/产品类实习经历。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "中国（深圳等，具体以岗位为准）",
+      "language": "中文",
+      "field": [
+        "互联网",
+        "技术",
+        "产品",
+        "设计",
+        "数据分析"
+      ],
+      "job_title": "实习生（多岗位，具体以官网为准）",
+      "work_location": "以岗位页面为准",
+      "education_requirement": "以岗位页面为准",
+      "major_requirement": "以岗位页面为准",
+      "skills_requirement": "以岗位页面为准",
+      "language_requirement": null,
+      "duration": "未公开",
+      "accepts_undergraduate": true,
+      "application_open": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "中国",
+      "cities": [
+        "深圳"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "skill_requirements": [
+        "以岗位页面为准"
+      ],
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "INT-003",
+      "category": "internship",
+      "name": "Associate Consultant Intern (ACI)",
+      "organization": "Bain & Company（贝恩公司）",
+      "description": "贝恩面向本科生的暑期咨询实习项目。实习生先接受一周强化培训，随后加入真实项目团队，承担客户访谈、数据收集与分析、向团队和客户汇报等工作；表现优秀者可获得毕业后的全职 Associate Consultant 录用机会。",
+      "target_audience": "本科生（bachelor's degree candidates）",
+      "eligibility": [
+        "本科或硕士在读（具体年级要求以各办公室为准）",
+        "需在官网选择目标办公室查看当地申请要求"
+      ],
+      "requirements": [
+        "简历/CV（仅 Word 或 PDF）",
+        "教育背景信息",
+        "工作/实习经历",
+        "相关考试成绩",
+        "各办公室可能追加当地要求"
+      ],
+      "application_method": "通过 Bain 官方招聘网站选择目标办公室提交申请。",
+      "deadline": null,
+      "status": "长期项目，按办公室年度开放；当前是否开放需在官网选择具体办公室查询",
+      "status_code": "rolling",
+      "official_url": "https://www.bain.com/careers/work-with-us/internships-programs/associate-consultant-internship/",
+      "source_urls": [
+        "https://www.bain.com/careers/roles/aci/",
+        "https://www.bain.com/careers/roles/",
+        "https://www.bain.com/careers/work-with-us/internships-programs/associate-consultant-internship/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 Bain ACI 页面与角色总览页。确认 ACI 为本科生暑期实习、申请材料清单及“表现优秀可获全职录用”。页面未给出统一截止日期或当前开放状态，需按办公室查询，故 status_code 记为 rolling、deadline 置 null。\n2026-12-03 审计修复 INT-003-URL：官方实习项目页更新为 bain.com/careers/work-with-us/internships-programs/associate-consultant-internship/。\n2026-12-03 第二轮：ACI 资格补充“本科或硕士在读”，避免缩小适用范围。",
+      "applicability": "顶级战略咨询实习，对申请商科、管理、公共政策等硕士有较强背书；适合有案例分析、数据分析与沟通能力的学生。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "全球（含大中华区办公室，具体以官网为准）",
+      "language": "英语/中文（按办公室）",
+      "field": [
+        "管理咨询",
+        "战略",
+        "商业分析"
+      ],
+      "job_title": "Associate Consultant Intern",
+      "work_location": "以所选办公室为准",
+      "education_requirement": "本科在读",
+      "major_requirement": null,
+      "skills_requirement": "案例分析、数据分析、沟通表达",
+      "language_requirement": null,
+      "duration": "暑期实习（具体时长以办公室为准）",
+      "accepts_undergraduate": true,
+      "application_open": null,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "GLOBAL",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "rolling",
+      "deadline_display_text": "滚动申请，无固定截止日",
+      "skill_requirements": [
+        "案例分析",
+        "数据分析",
+        "沟通表达"
+      ],
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "INT-004",
+      "category": "internship",
+      "name": "【2027】资产配置研究员岗（J19695）",
+      "organization": "中金公司（CICC）产品与解决方案总部-财富规划部",
+      "description": "中金公司 2027 年校园招聘/暑期实习岗位，负责战略与战术资产配置研究、资产配置内部研究报告与 CIO Letter 撰写、资产配置模型与数字化探索，以及客户配置建议与投资者教育。",
+      "target_audience": "硕士研究生及以上，经济、金融、数学、计算机等相关专业",
+      "eligibility": [
+        "硕士研究生及以上学历",
+        "经济、金融、数学、计算机等相关专业",
+        "拥有证券从业资格",
+        "不得有违反监管、行业自律、公司合规规定的历史情形"
+      ],
+      "requirements": [
+        "对投资研究有兴趣，了解资产配置一般规律",
+        "对宏观经济、资本市场、固收投资有独立分析框架和数据分析体系",
+        "出色的报告写作能力、团队协作与抗压能力",
+        "良好的金融市场数据运用能力与一定量化分析能力",
+        "具备业界实践经验者优先"
+      ],
+      "application_method": "通过中金公司招聘官网 http://cicc.zhiye.com 的校园招聘/暑期实习页面选择岗位投递。",
+      "deadline": null,
+      "status": "校招列表页显示暂无在招职位（2026-12-03 核验）",
+      "status_code": "closed",
+      "official_url": "https://cicc.zhiye.com/campus/detail?jobAdId=e9c61338-bb23-428e-85de-563370c5f8aa",
+      "source_urls": [
+        "https://cicc.zhiye.com/campus/detail?jobAdId=e9c61338-bb23-428e-85de-563370c5f8aa",
+        "https://cicc.zhiye.com/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问中金招聘官网岗位详情页。岗位职责、任职资格、工作地点（北京/深圳）、发布时间均来自页面；未显示截止日期与当前开放状态，故 status_code 记为 unknown。中金官网同时声明官网是简历投递唯一渠道，提醒警惕付费实习诈骗。\n2026-12-03 审计修复 INT-004-ST：列表页暂无在招职位，status=closed。",
+      "applicability": "金融硕士阶段的典型资产配置/研究岗位，可作为本科生的“目标岗位画像”，用于识别学历、专业、证书与量化能力差距；本科生当前不符合学历要求。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国（北京、深圳）",
+      "language": "中文",
+      "field": [
+        "资产配置",
+        "财富管理",
+        "投资研究"
+      ],
+      "job_title": "资产配置研究员",
+      "work_location": "北京、深圳",
+      "education_requirement": "硕士研究生及以上",
+      "major_requirement": "经济、金融、数学、计算机等相关专业",
+      "skills_requirement": "宏观/资本市场/固收分析框架、报告写作、量化分析、证券从业资格",
+      "language_requirement": null,
+      "duration": "暑期实习（页面未明确时长）",
+      "accepts_undergraduate": false,
+      "application_open": null,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "中国",
+      "cities": [
+        "北京",
+        "深圳"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "closed_unknown_date",
+      "deadline_display_text": "已截止，具体日期官方未公布",
+      "skill_requirements": [
+        "宏观/资本市场/固收分析框架",
+        "报告写作",
+        "量化分析",
+        "证券从业资格"
+      ],
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "INT-101",
+      "category": "internship",
+      "name": "2027 P&G Hong Kong Internship Program",
+      "organization": "Procter & Gamble（宝洁）Greater China – Hong Kong SAR",
+      "description": "宝洁香港 2027 暑期/学期实习项目，实习生可根据个人兴趣与业务需要选择暑期或学期内的时间加入；面向 2028 年毕业、计划在 2028 年开始全职工作的本科及以上学生。",
+      "target_audience": "2028 年毕业的本科及以上学历学生",
+      "eligibility": [
+        "本科或以上学历在读",
+        "预计 2028 年毕业并于 2028 年开始全职工作",
+        "每位申请人最多申请 2 个职位",
+        "欢迎 IANG 签证持有人申请"
+      ],
+      "requirements": [
+        "通过 P&G 官方招聘网站提交在线申请",
+        "最多选择 2 个职位",
+        "具体面试与测评流程以官网为准"
+      ],
+      "application_method": "通过 P&G 官方招聘页面选择 Hong Kong 项目并在线申请。",
+      "deadline": "2026-11-02",
+      "status": "已截止：申请窗口为 2026-09-09 至 2026-11-02",
+      "status_code": "closed",
+      "official_url": "https://www.pgcareers.com/global/en/greater-china-hong-kong-sar",
+      "source_urls": [
+        "https://www.pgcareers.com/global/en/greater-china-hong-kong-sar",
+        "https://careers.pg.com.cn/cn/en/internships"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 P&G Greater China Hong Kong 招聘页与 P&G 中国实习生页。香港页明确 2027 Internship Program 申请窗口 9 月 9 日至 11 月 2 日、2028 年毕业、本科及以上、最多申请 2 个职位、IANG 可申请。按核验日，窗口已结束。",
+      "applicability": "快消行业头部外企实习，适合市场、商业管理、财务、供应链等方向；对申请商科硕士有较强背书，但 2027 批次已截止，可作为 2028 批次规划参照。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国香港",
+      "language": "英语/中文",
+      "field": [
+        "快消",
+        "商业管理",
+        "市场营销",
+        "财务",
+        "供应链"
+      ],
+      "job_title": "2027 Intern",
+      "work_location": "香港",
+      "education_requirement": "本科及以上",
+      "major_requirement": null,
+      "skills_requirement": null,
+      "language_requirement": null,
+      "duration": "暑期或学期内，具体时长以岗位为准",
+      "accepts_undergraduate": true,
+      "application_open": false,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "中国",
+      "cities": [
+        "香港"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-11-02",
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "INT-102",
+      "category": "internship",
+      "name": "德勤中国实习生计划（冬季寒假实习）",
+      "organization": "Deloitte China（德勤中国）",
+      "description": "德勤面向在校大学生的实习项目，包含暑假/寒假实习生项目与短期项目实习生计划。寒假/暑假实习为期 2–4 个月，可在审计、税务或咨询业务实习，表现优秀者有机会进入应届毕业生招聘流程并获得全职录用。",
+      "target_audience": "预计 1–2 年内毕业的在校大学生（如两年制硕士一年级、三年制硕士二年级、本科三年级）",
+      "eligibility": [
+        "预计在未来 1–2 年内毕业",
+        "本科三年级，或两年制硕士一年级、三年制硕士二年级等",
+        "具体项目要求以德勤官网为准"
+      ],
+      "requirements": [
+        "通过德勤官方实习生申请入口提交在线申请",
+        "提交简历并参加后续面试",
+        "实习期通常为 2–4 个月"
+      ],
+      "application_method": "通过德勤中国官网实习生计划页面的“立即申请”入口投递。",
+      "deadline": null,
+      "status": "冬季寒假实习招聘现已启动（截至核验日 2026-12-02）；暑假实习招聘通常在 2–3 月开展",
+      "status_code": "open",
+      "official_url": "https://www.deloitte.com/cn/zh/careers/explore-your-fit/students/internship-program.html",
+      "source_urls": [
+        "https://www.deloitte.com/cn/zh/careers/explore-your-fit/students/internship-program.html",
+        "https://www.deloitte.com/cn/zh/cn-careers/students.html",
+        "https://wecruit.hotjob.cn/SU64365a780dcad43c5ae82bab/pb/interns.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问德勤中国校园招聘页与实习生计划页。页面明确冬季寒假实习招聘现已启动、目标为 1–2 年内毕业的本科三年级/硕士一年级或二年级学生、实习 2–4 个月、审计/税务/咨询方向。页面未给出统一截止日期，deadline 置 null。",
+      "applicability": "四大实习中面向本科生较明确的项目，适合会计、金融、商科、管理方向；冬季实习可作为申请商科硕士前的实务经历。",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "region": "中国",
+      "language": "中文/英语",
+      "field": [
+        "审计",
+        "税务",
+        "咨询",
+        "财务"
+      ],
+      "job_title": "冬季/寒假实习生",
+      "work_location": "德勤中国各办公室（以申请页面为准）",
+      "education_requirement": "本科三年级或硕士在读（1–2 年内毕业）",
+      "major_requirement": null,
+      "skills_requirement": null,
+      "language_requirement": null,
+      "duration": "2–4 个月",
+      "accepts_undergraduate": true,
+      "application_open": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "INT-103",
+      "category": "internship",
+      "name": "安永战略与交易咨询-估值、模型与经济咨询实习生",
+      "organization": "EY（安永）战略与交易咨询",
+      "description": "安永战略与交易咨询实习生岗位，工作内容包括市场调研、行业研究、财务分析、模型搭建与估值分析，为客户交易、财务报表核算、财务可行性、投资交易、项目可研、资本配置与企业战略规划提供支持。",
+      "target_audience": "本科或研究生在读，经济类、管理类学科背景优先",
+      "eligibility": [
+        "本科或研究生在读",
+        "较强的口头表达与沟通能力、较好的文字功底",
+        "思维逻辑能力强，具备分析和解决问题的能力",
+        "较强的团队合作精神与协作能力",
+        "有一定的抗压性",
+        "具有经济类、管理类学科背景，对宏观经济、区域发展、政策解读、产业规划有强烈兴趣"
+      ],
+      "requirements": [
+        "通过安永校园招聘官网提交申请",
+        "实习时间为 2026 年 11 月至 2027 年 4 月期间",
+        "具体面试安排以安永通知为准"
+      ],
+      "application_method": "通过安永校园招聘官网岗位页在线申请。",
+      "deadline": null,
+      "status": "岗位开放申请（发布于 2026-10-21；实习期 2026-11 至 2027-04）",
+      "status_code": "open",
+      "official_url": "https://careers.ey.com.cn/campus-recruitment/ey/166374?locale=zh-CN#/job/4fa71c70-abdd-4eb8-9927-22b2ac5b13a1",
+      "source_urls": [
+        "https://careers.ey.com.cn/campus-recruitment/ey/166374?locale=zh-CN#/job/4fa71c70-abdd-4eb8-9927-22b2ac5b13a1",
+        "https://careers.ey.com.cn/m/campus-recruitment/ey/166374?locale=zh-CN"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问安永校招岗位详情页。确认岗位职责、任职资格（本科或研究生在读、经济/管理背景优先）、实习期 2026-11 至 2027-04、招聘城市（上海、杭州、成都、广州、深圳、宁波、武汉、南京）与发布时间 2026-10-21。页面未显示截止日期，deadline 置 null。",
+      "applicability": "与金融/商业分析硕士目标高度匹配的估值与交易咨询实习；本科生可申请，适合积累财务建模、估值与行业研究经历。",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "region": "中国（上海、杭州、成都、广州、深圳、宁波、武汉、南京）",
+      "language": "中文/英语",
+      "field": [
+        "估值",
+        "交易咨询",
+        "财务分析",
+        "模型搭建",
+        "行业研究"
+      ],
+      "job_title": "估值、模型与经济咨询实习生",
+      "work_location": "上海、杭州、成都、广州、深圳、宁波、武汉、南京",
+      "education_requirement": "本科或研究生在读",
+      "major_requirement": "经济类、管理类学科背景优先",
+      "skills_requirement": "财务分析、模型搭建、估值、行业研究、沟通与写作",
+      "language_requirement": null,
+      "duration": "2026-11 至 2027-04 期间",
+      "accepts_undergraduate": true,
+      "application_open": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "中国",
+      "cities": [
+        "上海",
+        "杭州",
+        "成都",
+        "广州",
+        "深圳",
+        "宁波",
+        "武汉",
+        "南京"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "skill_requirements": [
+        "财务分析",
+        "模型搭建",
+        "估值",
+        "行业研究",
+        "沟通与写作"
+      ],
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "INT-104",
+      "category": "internship",
+      "name": "安永金融咨询实习生",
+      "organization": "EY（安永）金融咨询业务线",
+      "description": "安永金融咨询团队为金融行业客户提供咨询方案与交易服务，覆盖投资并购、金融科技、人工智能、数据与科技等领域。岗位不限院校与专业，重视中英文表达、逻辑分析与团队协作。",
+      "target_audience": "在校学生（页面未限定具体学历层次，具体以申请页面为准）",
+      "eligibility": [
+        "中英文书面和口头表达流利",
+        "具备优秀的逻辑分析能力",
+        "能适应灵活的工作节奏和一定工作强度，善于沟通与团队协作",
+        "满足以下条件之一：具备金融知识与沟通能力；理工科/量化/编程/IT 背景；有主流大模型、AI 智能体、插件、Skills 等实操经验；会计/金融相关学术基础"
+      ],
+      "requirements": [
+        "通过安永校园招聘官网提交申请",
+        "具体学历、年级与实习时长以岗位申请页面为准"
+      ],
+      "application_method": "通过安永校园招聘官网岗位页在线申请。",
+      "deadline": null,
+      "status": "岗位开放申请（发布于 2026-11-09）",
+      "status_code": "open",
+      "official_url": "https://careers.ey.com.cn/campus-recruitment/ey/166374?locale=zh-CN#/job/0ce5ad74-23c8-40ca-af6b-8ca0da73e155",
+      "source_urls": [
+        "https://careers.ey.com.cn/campus-recruitment/ey/166374?locale=zh-CN#/job/0ce5ad74-23c8-40ca-af6b-8ca0da73e155",
+        "https://careers.ey.com.cn/m/campus-recruitment/ey/166374?locale=zh-CN"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问安永金融咨询实习生岗位页。确认岗位描述、四项能力条件、不限院校与专业、发布时间 2026-11-09。页面未明确写“本科在读”或具体年级，故 accepts_undergraduate 记为 null，未推断。",
+      "applicability": "金融咨询方向、专业限制较少的实习；适合金融、商科、理工科及有 AI 实操经验的学生，可作为金融行业咨询经历。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "中国（具体城市未在页面列出）",
+      "language": "中文/英语",
+      "field": [
+        "金融咨询",
+        "金融科技",
+        "人工智能",
+        "数据与科技"
+      ],
+      "job_title": "金融咨询实习生",
+      "work_location": "以申请页面为准",
+      "education_requirement": "在校学生（学历层次未明确）",
+      "major_requirement": "不限专业",
+      "skills_requirement": "中英文表达、逻辑分析、金融知识或理工/量化/编程/IT/AI 实操经验",
+      "language_requirement": "中英文流利",
+      "duration": "未公开",
+      "accepts_undergraduate": null,
+      "application_open": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "skill_requirements": [
+        "中英文表达",
+        "逻辑分析",
+        "金融知识或理工/量化/编程/IT/AI 实操经验"
+      ],
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "INT-105",
+      "category": "internship",
+      "name": "华为 2027 届实习生招聘",
+      "organization": "华为技术有限公司",
+      "description": "华为面向海内外在校优秀大学生的实习项目，为学生提供了解华为、进入企业实践的机会。2027 届实习生招聘已于 2026-03-15 启动，具体岗位与要求以华为招聘官网为准。",
+      "target_audience": "2027 届毕业生（国内高校本科生/硕士生、博士生及海外高校学生）",
+      "eligibility": [
+        "2027 届应届毕业生：国内高校本科生与硕士生毕业时间为 2027-01-01 至 2027-12-31",
+        "博士生与海外高校本硕博学生毕业时间为 2026-01-01 至 2027-12-31",
+        "具体实习岗位的学历、专业与技能要求以岗位页面为准"
+      ],
+      "requirements": [
+        "通过华为招聘官网校园招聘页面选择实习生职位",
+        "按岗位要求提交简历与材料"
+      ],
+      "application_method": "通过华为招聘官网校园招聘页面在线投递。",
+      "deadline": null,
+      "status": "2027 届实习生招聘已启动（2026-03-15 公告）；具体岗位开放状态与截止日期以官网为准",
+      "status_code": "open",
+      "official_url": "https://career.huawei.com/cn/campus-recruitment",
+      "source_urls": [
+        "https://career.huawei.com/cn/campus-recruitment",
+        "https://career.huawei.com/reccampportal/portal5/index.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问华为校园招聘页与招聘首页。确认 2027 届应届生毕业时间范围、实习生职位入口、2027 届实习生招聘于 2026-03-15 启动、AI 实习生专项于 2026-04-01 启动。页面未展示具体岗位清单与截止日期，未编造岗位。",
+      "applicability": "大型科技企业实习入口，适合计算机、电子、通信、AI、数据等方向；对申请理工科硕士有较强背书，但需在官网确认具体岗位。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "中国",
+      "language": "中文/英语",
+      "field": [
+        "ICT",
+        "研发",
+        "人工智能",
+        "通信",
+        "数据"
+      ],
+      "job_title": "实习生（多岗位，具体以官网为准）",
+      "work_location": "以岗位页面为准",
+      "education_requirement": "2027 届本科/硕士/博士（以岗位为准）",
+      "major_requirement": "以岗位页面为准",
+      "skills_requirement": "以岗位页面为准",
+      "language_requirement": null,
+      "duration": "未公开",
+      "accepts_undergraduate": true,
+      "application_open": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "skill_requirements": [
+        "以岗位页面为准"
+      ],
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "INT-201",
+      "category": "internship",
+      "name": "中信证券 2026 年暑期实习（2027 届求职季）",
+      "organization": "中信证券股份有限公司",
+      "description": "中信证券 2026 年暑期实习项目（面向 2027 届），覆盖投资银行、固定收益、研究、财富管理、机构业务等方向。官网显示总部校园招聘网申已截止，分支机构校园招聘仍可关注；2027 年暑期实习安排尚未公布。",
+      "target_audience": "以官网岗位要求为准，通常面向下一届毕业生",
+      "eligibility": [
+        "通过中信证券招聘官网或官方微信公众号投递",
+        "学历、专业与年级要求以具体岗位为准",
+        "仅通过官方渠道接收简历，不接受付费内推"
+      ],
+      "requirements": [
+        "在careers.citics.com完成网申",
+        "按岗位要求提交简历与材料",
+        "通过笔试/面试等选拔流程"
+      ],
+      "application_method": "登录中信证券人才招聘官网（https://careers.citics.com/），进入“暑期实习”或“校园招聘”选择岗位在线申请。",
+      "deadline": null,
+      "status": "2026 年暑期实习总部校园招聘网申已截止；分支机构校园招聘仍可关注；2027 年暑期实习尚未公布",
+      "status_code": "closed",
+      "official_url": "https://careers.citics.com/summer/interns",
+      "source_urls": [
+        "https://careers.citics.com/summer/interns",
+        "https://careers.citics.com/campus/citicsf"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问中信证券招聘官网暑期实习页。页面明确显示“2026年暑期实习：总部校园招聘网申已截止”，未发布2027年暑期实习岗位与本科资格说明，故deadline置null、status_code置upcoming、accepts_undergraduate置null，标记为有条件推荐。\n2026-12-03 审计修复 INT-201-AUDIT：官网当前为 2026 年暑期实习，总部网申已截止；名称与状态改为 2026 项目，避免误读为 2027 即将开放。审计 master 的 status_code=closed 与实际库 upcoming 存在冲突。",
+      "applicability": "头部券商实习对金融硕士、金融工程硕士申请和券商全职求职均有较高价值；但需以具体岗位的学历与年级要求为准。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国（总部及分支机构）",
+      "language": "中文",
+      "job_title": "暑期实习生（投行/固收/研究/财富管理等）",
+      "work_location": "北京、上海、深圳等（以岗位为准）",
+      "education_requirement": "以具体岗位为准，通常本科及以上",
+      "major_requirement": "金融、经济、会计、法律、理工等（以岗位为准）",
+      "skills_requirement": "财务分析、估值建模、行业研究、Excel/PPT（按岗位）",
+      "accepts_undergraduate": null,
+      "application_open": false,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "金融工程",
+        "法学",
+        "理工科"
+      ],
+      "target_years": "以岗位为准，通常为大三/研一/研二",
+      "academic_requirements": "以岗位为准",
+      "skill_requirements": [
+        "财务分析",
+        "估值建模",
+        "行业研究",
+        "Excel/PPT"
+      ],
+      "experience_requirements": "相关实习经历优先，非硬性",
+      "nationality_restrictions": null,
+      "financial_support": "以官网岗位说明为准",
+      "preparation_suggestions": [
+        "提前准备中英文简历与求职信",
+        "系统练习估值建模与行业研究",
+        "关注“中信证券招聘”公众号开放时间"
+      ],
+      "graduate_application_value": "头部券商实习是金融硕士申请中的强实践信号，能体现行业理解与专业技能；岗位含金量与个人实际产出相关。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "金融工程",
+        "法学",
+        "理工科"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工",
+        "法学"
+      ],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "closed_unknown_date",
+      "deadline_display_text": "已截止，具体日期官方未公布",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-202",
+      "category": "internship",
+      "name": "中金公司 2027 年暑期实习",
+      "organization": "中国国际金融股份有限公司（CICC）",
+      "description": "中金公司暑期实习项目，覆盖投资银行、研究、固定收益、财富管理、金融科技等方向。官方招聘平台为 cicc.zhiye.com 与“中金Career”微信公众号，暑期实习设有独立页面。",
+      "target_audience": "以官网岗位要求为准，通常面向下一届毕业生",
+      "eligibility": [
+        "通过中金公司招聘官网或“中金Career”投递",
+        "学历、专业与年级要求以具体岗位为准",
+        "仅通过官方渠道接收简历"
+      ],
+      "requirements": [
+        "在cicc.zhiye.com暑期实习页面选择岗位",
+        "提交简历及相关材料",
+        "通过笔试/面试等选拔流程"
+      ],
+      "application_method": "登录中金公司招聘官网（https://cicc.zhiye.com/summer）或关注“中金Career”微信公众号，进入“暑期实习”投递。",
+      "deadline": null,
+      "status": "官网暑期实习页面已上线，但未显示具体岗位；2027 暑期实习是否开放无法确认",
+      "status_code": "unknown",
+      "official_url": "https://cicc.zhiye.com/summer",
+      "source_urls": [
+        "https://cicc.zhiye.com/summer",
+        "https://cicc.zhiye.com/custom/campusqa?hideMenu=1"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问中金公司招聘官网暑期实习页与校招FAQ。确认官方投递渠道为cicc.zhiye.com和“中金Career”，暑期实习为独立招聘项目；页面未列出2027年具体岗位、截止日期与本科资格，故deadline置null、accepts_undergraduate置null。\n2026-12-03 审计修复 INT-202-ST：无岗位条目，status=unknown。",
+      "applicability": "中金暑期实习是金融硕士申请与投行/研究求职的高价值经历；建议同时关注项目实习生（日常实习）作为备选。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "中国（北京、上海、深圳等）",
+      "language": "中文/英文",
+      "job_title": "暑期实习生（投行/研究/固收/财富管理/金融科技）",
+      "work_location": "北京、上海、深圳等（以岗位为准）",
+      "education_requirement": "以具体岗位为准",
+      "major_requirement": "金融、经济、会计、理工等（以岗位为准）",
+      "skills_requirement": "财务建模、行业研究、数据分析、英文沟通（按岗位）",
+      "accepts_undergraduate": null,
+      "application_open": false,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "金融工程",
+        "数据科学",
+        "计算机科学"
+      ],
+      "target_years": "以岗位为准",
+      "academic_requirements": "以岗位为准",
+      "skill_requirements": [
+        "财务建模",
+        "行业研究",
+        "数据分析",
+        "英文沟通"
+      ],
+      "experience_requirements": "相关实习经历优先",
+      "nationality_restrictions": null,
+      "financial_support": "以官网岗位说明为准",
+      "preparation_suggestions": [
+        "准备中英文简历与交易/研究相关项目经历",
+        "练习财务建模与公司研究",
+        "同步关注“中金Career”项目实习生机会"
+      ],
+      "graduate_application_value": "中金实习在金融硕士申请中认可度高，尤其是投行与研究岗位；实际价值取决于项目参与深度与推荐信。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "金融工程",
+        "数据科学",
+        "计算机科学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "unknown",
+      "deadline_display_text": "开放状态无法确认",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-203",
+      "category": "internship",
+      "name": "华泰证券 2027 届暑期实习计划",
+      "organization": "华泰证券股份有限公司",
+      "description": "华泰证券面向2027届毕业生的暑期实习计划，作为校园招聘早鸟计划，提前解锁分公司暑期实习，表现优秀者有机会优先参与秋季校园招聘。岗位覆盖经济金融、营销管理、理工类等方向。",
+      "target_audience": "2027年应届毕业生，经济金融、营销管理、理工类相关专业本科及以上学历",
+      "eligibility": [
+        "2027年应届毕业生",
+        "经济金融、营销管理、理工类相关专业",
+        "本科及以上学历",
+        "中国大陆院校毕业时间通常为2027年1–7月（以官网为准）"
+      ],
+      "requirements": [
+        "通过华泰证券招聘官网暑期实习页面投递",
+        "按岗位要求提交简历",
+        "通过测评/面试等选拔流程"
+      ],
+      "application_method": "登录华泰证券招聘官网暑期实习页面（wecruit.hotjob.cn）选择岗位投递。",
+      "deadline": null,
+      "status": "2027届暑期实习计划此前已启动，当前是否仍开放需以官网为准；2026届春季校招已结束",
+      "status_code": "closed",
+      "official_url": "https://wecruit.hotjob.cn/SU6419745cbef57c635fe10142/pb/interns.html",
+      "source_urls": [
+        "https://wecruit.hotjob.cn/SU6419745cbef57c635fe10142/pb/interns.html",
+        "https://www.htsc.com.cn/aboutht/candidate/login.do"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问华泰证券招聘平台与暑期实习投递页。确认2027届暑期实习为校招早鸟计划、面向2027年应届毕业生、经济金融/营销管理/理工类专业本科及以上。具体截止日期未在页面显示；因招聘公告发布于2026年春季，按closed处理并提示投递前复核。",
+      "applicability": "适合2027届本科/硕士毕业生提前锁定券商实习与秋招机会；对金融硕士申请和券商求职均有直接帮助。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国",
+      "language": "中文",
+      "job_title": "暑期实习生（分公司及总部岗位）",
+      "work_location": "全国（以岗位为准）",
+      "education_requirement": "本科及以上",
+      "major_requirement": "经济金融、营销管理、理工类相关专业",
+      "skills_requirement": "金融基础、沟通表达、数据分析（按岗位）",
+      "accepts_undergraduate": true,
+      "application_open": false,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "工商管理",
+        "市场营销",
+        "理工科"
+      ],
+      "target_years": "2027届毕业生",
+      "academic_requirements": "本科及以上",
+      "skill_requirements": [
+        "金融基础",
+        "沟通表达",
+        "数据分析"
+      ],
+      "experience_requirements": "无硬性经历要求",
+      "nationality_restrictions": null,
+      "financial_support": "以官网岗位说明为准",
+      "preparation_suggestions": [
+        "确认毕业时间符合2027届要求",
+        "准备金融基础与行为面试",
+        "关注华泰证券招聘官网与公众号开放通知"
+      ],
+      "graduate_application_value": "券商暑期实习可转化为秋招提前批机会，对金融硕士申请有实践加成；分公司岗位与总部岗位价值不同，需在简历中说明。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "工商管理",
+        "市场营销",
+        "理工科"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "any",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "closed_unknown_date",
+      "deadline_display_text": "已截止，具体日期官方未公布",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-204",
+      "category": "internship",
+      "name": "广发证券 2027 届秋季校园招聘",
+      "organization": "广发证券股份有限公司",
+      "description": "广发证券 2027 届秋季校园招聘，面向境内外高校 2027 届硕士、博士应届毕业生，岗位覆盖股权投行、债券、并购、卖方行业研究、FICC 投资交易、量化策略开发、金融科技工程师等方向，工作地点覆盖全国主要城市（广州、北京、上海、深圳等）。流程为简历投递→笔试面试→发放实习 offer→校招实习考察（2–4 周）→答辩考核及高管面试→发放正式员工 offer。官方简章标注投递截止 2026-09-30。",
+      "target_audience": "境内外高校 2027 届硕士、博士应届毕业生",
+      "eligibility": [
+        "2027 届硕士、博士应届毕业生（官方招聘简章口径）",
+        "学历、专业与年级要求以具体岗位为准",
+        "官方简章未公布是否接受本科生"
+      ],
+      "requirements": [
+        "将邮件命名为\"学校-姓名-毕业时间-意向岗位（最多两个志愿，按意向排序）-意向工作地（如无可不填）\"",
+        "于截止日前投递简历至 gfhr@gf.com.cn",
+        "通过\"简历投递→笔试面试→发放实习 offer→校招实习考察（2–4 周）→答辩考核及高管面试→发放正式员工 offer\"流程"
+      ],
+      "application_method": "将简历发送至 gfhr@gf.com.cn，邮件命名格式：学校-姓名-毕业时间-意向岗位（最多两个志愿，按意向排序）-意向工作地（如无可不填）。官方简章标注投递截止 9 月 30 日，该时点已过，当前是否仍接收投递须以邮件或官方招聘网确认为准。",
+      "deadline": null,
+      "status": "2027 届秋季校园招聘简章于 2026-08-12 发布（2026-09-15 由高校就业中心代发），简章标注投递截止 2026-09-30，该时点已过；广发证券官方招聘网未见 2027 届岗位列表与截止日期，当前是否仍接收投递无法确认，建议邮件 gfhr@gf.com.cn 确认",
+      "status_code": "unknown",
+      "official_url": "https://job.gf.com.cn/",
+      "source_urls": [
+        "https://career.nankai.edu.cn/correcruit/content/id/118870.html（南开大学学生就业指导中心代发《广发证券2027届秋季校园招聘简章》，发布时间 2026-09-15；简章落款：人力资源管理部 2026 年 8 月 12 日。原文：'境内外高校 2027 届硕士、博士应届毕业生。'；'请有意向的同学将邮件命名为“学校-姓名-毕业时间-意向岗位（最多可投递两个志愿，并按个人意向进行排序）-意向工作地（如无可不填）”，于 9 月 30 日前投递简历至公司 HR 邮箱：gfhr@gf.com.cn。'）",
+        "https://job.gf.com.cn/（广发证券人才招聘网，2026-12-03 复核：未见 2027 届暑期实习岗位列表与截止日期）"
+      ],
+      "source_type": "官方转载",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-03 独立验收复核（WorkBuddy）：此前记录的\"2027 届暑期实习公告于 2026-05-21 发布、投递邮箱 gfhr@gf.com.cn\"仅能追溯到第三方转载（辽宁中公教育），广发证券官方招聘网 job.gf.com.cn 未见 2027 届岗位列表，故不采信为官方口径。本轮找到官方可复核简章《广发证券2027届秋季校园招聘简章》（人力资源管理部落款 2026-08-12，2026-09-15 由南开大学学生就业指导中心代发），原文明确：招聘对象为 2027 届硕士、博士应届毕业生；简历命名格式为\"学校-姓名-毕业时间-意向岗位（最多可投递两个志愿，并按个人意向进行排序）-意向工作地（如无可不填）\"；于 9 月 30 日前投递至 gfhr@gf.com.cn。据此更正名称（暑期实习→秋季校园招聘）、招聘对象、志愿数与截止时点，并从 eligibility 中剔除误置于资格项的投递方式。status_code 维持 unknown、availability 维持仅供参考。",
+      "applicability": "适合金融、经济、会计、数据科学、计算机等专业 2027 届硕士/博士申请券商投行、研究、FICC、金融科技岗位；流程含 2–4 周校招实习考察，表现合格可转正式 offer。因官方简章明确面向硕博，本科生适用性未获确认。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国（广州、深圳、北京、上海等）",
+      "language": "中文",
+      "job_title": "2027 届秋季校招岗（股权投行/债券/并购/卖方研究/FICC/量化/金融科技等方向）",
+      "work_location": "广州、深圳、北京、上海等（以岗位为准）",
+      "education_requirement": "以具体岗位为准",
+      "major_requirement": "金融、经济、会计、数学、计算机等（以岗位为准）",
+      "skills_requirement": "财务分析、行业研究、编程/数据分析（按岗位）",
+      "accepts_undergraduate": null,
+      "application_open": false,
+      "job_type": "秋季校园招聘（校招实习考察 2–4 周后转正式 offer）",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "数学与统计",
+        "计算机科学",
+        "数据科学"
+      ],
+      "target_years": "2027 届硕士、博士应届毕业生",
+      "academic_requirements": "以岗位为准",
+      "skill_requirements": [
+        "财务分析",
+        "行业研究",
+        "编程/数据分析"
+      ],
+      "experience_requirements": "相关实习经历优先",
+      "nationality_restrictions": null,
+      "financial_support": "官方简章未公布实习津贴标准",
+      "preparation_suggestions": [
+        "8–9 月关注官方招聘网与高校就业网公告（本年度简章为 8 月 12 日发布、9 月 30 日截止）",
+        "准备研究报告或量化项目作品",
+        "按岗位方向补充 SQL/Python 等技能",
+        "注意官方简章面向硕士、博士，本科在读申请前须先向 HR 确认是否受理"
+      ],
+      "graduate_application_value": "广发证券研究/投行/金工岗位对金融硕士、金融工程硕士申请有较强实践价值；岗位方向差异较大，需匹配个人背景。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "数学与统计",
+        "计算机科学",
+        "数据科学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "广州",
+        "深圳",
+        "北京",
+        "上海"
+      ],
+      "degree_level": "graduate",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": "官方转载（高校就业指导中心代发官方简章）",
+      "source_reliability": "B",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "unknown",
+      "deadline_display_text": "开放状态无法确认",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-205",
+      "category": "internship",
+      "name": "中信建投证券 2027 届校园招聘",
+      "organization": "中信建投证券股份有限公司",
+      "description": "中信建投证券2027届校园招聘，覆盖投资银行、投资研究、市场营销、金融科技、职能管理等方向，总公司与香港公司分别设有网申入口。",
+      "target_audience": "2027届毕业生，学历与专业要求以岗位为准",
+      "eligibility": [
+        "2027届毕业生",
+        "通过中信建投证券官方网申系统投递",
+        "学历、专业与毕业时间要求以具体岗位为准"
+      ],
+      "requirements": [
+        "在csc108.zhiye.com/campus/jobs选择岗位",
+        "提交简历与成绩单等材料",
+        "通过笔试/面试等选拔流程"
+      ],
+      "application_method": "登录中信建投证券校园招聘官网（https://csc108.zhiye.com/campus/jobs）投递；香港公司入口为 cscihk.zhiye.com。",
+      "deadline": "2026-11-30",
+      "status": "2027 届校园招聘公告已过期（2026-11-30）；当前列表无符合条件的职位",
+      "status_code": "closed",
+      "official_url": "https://csc108.zhiye.com/campus/jobs",
+      "source_urls": [
+        "https://csc108.zhiye.com/campus/jobs",
+        "https://www.csc108.com/joinus"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问中信建投证券招聘官网与校园招聘入口。确认2027届校园招聘已启动、总公司网申为csc108.zhiye.com/campus/jobs、香港公司为cscihk.zhiye.com。官网岗位页未显示统一截止日期与本科资格，故deadline置null、accepts_undergraduate置null。\n2026-12-03 审计修复 INT-205-ST/INT-205-DL：公告过期 2026-11-30，status=closed。",
+      "applicability": "适合2027届金融、经济、会计、法律、理工背景学生申请投行/研究/金融科技岗位；校招项目不等同于暑期实习，需在简历中区分。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国（北京、上海、深圳等）及香港",
+      "language": "中文/英文",
+      "job_title": "2027届校招岗位（投行/研究/市场营销/金融科技/职能）",
+      "work_location": "北京、上海、深圳等及香港（以岗位为准）",
+      "education_requirement": "以具体岗位为准",
+      "major_requirement": "金融、经济、会计、法律、理工等（以岗位为准）",
+      "skills_requirement": "财务分析、行业研究、编程（按岗位）",
+      "accepts_undergraduate": null,
+      "application_open": true,
+      "job_type": "校园招聘（全职）",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "计算机科学",
+        "理工科"
+      ],
+      "target_years": "2027届毕业生",
+      "academic_requirements": "以岗位为准",
+      "skill_requirements": [
+        "财务分析",
+        "行业研究",
+        "编程/数据分析"
+      ],
+      "experience_requirements": "相关实习经历优先",
+      "nationality_restrictions": null,
+      "financial_support": "以官网岗位说明为准",
+      "preparation_suggestions": [
+        "确认毕业时间与2027届要求一致",
+        "准备中英文简历与成绩单",
+        "针对投行/研究/金科分别准备项目经历"
+      ],
+      "graduate_application_value": "校招全职岗位本身不是升学经历，但可作为本科毕业后的就业备选；若同时申请硕士，需在文书中说明职业规划。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "计算机科学",
+        "理工科"
+      ],
+      "target_major_groups": [
+        "商科",
+        "法学",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京",
+        "上海",
+        "深圳",
+        "香港"
+      ],
+      "degree_level": "any",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-11-30",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-206",
+      "category": "internship",
+      "name": "招商证券 2027 年校园招聘",
+      "organization": "招商证券股份有限公司",
+      "description": "招商证券2027年校园招聘，7个部门25个岗位计划招录应届毕业生逾300人，覆盖投行类、研究类、投资类、营销类、IT类、博士后等，工作地点包括深圳、北京、上海、广州等近百个城市。",
+      "target_audience": "2027届本科、硕士、博士毕业生",
+      "eligibility": [
+        "2027届毕业生",
+        "学历要求本科/硕士研究生/博士研究生",
+        "专业门类包括经济学、法学、理学、工学、农学、医学、管理学",
+        "通过招商证券官方招聘平台投递"
+      ],
+      "requirements": [
+        "在cms.hotjob.cn注册并投递岗位",
+        "提交简历与相关材料",
+        "通过笔试/面试等选拔流程"
+      ],
+      "application_method": "登录招商证券官方招聘平台（https://cms.hotjob.cn）或关注“招商证券招聘”微信公众号网申。",
+      "deadline": null,
+      "status": "2027年校园招聘已全面启动，岗位持续开放",
+      "status_code": "open",
+      "official_url": "https://cms.hotjob.cn",
+      "source_urls": [
+        "https://cms.hotjob.cn",
+        "https://jy.xmu.edu.cn/campus/view/id/1002379"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问招商证券官方招聘平台及厦门大学就业网转载的招聘公告。确认2027年校园招聘7个部门25个岗位、招录逾300人、学历本科/硕士/博士、专业门类覆盖广、官方平台cms.hotjob.cn。具体截止日期未公布。",
+      "applicability": "适合2027届金融、经济、会计、IT、理工学生申请投行/研究/投资/IT岗位；本科可投，但研究类岗位竞争激烈。",
+      "quality_grade": "B",
+      "availability": "可直接推荐",
+      "region": "中国（深圳、北京、上海、广州等）",
+      "language": "中文",
+      "job_title": "2027届校招岗位（投行/研究/投资/营销/IT/博士后）",
+      "work_location": "深圳、北京、上海、广州等近百个城市",
+      "education_requirement": "本科/硕士/博士",
+      "major_requirement": "经济学、法学、理学、工学、农学、医学、管理学",
+      "skills_requirement": "金融基础、行业研究、编程/数据分析（按岗位）",
+      "accepts_undergraduate": true,
+      "application_open": true,
+      "job_type": "校园招聘（全职）",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "计算机科学",
+        "数学与统计",
+        "管理学"
+      ],
+      "target_years": "2027届毕业生",
+      "academic_requirements": "本科及以上",
+      "skill_requirements": [
+        "金融基础",
+        "行业研究",
+        "编程/数据分析"
+      ],
+      "experience_requirements": "相关实习经历优先",
+      "nationality_restrictions": null,
+      "financial_support": "以官网岗位说明为准",
+      "preparation_suggestions": [
+        "按岗位方向准备研究/投行/IT项目经历",
+        "完成官网测评并准备行为面试",
+        "关注“招商证券招聘”公众号批次通知"
+      ],
+      "graduate_application_value": "校招全职岗位可作为就业备选；若计划读研，实习/校招经历可用于说明职业动机，但不能替代学术准备。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "计算机科学",
+        "数学与统计",
+        "管理学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "法学",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "深圳",
+        "北京",
+        "上海",
+        "广州"
+      ],
+      "degree_level": "any",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-207",
+      "category": "internship",
+      "name": "中国银行 2026 年实习生招聘",
+      "organization": "中国银行股份有限公司",
+      "description": "中国银行2026年实习生招聘，面向高校学生提供暑期实习岗位，通过中国银行春季招聘和实习生招聘网站报名。2026年报名截止2026-03-30。",
+      "target_audience": "以公告岗位要求为准，通常为高校在校生/应届毕业生",
+      "eligibility": [
+        "2027 年应届毕业生",
+        "大学本科及以上学历",
+        "具体岗位专业要求以公告为准"
+      ],
+      "requirements": [
+        "在campus.chinahr.com中国银行招聘页面注册",
+        "填写个人信息并选择岗位",
+        "提交简历并完成后续选拔"
+      ],
+      "application_method": "登录中国银行春季招聘和实习生招聘网站（https://campus.chinahr.com/pages/boc-2026-Spring）在线注册报名。",
+      "deadline": "2026-03-30",
+      "status": "2026年实习生招聘报名已截止（2026-03-30 24:00，北京时间）",
+      "status_code": "closed",
+      "official_url": "https://www.bankofchina.com/en/bocinfo/bi7/202603/t20260311_25654056.html",
+      "source_urls": [
+        "https://www.bankofchina.com/en/bocinfo/bi7/202603/t20260311_25654056.html",
+        "https://www.boc.cn/big5/aboutboc/bi4/202603/t20260311_25654054.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02访问中国银行官网2026年实习生招聘公告（中英文）。确认报名截止2026-03-30 24:00北京时间、报名网址campus.chinahr.com/pages/boc-2026-Spring。公告未在摘要中明确本科生资格，故accepts_undergraduate置null，标记有条件推荐。\n2026-12-03 第三轮：公告未列本科资格，accepts_undergraduate 保持 null，未推断。\n2026-12-03 第三轮：中国银行 2026 实习生公告 PDF 明确 Bachelor's degree or above；accepts_undergraduate 改为 true。",
+      "applicability": "国有大行实习适合金融、经济、会计、数据分析学生了解银行体系；对金融硕士申请有基础实践价值，但岗位层级与部门差异较大。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国",
+      "language": "中文/英文",
+      "job_title": "2026年实习生（以公告岗位为准）",
+      "work_location": "中国境内分支机构（以岗位为准）",
+      "education_requirement": "以公告岗位为准",
+      "major_requirement": "金融、经济、会计、计算机等（以岗位为准）",
+      "skills_requirement": "金融基础、数据分析、沟通表达（按岗位）",
+      "accepts_undergraduate": true,
+      "application_open": false,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "数据科学",
+        "计算机科学"
+      ],
+      "target_years": "以公告为准",
+      "academic_requirements": "以公告为准",
+      "skill_requirements": [
+        "金融基础",
+        "数据分析",
+        "沟通表达"
+      ],
+      "experience_requirements": "无硬性经历要求",
+      "nationality_restrictions": null,
+      "financial_support": "以公告为准",
+      "preparation_suggestions": [
+        "关注每年3月前后的公告",
+        "准备银行/金融基础知识与行测",
+        "在网申中突出数据分析与沟通能力"
+      ],
+      "graduate_application_value": "银行实习可体现金融机构基础业务理解，适合申请金融硕士或银行方向就业；含金量取决于部门与具体工作内容。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "数据科学",
+        "计算机科学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-03-30",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-208",
+      "category": "internship",
+      "name": "招商银行“梦工场”2027 暑期实习生招聘",
+      "organization": "招商银行股份有限公司",
+      "description": "招商银行“梦工场”暑期实习生项目，面向在校生，通过招商银行官方招聘网站或APP投递。官网仅显示实习入口，具体 2027 批次与岗位以官网为准。",
+      "target_audience": "在校本科生/研究生，以2027届毕业生为主",
+      "eligibility": [
+        "在校学生（仅招聘在校生）",
+        "具体学历、专业与年级要求以岗位为准",
+        "通过招商银行官方招聘渠道投递"
+      ],
+      "requirements": [
+        "登录career.cmbchina.com，进入“校园招聘-梦工场·实习生招聘”",
+        "选择招聘机构与岗位",
+        "提交简历并完成测评/面试"
+      ],
+      "application_method": "登录招商银行招聘官网（https://career.cmbchina.com），进入“校园招聘-梦工场·实习生招聘”投递；或通过招商银行APP搜索“招商银行招聘”。",
+      "deadline": null,
+      "status": "2027 批次是否仍开放无法确认（往年 3–5 月开岗，当前时点大概率已结束）；以官网为准",
+      "status_code": "unknown",
+      "official_url": "https://career.cmbchina.com",
+      "source_urls": [
+        "https://career.cmbchina.com",
+        "https://cmb-recruitment-mobile.paas.cmbchina.com/positionList/school?recruitmentTypeId=DF94FD6D-26D3-4A19-9E69-577C4BA1DE82&orgId=100003"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02访问招商银行招聘官网及实习生岗位列表。确认“梦工场·实习生招聘”入口、仅招聘在校生、最多投递5家机构。官网未显示统一截止日期，且2027批次可能已结束，故status_code置unknown、deadline置null。\n2026-12-03 第三轮：官网仅显示实习入口，description 不再声称 2027 岗位已发布；status 保持 unknown。\n2026-12-03 第三轮：status=unknown 已反映无法确认，保留。\n2026-12-03 最终优化：官网仅显示实习入口，未公布 2027 批次当前状态；availability 降为仅供参考。",
+      "applicability": "股份制银行实习适合金融、经济、会计、数据分析学生；零售金融、财富管理方向与招商银行优势业务匹配。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国",
+      "language": "中文",
+      "job_title": "“梦工场”暑期实习生",
+      "work_location": "总行及各地分行（以岗位为准）",
+      "education_requirement": "在校本科生/研究生（以岗位为准）",
+      "major_requirement": "金融、经济、会计、管理、计算机等（以岗位为准）",
+      "skills_requirement": "金融基础、沟通表达、数据分析（按岗位）",
+      "accepts_undergraduate": true,
+      "application_open": null,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "工商管理",
+        "数据科学"
+      ],
+      "target_years": "在校生，以2027届为主",
+      "academic_requirements": "以岗位为准",
+      "skill_requirements": [
+        "金融基础",
+        "沟通表达",
+        "数据分析"
+      ],
+      "experience_requirements": "无硬性经历要求",
+      "nationality_restrictions": null,
+      "financial_support": "以官网岗位说明为准",
+      "preparation_suggestions": [
+        "关注“招商银行招聘”公众号批次通知",
+        "准备零售金融/财富管理相关知识与案例",
+        "网申时按机构与岗位匹配度排序"
+      ],
+      "graduate_application_value": "股份制银行实习对金融硕士申请有基础实践价值，零售与财富管理方向可体现客户洞察与沟通能力。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "工商管理",
+        "数据科学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "any",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "unknown",
+      "deadline_display_text": "开放状态无法确认",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-209",
+      "category": "internship",
+      "name": "汇丰银行 2027 暑期实习——Markets Sales and Trading（上海）",
+      "organization": "HSBC（汇丰银行）",
+      "description": "汇丰银行2027年暑期实习项目中的金融市场销售与交易岗位，工作地点上海，实习期8周，2027年7月开始。面向预计2027年9月至2028年7月毕业的本科生/研究生。",
+      "target_audience": "预计2027年9月至2028年7月毕业的本科生或研究生",
+      "eligibility": [
+        "可于2027年7月起全职实习8周",
+        "GPA不低于4.0/5.0或3.2/4.0（或同等海外成绩）",
+        "预计毕业时间为2027年9月至2028年7月",
+        "英语流利",
+        "符合汇丰对该岗位的其他要求"
+      ],
+      "requirements": [
+        "在线提交申请",
+        "完成在线测评",
+        "通过面试等选拔流程",
+        "实习期8周全职"
+      ],
+      "application_method": "通过汇丰全球招聘网站该岗位页面在线申请（apply.careers.hsbc.com）。",
+      "deadline": null,
+      "status": "岗位已招满（官方页面显示 'Sorry, this position has been filled.'）",
+      "status_code": "closed",
+      "official_url": "https://apply.careers.hsbc.com/emergingtalent/job/Shanghai-Markets-Sales-and-Trading-Internship-SH-200001/1370783357/",
+      "source_urls": [
+        "https://apply.careers.hsbc.com/emergingtalent/job/Shanghai-Markets-Sales-and-Trading-Internship-SH-200001/1370783357/",
+        "https://www.hsbc.com/careers/students-and-graduates/find-a-programme?programme-type=internship-programme"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02 访问汇丰官方岗位页；2026-12-03 复核显示岗位已招满（'Sorry, this position has been filled.'）。status_code=closed，deadline=null；原公告截止 2026-12-04 仅作历史记录。",
+      "applicability": "国际银行金融市场岗位对金融硕士、金融工程硕士申请有较高价值，可体现市场敏感度、数据分析与英文沟通能力；竞争激烈。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国上海",
+      "language": "英语/中文",
+      "job_title": "Markets - Sales and Trading Internship",
+      "work_location": "上海",
+      "education_requirement": "本科生或研究生",
+      "major_requirement": "不限专业，金融、经济、数学、工程等优先",
+      "skills_requirement": "金融市场知识、数据分析、英文沟通",
+      "accepts_undergraduate": true,
+      "application_open": false,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "金融工程",
+        "数学与统计",
+        "数据科学"
+      ],
+      "target_years": "预计2027年9月至2028年7月毕业",
+      "academic_requirements": "GPA 4.0/5.0或3.2/4.0（或同等）",
+      "skill_requirements": [
+        "金融市场知识",
+        "数据分析",
+        "英文沟通"
+      ],
+      "experience_requirements": "无硬性经历要求，相关实习优先",
+      "nationality_restrictions": null,
+      "financial_support": "以汇丰实习薪酬政策为准",
+      "preparation_suggestions": [
+        "尽快在2026-12-04前完成网申",
+        "准备金融市场与交易基础知识",
+        "练习英文行为面试与市场新闻分析"
+      ],
+      "graduate_application_value": "国际投行金融市场实习是金融硕士申请中的强经历，能体现市场理解与抗压能力；岗位竞争激烈，建议同时准备备选。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "金融工程",
+        "数学与统计",
+        "数据科学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "上海"
+      ],
+      "degree_level": "any",
+      "graduation_years": [
+        2028
+      ],
+      "gpa_rules": [
+        {
+          "operator": ">=",
+          "value": 4.0,
+          "scale": "5.0",
+          "audience": null,
+          "connector": "or",
+          "source_field": "academic_requirements",
+          "raw_text": "GPA 4.0/5.0"
+        },
+        {
+          "operator": ">=",
+          "value": 3.2,
+          "scale": "4.0",
+          "audience": null,
+          "connector": "or",
+          "source_field": "academic_requirements",
+          "raw_text": "或 3.2/4.0"
+        }
+      ],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "closed_unknown_date",
+      "deadline_display_text": "已截止，具体日期官方未公布",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-210",
+      "category": "internship",
+      "name": "汇丰银行 2027 暑期实习——Investment Banking（北京）",
+      "organization": "HSBC Qianhai / HSBC（汇丰银行）",
+      "description": "汇丰银行2027年暑期实习项目中的投资银行（Corporate and Institutional Banking）岗位，工作地点北京，实习期8周，2027年7月开始。面向预计2027年9月至2028年7月毕业的本科生/研究生。",
+      "target_audience": "预计2027年9月至2028年7月毕业的本科生或研究生",
+      "eligibility": [
+        "可于2027年7月起全职实习8周",
+        "GPA不低于4.0/5.0或3.2/4.0（或同等海外成绩）",
+        "预计毕业时间为2027年9月至2028年7月",
+        "英语流利",
+        "符合汇丰对该岗位的其他要求"
+      ],
+      "requirements": [
+        "在线提交申请",
+        "完成在线测评",
+        "通过面试等选拔流程",
+        "实习期8周全职"
+      ],
+      "application_method": "通过汇丰全球招聘网站该岗位页面在线申请（apply.careers.hsbc.com）。",
+      "deadline": null,
+      "status": "岗位已招满（官方页面显示 'Sorry, this position has been filled.'）",
+      "status_code": "closed",
+      "official_url": "https://apply.careers.hsbc.com/emergingtalent/job/Beijing-Investment-Banking-Corporate-and-Institutional-Banking-Internship-HSBC-Qianhai-BJ/1371121457/",
+      "source_urls": [
+        "https://apply.careers.hsbc.com/emergingtalent/job/Beijing-Investment-Banking-Corporate-and-Institutional-Banking-Internship-HSBC-Qianhai-BJ/1371121457/",
+        "https://www.hsbc.com/careers/students-and-graduates/find-a-programme?programme-type=internship-programme"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02 访问汇丰官方岗位页；2026-12-03 复核显示岗位已招满（'Sorry, this position has been filled.'）。status_code=closed，deadline=null；原公告截止 2026-12-04 仅作历史记录。",
+      "applicability": "外资投行IBD实习对金融硕士申请与投行求职均有高价值，可体现交易理解、财务建模与英文沟通能力；竞争激烈。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国北京",
+      "language": "英语/中文",
+      "job_title": "Investment Banking - Corporate and Institutional Banking Internship",
+      "work_location": "北京",
+      "education_requirement": "本科生或研究生",
+      "major_requirement": "不限专业，金融、经济、会计、法律等优先",
+      "skills_requirement": "财务建模、估值、英文沟通、行业研究",
+      "accepts_undergraduate": true,
+      "application_open": false,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "金融工程"
+      ],
+      "target_years": "预计2027年9月至2028年7月毕业",
+      "academic_requirements": "GPA 4.0/5.0或3.2/4.0（或同等）",
+      "skill_requirements": [
+        "财务建模",
+        "估值",
+        "英文沟通",
+        "行业研究"
+      ],
+      "experience_requirements": "相关实习经历优先",
+      "nationality_restrictions": null,
+      "financial_support": "以汇丰实习薪酬政策为准",
+      "preparation_suggestions": [
+        "尽快在2026-12-04前完成网申",
+        "准备估值建模与并购案例",
+        "练习英文行为面试与技术面试"
+      ],
+      "graduate_application_value": "外资投行IBD实习是金融硕士申请中的强实践信号，尤其适合目标投行/PE/VC的学生；实际价值取决于项目参与度。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "金融工程"
+      ],
+      "target_major_groups": [
+        "商科",
+        "法学",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京"
+      ],
+      "degree_level": "any",
+      "graduation_years": [
+        2028
+      ],
+      "gpa_rules": [
+        {
+          "operator": ">=",
+          "value": 4.0,
+          "scale": "5.0",
+          "audience": null,
+          "connector": "or",
+          "source_field": "academic_requirements",
+          "raw_text": "GPA 4.0/5.0"
+        },
+        {
+          "operator": ">=",
+          "value": 3.2,
+          "scale": "4.0",
+          "audience": null,
+          "connector": "or",
+          "source_field": "academic_requirements",
+          "raw_text": "或 3.2/4.0"
+        }
+      ],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "closed_unknown_date",
+      "deadline_display_text": "已截止，具体日期官方未公布",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-211",
+      "category": "internship",
+      "name": "渣打银行 2027 中国实习生项目",
+      "organization": "Standard Chartered Bank（渣打银行）",
+      "description": "渣打银行2027年中国实习生项目，实习期为2027年6–8月共10周，面向全日制本科或硕士在读学生，可全程参与10周线下/混合实习；表现优秀者可获得2028年7月起的全职留用机会。",
+      "target_audience": "全日制本科或硕士在读学生",
+      "eligibility": [
+        "全日制本科或硕士在读",
+        "可全程参与2027年6–8月共10周实习",
+        "符合渣打银行早期职业项目的其他要求"
+      ],
+      "requirements": [
+        "通过渣打银行早期职业项目官网在线申请",
+        "完成在线测评",
+        "通过面试等选拔流程"
+      ],
+      "application_method": "通过渣打银行早期职业项目官网（https://www.sc.com/en/global-careers/early-careers/apply）在线申请。",
+      "deadline": null,
+      "status": "2027 中国实习生项目已开放（Posting Start 2026-08-17）；官方页面未列出截止日期，具体截止时间以官方申请页为准",
+      "status_code": "open",
+      "official_url": "https://www.sc.com/en/global-careers/early-careers/apply",
+      "source_urls": [
+        "https://www.sc.com/en/global-careers/early-careers/apply",
+        "https://jobs.standardchartered.com/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02 访问渣打银行早期职业项目申请页与招聘门户。官方页面提供在线申请流程与测评说明；2027 年中国实习生项目的 10 周、2027 年 6–8 月、本科/硕士在读等细节来自项目招聘信息，官网未在同一页面列出截止日期，故 deadline 置 null。\n2026-12-03 审计阶段曾将截止日改为 2026-12-31（INT-211-DL）。\n2026-12-03 独立验收复核（WorkBuddy）：渣打 Req 59083 岗位详情页未定位，2026-12-31 未能独立复核；经检索，唯一可复核的\"12 月 31 日截止\"出处为第三方公众号，且其所述项目为 2027 届 Treasury 管培生（香港），与中国实习生项目不同，不能作为本记录依据。故清空 deadline，并同步删除 status 中的\"截止 2026-12-31\"。",
+      "applicability": "国际银行中国区实习适合金融、经济、商业分析学生；10周项目与留用机会对金融硕士申请和外资银行求职均有帮助。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "中国",
+      "language": "英语/中文",
+      "job_title": "2027 China Internship Programme",
+      "work_location": "上海、北京、深圳等（以岗位为准）",
+      "education_requirement": "全日制本科或硕士在读",
+      "major_requirement": "不限专业，金融、经济、商业分析等优先",
+      "skills_requirement": "英文沟通、数据分析、商业敏感度",
+      "accepts_undergraduate": true,
+      "application_open": null,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "工商管理",
+        "商业分析",
+        "数据科学"
+      ],
+      "target_years": "本科或硕士在读",
+      "academic_requirements": "以官网为准",
+      "skill_requirements": [
+        "英文沟通",
+        "数据分析",
+        "商业敏感度"
+      ],
+      "experience_requirements": "无硬性经历要求",
+      "nationality_restrictions": null,
+      "financial_support": "以官网为准",
+      "preparation_suggestions": [
+        "关注渣打早期职业项目开放时间",
+        "准备英文CV与行为面试",
+        "了解渣打重点市场与业务线"
+      ],
+      "graduate_application_value": "外资银行实习可体现跨文化沟通与商业分析能力，对金融硕士、管理硕士申请有辅助价值；留用机会也提供就业备选。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "工商管理",
+        "商业分析",
+        "数据科学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "any",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-212",
+      "category": "internship",
+      "name": "易方达基金 2027 届校园招聘（含暑期实习）",
+      "organization": "易方达基金管理有限公司",
+      "description": "易方达基金2027届校园招聘，面向2026年9月至2027年8月毕业的应届毕业生，覆盖投研、市场、运营、金融科技及AI人才专项等方向。简章所述为录用前约2周的实习考察（11月起），非暑期实习项目。",
+      "target_audience": "2026年9月至2027年8月毕业的应届毕业生",
+      "eligibility": [
+        "2026年9月至2027年8月期间毕业",
+        "学历与专业要求以具体岗位为准",
+        "通过易方达官方招聘官网投递"
+      ],
+      "requirements": [
+        "在job.efunds.com.cn注册并投递岗位",
+        "提交简历与相关材料",
+        "通过笔试/面试等选拔流程"
+      ],
+      "application_method": "登录易方达基金招聘官网（https://job.efunds.com.cn）选择校园招聘岗位投递。",
+      "deadline": "2026-10-11",
+      "status": "2027 届校园招聘网申已截止（2026-10-11）；笔试 2026-10-24 至 10-25",
+      "status_code": "closed",
+      "official_url": "https://job.efunds.com.cn",
+      "source_urls": [
+        "https://job.efunds.com.cn",
+        "https://career.cic.tsinghua.edu.cn/xsglxt/f/jyxt/anony/showZwxx?zpxxid=564006855"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问易方达招聘微官网与清华大学就业网转载的招聘简章。确认2027届面向2026年9月至2027年8月毕业生、官方投递入口job.efunds.com.cn、设有AI人才专项。具体岗位学历要求与截止日期未在官网首页列出，故accepts_undergraduate置null。\n2026-12-03 审计修复 INT-212-ST/INT-212-DL/INT-212-DS：网申 2026-10-11 截止；实习考察非暑期实习。",
+      "applicability": "公募基金实习/校招适合金融、经济、数学、计算机学生；投研与AI岗位对量化能力和编程要求较高。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国（广州、深圳、北京、上海等）",
+      "language": "中文",
+      "job_title": "2027届校招岗位（投研/市场/运营/金融科技/AI）",
+      "work_location": "广州、深圳、北京、上海等（以岗位为准）",
+      "education_requirement": "以具体岗位为准",
+      "major_requirement": "金融、经济、数学、统计、计算机等（以岗位为准）",
+      "skills_requirement": "财务分析、行业研究、编程/数据分析（按岗位）",
+      "accepts_undergraduate": null,
+      "application_open": true,
+      "job_type": "校园招聘（含暑期实习）",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "数学与统计",
+        "计算机科学",
+        "数据科学",
+        "人工智能"
+      ],
+      "target_years": "2026年9月至2027年8月毕业",
+      "academic_requirements": "以岗位为准",
+      "skill_requirements": [
+        "财务分析",
+        "行业研究",
+        "编程/数据分析"
+      ],
+      "experience_requirements": "相关实习经历优先",
+      "nationality_restrictions": null,
+      "financial_support": "以官网岗位说明为准",
+      "preparation_suggestions": [
+        "准备行业研究报告或量化项目",
+        "确认毕业时间符合2026.9–2027.8",
+        "关注AI人才专项的编程要求"
+      ],
+      "graduate_application_value": "公募基金投研实习对金融硕士申请有较高价值，AI/量化岗位对金融工程、数据科学申请更匹配；岗位竞争激烈。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "数学与统计",
+        "计算机科学",
+        "数据科学",
+        "人工智能"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "广州",
+        "深圳",
+        "北京",
+        "上海"
+      ],
+      "degree_level": "any",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-10-11",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-213",
+      "category": "internship",
+      "name": "普华永道中国 2027 届校园招聘（含实习）",
+      "organization": "PwC China（普华永道中国）",
+      "description": "普华永道中国校园招聘包含两条线：毕业生计划面向 2025/2026/2027 届本科及以上；实习计划面向 2028 届及以后本科及以上。两条线不要混投。",
+      "target_audience": "2027届毕业生及在校实习生申请者",
+      "eligibility": [
+        "毕业生计划：2025/2026/2027 届本科及以上学历",
+        "实习计划：2028 届及以后本科及以上学历",
+        "通过官方校园招聘页面选择对应项目申请",
+        "具体岗位要求以官网为准"
+      ],
+      "requirements": [
+        "在普华永道中国校园招聘页面注册并投递",
+        "提交简历、成绩单等材料",
+        "完成在线测评与面试"
+      ],
+      "application_method": "登录普华永道中国校园招聘页面（https://www.pwccn.com/zh/careers/students.html）选择毕业生项目或实习岗位申请。",
+      "deadline": null,
+      "status": "2027届校园招聘进行中，具体岗位与截止时间以官网为准",
+      "status_code": "open",
+      "official_url": "https://www.pwccn.com/zh/careers/students.html",
+      "source_urls": [
+        "https://www.pwccn.com/zh/careers/students.html",
+        "https://www.pwccn.com/en/careers/students.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问普华永道中国校园招聘页面。确认2027届校园招聘与实习生项目、CSI海外学生项目入口。官网未在同一页面列出具体岗位截止日期与本科资格，故deadline置null、accepts_undergraduate置null。\n2026-12-03 审计修复 INT-213-UG：毕业生计划 2025–2027 届；实习计划 2028 届及以后。",
+      "applicability": "四大审计/税务/咨询实习对会计、金融、管理学生有基础实践价值；适合作为商科硕士申请的第一段专业经历。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "中国内地、香港、澳门",
+      "language": "中文/英文",
+      "job_title": "2027届校园招聘/实习生（审计、税务、咨询）",
+      "work_location": "中国内地、香港、澳门（以岗位为准）",
+      "education_requirement": "以具体岗位为准",
+      "major_requirement": "会计、金融、经济、管理、理工等（以岗位为准）",
+      "skills_requirement": "财务基础、数据分析、英文沟通",
+      "accepts_undergraduate": null,
+      "application_open": true,
+      "job_type": "校园招聘（含实习）",
+      "target_majors": [
+        "会计学",
+        "金融学",
+        "经济学",
+        "工商管理",
+        "数据科学"
+      ],
+      "target_years": "2027届毕业生及在校实习生",
+      "academic_requirements": "以岗位为准",
+      "skill_requirements": [
+        "财务基础",
+        "数据分析",
+        "英文沟通"
+      ],
+      "experience_requirements": "无硬性经历要求",
+      "nationality_restrictions": null,
+      "financial_support": "以官网岗位说明为准",
+      "preparation_suggestions": [
+        "准备英文简历与成绩单",
+        "了解审计/税务/咨询业务差异",
+        "练习案例分析与企业文化面试"
+      ],
+      "graduate_application_value": "四大经历是商科硕士申请的常见实践背景，能体现财务基础与项目执行能力；审计岗位对会计硕士更匹配。",
+      "target_majors_normalized": [
+        "会计学",
+        "金融学",
+        "经济学",
+        "工商管理",
+        "数据科学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "香港",
+        "澳门"
+      ],
+      "degree_level": "any",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-214",
+      "category": "internship",
+      "name": "德勤美国 2027 暑期审计实习（Japanese Services Group）",
+      "organization": "Deloitte（德勤）美国",
+      "description": "德勤美国审计与鉴证部（Audit & Assurance）2027 年暑期审计实习，Japanese Services Group 方向，面向日语能力申请者。官方岗位发布于 5 个美国办公地点：Chicago、Detroit、Los Angeles、New York、San Jose。官方岗位页披露的薪酬区间为 28.23–56.67 美元，该区间为 5 个办公地点合并披露的现行区间估计、未按具体工作地点作地区差异调整，且官方未标明为时薪或年薪，故不作为单一岗位/单一地区的具体薪酬水平引用。",
+      "target_audience": "会计或相关专业本科生/研究生，具备日语能力者优先",
+      "eligibility": [
+        "正在攻读会计或相关专业本科或硕士学位（Pursuing a bachelor’s or master’s degree in accounting or related field）",
+        "累计 GPA 3.0 及以上（Required）；3.2 及以上（Preferred）",
+        "英语与日语流利（Fluent in English and Japanese）",
+        "入职前须具备满足所分配办公地点所在州 CPA 执照教育要求的明确计划",
+        "须居住在工作地点通勤距离内，可按要求每日通勤；平均每周 3 天到岗（co-locate）",
+        "可平均出差至多 50%；入职时年满 18 周岁",
+        "移民担保有限（Limited immigration sponsorship may be available）"
+      ],
+      "requirements": [
+        "在线提交申请",
+        "提交简历与成绩单",
+        "通过面试等选拔流程"
+      ],
+      "application_method": "通过德勤美国招聘官网该岗位页面在线申请（apply.deloitte.com）。",
+      "deadline": "2026-12-04",
+      "status": "2027 暑期审计实习申请开放中，截止 2026-12-04",
+      "status_code": "open",
+      "official_url": "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Intern-Financial-Statement-Audit-Japanese-Services-Group-Summer-2027/361864",
+      "source_urls": [
+        "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Intern-Financial-Statement-Audit-Japanese-Services-Group-Summer-2027/361864"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-03 复核德勤美国官方岗位页：招聘截止 2026-12-04；Required 为 'Pursuing a bachelor's or master's degree'；GPA 3.0 or above 为 Required，3.2 or above 为 Preferred；官方公布薪酬区间为 $28.23–$56.67/小时（5 个可选办公地点）。\n2026-12-03 独立验收复核（WorkBuddy）：重新访问 Requisition 361864 页面成功，逐条核对截止日（ends on December 4, 2026）、Required/Preferred 资格、5 个办公地点、工资区间原文（$28.23 to $56.67）。确认金额有官方原文支持，但该区间系 5 地合并披露且未作地区差异调整、未标明时薪/年薪；据此将金额自 fee 字段清除（fee/fee_currency 置 null），改以限制性表述写入 description，并把官方资格项补全。",
+      "applicability": "适合会计、金融学生积累国际四大审计经历；日语能力可形成差异化，对会计硕士、金融硕士申请有实践价值。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "美国",
+      "language": "英语/日语",
+      "job_title": "Audit & Assurance Intern - Financial Statement Audit (Japanese Services Group)",
+      "work_location": "美国（具体城市以岗位为准）",
+      "education_requirement": "会计或相关专业在读（以岗位为准）",
+      "major_requirement": "会计、金融或相关专业",
+      "skills_requirement": "财务会计、审计基础、日语（优先）、英文沟通",
+      "accepts_undergraduate": true,
+      "application_open": false,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "会计学",
+        "金融学",
+        "工商管理"
+      ],
+      "target_years": "以岗位为准",
+      "academic_requirements": "会计或相关专业",
+      "skill_requirements": [
+        "财务会计",
+        "审计基础",
+        "日语（优先）",
+        "英文沟通"
+      ],
+      "experience_requirements": "无硬性经历要求",
+      "nationality_restrictions": "需具备美国合法工作资格",
+      "financial_support": "以德勤美国实习薪酬为准",
+      "preparation_suggestions": [
+        "提前准备英文简历与成绩单",
+        "补充日语商务沟通能力",
+        "关注德勤美国每年秋季的2028暑期实习开放"
+      ],
+      "graduate_application_value": "国际四大审计实习对会计硕士申请有直接价值，日语组经历可体现跨文化服务能力；岗位已截止，仅作历史参考。",
+      "fee": null,
+      "fee_currency": null,
+      "target_majors_normalized": [
+        "会计学",
+        "金融学",
+        "工商管理"
+      ],
+      "target_major_groups": [
+        "商科"
+      ],
+      "country": "美国",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-12-04",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-215",
+      "category": "internship",
+      "name": "毕马威中国 2027 暑期实习（攀登者计划）",
+      "organization": "KPMG China（毕马威中国）",
+      "description": "毕马威中国“攀登者计划”实习生项目，覆盖审计、税务、咨询等业务线。官网文案称 2027 暑期投递通道预计 2027 春季开放，但当前已有 2026/27 Summer Intern 岗位在招（要求 bachelor's degree or above）；实际状态以岗位列表为准。",
+      "target_audience": "大学任何年级的在校本科生/研究生",
+      "eligibility": [
+        "大学任何年级均可申请",
+        "在校本科生或研究生",
+        "具体岗位的学历、专业与实习期要求以官网为准"
+      ],
+      "requirements": [
+        "通过毕马威中国校园招聘官网申请",
+        "提交简历、成绩单等材料",
+        "完成在线测评与面试"
+      ],
+      "application_method": "登录毕马威中国校园招聘官网“实习生项目”页面（https://kpmg.com/cn/zh/careers/campus/basecamp.html）选择2027暑期实习岗位申请。",
+      "deadline": null,
+      "status": "官网文案称 2027 暑期投递通道预计 2027 春季开放，但当前已有 2026/27 Summer Intern 岗位在招；以岗位列表为准",
+      "status_code": "open",
+      "official_url": "https://kpmg.com/cn/zh/careers/campus/basecamp.html",
+      "source_urls": [
+        "https://kpmg.com/cn/zh/careers/campus/basecamp.html",
+        "https://kpmg.com/cn/zh/careers/campus.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问毕马威中国校园招聘与实习生项目页。确认“攀登者计划”允许大学任何年级申请、2027暑期实习为2027年7月起开放的实习岗位、2026–2027寒假实习为2026年10月至2027年5月。具体截止日期与GPA要求未公布，故deadline/gpa置null。\n2026-12-03 审计修复 INT-215-DS：官网文案与在招岗位冲突，已保留两种表述并以岗位列表为准。",
+      "applicability": "四大中门槛相对友好的实习入口，任何年级可申请；适合会计、金融、管理学生积累审计/税务/咨询经历。",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "region": "中国内地、香港、澳门",
+      "language": "中文/英文",
+      "job_title": "2027暑期实习生（审计/税务/咨询）",
+      "work_location": "中国内地、香港、澳门（以岗位为准）",
+      "education_requirement": "在校本科生或研究生",
+      "major_requirement": "不限专业，会计、金融、管理、理工等优先",
+      "skills_requirement": "财务基础、数据分析、英文沟通",
+      "accepts_undergraduate": true,
+      "application_open": true,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "会计学",
+        "金融学",
+        "经济学",
+        "工商管理",
+        "数据科学"
+      ],
+      "target_years": "大学任何年级",
+      "academic_requirements": "无明确GPA门槛",
+      "skill_requirements": [
+        "财务基础",
+        "数据分析",
+        "英文沟通"
+      ],
+      "experience_requirements": "无硬性经历要求",
+      "nationality_restrictions": null,
+      "financial_support": "以官网岗位说明为准",
+      "preparation_suggestions": [
+        "尽早投递，岗位按批次安排",
+        "准备英文简历与成绩单",
+        "了解审计/税务/咨询业务线差异"
+      ],
+      "graduate_application_value": "四大实习是商科硕士申请的常见加分项，任何年级可申请使其成为低年级学生的早期实践入口；岗位层级与实际工作内容需在简历中说明。",
+      "target_majors_normalized": [
+        "会计学",
+        "金融学",
+        "经济学",
+        "工商管理",
+        "数据科学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "香港",
+        "澳门"
+      ],
+      "degree_level": "any",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-216",
+      "category": "internship",
+      "name": "BCG 中国区 2027 暑期实习（Summer Associate）",
+      "organization": "Boston Consulting Group（BCG）",
+      "description": "BCG中国区2027年暑期实习项目，面向2028届中国区院校本科生、硕士研究生、博士生和MBA（毕业时间2027年10月至2028年9月）。本期申请窗口为2026-11-30至2026-12-20（北京时间17:00），具体以BCG官网为准。",
+      "target_audience": "2028届中国区院校本科生、硕士研究生、博士生和MBA",
+      "eligibility": [
+        "中国区院校本科生、硕士研究生、博士生或MBA",
+        "毕业时间为2027年10月至2028年9月",
+        "成绩优异，具备分析与解决问题能力",
+        "中英文专业沟通能力",
+        "北京/上海/深圳/香港/台北；须中国国籍或持合法工作证件"
+      ],
+      "requirements": [
+        "通过BCG官方招聘网站提交申请",
+        "提交简历与成绩单",
+        "参加问题解决面试（case interview）"
+      ],
+      "application_method": "通过 BCG 官方招聘网站（careers.bcg.com）的 Greater China Consulting internship 岗位页（job/67637）在线申请；选择申请城市时将北京/上海/深圳/香港/台北选作首选；申请截止为北京时间 2026-12-20 17:00。",
+      "deadline": "2026-12-20",
+      "status": "2027 暑期实习申请开放中（2026-11-30 至 2026-12-20 17:00 北京时间）；面向 2028 届（2027-10 至 2028-09 毕业）",
+      "status_code": "open",
+      "official_url": "https://careers.bcg.com/global/en/job/67637/Consulting-internship-Shanghai",
+      "source_urls": [
+        "https://careers.bcg.com/global/en/job/67637/Consulting-internship-Shanghai",
+        "https://careers.bcg.com/global/en/teams/consulting/global-entry-level-roles"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02 访问 BCG 官方招聘页。确认 Greater China 办公室（北京、上海、香港、台北、深圳）、Summer Associate 申请窗口通常在 1 月、2027 年暑期实习面向 2028 届毕业生、需中英文能力。\n2026-12-03 审计阶段将窗口修订为 2026-11-30 至 2026-12-20 17:00（INT-216-DL）。\n2026-12-03 独立验收复核（WorkBuddy）：BCG 全球站 global/en/on-campus 已无 Greater China 入口，原栏目页亦无具体日期；但找到 BCG 官方招聘公告原文，明确\"欢迎同学们于北京时间2026年12月20日17:00前通过以下网址申请\"并给出 job/67637 申请链接，另明确\"2028届中国区院校本科生、硕士研究生、博士生和MBA（毕业时间为2027年10月至2028年9月期间）\"。据此确认 deadline 2026-12-20 有官方公告支持，official_url 修正为可直达的 job/67637。仍需注意：该岗位页正文未单列截止日期与毕业年份要求，二者依据为官方招聘公告而非岗位页。",
+      "applicability": "顶级咨询暑期实习对商科硕士、MBA申请和咨询求职均有高价值，可体现结构化思维、案例分析与人际沟通能力；竞争极其激烈。",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "region": "中国（北京、上海、香港、台北、深圳）",
+      "language": "中文/英文",
+      "job_title": "Summer Associate / Consultant Intern",
+      "work_location": "北京、上海、香港、台北、深圳",
+      "education_requirement": "本科生、硕士、博士或MBA",
+      "major_requirement": "不限专业",
+      "skills_requirement": "结构化思维、案例分析、数据分析、中英文沟通",
+      "accepts_undergraduate": true,
+      "application_open": false,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "工商管理",
+        "经济学",
+        "金融学",
+        "会计学",
+        "数据科学",
+        "理工科"
+      ],
+      "target_years": "2028届毕业生（2027年10月至2028年9月毕业）",
+      "academic_requirements": "成绩优异；无明确GPA门槛",
+      "skill_requirements": [
+        "结构化思维",
+        "案例分析",
+        "数据分析",
+        "中英文沟通"
+      ],
+      "experience_requirements": "相关实习或咨询项目经历优先",
+      "nationality_restrictions": null,
+      "financial_support": "以BCG实习薪酬政策为准",
+      "preparation_suggestions": [
+        "提前3–6个月练习case interview",
+        "准备中英文简历与成绩单",
+        "关注BCG Greater China 1月申请窗口"
+      ],
+      "graduate_application_value": "BCG暑期实习是商科硕士/MBA申请中的高辨识度经历，能证明咨询核心能力；不保证全职或录取结果。",
+      "target_majors_normalized": [
+        "工商管理",
+        "经济学",
+        "金融学",
+        "会计学",
+        "数据科学",
+        "理工科"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京",
+        "上海",
+        "香港",
+        "台北",
+        "深圳"
+      ],
+      "degree_level": "any",
+      "graduation_years": [
+        2028
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-12-20",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-217",
+      "category": "internship",
+      "name": "字节跳动 2027 数据分析实习生（ByteIntern）",
+      "organization": "字节跳动（ByteDance）",
+      "description": "字节跳动ByteIntern数据分析实习生岗位，面向2027届毕业生（2026年9月至2027年8月毕业），为符合岗位要求的同学提供转正机会。岗位覆盖业务中台、用户增长等方向，工作内容包括数据分析、指标体系搭建与业务洞察。",
+      "target_audience": "2027届毕业生（2026年9月至2027年8月毕业）",
+      "eligibility": [
+        "2027届毕业生，毕业时间2026年9月至2027年8月",
+        "符合岗位要求的学历与专业背景",
+        "具备数据分析相关技能",
+        "可完成实习期并有意愿转正"
+      ],
+      "requirements": [
+        "通过字节跳动校园招聘官网投递",
+        "提交简历与相关项目经历",
+        "通过笔试/面试等选拔流程"
+      ],
+      "application_method": "登录字节跳动校园招聘官网（jobs.bytedance.com/campus）搜索“数据分析实习生”并投递。",
+      "deadline": null,
+      "status": "2027届ByteIntern数据分析实习生岗位开放中",
+      "status_code": "open",
+      "official_url": "https://jobs.bytedance.com/campus/position/detail/7592165864003897653",
+      "source_urls": [
+        "https://jobs.bytedance.com/campus/position/detail/7592165864003897653",
+        "https://jobs.bytedance.com/campus/m/position/detail/7614055205441702197"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问字节跳动校园招聘岗位页。确认ByteIntern面向2027届毕业生（2026年9月至2027年8月）、提供转正机会、岗位覆盖业务中台/用户增长等方向。具体学历要求与截止日期未在摘要中完整显示，故accepts_undergraduate置null、deadline置null。",
+      "applicability": "互联网大厂数据分析实习适合数据科学、统计、计算机、商科学生；可积累SQL/Python、指标体系与业务分析经验，对数据科学/商业分析硕士申请有实践价值。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "中国（北京、上海、深圳等）",
+      "language": "中文",
+      "job_title": "数据分析实习生（ByteIntern）",
+      "work_location": "北京、上海、深圳等（以岗位为准）",
+      "education_requirement": "以岗位为准",
+      "major_requirement": "数据科学、统计、数学、计算机、商科等优先",
+      "skills_requirement": "SQL、Python/R、统计分析、业务理解",
+      "accepts_undergraduate": null,
+      "application_open": true,
+      "job_type": "暑期实习/日常实习（ByteIntern）",
+      "target_majors": [
+        "数据科学",
+        "统计学",
+        "数学与应用数学",
+        "计算机科学",
+        "商业分析",
+        "经济学"
+      ],
+      "target_years": "2027届毕业生",
+      "academic_requirements": "以岗位为准",
+      "skill_requirements": [
+        "SQL",
+        "Python/R",
+        "统计分析",
+        "业务理解"
+      ],
+      "experience_requirements": "数据分析项目或实习经历优先",
+      "nationality_restrictions": null,
+      "financial_support": "以字节跳动实习薪酬为准",
+      "preparation_suggestions": [
+        "准备SQL与Python数据分析项目",
+        "练习A/B测试与指标体系设计",
+        "整理一份业务分析作品集"
+      ],
+      "graduate_application_value": "大厂数据分析实习可体现数据处理与业务落地能力，对数据科学、商业分析硕士申请有较强实践价值；转正机会也提供就业备选。",
+      "target_majors_normalized": [
+        "数据科学",
+        "统计学",
+        "数学与应用数学",
+        "计算机科学",
+        "商业分析",
+        "经济学"
+      ],
+      "target_major_groups": [
+        "理工",
+        "商科"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "degree_level": "any",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-218",
+      "category": "internship",
+      "name": "国家开发银行 2027 年校园招聘",
+      "organization": "国家开发银行",
+      "description": "国家开发银行2027年校园招聘，面向境内普通高等院校本科及以上学历2027届应届毕业生，以及符合条件的海外留学归国人员。招聘公告于2026-09-11发布。",
+      "target_audience": "2027届本科及以上学历应届毕业生；符合条件的海外留学归国人员",
+      "eligibility": [
+        "境内普通高等院校本科及以上学历应届毕业生",
+        "获得国家认可的2027年度毕业证、学位证",
+        "海外院校留学归国人员需在2026-07-01至2027-09-30期间取得学位，并完成教育部留学服务中心认证",
+        "回国后初次就业",
+        "具体岗位专业要求以公告为准"
+      ],
+      "requirements": [
+        "通过国家开发银行2027年校园招聘网申系统投递",
+        "提交简历与相关材料",
+        "通过笔试/面试等选拔流程"
+      ],
+      "application_method": "关注国家开发银行招聘公告（https://www.cdb.cn/xwzx/xxgg/zpgg/），通过2027年校园招聘网申入口投递。",
+      "deadline": "2026-10-07",
+      "status": "2027 校园招聘报名已于 2026-10-07 24:00 截止",
+      "status_code": "closed",
+      "official_url": "https://www.cdb.cn/xwzx/xxgg/zpgg/",
+      "source_urls": [
+        "https://www.cdb.cn/xwzx/xxgg/zpgg/",
+        "https://cdb2026.zhaopin.com"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问国家开发银行招聘公告页。确认2027年校园招聘公告发布于2026-09-11、面向境内本科及以上2027届毕业生及符合条件的海外留学归国人员。具体报名截止日期未在公告页显示，结合秋招周期按closed处理，投递前需复核。\n2026-12-03 审计修复 INT-218-DL：报名截止 2026-10-07 24:00。",
+      "applicability": "政策性银行校招适合金融、经济、公共政策、理工背景学生；对金融硕士申请有机构认知价值，但属于全职校招而非实习。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国",
+      "language": "中文",
+      "job_title": "2027届校招岗位（以公告为准）",
+      "work_location": "北京及各地分行（以岗位为准）",
+      "education_requirement": "本科及以上",
+      "major_requirement": "金融、经济、公共政策、理工等（以岗位为准）",
+      "skills_requirement": "金融基础、政策分析、数据分析、公文写作",
+      "accepts_undergraduate": true,
+      "application_open": false,
+      "job_type": "校园招聘（全职）",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "公共政策",
+        "会计学",
+        "理工科"
+      ],
+      "target_years": "2027届毕业生",
+      "academic_requirements": "本科及以上",
+      "skill_requirements": [
+        "金融基础",
+        "政策分析",
+        "数据分析",
+        "公文写作"
+      ],
+      "experience_requirements": "相关实习经历优先",
+      "nationality_restrictions": "境内应届毕业生或符合条件的海外留学归国人员",
+      "financial_support": "以公告为准",
+      "preparation_suggestions": [
+        "关注每年9月前后的招聘公告",
+        "准备政策性银行/开发性金融相关知识",
+        "海外学历需提前完成教育部认证"
+      ],
+      "graduate_application_value": "政策性银行校招全职岗位可作为就业备选；若计划读研，建议优先争取实习而非全职，以保留升学时间。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "公共政策",
+        "会计学",
+        "理工科"
+      ],
+      "target_major_groups": [
+        "商科",
+        "人文社科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "any",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-10-07",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-301",
+      "category": "internship",
+      "name": "高伟绅律师事务所（Clifford Chance）香港 2027 年暑期实习计划（Vacation Scheme）",
+      "organization": "Clifford Chance（高伟绅律师事务所）",
+      "description": "Clifford Chance 香港办公室 2027 年暑期实习计划（Vacation Scheme），为期四周，实习生在两个业务组轮岗、参与真实客户项目并配备导师。2027 年计划申请于 2026-12-06 截止，津贴为 HK$15,000。",
+      "target_audience": "普通法辖区法学院倒数第二年（penultimate）或最后一年（final year）本科生",
+      "eligibility": [
+        "正在修读合资格法学学位（qualifying law degree）",
+        "通常就读于香港、英国、澳大利亚、新西兰、加拿大或其他普通法辖区",
+        "官方未明确 penultimate/final year 年级限定；以岗位页面为准",
+        "学业成绩持续优良",
+        "能讲普通话或其他中文方言、具备中文读写能力者优先"
+      ],
+      "requirements": [
+        "通过 Clifford Chance 官方招聘系统在线申请",
+        "提交书面申请",
+        "完成预录视频面试",
+        "参加电话面试；入围者参加合伙人终面"
+      ],
+      "application_method": "通过 Clifford Chance 官方招聘网站香港页面提交 2027 Vacation Scheme 申请；申请按滚动方式审核，2026-12-06 截止。",
+      "deadline": "2026-12-06",
+      "status": "2027 年 Vacation Scheme 申请开放中，2026-12-06 截止；实习通常在 6—7 月进行",
+      "status_code": "open",
+      "official_url": "https://jobs.cliffordchance.com/apac-hk-sar",
+      "source_urls": [
+        "https://jobs.cliffordchance.com/apac-hk-sar",
+        "https://jobs.smartrecruiters.com/CliffordChance/744000146589363-hong-kong-summer-vacation-scheme-2027"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02访问 Clifford Chance 香港官方招聘页。确认 2027 Vacation Scheme 申请开放、2026-12-06 截止、为期四周、津贴 HK$15,000、面向普通法辖区法学学位 penultimate/final year 学生、中文能力优先。页面未单独说明非本地学生的签证安排。\n2026-12-03 审计修复 INT-301-GEO/INT-301-UG/INT-301-ACAD：补加拿大；官方无 penultimate/final year 明文；补 GDL。薪酬 HK$15,000/月仅为第三方来源，未写入 fee。\n2026-12-03 第三轮：fee 保持 null；HK$15,000/月仅第三方来源，不写入正式字段。",
+      "applicability": "国际顶级律所香港办公室的 Vacation Scheme 是申请香港/英国 Training Contract 与 LLM 的重要经历，适合普通法背景法学本科生；内地法学本科生通常需具备普通法学习经历。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "中国香港",
+      "language": "英语/中文",
+      "job_title": "2027 Hong Kong Summer Vacation Scheme",
+      "work_location": "香港",
+      "education_requirement": "合资格法学学位（qualifying law degree）本科在读",
+      "major_requirement": "法学（普通法辖区）",
+      "skills_requirement": "法律研究、法律写作、英语、中文（普通话或其他方言）",
+      "accepts_undergraduate": true,
+      "application_open": true,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "法学",
+        "普通法",
+        "国际法",
+        "商法"
+      ],
+      "target_years": "法学本科倒数第二年或最后一年",
+      "academic_requirements": "法律本科，或非法律本科 + GDL（法律深造文凭）",
+      "skill_requirements": [
+        "法律研究",
+        "法律写作",
+        "英语沟通",
+        "中文读写"
+      ],
+      "experience_requirements": "有模拟法庭、法律诊所或法律实习经历者优先",
+      "nationality_restrictions": "未在岗位页明确签证赞助；非本地学生需自行确认香港实习签证/工作许可",
+      "financial_support": "HK$15,000（整个四周计划）",
+      "preparation_suggestions": [
+        "在 2026-12-06 前完成网申",
+        "准备英文书面申请与视频面试",
+        "梳理普通法课程、模拟法庭与商业法经历",
+        "如具备中文能力，在申请中明确说明"
+      ],
+      "graduate_application_value": "Clifford Chance 香港 Vacation Scheme 对申请英国/香港 LLM、PCLL 与 Training Contract 有直接加分；但内地法学本科背景需先满足普通法辖区学习要求。",
+      "target_majors_normalized": [
+        "法学",
+        "普通法",
+        "国际法",
+        "商法"
+      ],
+      "target_major_groups": [
+        "法学"
+      ],
+      "country": "中国",
+      "cities": [
+        "香港"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-12-06",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-302",
+      "category": "internship",
+      "name": "卡内基国际和平基金会中国中心青年大使实习项目（Carnegie China Young Ambassadors Internship）",
+      "organization": "Carnegie Endowment for International Peace（卡内基国际和平基金会）",
+      "description": "卡内基中国中心（Carnegie China）滚动招聘的带薪实习项目，分研究（research）与传播（communications）两个方向，工作地点为新加坡或远程。面向本科/研究生在读学生及毕业不超过两年的毕业生，申请人必须具備在新加坡工作的资格。",
+      "target_audience": "国际关系、政治学、公共政策、社会学、经济学、新闻传播等专业的本科生、研究生及毕业两年内毕业生",
+      "eligibility": [
+        "本科或研究生在读，或毕业不超过两年",
+        "必须具備在新加坡合法工作的资格（远程实习同样要求）",
+        "研究组要求扎实的写作能力与定量分析能力",
+        "传播组要求内容制作、网站设计/管理、活动策划或多媒体技能",
+        "英语流利"
+      ],
+      "requirements": [
+        "提交简历、求职信与不超过两页的写作样本",
+        "在申请中注明研究组或传播组方向",
+        "可额外提交原创项目或选题提案",
+        "可能参加测试与面试"
+      ],
+      "application_method": "通过卡内基官方 ApplicantPro 系统在线申请；项目滚动招聘，无固定截止日期。",
+      "deadline": null,
+      "status": "滚动招聘中（rolling basis），无名额截止日期；申请人须具備新加坡工作资格",
+      "status_code": "rolling",
+      "official_url": "https://carnegieendowment.org/china/about-the-carnegie-china-young-ambassadors-internships",
+      "source_urls": [
+        "https://carnegieendowment.org/china/about-the-carnegie-china-young-ambassadors-internships",
+        "https://carnegieendowment.applicantpro.com/jobs/4046343"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问卡内基中国中心官方实习页面。确认滚动招聘、带薪、研究/传播两个方向、本科/研究生在读或毕业两年内、必须具備新加坡工作资格（远程亦同）、需提交简历/求职信/两页内写作样本。具体津贴金额与实习时长未公开。",
+      "applicability": "智库实习对申请国际关系、公共政策、社会学、新闻传播等硕士项目有较高价值，可积累研究、写作与政策分析作品；但新加坡工作资格限制使多数内地本科生只能参考。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "新加坡（可远程，但须具備新加坡工作资格）",
+      "language": "英语",
+      "job_title": "Young Ambassadors Internship（Research / Communications Track）",
+      "work_location": "新加坡/远程",
+      "education_requirement": "本科或研究生在读，或毕业不超过两年",
+      "major_requirement": "国际关系、政治学、公共政策、社会学、经济学、新闻传播等优先",
+      "skills_requirement": "研究写作与定量分析（研究组）；内容制作、网站与活动（传播组）；英语",
+      "accepts_undergraduate": true,
+      "application_open": true,
+      "job_type": "实习（滚动招聘）",
+      "target_majors": [
+        "国际关系",
+        "政治学",
+        "公共政策",
+        "社会学",
+        "经济学",
+        "新闻传播学"
+      ],
+      "target_years": "本科/研究生在读或毕业两年内",
+      "academic_requirements": null,
+      "skill_requirements": [
+        "研究写作",
+        "定量分析",
+        "内容制作",
+        "英语"
+      ],
+      "experience_requirements": "有研究、写作或传播作品集者优先",
+      "nationality_restrictions": "必须具備在新加坡合法工作的资格；远程实习亦要求该资格",
+      "financial_support": "带薪实习；具体津贴金额未公开",
+      "preparation_suggestions": [
+        "准备两页以内的英文写作样本",
+        "在求职信中明确研究组或传播组方向",
+        "如申请研究组，突出定量分析与政策研究经历",
+        "提前确认新加坡工作资格"
+      ],
+      "graduate_application_value": "卡内基中国中心实习对国际关系、公共政策、社会学硕士申请有较强背书，可形成可发表的政策分析作品；资格限制使其对内地本科生主要是参考价值。",
+      "target_majors_normalized": [
+        "国际关系",
+        "政治学",
+        "公共政策",
+        "社会学",
+        "经济学",
+        "新闻传播学"
+      ],
+      "target_major_groups": [
+        "人文社科",
+        "商科"
+      ],
+      "country": "新加坡",
+      "cities": [
+        "新加坡"
+      ],
+      "degree_level": "any",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "rolling",
+      "deadline_display_text": "滚动申请，无固定截止日",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-303",
+      "category": "internship",
+      "name": "澳门金融管理局“金融人才培育先导计划—财富管理”（2026）",
+      "organization": "澳门金融管理局（AMCM），与澳门金融学会、澳门银行公会合办",
+      "description": "面向澳门居民的金融人才培育计划，采用“面授＋实习”模式：首周财富管理主题面授培训，其后四周在澳门金融机构私人银行或财富管理部门在职实习。2026 年计划期为 2026-07-06 至 2026-08-07，共五周，录取 25 人。",
+      "target_audience": "正在修读金融相关专业、有志从事财富管理业务、年满 18 岁的澳门居民大专院校学生",
+      "eligibility": [
+        "年满 18 岁的澳门居民",
+        "正在修读金融相关专业的大专院校学生",
+        "有志从事财富管理业务",
+        "能全程参加五周计划"
+      ],
+      "requirements": [
+        "在 2026-03-16 至 2026-04-12 报名期内透过澳门金融学会报名",
+        "提交章程要求的申请材料",
+        "参加面授培训与四周在职实习",
+        "出席最后一天总结会"
+      ],
+      "application_method": "2026 年报名期为 2026-03-16 至 2026-04-12，透过澳门金融学会报名；2026 年计划已截止。",
+      "deadline": "2026-04-12",
+      "status": "2026 年计划报名已截止（2026-04-12）；计划期 2026-07-06 至 2026-08-07",
+      "status_code": "closed",
+      "official_url": "https://www.gcs.gov.mo/news/detail/zh-hant/N26CMorbqs",
+      "source_urls": [
+        "https://www.gcs.gov.mo/news/detail/zh-hant/N26CMorbqs"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问澳门特区政府官方新闻页。确认 2026 年计划报名期 2026-03-16 至 2026-04-12、计划期 2026-07-06 至 2026-08-07、为期五周、录取 25 人、对象为年满 18 岁的澳门居民且正在修读金融相关专业的大专院校学生、实习机构按出勤发放津贴、完成计划获证书。",
+      "applicability": "澳门本地少有的“培训＋银行实习”结构化项目，对申请澳门/香港金融硕士有本地实践经验价值；但仅限澳门居民，内地本科生不满足资格。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国澳门",
+      "language": "中文",
+      "job_title": "财富管理先导计划实习生",
+      "work_location": "澳门",
+      "education_requirement": "大专院校在读学生",
+      "major_requirement": "金融相关专业",
+      "skills_requirement": "金融基础、中文沟通",
+      "accepts_undergraduate": true,
+      "application_open": false,
+      "job_type": "实习计划（面授＋实习）",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "工商管理",
+        "金融科技"
+      ],
+      "target_years": "大专院校在读学生（年满 18 岁）",
+      "academic_requirements": "正在修读金融相关专业",
+      "skill_requirements": [
+        "金融基础",
+        "中文沟通"
+      ],
+      "experience_requirements": "无硬性实习经历要求",
+      "nationality_restrictions": "澳门居民",
+      "financial_support": "实习机构按实际出勤发放实习津贴；完成计划获主办方证书",
+      "preparation_suggestions": [
+        "关注每年 3—4 月的报名窗口",
+        "提前学习财富管理与私人银行基础知识",
+        "准备中文简历与报名材料"
+      ],
+      "graduate_application_value": "澳门金管局主导的财富管理实习对申请澳门/香港金融硕士有本地实践加分；但仅向澳门居民开放。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "工商管理",
+        "金融科技"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "澳门"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-04-12",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-304",
+      "category": "internship",
+      "name": "中金公司 项目实习生——股权融资业务（投资银行部，J15461）",
+      "organization": "中国国际金融股份有限公司（CICC）",
+      "description": "中金公司投资银行部项目实习生，岗位编号 J15461，2026-11-17 发布，工作地点覆盖北京、广州、深圳、厦门、成都、重庆、武汉、长沙。职责包括财务分析、行业分析、案例研究、尽职调查支持与文件准备。",
+      "target_audience": "本科及以上学历在读、对投资银行业务有兴趣的学生",
+      "eligibility": [
+        "本科及以上学历在读",
+        "诚信正直、具备良好道德品质",
+        "具备良好的团队合作精神和沟通表达能力",
+        "学习能力强、主动性强",
+        "对金融行业充满热情"
+      ],
+      "requirements": [
+        "通过中金官方招聘系统在线申请",
+        "进行基本财务分析、行业分析和案例研究",
+        "准备支持文件并协助尽职调查",
+        "完成建模、图文、资料库等支持工作"
+      ],
+      "application_method": "通过中金公司官方招聘系统项目实习生页面申请，岗位编号 J15461；未公布截止日期。",
+      "deadline": null,
+      "status": "官方招聘系统显示岗位发布中（2026-11-17 发布），未公布截止日期",
+      "status_code": "open",
+      "official_url": "https://cicc.zhiye.com/custom/projectxq?jobAdId=e5a03f1a-2d79-4301-893d-5c024159b1c2&jc=3&hideMenu=1",
+      "source_urls": [
+        "https://cicc.zhiye.com/custom/projectxq?jobAdId=e5a03f1a-2d79-4301-893d-5c024159b1c2&jc=3&hideMenu=1",
+        "https://cicc.zhiye.com/custom/project?hideMenu=1"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问中金官方招聘系统岗位详情页。确认岗位为项目实习生-股权融资业务（J15461）、需求部门投资银行部、招聘类别项目实习、2026-11-17 发布、工作地点为广州/深圳/厦门/成都/重庆/武汉/长沙/北京、任职资格为本科及以上学历在读。页面未公布截止日期。",
+      "applicability": "中金投行项目实习是金融硕士申请中的强经历，可体现财务分析、尽职调查与项目执行能力；岗位明确接受本科在读，适合大二至大四学生尝试。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "中国（北京/广州/深圳/厦门/成都/重庆/武汉/长沙）",
+      "language": "中文/英语",
+      "job_title": "项目实习生-股权融资业务",
+      "work_location": "北京、广州、深圳、厦门、成都、重庆、武汉、长沙",
+      "education_requirement": "本科及以上学历在读",
+      "major_requirement": "金融、经济、会计、法律、理工等相关专业优先（以岗位说明为准）",
+      "skills_requirement": "财务分析、行业分析、案例研究、尽职调查支持、Excel/PPT",
+      "accepts_undergraduate": true,
+      "application_open": true,
+      "job_type": "项目实习",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "理工复合背景"
+      ],
+      "target_years": "本科及以上在读",
+      "academic_requirements": null,
+      "skill_requirements": [
+        "财务分析",
+        "行业分析",
+        "尽职调查",
+        "Excel/PPT"
+      ],
+      "experience_requirements": "有投行、PE/VC 或相关实习经历者优先",
+      "nationality_restrictions": null,
+      "financial_support": "按公司实习薪酬制度",
+      "preparation_suggestions": [
+        "准备财务分析与估值基础",
+        "梳理行业研究或课程项目案例",
+        "在简历中突出 Excel/PPT 与数据处理能力",
+        "尽快投递，关注岗位是否仍在列表"
+      ],
+      "graduate_application_value": "中金投行项目实习对申请金融硕士、金融工程硕士有直接加分，能证明财务分析与项目执行能力；但实习时长与留用机制需在面试中确认。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "理工复合背景"
+      ],
+      "target_major_groups": [
+        "商科",
+        "法学",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京",
+        "广州",
+        "深圳",
+        "厦门",
+        "成都",
+        "重庆",
+        "武汉",
+        "长沙"
+      ],
+      "degree_level": "any",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-305",
+      "category": "internship",
+      "name": "中金公司 项目实习生——债券业务（资本市场部，J17858）",
+      "organization": "中国国际金融股份有限公司（CICC）",
+      "description": "中金公司资本市场部项目实习生，岗位编号 J17858，投资银行条线，工作地点北京，2026-11-24 发布。官方项目实习生列表已确认岗位存在，具体职责与任职资格需查看岗位详情页。",
+      "target_audience": "对债券市场、固定收益与投资银行业务有兴趣的在校学生",
+      "eligibility": [
+        "学历、专业与年级要求以官方岗位详情页为准",
+        "官方列表未公开是否接受本科生"
+      ],
+      "requirements": [
+        "通过中金官方招聘系统检索 J17858 并投递",
+        "具体职责与任职资格以岗位详情页为准"
+      ],
+      "application_method": "在中金公司官方招聘系统项目实习生列表中检索岗位编号 J17858 并在线申请；未公布截止日期。",
+      "deadline": null,
+      "status": "官方项目实习生列表显示岗位发布中（2026-11-24），未公布截止日期；学历与专业要求需查看详情页",
+      "status_code": "open",
+      "official_url": "https://cicc.zhiye.com/custom/project?hideMenu=1",
+      "source_urls": [
+        "https://cicc.zhiye.com/custom/project?hideMenu=1"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02检索中金官方项目实习生列表。列表显示“项目实习生-债券业务(J17858)”，招聘部门资本市场部，业务条线投资银行，工作地点北京市，发布时间 2026-11-24。列表未展开学历、专业与年级要求，故 accepts_undergraduate 置 null；未公布截止日期。\n2026-12-03 第三轮：官方页面仅保留入口，无法复核具体岗位；保留 official_url 并标注。",
+      "applicability": "债券业务项目实习适合对固定收益、资本市场与投行感兴趣的学生；由于官方未公开本科资格，需在投递前确认，不宜直接视为本科生可申请岗位。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "中国北京",
+      "language": "中文/英语",
+      "job_title": "项目实习生-债券业务",
+      "work_location": "北京",
+      "education_requirement": "未公开（以岗位详情页为准）",
+      "major_requirement": null,
+      "skills_requirement": "债券/固定收益基础、财务分析、数据分析（以详情页为准）",
+      "accepts_undergraduate": null,
+      "application_open": true,
+      "job_type": "项目实习",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "金融工程"
+      ],
+      "target_years": null,
+      "academic_requirements": null,
+      "skill_requirements": [
+        "债券基础",
+        "财务分析",
+        "数据分析"
+      ],
+      "experience_requirements": null,
+      "nationality_restrictions": null,
+      "financial_support": "按公司实习薪酬制度",
+      "preparation_suggestions": [
+        "先查看岗位详情页确认学历与年级要求",
+        "准备固定收益与债券市场基础知识",
+        "关注中金项目实习生列表的更新"
+      ],
+      "graduate_application_value": "中金资本市场部债券业务实习对固定收益方向金融硕士申请有价值；但本科资格未公开，需先核验。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "金融工程"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-306",
+      "category": "internship",
+      "name": "中信证券总部 2026 日常实习生招聘（机构级入口）",
+      "organization": "中信证券股份有限公司",
+      "description": "中信证券总部日常实习生招聘入口，面向 2027 年及以后毕业的在读硕士，以及已保研或已获得硕士 offer 的在读本科生。截至核验日，页面显示暂无符合条件的招聘职位。本条为机构级入口，不是具体岗位。",
+      "target_audience": "2027 年及以后毕业的在读硕士；已保研或已获硕士 offer 的在读本科生",
+      "eligibility": [
+        "2027 年及以后毕业的在读硕士研究生",
+        "或已保研、已获得硕士 offer 的在读本科生",
+        "具体岗位另有专业、技能与地点要求"
+      ],
+      "requirements": [
+        "在中信证券官方招聘系统注册并完善简历",
+        "在总部实习生页面查看并投递具体岗位",
+        "当前页面显示暂无符合条件的招聘职位"
+      ],
+      "application_method": "通过中信证券官方招聘网站“总部日常实习生”页面在线申请；具体岗位以页面实时列表为准。",
+      "deadline": null,
+      "status": "机构级招聘入口；截至 2026-12-02 页面显示暂无符合条件的招聘职位",
+      "status_code": "unknown",
+      "official_url": "https://careers.citics.com/headquarters/interns",
+      "source_urls": [
+        "https://careers.citics.com/headquarters/interns"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问中信证券官方总部实习生页面。确认该页面为机构级日常实习入口，面向 2027 年及以后毕业在读硕士、已保研或有硕士 offer 的在读本科生；页面显示暂无符合条件的招聘职位。本条不是具体岗位，accepts_undergraduate=true 仅适用于已保研/有硕士 offer 的本科生。",
+      "applicability": "中信证券总部实习对金融硕士申请有价值，但本科生门槛较高（需已保研或有硕士 offer）；当前无具体岗位，只能作为渠道参考。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国（总部）",
+      "language": "中文/英语",
+      "job_title": "总部日常实习生（多岗位）",
+      "work_location": "北京（总部，以具体岗位为准）",
+      "education_requirement": "在读硕士；或已保研/有硕士 offer 的在读本科生",
+      "major_requirement": "金融、经济、会计、法律、理工等（以具体岗位为准）",
+      "skills_requirement": "以具体岗位为准",
+      "accepts_undergraduate": true,
+      "application_open": false,
+      "job_type": "日常实习（机构级入口）",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "理工复合背景"
+      ],
+      "target_years": "2027 年及以后毕业在读硕士；已保研或有硕士 offer 的本科生",
+      "academic_requirements": null,
+      "skill_requirements": [
+        "以具体岗位为准"
+      ],
+      "experience_requirements": null,
+      "nationality_restrictions": null,
+      "financial_support": "以公司制度为准",
+      "preparation_suggestions": [
+        "先确认自己是否属于 2027 年及以后毕业硕士或已保研本科生",
+        "持续关注页面岗位更新",
+        "准备中信证券常见的行研与财务分析案例"
+      ],
+      "graduate_application_value": "中信证券总部实习对金融硕士申请有加分，但本条为机构级入口，不能作为具体岗位推荐。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "理工复合背景"
+      ],
+      "target_major_groups": [
+        "商科",
+        "法学",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "any",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "unknown",
+      "deadline_display_text": "开放状态无法确认",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-307",
+      "category": "internship",
+      "name": "广发证券 2027 届暑期实习——投行业务岗",
+      "organization": "广发证券股份有限公司",
+      "description": "广发证券 2027 届暑期实习中的投行业务岗，含股权业务、债券业务、并购业务方向，工作地点为全国主要城市。招聘公告列示需求专业包括金融、经济、财会、法学及多项理工复合背景。",
+      "target_audience": "以 2027 届毕业生为主的在校学生（具体年级以官方公告为准）",
+      "eligibility": [
+        "以官方 2027 届暑期实习公告为准",
+        "专业方向包括金融、经济、财会、法学及理工复合背景",
+        "具体学历、年级与毕业时间要求以岗位详情为准"
+      ],
+      "requirements": [
+        "通过广发证券官方招聘网站投递",
+        "完成在线测评与面试",
+        "暑期全职实习（具体时长以官方安排为准）"
+      ],
+      "application_method": "将简历发送至 gfhr@gf.com.cn，邮件主题：学校-姓名-毕业时间-期望工作地-意向岗位（最多可选3个岗位）。",
+      "deadline": null,
+      "status": "2027 届暑期实习招聘公告已于 2026-05 发布；当前批次是否仍开放需以官网为准",
+      "status_code": "unknown",
+      "official_url": "https://job.gf.com.cn/",
+      "source_urls": [
+        "https://job.gf.com.cn/",
+        "https://job.gfzq.cn/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02访问广发证券官方招聘网站。确认官网提供投行业务、交易及机构客户服务、财富管理、职能管理等部门入口；2027 届暑期实习公告列示投行业务岗（含股权/债券/并购方向，全国主要城市）。未在官网确认当前批次截止日期与本科资格，故 deadline 与 accepts_undergraduate 置 null。\n2026-12-03 审计修复 INT-307-URL：投递仅邮箱 gfhr@gf.com.cn；official_url 保留为官方招聘信息页。\n2026-12-03 第三轮：公告未列学历要求，accepts_undergraduate 保持 null。\n2026-12-03 第三轮：广发证券人才招聘网为官方入口；2026 暑期训练营公告要求本科及以上，但 2027 暑期岗位公告未列学历，accepts_undergraduate 保持 null。",
+      "applicability": "广发投行暑期实习适合金融、会计、法学及理工复合背景学生积累投行项目经验；但当前批次开放状态与本科资格需在官网二次确认。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国（全国主要城市）",
+      "language": "中文/英语",
+      "job_title": "投行业务岗（股权/债券/并购方向）",
+      "work_location": "全国主要城市",
+      "education_requirement": "以官方公告为准",
+      "major_requirement": "金融、经济、财会、法学、电子信息/微电子/电气/集成电路/数据科学/航空航天/核工程/能源等理工复合背景",
+      "skills_requirement": "财务分析、行业研究、沟通协作",
+      "accepts_undergraduate": null,
+      "application_open": null,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "理工复合背景"
+      ],
+      "target_years": "2027 届毕业生（以公告为准）",
+      "academic_requirements": null,
+      "skill_requirements": [
+        "财务分析",
+        "行业研究",
+        "沟通协作"
+      ],
+      "experience_requirements": "有投行、审计或相关实习经历者优先",
+      "nationality_restrictions": null,
+      "financial_support": "以公司实习薪酬制度为准",
+      "preparation_suggestions": [
+        "先在官网确认岗位是否仍开放",
+        "准备投行财务分析与估值基础",
+        "梳理股权/债券/并购相关课程或项目经历"
+      ],
+      "graduate_application_value": "广发投行实习对金融硕士申请有加分，尤其适合展示财务分析与项目执行能力；需先确认当前批次状态。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学",
+        "理工复合背景"
+      ],
+      "target_major_groups": [
+        "商科",
+        "法学",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "unknown",
+      "deadline_display_text": "开放状态无法确认",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-308",
+      "category": "internship",
+      "name": "广发证券 2027 届暑期实习——卖方行业研究岗",
+      "organization": "广发证券股份有限公司",
+      "description": "广发证券 2027 届暑期实习中的卖方行业研究岗，工作地点为北京、上海、广州、深圳，招聘方向含总量、金融地产、科技、先进制造、消费、周期、宏观策略。需求专业为金融、金融工程、经济、统计、数学或与研究方向相关的理工科复合背景。",
+      "target_audience": "以 2027 届毕业生为主、对卖方研究有兴趣的在校学生（具体年级以官方公告为准）",
+      "eligibility": [
+        "以官方 2027 届暑期实习公告为准",
+        "专业方向为金融、金融工程、经济、统计、数学或与研究方向的理工科复合背景",
+        "具体学历、年级与毕业时间要求以岗位详情为准"
+      ],
+      "requirements": [
+        "通过广发证券官方招聘网站投递",
+        "完成在线测评与面试",
+        "暑期全职实习（具体时长以官方安排为准）"
+      ],
+      "application_method": "将简历发送至 gfhr@gf.com.cn，邮件主题：学校-姓名-毕业时间-期望工作地-意向岗位（最多可选3个岗位）。",
+      "deadline": null,
+      "status": "2027 届暑期实习招聘公告已于 2026-05 发布；当前批次是否仍开放需以官网为准",
+      "status_code": "unknown",
+      "official_url": "https://job.gf.com.cn/",
+      "source_urls": [
+        "https://job.gf.com.cn/",
+        "https://job.gfzq.cn/",
+        "http://job.gf.com.cn/know/branch/researchIntro"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02访问广发证券官方招聘网站及发展研究中心介绍页。确认卖方行业研究岗工作地点为北上广深，方向含总量/金融地产/科技/先进制造/消费/周期/宏观策略，需求专业为金融、金融工程、经济、统计、数学或理工复合背景；未在官网确认当前批次截止日期与本科资格，故 deadline 与 accepts_undergraduate 置 null。\n2026-12-03 审计修复 INT-308-URL：投递仅邮箱 gfhr@gf.com.cn；official_url 保留为官方招聘信息页。\n2026-12-03 第三轮：公告未列学历要求，accepts_undergraduate 保持 null。\n2026-12-03 第三轮：广发证券人才招聘网为官方入口；2026 暑期训练营公告要求本科及以上，但 2027 暑期岗位公告未列学历，accepts_undergraduate 保持 null。",
+      "applicability": "卖方研究实习适合金融、经济、统计、数学及理工复合背景学生积累行业研究与报告写作能力，对金融硕士、商业分析硕士申请有价值；需先确认批次状态。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国（北京/上海/广州/深圳）",
+      "language": "中文/英语",
+      "job_title": "卖方行业研究岗",
+      "work_location": "北京、上海、广州、深圳",
+      "education_requirement": "以官方公告为准",
+      "major_requirement": "金融、金融工程、经济、统计、数学或研究方向相关理工科复合背景",
+      "skills_requirement": "行业研究、财务建模、报告写作、数据分析",
+      "accepts_undergraduate": null,
+      "application_open": null,
+      "job_type": "暑期实习",
+      "target_majors": [
+        "金融学",
+        "金融工程",
+        "经济学",
+        "统计学",
+        "数学",
+        "理工复合背景"
+      ],
+      "target_years": "2027 届毕业生（以公告为准）",
+      "academic_requirements": null,
+      "skill_requirements": [
+        "行业研究",
+        "财务建模",
+        "报告写作",
+        "数据分析"
+      ],
+      "experience_requirements": "有行业研究、券商研究所或相关实习经历者优先",
+      "nationality_restrictions": null,
+      "financial_support": "以公司实习薪酬制度为准",
+      "preparation_suggestions": [
+        "先在官网确认岗位是否仍开放",
+        "准备一篇行业研究写作样本",
+        "熟悉财务建模与估值方法"
+      ],
+      "graduate_application_value": "广发卖方研究实习对金融硕士、商业分析硕士申请有加分，可展示行业研究与报告写作能力。",
+      "target_majors_normalized": [
+        "金融学",
+        "金融工程",
+        "经济学",
+        "统计学",
+        "数学",
+        "理工复合背景"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京",
+        "上海",
+        "广州",
+        "深圳"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "unknown",
+      "deadline_display_text": "开放状态无法确认",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-309",
+      "category": "internship",
+      "name": "招商证券 2027 校园招聘——投行项目承做岗（股权、并购业务方向，北上广深）",
+      "organization": "招商证券股份有限公司",
+      "description": "招商证券 2027 校园招聘中的投行项目承做岗，方向为股权与并购业务，所属部门为投资银行委员会，工作地点为北京、广州、上海、深圳。官方校招职位列表显示该岗位在招，更新日期 2026-08-29。",
+      "target_audience": "2027 届毕业生（具体学历与专业要求以岗位详情为准）",
+      "eligibility": [
+        "2027 届毕业生（原文未展开，以官方岗位详情为准）",
+        "学历、专业与年级要求官方列表未展开，未能确认是否接受本科生"
+      ],
+      "requirements": [
+        "官方未公布材料要求（动态页不可读）"
+      ],
+      "application_method": "通过招商证券官方校园招聘系统（hotjob）投递“投行项目承做岗（股权、并购业务方向）”；未公布截止日期。",
+      "deadline": null,
+      "status": "官方校招页仅返回站点框架，岗位条目未渲染；当前是否开放无法确认",
+      "status_code": "unknown",
+      "official_url": "https://wecruit.hotjob.cn/SU629dbc0c0dcad452299bc0f7/pb/school.html",
+      "source_urls": [
+        "https://wecruit.hotjob.cn/SU629dbc0c0dcad452299bc0f7/pb/school.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02访问招商证券官方校园招聘职位列表。确认“2027校园招聘——投行项目承做岗（股权、并购业务方向）北上广深”，所属部门投资银行委员会，工作地点北京/广州/上海/深圳，更新日期 2026-08-29。列表未展开学历与专业要求，故 accepts_undergraduate 置 null；未公布截止日期。\n2026-12-03 审计修复 INT-309-ST：岗位条目未渲染，status 由 open 降为 unknown。\n2026-12-03 最终优化：岗位详情页未渲染，关键要求未知；availability 降为仅供参考，与 INT-307/308 对齐。\n2026-12-03 独立验收复核（WorkBuddy）：再次访问官方校招列表，仍仅返回站点框架、岗位条目未渲染，无法取得任何岗位要求条目。据\"无法确认的岗位要求必须删除\"原则，将 requirements 整字段清空、eligibility 合并为明确标注\"官方未展开\"的说明条目；status_code 维持 unknown、availability 维持仅供参考。",
+      "applicability": "招商证券投行承做岗适合金融、会计、法学背景学生积累股权/并购项目经验；但本科资格未公开，需在投递前确认。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国（北京/广州/上海/深圳）",
+      "language": "中文/英语",
+      "job_title": "投行项目承做岗（股权、并购业务方向）",
+      "work_location": "北京、广州、上海、深圳",
+      "education_requirement": "以岗位详情为准",
+      "major_requirement": "金融、经济、会计、法学等（以岗位详情为准）",
+      "skills_requirement": "财务分析、尽职调查、项目执行、沟通协作",
+      "accepts_undergraduate": null,
+      "application_open": true,
+      "job_type": "校园招聘（全职）",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学"
+      ],
+      "target_years": "2027 届毕业生（以岗位详情为准）",
+      "academic_requirements": null,
+      "skill_requirements": [
+        "财务分析",
+        "尽职调查",
+        "项目执行"
+      ],
+      "experience_requirements": "有投行、审计或相关实习经历者优先",
+      "nationality_restrictions": null,
+      "financial_support": "按公司校招薪酬制度",
+      "preparation_suggestions": [
+        "查看岗位详情确认学历与专业要求",
+        "准备股权/并购项目案例分析",
+        "熟悉财务尽调与估值基础"
+      ],
+      "graduate_application_value": "招商证券投行承做岗对金融硕士申请有直接价值，但需先确认本科资格与具体岗位要求。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "法学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "法学"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京",
+        "广州",
+        "上海",
+        "深圳"
+      ],
+      "degree_level": "any",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "unknown",
+      "deadline_display_text": "开放状态无法确认",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "INT-310",
+      "category": "internship",
+      "name": "招商证券 2027 校园招聘——产业研究助理岗",
+      "organization": "招商证券股份有限公司",
+      "description": "招商证券 2027 校园招聘中的产业研究助理岗，所属部门为研究发展中心，工作地点为北京、上海、深圳。官方校招职位列表显示该岗位在招，更新日期 2026-10-25。",
+      "target_audience": "2027 届毕业生（具体学历与专业要求以岗位详情为准）",
+      "eligibility": [
+        "2027 届毕业生（原文未展开，以官方岗位详情为准）",
+        "学历、专业与年级要求官方列表未展开，未能确认是否接受本科生"
+      ],
+      "requirements": [
+        "官方未公布材料要求（动态页不可读）"
+      ],
+      "application_method": "通过招商证券官方校园招聘系统（hotjob）投递“产业研究助理岗”；未公布截止日期。",
+      "deadline": null,
+      "status": "官方校招页仅返回站点框架，岗位条目未渲染；当前是否开放无法确认",
+      "status_code": "unknown",
+      "official_url": "https://wecruit.hotjob.cn/SU629dbc0c0dcad452299bc0f7/pb/school.html",
+      "source_urls": [
+        "https://wecruit.hotjob.cn/SU629dbc0c0dcad452299bc0f7/pb/school.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02访问招商证券官方校园招聘职位列表。确认“2027校园招聘——产业研究助理岗”，所属部门研究发展中心，工作地点北京/上海/深圳，更新日期 2026-10-25。列表未展开学历与专业要求，故 accepts_undergraduate 置 null；未公布截止日期。\n2026-12-03 审计修复 INT-310-ST：岗位条目未渲染，status 由 open 降为 unknown。\n2026-12-03 最终优化：岗位详情页未渲染，关键要求未知；availability 降为仅供参考，与 INT-307/308 对齐。\n2026-12-03 独立验收复核（WorkBuddy）：再次访问官方校招列表，仍仅返回站点框架、岗位条目未渲染，无法取得任何岗位要求条目。据\"无法确认的岗位要求必须删除\"原则，将 requirements 整字段清空、eligibility 合并为明确标注\"官方未展开\"的说明条目；status_code 维持 unknown、availability 维持仅供参考。",
+      "applicability": "产业研究助理岗适合金融、经济、统计及理工复合背景学生积累产业研究与报告写作能力；但本科资格未公开，需在投递前确认。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国（北京/上海/深圳）",
+      "language": "中文/英语",
+      "job_title": "产业研究助理岗",
+      "work_location": "北京、上海、深圳",
+      "education_requirement": "以岗位详情为准",
+      "major_requirement": "金融、经济、统计、理工复合背景（以岗位详情为准）",
+      "skills_requirement": "产业研究、数据分析、报告写作",
+      "accepts_undergraduate": null,
+      "application_open": true,
+      "job_type": "校园招聘（全职）",
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "统计学",
+        "理工复合背景"
+      ],
+      "target_years": "2027 届毕业生（以岗位详情为准）",
+      "academic_requirements": null,
+      "skill_requirements": [
+        "产业研究",
+        "数据分析",
+        "报告写作"
+      ],
+      "experience_requirements": "有研究、咨询或相关实习经历者优先",
+      "nationality_restrictions": null,
+      "financial_support": "按公司校招薪酬制度",
+      "preparation_suggestions": [
+        "查看岗位详情确认学历与专业要求",
+        "准备产业研究写作样本",
+        "熟悉 Wind/Choice 等数据工具"
+      ],
+      "graduate_application_value": "招商证券产业研究助理岗对金融硕士、商业分析硕士申请有加分，可展示产业研究与数据分析能力。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "统计学",
+        "理工复合背景"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京",
+        "上海",
+        "深圳"
+      ],
+      "degree_level": "any",
+      "graduation_years": [
+        2027
+      ],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "unknown",
+      "deadline_display_text": "开放状态无法确认",
+      "match_status": "ok",
+      "match_notes": null
+    }
+  ]
+}

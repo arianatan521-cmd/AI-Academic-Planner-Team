@@ -1,0 +1,89 @@
+{
+  "dataset": "AI Academic Planner - 实习资源子包（规范化版）",
+  "version": "4.2.0-submission-v2-internship",
+  "generated_at": "2026-12-05",
+  "record_count": 37,
+  "category_counts": {
+    "internship": 37
+  },
+  "quality_counts": {
+    "A": 16,
+    "B": 21
+  },
+  "availability_counts": {
+    "仅供参考": 21,
+    "有条件推荐": 11,
+    "可直接推荐": 5
+  },
+  "status_counts": {
+    "closed": 12,
+    "open": 15,
+    "rolling": 2,
+    "unknown": 8
+  },
+  "files": {
+    "all_resources.json": {
+      "count": 37,
+      "purpose": "本类别全量记录（{meta, records}）"
+    },
+    "all_resources.csv": {
+      "count": 37,
+      "purpose": "本类别表格视图"
+    },
+    "internships.json": {
+      "count": 37,
+      "purpose": "本类别原始数组"
+    },
+    "internships.csv": {
+      "count": 37,
+      "purpose": "本类别表格视图（与 all_resources.csv 相同）"
+    },
+    "schema.json": {
+      "purpose": "字段结构"
+    },
+    "README.md": {
+      "purpose": "子包说明"
+    }
+  },
+  "entry_points": {
+    "all": "all_resources.json",
+    "by_category": {
+      "internship": "internships.json"
+    },
+    "csv": "all_resources.csv",
+    "schema": "schema.json",
+    "provenance": "../数据来源/provenance.json"
+  },
+  "layout": {
+    "data_dir": "数据",
+    "source_dir": "数据来源",
+    "note": "数据/ 放业务数据；数据来源/ 放 provenance 与其引用的 original_file/archive_file 快照。"
+  },
+  "note": "本文件夹为独立可上传子包；all_resources.json 仅包含本类别记录，不依赖上级目录。",
+  "version_basis": "4.1.0-submission",
+  "decision_ref": "DATA.md §8 D1-D17",
+  "normalization_version": "D1-D17",
+  "normalization": {
+    "D5": "target_majors_normalized / target_major_groups；原始 target_majors 保留",
+    "D6": "country / cities；原始 region 保留",
+    "D7": "degree_level / graduation_years；原始 target_years 保留",
+    "D8": "gpa_rules / language_rules；仅结构化明确数字",
+    "D9": "skill_requirements 为规范数组；skills_requirement 保留为 deprecated",
+    "D10": "accepts_undergraduate 为统一字段；undergraduate_eligible 保留为 deprecated",
+    "D11": "fee_details；原始 fee 保留",
+    "D12": "source_reliability（按 source_type 初判 + 已知第三方关键字段降级）；quality_grade 保留为综合质量",
+    "D13": "resource_nature=opportunity/tool",
+    "D14": "source_type 新增 官方转载；INT-204 使用该值",
+    "D15": "deadline_status / deadline_display_text",
+    "D16": "provenance 引用的 original_file/archive_file 已随子包提供",
+    "D3": "30 条缺匹配字段记录标 match_status=insufficient_info",
+    "D17": "不设固定刷新周期；保留 verified_at"
+  },
+  "provenance_self_contained": true,
+  "upload_note": "数据/ 为业务数据，../数据来源/ 为溯源与原始/归档快照；整包上传 实习 文件夹不会因本地路径报错。",
+  "provenance_snapshot_note": "快照目录（data/、batch2/、phase3/、phase4/）为 provenance original_file/archive_file 引用的本地快照，不是业务表；网站可忽略。",
+  "source_files": {
+    "provenance": "../数据来源/provenance.json",
+    "snapshots": "../数据来源/"
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner 第一批资源数据",
+    "category": "research",
+    "version": "0.1.0",
+    "generated_at": "2026-12-02",
+    "verified_at": "2026-12-02",
+    "record_count": 5,
+    "quality_rule": "仅收录 A/B 级；C 级进入待核实清单",
+    "status_code_enum": ["open", "closed", "upcoming", "rolling", "unknown"],
+    "notes": "所有 eligibility/requirements 均来自所列官方页面；未公开项使用 null 并在 verification_notes 说明。"
+  },
+  "records": [
+    {
+      "id": "RES-001",
+      "category": "research",
+      "name": "Caltech Summer Undergraduate Research Fellowships (SURF)",
+      "organization": "California Institute of Technology（Caltech）Student-Faculty Programs Office",
+      "description": "Caltech 自 1979 年开设的暑期本科生科研项目。学生在 Caltech 教师指导下完成 10 周全职研究，需提交研究计划、中期报告、技术论文并进行口头报告。",
+      "target_audience": "在读本科生（Caltech 本校学生及外校访问学生，含国际学生）",
+      "eligibility": [
+        "Caltech 学生：在读本科生，累计 GPA 不低于 2.0，已完成第三个学期，且无学术或纪律处分",
+        "外校访问学生：在读本科生，累计 GPA 不低于 2.5/4.0，已完成第二个学期或第三个学季，且无学术或纪律处分",
+        "国际学生可参加 Caltech 校园内项目；JPL 岗位仅限美国公民或永久居民",
+        "申请前须获得一位 Caltech 教师同意担任导师并为项目提供经费支持"
+      ],
+      "requirements": [
+        "研究计划（research proposal）",
+        "外校申请者需提交非官方成绩单",
+        "两封保密推荐信，其中至少一封来自教师",
+        "导师单独提交评估",
+        "项目期间必须全职在校、线下完成完整 10 周，不得修课或兼职"
+      ],
+      "application_method": "通过 SFP Online 系统提交申请；须先联系并获得 Caltech 导师支持。申请入口见 official_url 页面内链接。",
+      "deadline": "2027-02-22",
+      "status": "2027 年度申请开放，截止 2027-02-22；录取结果 2027-04-01 公布",
+      "status_code": "open",
+      "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/surf",
+      "source_urls": [
+        "https://sfp.caltech.edu/undergraduate-research/programs/surf",
+        "https://sfp.caltech.edu/undergraduate-research/programs/surf/eligibility_requirements",
+        "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 SURF 主页、Eligibility、Application Information 三页。页面明确 2027 年资助金额为 8,354 美元、申请截止 2 月 22 日、4 月 1 日公布结果。未在页面找到统一语言成绩门槛，故 language_requirement 记为未公开。",
+      "applicability": "海外暑期科研，对申请海外理工科研究生有较强背景提升价值；适合已有明确研究方向、能提前联系导师的本科生。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "美国",
+      "language": "英语",
+      "research_field": ["理工科多学科"],
+      "duration": "10 周（暑期）",
+      "funding": "2027 年 8,354 美元",
+      "gpa_requirement": "Caltech 学生 2.0/4.0；外校学生 2.5/4.0",
+      "language_requirement": null,
+      "undergraduate_eligible": true
+    },
+    {
+      "id": "RES-002",
+      "category": "research",
+      "name": "ETH Student Summer Research Fellowship (ETH SSRF)",
+      "organization": "ETH Zurich, Department of Computer Science",
+      "description": "ETH 计算机科学系面向全球本科生和硕士生的暑期科研奖学金，提供两个月全职科研、CHF 4,000 资助及差旅/签证费用报销，研究方向覆盖机器学习、安全、系统、机器人、编程语言与软件工程等。",
+      "target_audience": "全球计算机科学或密切相关专业（电子工程、数学、物理等）的本科及硕士在读学生（ETH 本校学生除外）",
+      "eligibility": [
+        "在读本科或硕士，专业为计算机科学或密切相关领域",
+        "当前学位预计毕业时间不早于奖学金结束后的次年",
+        "项目开始前已完成两年学习（硕士生默认满足）",
+        "7 月至 8 月完整两个月必须在校",
+        "英语工作能力良好；无强制语言成绩，但可能面试评估"
+      ],
+      "requirements": [
+        "英文 CV（建议 Europass 格式）",
+        "学校出具的官方英文成绩单（不接受自制或截图）",
+        "英文动机信/个人陈述，不超过 1 页",
+        "在申请中选择 1–2 个研究方向",
+        "全部材料为 PDF，通过 SiROP 系统提交",
+        "不要直接联系教授"
+      ],
+      "application_method": "通过 ETH 指定的 SiROP 在线系统申请；入口见 official_url 页面内 Apply online。",
+      "deadline": null,
+      "status": "2026 年度申请已截止；官网称下一申请窗口于 2026 年 11 月初开放，但截至核验日页面仍显示 2025-11-01 至 2025-12-16 的旧 schedule，2027 年度日期未更新",
+      "status_code": "closed",
+      "official_url": "https://inf.ethz.ch/studies/summer-research-fellowship.html",
+      "source_urls": [
+        "https://inf.ethz.ch/studies/summer-research-fellowship.html",
+        "https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html",
+        "https://inf.ethz.ch/studies/summer-research-fellowship/program-structure.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问三页。How to apply 页显示 APPLICATION CLOSED，并写下一窗口 2026 年 11 月初开放；但同页 Schedule 仍是 2025-11-01 至 2025-12-16 申请、2026-07-01 至 2026-08-28 项目。第三方页面称 2027 截止 2026-12-16，未获官方确认，故 deadline 置 null。",
+      "applicability": "面向全球开放、资助力度较高的计算机方向暑研；适合计算机/数学/电子等专业、希望积累海外科研经历的本科生。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "瑞士",
+      "language": "英语",
+      "research_field": ["机器学习", "信息安全", "计算机系统", "机器人", "编程语言与软件工程", "生物/医学信息学", "人机交互", "理论", "可视计算"],
+      "duration": "2 个月（7 月–8 月）",
+      "funding": "CHF 4,000 生活津贴；差旅与签证费用报销",
+      "gpa_requirement": null,
+      "language_requirement": "英语工作能力（无强制成绩）",
+      "undergraduate_eligible": true
+    },
+    {
+      "id": "RES-003",
+      "category": "research",
+      "name": "中国科学院大学生创新实践训练计划（科创计划）——软件研究所 2026 年度",
+      "organization": "中国科学院软件研究所",
+      "description": "中国科学院自 2015 年实施的本科生科研训练项目。软件所 2026 年度面向国内高校计算机、软件工程、网络空间安全、数学等专业大二、大三学生开放，项目周期一般 6 个月并提供经费资助，结题后可获证明材料，优秀者获证书。",
+      "target_audience": "国内各高校计算机科学与技术、软件工程、网络空间安全、数学及其相近专业的在校优秀大二、大三本科生",
+      "eligibility": [
+        "国内高校上述相关专业在校本科生",
+        "年级为二年级或三年级",
+        "学习成绩专业或年级排名前 20%",
+        "具备创新意识、科研兴趣和扎实基础理论知识"
+      ],
+      "requirements": [
+        "个人简历",
+        "现阶段本科成绩单",
+        "英语水平证明（CET-4/6、TOEFL、IELTS 或 GRE 等，如有）",
+        "可自愿提交论文、获奖证书等科研能力材料",
+        "上述材料合并为一个 PDF 发送至对应部门联系人邮箱参加初选",
+        "初选通过后与导师沟通，在科创计划系统填报，并提交学校签字盖章的申请表"
+      ],
+      "application_method": "先邮件提交材料初选；通过后在“科创计划”系统（https://zxsq.ucas.ac.cn/login/index/ti）填报，并邮寄签字盖章的申请表。",
+      "deadline": null,
+      "status": "2026 年度报名中，官网写明报名时间“即日起至 2027 年 1 月”，未公布具体日期",
+      "status_code": "open",
+      "official_url": "http://www.iscas.cas.cn/yjsjy/zsxx/202610/t20261028_8299649.html",
+      "source_urls": [
+        "http://www.iscas.cas.cn/yjsjy/zsxx/202610/t20261028_8299649.html",
+        "https://zxsq.ucas.ac.cn/login/index/ti"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问软件所研究生部公告（发布时间 2026-10-28）。申请条件、材料、报名方式、项目周期、资助说明均来自公告原文。截止日期仅到月份，故 deadline 置 null 并保留原文表述。",
+      "applicability": "国内本科生可直接申请的科研训练项目，计算机/软件/数学方向匹配度高；有明确成绩排名门槛，适合用于竞争力差距分析。",
+      "quality_grade": "B",
+      "availability": "可直接推荐",
+      "region": "中国北京",
+      "language": "中文",
+      "research_field": ["计算机科学", "软件工程", "网络空间安全", "数学"],
+      "duration": "一般 6 个月",
+      "funding": "项目周期内提供经费资助（金额未公开）",
+      "gpa_requirement": "专业或年级排名前 20%",
+      "language_requirement": "无强制语言成绩；可提交英语水平证明",
+      "undergraduate_eligible": true
+    },
+    {
+      "id": "RES-004",
+      "category": "research",
+      "name": "国家级大学生创新训练计划（国创计划）",
+      "organization": "教育部高等教育司 / 国家级大学生创新训练计划平台",
+      "description": "国家、省、校三级大学生创新训练计划体系中的国家级项目，包含创新训练项目、创业训练项目和创业实践项目。2026 年立项工作按教育部高等教育司通知开展，项目通过高校和省级教育行政部门推荐。",
+      "target_audience": "全国普通高校本科生（具体以本校实施细则为准）",
+      "eligibility": [
+        "本科生项目团队（项目负责人及成员资格由各高校实施细则确定）",
+        "项目须经本校遴选后推荐至省级教育行政部门，再报送国家级平台",
+        "重点支持项目由省级教育行政部门择优推荐，推荐数不超过上一年度国创计划立项总数的 2%"
+      ],
+      "requirements": [
+        "按本校教务/创新创业管理部门通知提交项目申请",
+        "项目类型为创新训练、创业训练或创业实践",
+        "立项、经费、结题验收按《国家级大学生创新创业训练计划管理办法》（教高函〔2019〕13号）及本校细则执行"
+      ],
+      "application_method": "学生向所在高校申报，由高校和省级教育行政部门在国家级平台报送；平台入口 http://gjcxcy.bjtu.edu.cn/",
+      "deadline": null,
+      "status": "2026 年度立项工作已按教育部通知开展（省级报送截止 2026-07-31）；学生申报截止由各高校自行规定，2027 年度通知未发布",
+      "status_code": "upcoming",
+      "official_url": "http://gjcxcy.bjtu.edu.cn/",
+      "source_urls": [
+        "http://gjcxcy.bjtu.edu.cn/",
+        "https://www.teach.ustc.edu.cn/wp-content/uploads/2026/04/%E6%95%99%E8%82%B2%E9%83%A8%E9%AB%98%E7%AD%89%E6%95%99%E8%82%B2%E5%8F%B8%E5%85%B3%E4%BA%8E%E5%BC%80%E5%B1%952026%E5%B9%B4%E5%9B%BD%E5%AE%B6%E7%BA%A7%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E7%AB%8B%E9%A1%B9%E5%92%8C%E7%BB%93%E9%A2%98%E9%AA%8C%E6%94%B6%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问国家级平台首页及教育部高等教育司 2026 年立项/结题通知 PDF。通知中的 2026-07-31 是省级教育行政部门报送截止，不是学生截止；通知未统一规定学生申报资格与时间，故相关字段保持概括表述。",
+      "applicability": "覆盖全学科、几乎所有本科生都可经由本校参与，是升学材料中最通用的科研/创新经历之一；适合作为保底型科研背景提升路径。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "中国",
+      "language": "中文",
+      "research_field": ["全学科"],
+      "duration": null,
+      "funding": "按管理办法及本校规定（无统一公开金额）",
+      "gpa_requirement": null,
+      "language_requirement": null,
+      "undergraduate_eligible": true
+    },
+    {
+      "id": "RES-005",
+      "category": "research",
+      "name": "清华大学大学生研究训练计划（SRT）",
+      "organization": "清华大学",
+      "description": "清华大学面向本科生的科研训练计划，1996 年借鉴 MIT UROP 设立。学校每年支持 1,500 多个项目，60% 以上本科生参与，学生可在教师指导下完成科研训练。",
+      "target_audience": "清华大学在校本科生（主要为一至三年级）",
+      "eligibility": [
+        "清华大学在校本科生",
+        "具体项目的年级、专业与先修课程要求由指导教师和院系设定"
+      ],
+      "requirements": [
+        "选择指导教师与 SRT 项目",
+        "按教务处/院系流程完成立项申请",
+        "按项目要求完成研究并结题"
+      ],
+      "application_method": "通过清华大学教务处第二课堂/院系通知申请；SRT 介绍见清华大学实践教学页面与学习与发展指导中心页面。",
+      "deadline": null,
+      "status": "长期运行的校内项目，按学期/项目批次组织；无统一公开截止日期",
+      "status_code": "rolling",
+      "official_url": "https://www.tsinghua.edu.cn/jyjx/bksjy/sjjx.htm",
+      "source_urls": [
+        "https://www.tsinghua.edu.cn/jyjx/bksjy/sjjx.htm",
+        "https://learning.tsinghua.edu.cn/info/1340/2393.htm"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问清华大学实践教学页与学习与发展指导中心 SRT 介绍页。两页确认 SRT 存在、每年 1,500 多个项目、60% 以上本科生参与；未找到统一申请截止日期与具体 GPA 门槛，故相应字段置 null。",
+      "applicability": "国内顶尖高校的校内科研训练样本，适合作为“同层次院校科研资源”参照；非清华学生不可直接申请，匹配时需明确学校限制。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国北京",
+      "language": "中文",
+      "research_field": ["全学科"],
+      "duration": "按项目（未统一）",
+      "funding": "未公开",
+      "gpa_requirement": null,
+      "language_requirement": null,
+      "undergraduate_eligible": true
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner Master Database Provenance",
+    "generated_at": "2026-12-05",
+    "record_count": 22,
+    "note": "original_file/archive_file 路径相对本目录（数据来源/）；data/、batch2/、phase3/、phase4/ 均已随目录提供。",
+    "snapshot_note": "本目录为来源追溯与原始/归档快照；网站只读业务数据时可忽略。"
+  },
+  "records": [
+    {
+      "id": "COM-001",
+      "source_phase": "phase1",
+      "original_file": "data/competitions.json",
+      "original_id": "COM-001",
+      "official_url": "https://www.mcm.edu.cn/",
+      "source_urls": [
+        "https://www.mcm.edu.cn/",
+        "https://www.mcm.edu.cn/html_cn/node/8c1df8f7f3e75798296cde217f490db5.html"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "upcoming",
+      "archive_file": "data/archive/phase1/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-002",
+      "source_phase": "phase1",
+      "original_file": "data/competitions.json",
+      "original_id": "COM-002",
+      "official_url": "https://www.contest.comap.com/undergraduate/contests/",
+      "source_urls": [
+        "https://www.contest.comap.com/undergraduate/contests/",
+        "https://contest.comap.com/undergraduate/contests/mcm/instructions.php",
+        "https://www.comap.com/contests/mcm-icm"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase1/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-003",
+      "source_phase": "phase1",
+      "original_file": "data/competitions.json",
+      "original_id": "COM-003",
+      "official_url": "https://cy.ncss.cn/",
+      "source_urls": [
+        "https://cy.ncss.cn/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "upcoming",
+      "archive_file": "data/archive/phase1/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-004",
+      "source_phase": "phase1",
+      "original_file": "data/competitions.json",
+      "original_id": "COM-004",
+      "official_url": "http://www.tiaozhanbei.net/",
+      "source_urls": [
+        "http://www.tiaozhanbei.net/",
+        "https://www.tiaozhanbei.net/focus"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "unknown",
+      "archive_file": "data/archive/phase1/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-005",
+      "source_phase": "phase1",
+      "original_file": "data/competitions.json",
+      "original_id": "COM-005",
+      "official_url": "https://researchchallenge.cfainstitute.org/",
+      "source_urls": [
+        "https://researchchallenge.cfainstitute.org/",
+        "https://researchchallenge.cfainstitute.org/about/",
+        "https://www.cfainstitute.org/societies/challenge"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "upcoming",
+      "archive_file": "data/archive/phase1/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-101",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/competitions.json",
+      "original_id": "COM-101",
+      "official_url": "http://www.china-cssc.org/list-60-1.html",
+      "source_urls": [
+        "http://www.china-cssc.org/show-304-2179-1.html",
+        "http://www.china-cssc.org/list-60-1.html",
+        "http://www.china-cssc.org/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase2/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-102",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/competitions.json",
+      "original_id": "COM-102",
+      "official_url": "http://tjjmds.ai-learning.net/",
+      "source_urls": [
+        "http://tjjmds.ai-learning.net/",
+        "http://tjjmds.ai-learning.net/dstz/37119.jhtml",
+        "http://tjjmds.ai-learning.net/dsdt/37144.jhtml"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "upcoming",
+      "archive_file": "data/archive/phase2/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-201",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/competitions.json",
+      "original_id": "COM-201",
+      "official_url": "http://www.cffex.com.cn/cn/jysdt/20260807/48440.html",
+      "source_urls": [
+        "http://www.cffex.com.cn/cn/jysdt/20260807/48440.html",
+        "https://www.sac.net.cn/sjb/tzzzj_799/zxsdwap/gzdtwap/202608/t20260812_82137.html"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-202",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/competitions.json",
+      "original_id": "COM-202",
+      "official_url": "https://young.eastmoney.com/jrtzs/wap/index.html",
+      "source_urls": [
+        "https://young.eastmoney.com/jrtzs/wap/index.html",
+        "https://yjzx.ustb.edu.cn/tongzhigonggao/2025-06-05/584.html"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-203",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/competitions.json",
+      "original_id": "COM-203",
+      "official_url": "https://yau-contest.com/page-schedule.html",
+      "source_urls": [
+        "https://yau-contest.com/page-schedule.html",
+        "https://yau-contest.com/page-rule.html",
+        "https://www.yau-contest.com/en/page-rule.html"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-204",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/competitions.json",
+      "original_id": "COM-204",
+      "official_url": "https://www.cmathc.org.cn/tzgg/545.html",
+      "source_urls": [
+        "https://www.cmathc.org.cn/tzgg/545.html",
+        "https://www.cmathc.org.cn/sqtz/618.html"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-205",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/competitions.json",
+      "original_id": "COM-205",
+      "official_url": "https://www.3chuang.net",
+      "source_urls": [
+        "https://www.3chuang.net",
+        "https://gsxy.zuel.edu.cn/2026/1117/c4140a447572/page.htm",
+        "https://glxy.gxmzu.edu.cn/info/2230/35750.htm"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase3/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-206",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/competitions.json",
+      "original_id": "COM-206",
+      "official_url": "http://www.ciscn.cn",
+      "source_urls": [
+        "https://ccb.itsec.gov.cn/article/259",
+        "https://www.scse.uestc.edu.cn/info/1020/18444.htm"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-207",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/competitions.json",
+      "original_id": "COM-207",
+      "official_url": "https://energy.qibebt.ac.cn/eneco/contribution/index.html#/index",
+      "source_urls": [
+        "https://energy.qibebt.ac.cn/eneco/contribution/index.html#/index",
+        "https://jjyglxy.bjut.edu.cn/info/1222/5227.htm",
+        "https://www.cufe.edu.cn/info/1186/28105.htm"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase3/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-208",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/competitions.json",
+      "original_id": "COM-208",
+      "official_url": "https://icpc.global/regionals/rules",
+      "source_urls": [
+        "https://icpc.global/regionals/rules",
+        "https://icpc.global/worldfinals/rules",
+        "https://icpc.pku.edu.cn/tzgg/1fb98fa9d73a476b853c348bd8dabed3.htm"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "unknown",
+      "archive_file": "data/archive/phase3/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-209",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/competitions.json",
+      "original_id": "COM-209",
+      "official_url": "https://ccpc.io",
+      "source_urls": [
+        "https://ccpc.io",
+        "https://ccpc.io/uploads/20260930/2026CCPC%E9%95%BF%E6%98%A5%E7%AB%99%E9%82%80%E8%AF%B7%E5%87%BD%E7%9B%96%E7%AB%A0%E6%B8%85%E6%99%B0%E7%89%88.pdf",
+        "https://siged.ccpc.io/"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-210",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/competitions.json",
+      "original_id": "COM-210",
+      "official_url": "http://www.xcbds.com/cyds/index",
+      "source_urls": [
+        "http://www.xcbds.com/cyds/index",
+        "http://www.xcbds.com/cyds/info/openPage?flag=38",
+        "http://www.xcbds.com/cyds/dam/userfiles/files/20251212-131105410.pdf"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-211",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/competitions.json",
+      "original_id": "COM-211",
+      "official_url": "https://brandstorm.loreal.com/zh",
+      "source_urls": [
+        "https://brandstorm.loreal.com/zh",
+        "https://brandstorm.loreal.com/en"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase3/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-301",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/competitions.json",
+      "original_id": "COM-301",
+      "official_url": "https://www.ilsa.org/jessup-2027/",
+      "source_urls": [
+        "https://www.ilsa.org/jessup-2027/",
+        "https://www.ilsa.org/jessup/registering-your-team/",
+        "https://www.ilsa.org/jessup/white-case-international-rounds/"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase4/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-302",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/competitions.json",
+      "original_id": "COM-302",
+      "official_url": "https://www.vismoot.org/home/34th-vis-moot/",
+      "source_urls": [
+        "https://www.vismoot.org/home/34th-vis-moot/",
+        "https://www.vismoot.org/about-the-moot/frequently-asked-questions/"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "upcoming",
+      "archive_file": "data/archive/phase4/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-303",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/competitions.json",
+      "original_id": "COM-303",
+      "official_url": "https://undergraduateawards.com/how-to-submit/",
+      "source_urls": [
+        "https://undergraduateawards.com/how-to-submit/",
+        "https://undergraduateawards.com/"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase4/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "COM-304",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/competitions.json",
+      "original_id": "COM-304",
+      "official_url": "https://igem.org/Competition",
+      "source_urls": [
+        "https://igem.org/Competition",
+        "https://blog.igem.org/blog/how-to-start-an-igem-team"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "upcoming",
+      "archive_file": "data/archive/phase4/data/competitions.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    }
+  ]
+}

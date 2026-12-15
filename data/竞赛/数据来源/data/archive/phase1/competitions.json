@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner 第一批资源数据",
+    "category": "competition",
+    "version": "0.1.0",
+    "generated_at": "2026-12-02",
+    "verified_at": "2026-12-02",
+    "record_count": 5,
+    "quality_rule": "仅收录 A/B 级；往届信息不得标记为当前报名",
+    "status_code_enum": ["open", "closed", "upcoming", "rolling", "unknown"],
+    "notes": "区分长期赛事与当年度赛事；当年度已结束的赛事在 status 中明确标注。"
+  },
+  "records": [
+    {
+      "id": "COM-001",
+      "category": "competition",
+      "name": "全国大学生数学建模竞赛（CUMCM，高教社杯）",
+      "organization": "中国工业与应用数学学会（CSIAM）主办；高等教育出版社冠名赞助",
+      "description": "创办于 1992 年，每年一届，是国内规模最大的数学建模竞赛。2026 年共有 1,963 所院校/校区、89,543 队（本科 80,936 队、高职高专 8,607 队）、26 万多人报名。三人一队，在规定时间内完成建模与论文。",
+      "target_audience": "全国高校本科生（本科组）及高职高专学生（高职高专组）",
+      "eligibility": [
+        "在校本科生或高职高专学生",
+        "三人一队参赛（以当年竞赛通知为准）",
+        "通过所在学校/赛区组织报名"
+      ],
+      "requirements": [
+        "按赛区与学校通知完成报名",
+        "通过中国知网竞赛系统提交论文",
+        "遵守竞赛纪律与论文规范"
+      ],
+      "application_method": "由学校/赛区组织，通过中国知网竞赛系统（http://cumcm.cnki.net/）报名并提交论文。",
+      "deadline": null,
+      "status": "2026 赛季已结束（2026 年赛题于 2026-09-10 发布，获奖名单已公布）；2027 赛季征题通知已于 2026-11-04 发布，报名安排尚未公布",
+      "status_code": "upcoming",
+      "official_url": "https://www.mcm.edu.cn/",
+      "source_urls": [
+        "https://www.mcm.edu.cn/",
+        "https://www.mcm.edu.cn/html_cn/node/8c1df8f7f3e75798296cde217f490db5.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问竞赛官网首页与 2027 年征题通知。首页明确 2026 年参赛规模、赛题发布时间及 2027 年征题安排；未找到 2027 年报名时间，故 deadline 置 null，未将 2026 年信息当作当前报名。",
+      "applicability": "数学建模能力与团队协作的强证明，对申请量化、金融工程、数据科学、运筹等方向研究生有较高参考价值；国内认可度广。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国",
+      "language": "中文",
+      "field": ["数学建模", "应用数学", "数据分析"],
+      "team_size": "3 人",
+      "format": "开放赛题，限时完成建模论文（2026 年赛题 9 月 10 日发布，赛程约 3 天）",
+      "registration_time": null,
+      "competition_start": "2026-09-10",
+      "competition_end": null,
+      "awards": "全国奖及赛区奖（具体等级与数量以当年评奖通知为准；2026 年获奖名单已公布）",
+      "official_registration_url": "http://cumcm.cnki.net/"
+    },
+    {
+      "id": "COM-002",
+      "category": "competition",
+      "name": "美国大学生数学建模竞赛（MCM/ICM）2027",
+      "organization": "COMAP（Consortium for Mathematics and Its Applications）",
+      "description": "面向高中生和本科生的国际数学建模竞赛，最多三人一队，从 6 道开放题中选择一题，在比赛窗口内完成建模、求解与论文。2027 年比赛时间为 2027-01-28 至 2027-02-01。",
+      "target_audience": "高中生与本科生（国际）",
+      "eligibility": [
+        "最多 3 名学生组成一队",
+        "需有指导教师（advisor）注册队伍",
+        "高中生和本科生均可参加"
+      ],
+      "requirements": [
+        "由指导教师通过 COMAP 网站在线注册队伍",
+        "在比赛窗口内完成并提交解决方案论文",
+        "遵守 COMAP 竞赛规则"
+      ],
+      "application_method": "由指导教师通过 COMAP 竞赛官网在线注册；参赛队伍无需单独报名。",
+      "deadline": null,
+      "status": "2027 赛季报名开放（官网写明 Advisors can register teams online now）；比赛 2027-01-28 至 2027-02-01",
+      "status_code": "open",
+      "official_url": "https://www.contest.comap.com/undergraduate/contests/",
+      "source_urls": [
+        "https://www.contest.comap.com/undergraduate/contests/",
+        "https://contest.comap.com/undergraduate/contests/mcm/instructions.php",
+        "https://www.comap.com/contests/mcm-icm"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 COMAP 竞赛页与规则页，确认 2027 年比赛时间为 1 月 28 日至 2 月 1 日、指导教师可在线注册。注意：www.comap.com/contests/mcm-icm 页面仍显示 2026-01-29 至 2026-02-02 的旧日期，已按较新的 contest.comap.com 页面记录并在此说明差异。注册费金额未在抓取页面确认，故未记录。",
+      "applicability": "国际认可度较高的数学建模赛事，适合作为海外申请中的量化与跨学科能力证明；需要学校教师担任 advisor。",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "region": "国际（美国主办）",
+      "language": "英语",
+      "field": ["数学建模", "运筹", "数据分析", "跨学科"],
+      "team_size": "最多 3 人",
+      "format": "4 天窗口（2027-01-28 至 2027-02-01），6 道题选 1",
+      "registration_time": "核验日（2026-12-02）官网显示指导教师可在线注册",
+      "competition_start": "2027-01-28",
+      "competition_end": "2027-02-01",
+      "awards": "具体奖项等级以 COMAP 官方结果公告为准；官网提到 International COMAP Scholarship Award",
+      "official_registration_url": "https://www.contest.comap.com/undergraduate/contests/"
+    },
+    {
+      "id": "COM-003",
+      "category": "competition",
+      "name": "中国国际大学生创新大赛（2026）",
+      "organization": "教育部、江苏省人民政府等（大赛组委会）；教育部学生服务与素质发展中心",
+      "description": "原“互联网+”大学生创新创业大赛，设高教主赛道、青年红色筑梦之旅赛道、职教赛道、产业赛道、萌芽赛道，采用校级初赛、省级复赛、全国总决赛三级赛制。",
+      "target_audience": "高校学生（高教主赛道分本科生组、研究生组）及符合条件的团队",
+      "eligibility": [
+        "以团队项目参赛",
+        "高教主赛道设本科生组（创意组、创业组）与研究生组（创意组、创业组）",
+        "具体参赛资格、项目条件以当年大赛通知为准"
+      ],
+      "requirements": [
+        "通过大赛官网报名并提交项目材料",
+        "参加校级初赛、省级复赛选拔",
+        "遵守大赛评审规则与纪律"
+      ],
+      "application_method": "通过大赛官网 https://cy.ncss.cn/ 报名参赛；具体入口以当年通知为准。",
+      "deadline": null,
+      "status": "2026 赛季已结束（2026 年 7–9 月报名，11 月总决赛）；2027 赛季尚未启动",
+      "status_code": "upcoming",
+      "official_url": "https://cy.ncss.cn/",
+      "source_urls": [
+        "https://cy.ncss.cn/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问大赛官网。页面显示 2026 赛季报名 7–9 月、高校初赛/省市复赛 8–10 月、总决赛 11 月，以及 2026 年奖项设置与赛道。未找到 2027 年通知，故未将 2026 年报名时间作为当前机会。",
+      "applicability": "创新创业类综合性赛事，适合有项目/创业计划的团队；对商科、管理、工程等方向的研究生申请可作为领导力与项目经历证明。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国",
+      "language": "中文",
+      "field": ["创新创业", "全学科"],
+      "team_size": "团队（具体人数以当年通知为准）",
+      "format": "校级初赛—省级复赛—全国总决赛三级赛制",
+      "registration_time": "2026 年 7–9 月（2026 赛季）",
+      "competition_start": null,
+      "competition_end": null,
+      "awards": "高教主赛道金奖 240、银奖 480、铜奖 1440；红旅赛道金奖 70、银奖 140、铜奖 440 等（2026 年）",
+      "official_registration_url": "https://cy.ncss.cn/userhome"
+    },
+    {
+      "id": "COM-004",
+      "category": "competition",
+      "name": "“挑战杯”全国大学生课外学术科技作品竞赛 / 中国大学生创业计划竞赛",
+      "organization": "共青团中央、中国科协、教育部、中国社会科学院、全国学联等",
+      "description": "“挑战杯”全国大学生系列科技学术竞赛，包含两个并列项目：课外学术科技作品竞赛与中国大学生创业计划竞赛，两者交叉轮流举办，每项目每两年一届，采用国家、省、高校三级赛制。",
+      "target_audience": "全国高校学生",
+      "eligibility": [
+        "以学校为单位组织参赛",
+        "具体参赛资格、作品类别与团队要求以当年竞赛通知为准"
+      ],
+      "requirements": [
+        "通过学校团委/竞赛组织部门申报",
+        "提交学术科技作品或创业计划书",
+        "参加校级、省级、全国三级评审"
+      ],
+      "application_method": "通过学校团委组织申报；竞赛官网 www.tiaozhanbei.net 发布通知与项目信息。",
+      "deadline": null,
+      "status": "长期赛事，两个项目交叉轮流、每两年一届；2026-11-05 官网仍有最新资讯，具体届次报名安排以官网通知为准",
+      "status_code": "rolling",
+      "official_url": "http://www.tiaozhanbei.net/",
+      "source_urls": [
+        "http://www.tiaozhanbei.net/",
+        "https://www.tiaozhanbei.net/focus"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问官网首页与“挑战杯”简介页。确认主办单位、两个并列项目、交叉轮流每两年一届、三级赛制；官网未给出当前届次的具体报名截止日期，故 deadline 置 null。",
+      "applicability": "国内历史最久、认可度最高的大学生科技学术竞赛之一，适合作为科研能力与创新能力的综合证明；对保研、出国申请均有参考价值。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国",
+      "language": "中文",
+      "field": ["科技学术", "创新创业", "全学科"],
+      "team_size": "个人或团队（按赛道与当年通知）",
+      "format": "校级—省级—全国三级赛制",
+      "registration_time": null,
+      "competition_start": null,
+      "competition_end": null,
+      "awards": "按当年通知设置（未在抓取页面列明）",
+      "official_registration_url": "http://www.tiaozhanbei.net/"
+    },
+    {
+      "id": "COM-005",
+      "category": "competition",
+      "name": "CFA Institute Research Challenge 2027",
+      "organization": "CFA Institute（各地 CFA Society 承办本地赛）",
+      "description": "年度全球权益研究竞赛。3–5 名本科生/研究生组成校队，在教师顾问与行业导师指导下研究一家上市公司，撰写包含买入/卖出/持有评级的研究报告并进行演示答辩；赛程为本地赛—次区域赛—区域赛—全球总决赛。",
+      "target_audience": "本科生和研究生（由本地 CFA Society 与高校组队）",
+      "eligibility": [
+        "3–5 名本科生和/或研究生组成校队",
+        "所在高校须通过本地 CFA Society 参与",
+        "需有教师顾问（faculty advisor）",
+        "具体资格与报名由本地赛区规定"
+      ],
+      "requirements": [
+        "完成指定上市公司的研究报告（含投资评级）",
+        "准备并完成演示答辩",
+        "遵守 CFA Institute 官方规则"
+      ],
+      "application_method": "通过本地 CFA Society 与所在高校组队报名；官网提供参与方式与官方规则。",
+      "deadline": null,
+      "status": "2027 赛季赛程已公布：次区域赛启动 2027-03-03，区域半决赛 2027-04-06/07，区域决赛 2027-04-08/09，全球总决赛 2027-05-14（新加坡）；校队报名由本地赛区组织，截止日期因赛区而异",
+      "status_code": "upcoming",
+      "official_url": "https://researchchallenge.cfainstitute.org/",
+      "source_urls": [
+        "https://researchchallenge.cfainstitute.org/",
+        "https://researchchallenge.cfainstitute.org/about/",
+        "https://www.cfainstitute.org/societies/challenge"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 Research Challenge 官网与 About 页，确认 2027 年赛程与 3–5 人团队要求。注意：www.cfainstitute.org/societies/challenge 页面仍显示 2025 年赛程，已以 researchchallenge.cfainstitute.org 的 2027 信息为准，并在此标注差异。",
+      "applicability": "金融、会计、商业分析方向含金量较高的国际竞赛，直接锻炼估值建模、研报写作与答辩能力；适合目标为金融/商科硕士的学生。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "全球（2027 全球总决赛新加坡）",
+      "language": "英语",
+      "field": ["金融", "权益研究", "估值", "商业分析"],
+      "team_size": "3–5 人",
+      "format": "研究报告 + 演示答辩；本地赛—次区域赛—区域赛—全球总决赛",
+      "registration_time": "由本地 CFA Society 组织（各赛区不同）",
+      "competition_start": "2027-03-03",
+      "competition_end": "2027-05-14",
+      "awards": "本地赛、次区域赛、区域赛、全球总决赛各级奖项",
+      "official_registration_url": "https://researchchallenge.cfainstitute.org/"
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ai-academic-planner.local/schema/resource-record.schema.json",
+  "title": "AI Academic Planner Resource Record",
+  "description": "第一批资源数据统一记录结构。research / competition / internship / language_test 四类共用必填字段，分类专属字段按需扩展。 v2: D1-D17 规范化字段（只增不改；原始字段保留）。",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "name",
+    "organization",
+    "description",
+    "target_audience",
+    "eligibility",
+    "requirements",
+    "application_method",
+    "deadline",
+    "status",
+    "status_code",
+    "official_url",
+    "source_urls",
+    "source_type",
+    "verified_at",
+    "verification_notes",
+    "applicability",
+    "quality_grade",
+    "availability"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(RES|COM|INT|LANG)-[0-9]{3}$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "research",
+        "competition",
+        "internship",
+        "language_test"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "organization": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "target_audience": {
+      "type": "string"
+    },
+    "eligibility": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "application_method": {
+      "type": "string"
+    },
+    "deadline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "status": {
+      "type": "string"
+    },
+    "status_code": {
+      "type": "string",
+      "enum": [
+        "open",
+        "closed",
+        "upcoming",
+        "rolling",
+        "unknown"
+      ]
+    },
+    "official_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "source_urls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "minItems": 1
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "官方",
+        "权威机构",
+        "辅助",
+        "官方转载"
+      ]
+    },
+    "verified_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "verification_notes": {
+      "type": "string"
+    },
+    "applicability": {
+      "type": "string"
+    },
+    "quality_grade": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "可直接推荐",
+        "有条件推荐",
+        "仅供参考"
+      ]
+    },
+    "region": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "undergraduate_eligible": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "target_majors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "target_years": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "academic_requirements": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "skill_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "experience_requirements": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nationality_restrictions": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "financial_support": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "preparation_suggestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "graduate_application_value": {
+      "type": "string"
+    },
+    "job_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "research_field": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "duration": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "funding": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gpa_requirement": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language_requirement": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "field": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "team_size": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "format": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "registration_time": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "competition_start": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "competition_end": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "awards": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "official_registration_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "job_title": {
+      "type": "string"
+    },
+    "work_location": {
+      "type": "string"
+    },
+    "education_requirement": {
+      "type": "string"
+    },
+    "major_requirement": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "skills_requirement": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "accepts_undergraduate": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "application_open": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "test_type": {
+      "type": "string",
+      "enum": [
+        "language_proficiency",
+        "graduate_admission"
+      ]
+    },
+    "is_language_test": {
+      "type": "boolean"
+    },
+    "test_format": {
+      "type": "string"
+    },
+    "score_scale": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "score_validity_years": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "score_validity_note": {
+      "type": "string"
+    },
+    "fee": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fee_currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fee_effective_date": {
+      "type": "string"
+    },
+    "official_score_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "preparation_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_type_detail": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_majors_normalized": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "target_major_groups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "country": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "degree_level": {
+      "type": "string",
+      "enum": [
+        "undergraduate",
+        "graduate",
+        "any",
+        "unknown"
+      ]
+    },
+    "graduation_years": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "gpa_rules": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "language_rules": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "fee_details": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "source_reliability": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "resource_nature": {
+      "type": "string",
+      "enum": [
+        "opportunity",
+        "tool"
+      ]
+    },
+    "deadline_status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "not_published",
+        "rolling",
+        "closed_unknown_date",
+        "unknown"
+      ]
+    },
+    "deadline_display_text": {
+      "type": "string"
+    },
+    "match_status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "insufficient_info"
+      ]
+    },
+    "match_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

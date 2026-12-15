@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner 第二批资源数据",
+    "category": "language_test",
+    "batch": 2,
+    "version": "0.2.0",
+    "generated_at": "2026-12-02",
+    "verified_at": "2026-12-02",
+    "record_count": 2,
+    "quality_rule": "语言能力考试与研究生入学能力考试必须用 test_type 区分",
+    "status_code_enum": ["open", "closed", "upcoming", "rolling", "unknown"]
+  },
+  "records": [
+    {
+      "id": "LANG-101",
+      "category": "language_test",
+      "name": "PTE Academic",
+      "organization": "Pearson",
+      "description": "计算机化学术英语考试，考查口语、写作、阅读、听力四项技能，单场考试约 2 小时，成绩通常在 2 天内发布。被全球 4,000 多所院校认可，并获澳大利亚、新西兰用于工作与移民签证。",
+      "target_audience": "计划留学、工作或移民，需要英语能力证明的考生",
+      "eligibility": [
+        "无公开学历限制",
+        "报名须使用有效身份证件，具体要求以 Pearson 官网为准"
+      ],
+      "requirements": [
+        "通过 Pearson PTE 官网选择考点并报名缴费",
+        "按考点要求携带身份证件参加考试"
+      ],
+      "application_method": "通过 Pearson PTE Academic 官网报名；费用因国家/地区而异，使用官网 price finder 查询。",
+      "deadline": null,
+      "status": "长期考试；全年按考位安排开放",
+      "status_code": "rolling",
+      "official_url": "https://www.pearsonpte.com/pte-academic",
+      "source_urls": [
+        "https://www.pearsonpte.com/pte-academic"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 PTE Academic 官方页面。确认四项技能、约 2 小时、10–90 分制、成绩 2 年有效、通常 2 天出分、4,000+ 院校认可。费用按国家不同，官网要求使用 price finder，故 fee 置 null，未采用第三方金额。",
+      "applicability": "英联邦方向（尤其澳大利亚、新西兰、英国）可替代雅思的语言考试；机考出分快，适合申请截止前需要快速补语言成绩的学生。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "全球",
+      "language": "英语",
+      "test_type": "language_proficiency",
+      "is_language_test": true,
+      "test_format": "计算机化考试，口语、写作、阅读、听力，约 2 小时",
+      "score_scale": "10–90（Global Scale of English）",
+      "score_validity_years": 2,
+      "fee": null,
+      "fee_currency": null,
+      "official_registration_url": "https://www.pearsonpte.com/pte-academic",
+      "official_score_url": "https://www.pearsonpte.com/pte-academic",
+      "preparation_note": "官方提供备考资源；成绩报告含各技能分项。"
+    },
+    {
+      "id": "LANG-102",
+      "category": "language_test",
+      "name": "全国大学英语四、六级考试（CET-4 / CET-6）",
+      "organization": "教育部主办，教育部教育考试院承办",
+      "description": "面向中国高校在校生的全国性英语能力考试，笔试每年 6 月和 12 月举行，口试每年 5 月和 11 月举行。自 2026 年上半年考试起不再提供纸质成绩报告单，改为电子成绩报告单，与原纸质版具有同等效力。",
+      "target_audience": "全日制普通高校在校生（具体报名资格以本校/考点规定为准）",
+      "eligibility": [
+        "全日制普通高校在校生",
+        "具体年级、学籍与报名资格由各高校及考点规定"
+      ],
+      "requirements": [
+        "通过本校组织的报名渠道报名",
+        "按考点要求携带身份证件、准考证参加考试"
+      ],
+      "application_method": "通过全国大学英语四、六级考试报名网（cet-bm.neea.edu.cn）或本校教务部门组织报名。",
+      "deadline": null,
+      "status": "2026 年下半年笔试 2026-12-12 举行，口试 2026-11-21 至 11-22；报名已于 2026 年 9 月启动并结束；2027 年上半年安排尚未公布",
+      "status_code": "closed",
+      "official_url": "https://cet.neea.edu.cn/",
+      "source_urls": [
+        "https://cet.neea.edu.cn/",
+        "https://cet.neea.edu.cn/html1/report/2609/1-1.htm",
+        "https://cjcx.neea.edu.cn/html1/folder/21033/653-1.htm"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 CET 官网、2026 年下半年报名通知与成绩查询 FAQ。确认 2026-12-12 笔试、11-21 至 11-22 口试、电子成绩报告单自 2026 年上半年起实施且查询下载不设有效期。费用由各省/考点规定，官网未给统一金额，故 fee 置 null；满分制未在抓取页面确认，故未填写。",
+      "applicability": "国内保研、考研复试、部分国内项目和少数海外项目的常见英语证明；对国内升学规划价值高，但不替代雅思/托福用于海外申请。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国",
+      "language": "英语",
+      "test_type": "language_proficiency",
+      "is_language_test": true,
+      "test_format": "笔试（听力、阅读、写作、翻译）+ 口试（CET-SET，可选）",
+      "score_scale": null,
+      "score_validity_years": null,
+      "score_validity_note": "电子成绩报告单查询和下载不设有效期（官方 FAQ）",
+      "fee": null,
+      "fee_currency": null,
+      "official_registration_url": "https://cet-bm.neea.edu.cn/",
+      "official_score_url": "https://cet.neea.edu.cn/cet/",
+      "preparation_note": "官方提供考试大纲与样题；各校通常组织报名与培训。"
+    }
+  ]
+}

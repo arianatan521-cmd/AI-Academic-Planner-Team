@@ -1,0 +1,673 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner Master Database Provenance",
+    "generated_at": "2026-12-05",
+    "record_count": 37,
+    "note": "original_file/archive_file 路径相对本目录（数据来源/）；data/、batch2/、phase3/、phase4/ 均已随目录提供。",
+    "snapshot_note": "本目录为来源追溯与原始/归档快照；网站只读业务数据时可忽略。"
+  },
+  "records": [
+    {
+      "id": "INT-001",
+      "source_phase": "phase1",
+      "original_file": "data/internships.json",
+      "original_id": "INT-001",
+      "official_url": "https://www.goldmansachs.com/careers/students/programs-and-internships/asia-pacific/summer-analyst",
+      "source_urls": [
+        "https://www.goldmansachs.com/careers/students/programs",
+        "https://www.goldmansachs.com/careers/students/programs-and-internships/asia-pacific/summer-analyst"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase1/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-002",
+      "source_phase": "phase1",
+      "original_file": "data/internships.json",
+      "original_id": "INT-002",
+      "official_url": "https://join.qq.com/",
+      "source_urls": [
+        "https://join.qq.com/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase1/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-003",
+      "source_phase": "phase1",
+      "original_file": "data/internships.json",
+      "original_id": "INT-003",
+      "official_url": "https://www.bain.com/careers/work-with-us/internships-programs/associate-consultant-internship/",
+      "source_urls": [
+        "https://www.bain.com/careers/roles/aci/",
+        "https://www.bain.com/careers/roles/",
+        "https://www.bain.com/careers/work-with-us/internships-programs/associate-consultant-internship/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase1/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-004",
+      "source_phase": "phase1",
+      "original_file": "data/internships.json",
+      "original_id": "INT-004",
+      "official_url": "https://cicc.zhiye.com/campus/detail?jobAdId=e9c61338-bb23-428e-85de-563370c5f8aa",
+      "source_urls": [
+        "https://cicc.zhiye.com/campus/detail?jobAdId=e9c61338-bb23-428e-85de-563370c5f8aa",
+        "https://cicc.zhiye.com/"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase1/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-101",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/internships.json",
+      "original_id": "INT-101",
+      "official_url": "https://www.pgcareers.com/global/en/greater-china-hong-kong-sar",
+      "source_urls": [
+        "https://www.pgcareers.com/global/en/greater-china-hong-kong-sar",
+        "https://careers.pg.com.cn/cn/en/internships"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase2/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-102",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/internships.json",
+      "original_id": "INT-102",
+      "official_url": "https://www.deloitte.com/cn/zh/careers/explore-your-fit/students/internship-program.html",
+      "source_urls": [
+        "https://www.deloitte.com/cn/zh/careers/explore-your-fit/students/internship-program.html",
+        "https://www.deloitte.com/cn/zh/cn-careers/students.html",
+        "https://wecruit.hotjob.cn/SU64365a780dcad43c5ae82bab/pb/interns.html"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase2/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-103",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/internships.json",
+      "original_id": "INT-103",
+      "official_url": "https://careers.ey.com.cn/campus-recruitment/ey/166374?locale=zh-CN#/job/4fa71c70-abdd-4eb8-9927-22b2ac5b13a1",
+      "source_urls": [
+        "https://careers.ey.com.cn/campus-recruitment/ey/166374?locale=zh-CN#/job/4fa71c70-abdd-4eb8-9927-22b2ac5b13a1",
+        "https://careers.ey.com.cn/m/campus-recruitment/ey/166374?locale=zh-CN"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase2/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-104",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/internships.json",
+      "original_id": "INT-104",
+      "official_url": "https://careers.ey.com.cn/campus-recruitment/ey/166374?locale=zh-CN#/job/0ce5ad74-23c8-40ca-af6b-8ca0da73e155",
+      "source_urls": [
+        "https://careers.ey.com.cn/campus-recruitment/ey/166374?locale=zh-CN#/job/0ce5ad74-23c8-40ca-af6b-8ca0da73e155",
+        "https://careers.ey.com.cn/m/campus-recruitment/ey/166374?locale=zh-CN"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase2/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-105",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/internships.json",
+      "original_id": "INT-105",
+      "official_url": "https://career.huawei.com/cn/campus-recruitment",
+      "source_urls": [
+        "https://career.huawei.com/cn/campus-recruitment",
+        "https://career.huawei.com/reccampportal/portal5/index.html"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase2/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-201",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-201",
+      "official_url": "https://careers.citics.com/summer/interns",
+      "source_urls": [
+        "https://careers.citics.com/summer/interns",
+        "https://careers.citics.com/campus/citicsf"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-202",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-202",
+      "official_url": "https://cicc.zhiye.com/summer",
+      "source_urls": [
+        "https://cicc.zhiye.com/summer",
+        "https://cicc.zhiye.com/custom/campusqa?hideMenu=1"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "unknown",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-203",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-203",
+      "official_url": "https://wecruit.hotjob.cn/SU6419745cbef57c635fe10142/pb/interns.html",
+      "source_urls": [
+        "https://wecruit.hotjob.cn/SU6419745cbef57c635fe10142/pb/interns.html",
+        "https://www.htsc.com.cn/aboutht/candidate/login.do"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-204",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-204",
+      "official_url": "https://job.gf.com.cn/",
+      "source_urls": [
+        "https://career.nankai.edu.cn/correcruit/content/id/118870.html（南开大学学生就业指导中心代发《广发证券2027届秋季校园招聘简章》，发布时间 2026-09-15；简章落款：人力资源管理部 2026 年 8 月 12 日。原文：'境内外高校 2027 届硕士、博士应届毕业生。'；'请有意向的同学将邮件命名为“学校-姓名-毕业时间-意向岗位（最多可投递两个志愿，并按个人意向进行排序）-意向工作地（如无可不填）”，于 9 月 30 日前投递简历至公司 HR 邮箱：gfhr@gf.com.cn。'）",
+        "https://job.gf.com.cn/（广发证券人才招聘网，2026-12-03 复核：未见 2027 届暑期实习岗位列表与截止日期）"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "unknown",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-205",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-205",
+      "official_url": "https://csc108.zhiye.com/campus/jobs",
+      "source_urls": [
+        "https://csc108.zhiye.com/campus/jobs",
+        "https://www.csc108.com/joinus"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-206",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-206",
+      "official_url": "https://cms.hotjob.cn",
+      "source_urls": [
+        "https://cms.hotjob.cn",
+        "https://jy.xmu.edu.cn/campus/view/id/1002379"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-207",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-207",
+      "official_url": "https://www.bankofchina.com/en/bocinfo/bi7/202603/t20260311_25654056.html",
+      "source_urls": [
+        "https://www.bankofchina.com/en/bocinfo/bi7/202603/t20260311_25654056.html",
+        "https://www.boc.cn/big5/aboutboc/bi4/202603/t20260311_25654054.html"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-208",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-208",
+      "official_url": "https://career.cmbchina.com",
+      "source_urls": [
+        "https://career.cmbchina.com",
+        "https://cmb-recruitment-mobile.paas.cmbchina.com/positionList/school?recruitmentTypeId=DF94FD6D-26D3-4A19-9E69-577C4BA1DE82&orgId=100003"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "unknown",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-209",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-209",
+      "official_url": "https://apply.careers.hsbc.com/emergingtalent/job/Shanghai-Markets-Sales-and-Trading-Internship-SH-200001/1370783357/",
+      "source_urls": [
+        "https://apply.careers.hsbc.com/emergingtalent/job/Shanghai-Markets-Sales-and-Trading-Internship-SH-200001/1370783357/",
+        "https://www.hsbc.com/careers/students-and-graduates/find-a-programme?programme-type=internship-programme"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-210",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-210",
+      "official_url": "https://apply.careers.hsbc.com/emergingtalent/job/Beijing-Investment-Banking-Corporate-and-Institutional-Banking-Internship-HSBC-Qianhai-BJ/1371121457/",
+      "source_urls": [
+        "https://apply.careers.hsbc.com/emergingtalent/job/Beijing-Investment-Banking-Corporate-and-Institutional-Banking-Internship-HSBC-Qianhai-BJ/1371121457/",
+        "https://www.hsbc.com/careers/students-and-graduates/find-a-programme?programme-type=internship-programme"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-211",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-211",
+      "official_url": "https://www.sc.com/en/global-careers/early-careers/apply",
+      "source_urls": [
+        "https://www.sc.com/en/global-careers/early-careers/apply",
+        "https://jobs.standardchartered.com/"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-212",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-212",
+      "official_url": "https://job.efunds.com.cn",
+      "source_urls": [
+        "https://job.efunds.com.cn",
+        "https://career.cic.tsinghua.edu.cn/xsglxt/f/jyxt/anony/showZwxx?zpxxid=564006855"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-213",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-213",
+      "official_url": "https://www.pwccn.com/zh/careers/students.html",
+      "source_urls": [
+        "https://www.pwccn.com/zh/careers/students.html",
+        "https://www.pwccn.com/en/careers/students.html"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-214",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-214",
+      "official_url": "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Intern-Financial-Statement-Audit-Japanese-Services-Group-Summer-2027/361864",
+      "source_urls": [
+        "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Intern-Financial-Statement-Audit-Japanese-Services-Group-Summer-2027/361864"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "open",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-215",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-215",
+      "official_url": "https://kpmg.com/cn/zh/careers/campus/basecamp.html",
+      "source_urls": [
+        "https://kpmg.com/cn/zh/careers/campus/basecamp.html",
+        "https://kpmg.com/cn/zh/careers/campus.html"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-216",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-216",
+      "official_url": "https://careers.bcg.com/global/en/job/67637/Consulting-internship-Shanghai",
+      "source_urls": [
+        "https://careers.bcg.com/global/en/job/67637/Consulting-internship-Shanghai",
+        "https://careers.bcg.com/global/en/teams/consulting/global-entry-level-roles"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-217",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-217",
+      "official_url": "https://jobs.bytedance.com/campus/position/detail/7592165864003897653",
+      "source_urls": [
+        "https://jobs.bytedance.com/campus/position/detail/7592165864003897653",
+        "https://jobs.bytedance.com/campus/m/position/detail/7614055205441702197"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-218",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/internships.json",
+      "original_id": "INT-218",
+      "official_url": "https://www.cdb.cn/xwzx/xxgg/zpgg/",
+      "source_urls": [
+        "https://www.cdb.cn/xwzx/xxgg/zpgg/",
+        "https://cdb2026.zhaopin.com"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase3/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-301",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/internships.json",
+      "original_id": "INT-301",
+      "official_url": "https://jobs.cliffordchance.com/apac-hk-sar",
+      "source_urls": [
+        "https://jobs.cliffordchance.com/apac-hk-sar",
+        "https://jobs.smartrecruiters.com/CliffordChance/744000146589363-hong-kong-summer-vacation-scheme-2027"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase4/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-302",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/internships.json",
+      "original_id": "INT-302",
+      "official_url": "https://carnegieendowment.org/china/about-the-carnegie-china-young-ambassadors-internships",
+      "source_urls": [
+        "https://carnegieendowment.org/china/about-the-carnegie-china-young-ambassadors-internships",
+        "https://carnegieendowment.applicantpro.com/jobs/4046343"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase4/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-303",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/internships.json",
+      "original_id": "INT-303",
+      "official_url": "https://www.gcs.gov.mo/news/detail/zh-hant/N26CMorbqs",
+      "source_urls": [
+        "https://www.gcs.gov.mo/news/detail/zh-hant/N26CMorbqs"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase4/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-304",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/internships.json",
+      "original_id": "INT-304",
+      "official_url": "https://cicc.zhiye.com/custom/projectxq?jobAdId=e5a03f1a-2d79-4301-893d-5c024159b1c2&jc=3&hideMenu=1",
+      "source_urls": [
+        "https://cicc.zhiye.com/custom/projectxq?jobAdId=e5a03f1a-2d79-4301-893d-5c024159b1c2&jc=3&hideMenu=1",
+        "https://cicc.zhiye.com/custom/project?hideMenu=1"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase4/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-305",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/internships.json",
+      "original_id": "INT-305",
+      "official_url": "https://cicc.zhiye.com/custom/project?hideMenu=1",
+      "source_urls": [
+        "https://cicc.zhiye.com/custom/project?hideMenu=1"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "status_code": "open",
+      "archive_file": "data/archive/phase4/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-306",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/internships.json",
+      "original_id": "INT-306",
+      "official_url": "https://careers.citics.com/headquarters/interns",
+      "source_urls": [
+        "https://careers.citics.com/headquarters/interns"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "unknown",
+      "archive_file": "data/archive/phase4/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-307",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/internships.json",
+      "original_id": "INT-307",
+      "official_url": "https://job.gf.com.cn/",
+      "source_urls": [
+        "https://job.gf.com.cn/",
+        "https://job.gfzq.cn/"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "unknown",
+      "archive_file": "data/archive/phase4/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-308",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/internships.json",
+      "original_id": "INT-308",
+      "official_url": "https://job.gf.com.cn/",
+      "source_urls": [
+        "https://job.gf.com.cn/",
+        "https://job.gfzq.cn/",
+        "http://job.gf.com.cn/know/branch/researchIntro"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "unknown",
+      "archive_file": "data/archive/phase4/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-309",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/internships.json",
+      "original_id": "INT-309",
+      "official_url": "https://wecruit.hotjob.cn/SU629dbc0c0dcad452299bc0f7/pb/school.html",
+      "source_urls": [
+        "https://wecruit.hotjob.cn/SU629dbc0c0dcad452299bc0f7/pb/school.html"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "unknown",
+      "archive_file": "data/archive/phase4/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "INT-310",
+      "source_phase": "phase4",
+      "original_file": "phase4/data/internships.json",
+      "original_id": "INT-310",
+      "official_url": "https://wecruit.hotjob.cn/SU629dbc0c0dcad452299bc0f7/pb/school.html",
+      "source_urls": [
+        "https://wecruit.hotjob.cn/SU629dbc0c0dcad452299bc0f7/pb/school.html"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "status_code": "unknown",
+      "archive_file": "data/archive/phase4/data/internships.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    }
+  ]
+}

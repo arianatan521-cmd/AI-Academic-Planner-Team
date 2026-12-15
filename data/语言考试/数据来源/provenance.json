@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner Master Database Provenance",
+    "generated_at": "2026-12-05",
+    "record_count": 11,
+    "note": "original_file/archive_file 路径相对本目录（数据来源/）；data/、batch2/、phase3/、phase4/ 均已随目录提供。",
+    "snapshot_note": "本目录为来源追溯与原始/归档快照；网站只读业务数据时可忽略。"
+  },
+  "records": [
+    {
+      "id": "LANG-001",
+      "source_phase": "phase1",
+      "original_file": "data/language_tests.json",
+      "original_id": "LANG-001",
+      "official_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test",
+      "source_urls": [
+        "https://ielts.org/take-a-test/test-types/ielts-academic-test",
+        "https://www.chinaielts.org/",
+        "https://news.neea.edu.cn/IELTS/zh_CN/4411D51FC3C4BAEFE0630746C80A3901.html",
+        "https://takeielts.britishcouncil.org/what-is-ielts/frequently-asked-questions"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase1/language_tests.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "LANG-002",
+      "source_phase": "phase1",
+      "original_file": "data/language_tests.json",
+      "original_id": "LANG-002",
+      "official_url": "https://toefl-main.neea.cn/html1/folder/1507/1026-1.htm",
+      "source_urls": [
+        "https://toefl-main.neea.cn/html1/folder/1507/1026-1.htm",
+        "https://news.neea.cn/TOEFL/1/TOEFL_D65FA3139CD64041B3336898B5BBBB8E.html",
+        "https://www.ets.org/toefl/test-takers/ibt/about.html"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase1/language_tests.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "LANG-003",
+      "source_phase": "phase1",
+      "original_file": "data/language_tests.json",
+      "original_id": "LANG-003",
+      "official_url": "https://www.ets.org/gre/test-takers/general-test/about.html",
+      "source_urls": [
+        "https://www.ets.org/gre/test-takers/general-test/about.html",
+        "https://www.ets.org/gre/test-takers/general-test/scores/get-scores.html",
+        "https://www.ets.org/gre/test-takers/general-test/register/fees.html"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase1/language_tests.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "LANG-004",
+      "source_phase": "phase1",
+      "original_file": "data/language_tests.json",
+      "original_id": "LANG-004",
+      "official_url": "https://www.mba.com/exams/gmat-exam",
+      "source_urls": [
+        "https://www.mba.com/exams/gmat-exam",
+        "https://www.mba.com/exams/gmat-exam/about/exam-structure",
+        "https://www.mba.com/exams/gmat-exam/scores"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase1/language_tests.json",
+      "last_change_round": "C-01",
+      "last_modified_at": "2026-12-03",
+      "submission_note": "C-01 已清空未确认的 GMAT 费用金额；275 USD 仅为历史第三方口径。"
+    },
+    {
+      "id": "LANG-101",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/language_tests.json",
+      "original_id": "LANG-101",
+      "official_url": "https://www.pearsonpte.com/pte-academic",
+      "source_urls": [
+        "https://www.pearsonpte.com/pte-academic"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase2/data/language_tests.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "LANG-102",
+      "source_phase": "phase2",
+      "original_file": "batch2/data/language_tests.json",
+      "original_id": "LANG-102",
+      "official_url": "https://cet.neea.edu.cn/",
+      "source_urls": [
+        "https://cet.neea.edu.cn/",
+        "https://cet.neea.edu.cn/html1/report/2609/1-1.htm",
+        "https://cjcx.neea.edu.cn/html1/folder/21033/653-1.htm"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "closed",
+      "archive_file": "data/archive/phase2/data/language_tests.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "LANG-201",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/language_tests.json",
+      "original_id": "LANG-201",
+      "official_url": "https://englishtest.duolingo.com/",
+      "source_urls": [
+        "https://englishtest.duolingo.com/",
+        "https://englishtest.duolingo.com/terms_of_service"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase3/data/language_tests.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "LANG-202",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/language_tests.json",
+      "original_id": "LANG-202",
+      "official_url": "https://www.testdaf.de/",
+      "source_urls": [
+        "https://www.testdaf.de/",
+        "https://testdaf-main.neea.cn/xhtml1/folder/1509/5892-1.htm",
+        "https://testdaf-main.neea.cn/xhtml1/folder/1507/1452-1.htm"
+      ],
+      "verified_at": "2026-12-02",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase3/data/language_tests.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "LANG-203",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/language_tests.json",
+      "original_id": "LANG-203",
+      "official_url": "https://jlpt.neea.cn/",
+      "source_urls": [
+        "https://jlpt.neea.cn/faq.html",
+        "https://jlpt-main.neea.cn/html1/folder/1507/1496-1.htm",
+        "https://www.jlpt.jp/"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase3/data/language_tests.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "LANG-204",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/language_tests.json",
+      "original_id": "LANG-204",
+      "official_url": "https://www.france-education-international.fr/test/tcf-tout-public",
+      "source_urls": [
+        "https://www.france-education-international.fr/test/tcf-tout-public",
+        "https://campus.faguowenhua.com/cn/tests-de-langues/test-de-francais/"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase3/data/language_tests.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    },
+    {
+      "id": "LANG-205",
+      "source_phase": "phase3",
+      "original_file": "phase3/data/language_tests.json",
+      "original_id": "LANG-205",
+      "official_url": "https://www.ets.org/gre/test-takers/subject-tests/register/fees.html",
+      "source_urls": [
+        "https://www.ets.org/gre/test-takers/subject-tests/register/fees.html",
+        "https://www.ets.org/content/ets-org/ca/en/gre/score-users/about/subject-tests.html"
+      ],
+      "verified_at": "2026-12-03",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "status_code": "rolling",
+      "archive_file": "data/archive/phase3/data/language_tests.json",
+      "last_change_round": "R3/final",
+      "last_modified_at": "2026-12-03"
+    }
+  ]
+}

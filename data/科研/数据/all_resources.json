@@ -1,0 +1,3054 @@
+{
+  "meta": {
+    "dataset": "AI Academic Planner - 科研资源子包（规范化版）",
+    "version": "4.2.0-submission-v2-research",
+    "generated_at": "2026-12-05",
+    "category": "research",
+    "record_count": 31,
+    "note": "本文件仅包含本类别记录；可作为独立数据包上传。",
+    "normalization_version": "D1-D17",
+    "decision_ref": "DATA.md §8",
+    "notes": [
+      "D1：本数据集定位为科研/竞赛/实习/语言考试的拓展性资源数据库。",
+      "D2：正式提交版为 Submission；本子包为 v2 规范化副本。",
+      "D12：新增 source_reliability；quality_grade 保留为综合质量。",
+      "D13：语言考试 resource_nature=tool，前端单独分组。",
+      "D15：deadline 缺失时使用 deadline_status/deadline_display_text，并回链 official_url/source_urls。",
+      "D16：provenance 引用的 original_file/archive_file 已随子包提供。"
+    ],
+    "layout": {
+      "data_dir": "数据",
+      "source_dir": "数据来源"
+    }
+  },
+  "records": [
+    {
+      "id": "RES-001",
+      "category": "research",
+      "name": "Caltech Summer Undergraduate Research Fellowships (SURF)",
+      "organization": "California Institute of Technology（Caltech）Student-Faculty Programs Office",
+      "description": "Caltech 自 1979 年开设的暑期本科生科研项目。学生在 Caltech 教师指导下完成 10 周全职研究，需提交研究计划、中期报告、技术论文并进行口头报告。",
+      "target_audience": "在读本科生（Caltech 本校学生及外校访问学生，含国际学生）",
+      "eligibility": [
+        "Caltech 学生：在读本科生，累计 GPA 不低于 2.0，已完成第三个学期，且无学术或纪律处分",
+        "外校访问学生：在读本科生，累计 GPA 不低于 2.5/4.0，已完成第二个学期或第三个学季，且无学术或纪律处分",
+        "国际学生可参加 Caltech 校园内项目；JPL 岗位仅限美国公民或永久居民",
+        "申请前须获得一位 Caltech 教师同意担任导师并为项目提供经费支持"
+      ],
+      "requirements": [
+        "研究计划（research proposal）",
+        "外校申请者需提交非官方成绩单",
+        "两封保密推荐信，其中至少一封来自教师",
+        "导师单独提交评估",
+        "项目期间必须全职在校、线下完成完整 10 周，不得修课或兼职"
+      ],
+      "application_method": "通过 SFP Online 系统提交申请；须先联系并获得 Caltech 导师支持。申请入口见 official_url 页面内链接。",
+      "deadline": null,
+      "status": "2027 年度申请开放；官网截止日仅写 February 22（未标年份），录取结果 2027-04-01 公布",
+      "status_code": "open",
+      "official_url": "https://sfp.caltech.edu/undergraduate-research/programs/surf",
+      "source_urls": [
+        "https://sfp.caltech.edu/undergraduate-research/programs/surf",
+        "https://sfp.caltech.edu/undergraduate-research/programs/surf/eligibility_requirements",
+        "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 SURF 主页、Eligibility、Application Information 三页。页面明确 2027 年资助金额为 8,354 美元、申请截止 2 月 22 日、4 月 1 日公布结果。未在页面找到统一语言成绩门槛，故 language_requirement 记为未公开。\n2026-12-03 第二轮：官网截止日仅写 February 22，未标年份；deadline 改为 null，保留 status 说明。",
+      "applicability": "海外暑期科研，对申请海外理工科研究生有较强背景提升价值；适合已有明确研究方向、能提前联系导师的本科生。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "美国",
+      "language": "英语",
+      "research_field": [
+        "理工科多学科"
+      ],
+      "duration": "10 周（暑期）",
+      "funding": "2027 年 8,354 美元",
+      "gpa_requirement": "Caltech 学生 2.0/4.0；外校学生 2.5/4.0",
+      "language_requirement": null,
+      "undergraduate_eligible": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "美国",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [
+        {
+          "operator": ">=",
+          "value": 2.0,
+          "scale": "4.0",
+          "audience": "Caltech 学生",
+          "connector": "audience",
+          "source_field": "gpa_requirement",
+          "raw_text": "Caltech 学生 2.0/4.0"
+        },
+        {
+          "operator": ">=",
+          "value": 2.5,
+          "scale": "4.0",
+          "audience": "外校访问学生",
+          "connector": "audience",
+          "source_field": "gpa_requirement",
+          "raw_text": "外校访问学生 2.5/4.0"
+        }
+      ],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "accepts_undergraduate": true,
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "RES-002",
+      "category": "research",
+      "name": "ETH Student Summer Research Fellowship (ETH SSRF)",
+      "organization": "ETH Zurich, Department of Computer Science",
+      "description": "ETH 计算机科学系面向全球本科生和硕士生的暑期科研奖学金，提供两个月全职科研、CHF 4,000 资助及差旅/签证费用报销，研究方向覆盖机器学习、安全、系统、机器人、编程语言与软件工程等。",
+      "target_audience": "全球计算机科学或密切相关专业（电子工程、数学、物理等）的本科及硕士在读学生（ETH 本校学生除外）",
+      "eligibility": [
+        "在读本科或硕士，专业为计算机科学或密切相关领域",
+        "当前学位预计毕业时间不早于奖学金结束后的次年",
+        "7 月至 8 月完整两个月必须在校",
+        "英语工作能力良好；无强制语言成绩，但可能面试评估"
+      ],
+      "requirements": [
+        "英文 CV（建议 Europass 格式）",
+        "学校出具的官方英文成绩单（不接受自制或截图）",
+        "英文动机信/个人陈述，不超过 1 页",
+        "在申请中选择 1–2 个研究方向",
+        "全部材料为 PDF，通过 SiROP 系统提交",
+        "不要直接联系教授"
+      ],
+      "application_method": "通过 ETH 指定的 SiROP 在线系统申请；入口见 official_url 页面内 Apply online。",
+      "deadline": "2026-12-16",
+      "status": "2027 申请窗口 2026-11-01 至 2026-12-16 13:00 CET，当前开放中",
+      "status_code": "open",
+      "official_url": "https://inf.ethz.ch/studies/summer-research-fellowship.html",
+      "source_urls": [
+        "https://inf.ethz.ch/studies/summer-research-fellowship.html",
+        "https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html",
+        "https://inf.ethz.ch/studies/summer-research-fellowship/program-structure.html"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问三页。How to apply 页显示 APPLICATION CLOSED，并写下一窗口 2026 年 11 月初开放；但同页 Schedule 仍是 2025-11-01 至 2025-12-16 申请、2026-07-01 至 2026-08-28 项目。第三方页面称 2027 截止 2026-12-16，未获官方确认，故 deadline 置 null。\n2026-12-03 审计修复 RES-002-ST/RES-002-DL：截止 2026-12-16 13:00 CET。\n2026-12-03 第二轮：官网未出现“项目开始前已完成两年学习”明文，移除该表述，保留毕业时间与在校要求。",
+      "applicability": "面向全球开放、资助力度较高的计算机方向暑研；适合计算机/数学/电子等专业、希望积累海外科研经历的本科生。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "瑞士",
+      "language": "英语",
+      "research_field": [
+        "机器学习",
+        "信息安全",
+        "计算机系统",
+        "机器人",
+        "编程语言与软件工程",
+        "生物/医学信息学",
+        "人机交互",
+        "理论",
+        "可视计算"
+      ],
+      "duration": "2 个月（7 月–8 月）",
+      "funding": "CHF 4,000 生活津贴；差旅与签证费用报销",
+      "gpa_requirement": null,
+      "language_requirement": "英语工作能力（无强制成绩）",
+      "undergraduate_eligible": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "瑞士",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "B",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-12-16",
+      "accepts_undergraduate": true,
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "RES-003",
+      "category": "research",
+      "name": "中国科学院大学生创新实践训练计划（科创计划）——软件研究所 2026 年度",
+      "organization": "中国科学院软件研究所",
+      "description": "中国科学院自 2015 年实施的本科生科研训练项目。软件所 2026 年度面向国内高校计算机、软件工程、网络空间安全、数学等专业大二、大三学生开放，项目周期一般 6 个月并提供经费资助，结题后可获证明材料，优秀者获证书。",
+      "target_audience": "国内各高校计算机科学与技术、软件工程、网络空间安全、数学及其相近专业的在校优秀大二、大三本科生",
+      "eligibility": [
+        "国内高校上述相关专业在校本科生",
+        "年级为二年级或三年级",
+        "学习成绩专业或年级排名前 20%",
+        "具备创新意识、科研兴趣和扎实基础理论知识"
+      ],
+      "requirements": [
+        "个人简历",
+        "现阶段本科成绩单",
+        "英语水平证明（CET-4/6、TOEFL、IELTS 或 GRE 等，如有）",
+        "可自愿提交论文、获奖证书等科研能力材料",
+        "上述材料合并为一个 PDF 发送至对应部门联系人邮箱参加初选",
+        "初选通过后与导师沟通，在科创计划系统填报，并提交学校签字盖章的申请表"
+      ],
+      "application_method": "先邮件提交材料初选；通过后在“科创计划”系统（https://zxsq.ucas.ac.cn/login/index/ti）填报，并邮寄签字盖章的申请表。",
+      "deadline": null,
+      "status": "2026 年度报名中，官网写明报名时间“即日起至 2027 年 1 月”，未公布具体日期",
+      "status_code": "open",
+      "official_url": "http://www.iscas.cas.cn/yjsjy/zsxx/202610/t20261028_8299649.html",
+      "source_urls": [
+        "http://www.iscas.cas.cn/yjsjy/zsxx/202610/t20261028_8299649.html",
+        "https://zxsq.ucas.ac.cn/login/index/ti"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问软件所研究生部公告（发布时间 2026-10-28）。申请条件、材料、报名方式、项目周期、资助说明均来自公告原文。截止日期仅到月份，故 deadline 置 null 并保留原文表述。",
+      "applicability": "国内本科生可直接申请的科研训练项目，计算机/软件/数学方向匹配度高；有明确成绩排名门槛，适合用于竞争力差距分析。",
+      "quality_grade": "B",
+      "availability": "可直接推荐",
+      "region": "中国北京",
+      "language": "中文",
+      "research_field": [
+        "计算机科学",
+        "软件工程",
+        "网络空间安全",
+        "数学"
+      ],
+      "duration": "一般 6 个月",
+      "funding": "项目周期内提供经费资助（金额未公开）",
+      "gpa_requirement": "专业或年级排名前 20%",
+      "language_requirement": "无强制语言成绩；可提交英语水平证明",
+      "undergraduate_eligible": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "中国",
+      "cities": [
+        "北京"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [
+        {
+          "operator": "top",
+          "value": 20,
+          "scale": "percent",
+          "audience": null,
+          "connector": "or",
+          "source_field": "gpa_requirement",
+          "raw_text": "专业或年级排名前 20%"
+        }
+      ],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "accepts_undergraduate": true,
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "RES-004",
+      "category": "research",
+      "name": "国家级大学生创新训练计划（国创计划）",
+      "organization": "教育部高等教育司 / 国家级大学生创新训练计划平台",
+      "description": "国家、省、校三级大学生创新训练计划体系中的国家级项目，包含创新训练项目、创业训练项目和创业实践项目。2026 年立项工作按教育部高等教育司通知开展，项目通过高校和省级教育行政部门推荐。",
+      "target_audience": "全国普通高校本科生（具体以本校实施细则为准）",
+      "eligibility": [
+        "本科生项目团队（项目负责人及成员资格由各高校实施细则确定）",
+        "项目须经本校遴选后推荐至省级教育行政部门，再报送国家级平台",
+        "重点支持项目由省级教育行政部门择优推荐，推荐数不超过上一年度国创计划立项总数的 2%"
+      ],
+      "requirements": [
+        "按本校教务/创新创业管理部门通知提交项目申请",
+        "项目类型为创新训练、创业训练或创业实践",
+        "立项、经费、结题验收按《国家级大学生创新创业训练计划管理办法》（教高函〔2019〕13号）及本校细则执行"
+      ],
+      "application_method": "学生向所在高校申报，由高校和省级教育行政部门在国家级平台报送；平台入口 http://gjcxcy.bjtu.edu.cn/",
+      "deadline": null,
+      "status": "2026 年度立项工作已按教育部通知开展（省级报送截止 2026-07-31）；学生申报截止由各高校自行规定，2027 年度通知未发布",
+      "status_code": "upcoming",
+      "official_url": "http://gjcxcy.bjtu.edu.cn/",
+      "source_urls": [
+        "http://gjcxcy.bjtu.edu.cn/",
+        "https://www.teach.ustc.edu.cn/wp-content/uploads/2026/04/%E6%95%99%E8%82%B2%E9%83%A8%E9%AB%98%E7%AD%89%E6%95%99%E8%82%B2%E5%8F%B8%E5%85%B3%E4%BA%8E%E5%BC%80%E5%B1%952026%E5%B9%B4%E5%9B%BD%E5%AE%B6%E7%BA%A7%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E6%96%B0%E8%AE%AD%E7%BB%83%E8%AE%A1%E5%88%92%E7%AB%8B%E9%A1%B9%E5%92%8C%E7%BB%93%E9%A2%98%E9%AA%8C%E6%94%B6%E5%B7%A5%E4%BD%9C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02 访问国家级平台首页及教育部高等教育司 2026 年立项/结题通知 PDF。通知中的 2026-07-31 是省级教育行政部门报送截止，不是学生截止；通知未统一规定学生申报资格与时间，故相关字段保持概括表述。\n2026-12-03 第三轮：deadline 已为 null；省级报送截止 2026-07-31 为历史信息，保留。",
+      "applicability": "覆盖全学科、几乎所有本科生都可经由本校参与，是升学材料中最通用的科研/创新经历之一；适合作为保底型科研背景提升路径。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "中国",
+      "language": "中文",
+      "research_field": [
+        "全学科"
+      ],
+      "duration": null,
+      "funding": "按管理办法及本校规定（无统一公开金额）",
+      "gpa_requirement": null,
+      "language_requirement": null,
+      "undergraduate_eligible": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "中国",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "not_published",
+      "deadline_display_text": "官方未公布截止日期",
+      "accepts_undergraduate": true,
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "RES-005",
+      "category": "research",
+      "name": "清华大学大学生研究训练计划（SRT）",
+      "organization": "清华大学",
+      "description": "清华大学面向本科生的科研训练计划。学校每年支持 1,500 多个项目，60% 以上本科生参与，学生可在教师指导下完成科研训练。",
+      "target_audience": "清华大学在校本科生（主要为一至三年级）",
+      "eligibility": [
+        "清华大学在校本科生",
+        "具体项目的年级、专业与先修课程要求由指导教师和院系设定"
+      ],
+      "requirements": [
+        "选择指导教师与 SRT 项目",
+        "按教务处/院系流程完成立项申请",
+        "按项目要求完成研究并结题"
+      ],
+      "application_method": "通过清华大学教务处第二课堂/院系通知申请；SRT 介绍见清华大学实践教学页面与学习与发展指导中心页面。",
+      "deadline": null,
+      "status": "长期运行的校内项目，按学期/项目批次组织；无统一公开截止日期",
+      "status_code": "rolling",
+      "official_url": "https://www.tsinghua.edu.cn/jyjx/bksjy/sjjx.htm",
+      "source_urls": [
+        "https://www.tsinghua.edu.cn/jyjx/bksjy/sjjx.htm",
+        "https://learning.tsinghua.edu.cn/info/1340/2393.htm"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02 访问清华大学实践教学页与学习与发展指导中心 SRT 介绍页。两页确认 SRT 存在、每年 1,500 多个项目、60% 以上本科生参与；未找到统一申请截止日期与具体 GPA 门槛，故相应字段置 null。\n2026-12-03 第三轮：删除未取证的成立溯源句，保留项目性质与规模描述。",
+      "applicability": "国内顶尖高校的校内科研训练样本，适合作为“同层次院校科研资源”参照；非清华学生不可直接申请，匹配时需明确学校限制。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国北京",
+      "language": "中文",
+      "research_field": [
+        "全学科"
+      ],
+      "duration": "按项目（未统一）",
+      "funding": "未公开",
+      "gpa_requirement": null,
+      "language_requirement": null,
+      "undergraduate_eligible": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "中国",
+      "cities": [
+        "北京"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "rolling",
+      "deadline_display_text": "滚动申请，无固定截止日",
+      "accepts_undergraduate": true,
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "RES-101",
+      "category": "research",
+      "name": "Mitacs Globalink Research Internship（GRI）",
+      "organization": "Mitacs（加拿大）与中国国家留学基金委（CSC）合作",
+      "description": "面向合作国家本科生的加拿大暑期科研实习，为期 12 周，覆盖 70 多所加拿大高校，学科从理工科到人文社科均可申请。资助包含往返机票、住宿、餐饮与医疗保险等，中国申请者需同时通过 Mitacs 与 CSC 两套流程。",
+      "target_audience": "中国籍全日制本科生，且所在高校在 CSC/Mitacs 公布的中国 eligible institutions 名单内",
+      "eligibility": [
+        "申请时年满 18 岁",
+        "在 eligible institution 全日制本科或本硕连读项目在读",
+        "已完成至少两年本科学习，或处于当前项目第二年在读",
+        "2027 年秋季时距毕业还有 1–3 个学期",
+        "中国申请者最低累计 GPA 为 85%",
+        "申请 3–10 个项目，且至少覆盖 3 个加拿大省份",
+        "英语或法语口语与写作流利，能满足项目工作要求",
+        "可在 2027-05-01 至 2027-10-31 之间连续完成 12 周实习，且开始时间在 5 月 1 日至 7 月 31 日之间",
+        "未获得过 Globalink Research Internship",
+        "中国申请者须为中国公民，且预计在 2028-01-01 至 2028-12-30 之间毕业"
+      ],
+      "requirements": [
+        "语言要求（中国申请者）：雅思学术类 6.5 或 TOEFL 95 以上，或英语专业大二以上、英语国家学习 8 个月以上、通过 WSK、完成教育部指定高级英语课程等",
+        "获得 Mitacs 录取后，须在 2026-12-30 24:00 前在 CSC 国家公派留学管理信息平台注册",
+        "同时满足 Mitacs 与 CSC 资格要求并完成两套申请",
+        "提交学生证等材料"
+      ],
+      "application_method": "通过 Mitacs GRI 申请系统选择项目，并在 CSC 国家公派留学管理信息平台完成注册；两套流程缺一不可。",
+      "deadline": null,
+      "status": "2027 年暑期批次申请已结束（官网：call for Summer 2027 has now concluded）；2028 批次尚未开放",
+      "status_code": "closed",
+      "official_url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+      "source_urls": [
+        "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+        "https://www.csc.edu.cn/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 Mitacs GRI 学生页。页面确认 2027 暑期申请已结束、12 周实习、资助构成、通用资格，以及中国专属条款（CSC 合作、中国公民、GPA 85%、雅思 6.5/托福 95、2028 年毕业、CSC 注册截止 2026-12-30）。官网未给出 2027 申请截止日，故 deadline 置 null。",
+      "applicability": "少数明确向中国本科生开放、且覆盖人文社科与商科的加拿大暑研项目；对申请海外硕士有较强背景提升价值，但门槛较高（GPA 85%、语言、CSC 双申请）。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "加拿大",
+      "language": "英语/法语",
+      "research_field": [
+        "全学科（含人文社科）"
+      ],
+      "duration": "12 周（2027-05-01 至 2027-10-31 之间）",
+      "funding": "往返机票、住宿、餐饮、医疗保险等，金额随来源国与host institution而异",
+      "gpa_requirement": "85%（中国申请者）",
+      "language_requirement": "IELTS Academic 6.5 或 TOEFL 95，或其他等效证明",
+      "undergraduate_eligible": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "加拿大",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [
+        {
+          "operator": ">=",
+          "value": 85,
+          "scale": "100",
+          "audience": "中国申请者",
+          "connector": "or",
+          "source_field": "gpa_requirement",
+          "raw_text": "85%（中国申请者）"
+        }
+      ],
+      "language_rules": [
+        {
+          "test": "IELTS",
+          "operator": ">=",
+          "value": 6.5,
+          "scale": "band",
+          "connector": "or",
+          "source_field": "language_requirement",
+          "raw_text": "IELTS Academic 6.5"
+        },
+        {
+          "test": "TOEFL",
+          "operator": ">=",
+          "value": 95,
+          "scale": "0-120",
+          "connector": "or",
+          "source_field": "language_requirement",
+          "raw_text": "TOEFL 95"
+        }
+      ],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "closed_unknown_date",
+      "deadline_display_text": "已截止，具体日期官方未公布",
+      "accepts_undergraduate": true,
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "RES-102",
+      "category": "research",
+      "name": "Amgen Scholars Program – Asia",
+      "organization": "Amgen Foundation 与亚洲五所 host institutions（含清华大学）",
+      "description": "面向亚洲高校本科生的暑期科研项目，在清华大学、东京大学、京都大学、新加坡国立大学、印度 IIIT Hyderabad 五个 host institutions 开展。2027 年项目集中在 5 月底至 8 月初，申请截止 2027-02-01。",
+      "target_audience": "亚洲高校在读本科生（含中国高校学生）",
+      "eligibility": [
+        "在亚洲地区授予学士学位的大学/学院在读",
+        "项目开始时至少已完成本科第一年",
+        "项目开始前未毕业，项目结束后仍将回校完成至少一个学期或学季",
+        "学业表现优秀",
+        "英语工作能力：TOEFL iBT 72 / IELTS 5.5 / Cambridge FCE / TOEIC 1095（或 L&R 785、S&W 310）等，非英语母语者需提供"
+      ],
+      "requirements": [
+        "通过目标 host institution 的申请流程提交",
+        "至少提交官方成绩单、推荐信、个人陈述/短文",
+        "各 host institution 可能有额外要求"
+      ],
+      "application_method": "选择五个 host institutions 之一，按其官网申请流程提交；各校独立审核。",
+      "deadline": "2027-02-01",
+      "status": "2027 年申请开放，截止 2027-02-01；清华大学项目时间 2027-06-04 至 2027-08-05",
+      "status_code": "open",
+      "official_url": "https://amgenscholars.com/asia/",
+      "source_urls": [
+        "https://amgenscholars.com/asia/",
+        "https://amgenscholars.com/university/tsinghua-university/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 Amgen Scholars Asia 页与清华大学 host 页入口。确认五个 host institutions、2027 项目日期、2027-02-01 截止、亚洲高校本科生资格、英语门槛（TOEFL 72/IELTS 5.5）及最低材料。资助与住宿细节因 host 而异，未统一填写金额。",
+      "applicability": "中国本科生可直接申请、且 host 包含清华大学的科研项目；适合生命科学/生物医学及相关理工方向，对海外或国内研究生申请均有帮助。",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "region": "亚洲（中国北京、日本、新加坡、印度）",
+      "language": "英语",
+      "research_field": [
+        "生命科学",
+        "生物医学",
+        "相关理工方向（以各 host 为准）"
+      ],
+      "duration": "约 8–10 周（各 host 不同；清华 2027-06-04 至 2027-08-05）",
+      "funding": "各 host 提供不同形式资助；官网说明 financial support 是项目重要组成部分，细节见各 host 页面",
+      "gpa_requirement": null,
+      "language_requirement": "TOEFL iBT 72 或 IELTS 5.5 等",
+      "undergraduate_eligible": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "亚洲（多国）",
+      "cities": [
+        "北京"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [
+        {
+          "test": "TOEFL",
+          "operator": ">=",
+          "value": 72,
+          "scale": "0-120",
+          "connector": "or",
+          "source_field": "language_requirement",
+          "raw_text": "TOEFL iBT 72"
+        },
+        {
+          "test": "IELTS",
+          "operator": ">=",
+          "value": 5.5,
+          "scale": "band",
+          "connector": "or",
+          "source_field": "language_requirement",
+          "raw_text": "IELTS 5.5"
+        }
+      ],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2027-02-01",
+      "accepts_undergraduate": true,
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "RES-103",
+      "category": "research",
+      "name": "UTSIP Kashiwa 2027（东京大学夏季科研实习）",
+      "organization": "东京大学大学院新领域创成科学研究科",
+      "description": "东京大学新领域创成科学研究科自 2013 年举办的夏季科研实习，2027 年项目期为 2027-06-21 至 2027-08-06（47 天），招收约 14 名海外本科生，研究方向覆盖物质系、能源、复杂理工、生命科学、医学生物信息、环境系统、人间环境、国际协力与可持续学。",
+      "target_audience": "海外大学在读本科生",
+      "eligibility": [
+        "项目期间在海外大学本科课程（或同等学历）在读",
+        "有考虑进入东京大学新领域创成科学研究科等日本研究生院的意愿",
+        "能全程参加所有课程、实验室工作与活动"
+      ],
+      "requirements": [
+        "Cover Letter（英文，500–800 字，回答选择实验室理由与自身适配度）",
+        "CV（2–3 页 A4）",
+        "本科一年级至最近学期的成绩单（日文或英文）",
+        "推荐信（所在大学指导教师）",
+        "在学证明",
+        "英语能力证明（TOEFL/IELTS/TOEIC；英语授课可免）",
+        "护照复印件与照片",
+        "通过 UTSIP 在线系统上传全部材料"
+      ],
+      "application_method": "通过 UTSIP 在线申请系统提交；最多选择 3 个希望加入的实验室。",
+      "deadline": "2027-01-13",
+      "status": "2027 年申请开放（2026-11-25 更新），截止 2027-01-13 17:00（日本时间）",
+      "status_code": "open",
+      "official_url": "https://www.k.u-tokyo.ac.jp/education/for_undergraduate/utsip/",
+      "source_urls": [
+        "https://www.k.u-tokyo.ac.jp/education/for_undergraduate/utsip/",
+        "https://www.he.k.u-tokyo.ac.jp/education/for_undergraduate/how_to_apply/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问 UTSIP 项目页与申请页。确认 2027 项目期、约 14 人、参加费 70,000 日元、奖学金 130,000 日元及住宿、申请材料清单、2027-01-13 17:00 截止。页面为日文，未发现英文版同等细节。",
+      "applicability": "日本顶尖高校的暑期科研实习，对中国本科生开放；适合考虑赴日读研的理工科学生，奖学金可覆盖大部分参加费。",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "region": "日本",
+      "language": "英语/日语（项目以英语为主，提供日语课程）",
+      "research_field": [
+        "物质系",
+        "先端能源工程",
+        "复杂理工",
+        "先端生命科学",
+        "医学生物信息",
+        "环境系统",
+        "人间环境",
+        "国际协力",
+        "可持续学"
+      ],
+      "duration": "47 天（2027-06-21 至 2027-08-06）",
+      "funding": "UTSIP 奖学金 130,000 日元 + 宿舍；参加费 70,000 日元",
+      "gpa_requirement": null,
+      "language_requirement": "TOEFL/IELTS/TOEIC（英语授课可免）",
+      "undergraduate_eligible": true,
+      "target_majors_normalized": [],
+      "target_major_groups": [],
+      "country": "日本",
+      "cities": [],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2027-01-13",
+      "accepts_undergraduate": true,
+      "match_status": "insufficient_info",
+      "match_notes": "phase1/2 记录未提供 target_majors/target_years/academic_requirements 等核心匹配字段；需回源补全后再匹配。"
+    },
+    {
+      "id": "RES-201",
+      "category": "research",
+      "name": "北京大学本科生科研训练（含“AI+X”人工智能跨学科专项）",
+      "organization": "北京大学教务部",
+      "description": "北京大学面向本校本科生设立的导师指导下科研训练项目，含教师发布项目、学生自主立项和“AI+X”人工智能跨学科专项。项目可跨学期开展，中期审核后可申请资助，结题答辩一般在次年10月。",
+      "target_audience": "北京大学在读本科生，以距毕业两年以上的大二学生为主，部分成绩优秀、学术志向明确的大一学生也可申请",
+      "eligibility": [
+        "北京大学在读本科生",
+        "距离毕业时间两年以上",
+        "以大二在读本科生为主，部分学习成绩优秀、学术志向明确的大一本科生可申请",
+        "已申请并获得资助的学生不得再次申请",
+        "其他具体标准由学生所在院系规定",
+        "小组研究项目成员不超过3人，且分工明确"
+      ],
+      "requirements": [
+        "通过北京大学本科生科研训练系统提交立项申请",
+        "可选择导师公开发布的项目，也可自主联系导师后自主立项",
+        "每名学生只能提交一个项目的申请",
+        "申请材料须经导师审核、院系审核和学校审核",
+        "中期审核时提交进展报告，逾期不提交者学校不予立项资助"
+      ],
+      "application_method": "登录北京大学本科生科研训练系统（http://162.105.209.64/benyan），使用统一门户账号提交申请；公开项目与自主立项均在该系统完成。",
+      "deadline": "2026-06-29",
+      "status": "2026年度立项已结束（公开项目学生申请截止2026-06-15，自主立项截止2026-06-29）；2027年度通知尚未发布",
+      "status_code": "closed",
+      "official_url": "http://www.dean.pku.edu.cn/web/notice_details.php?id=733",
+      "source_urls": [
+        "http://www.dean.pku.edu.cn/web/notice_details.php?id=733",
+        "https://dean.pku.edu.cn/web/rules_info.php?id=32"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问北京大学教务部《关于2026年“本科生科研训练”立项的通知》。确认申请条件（距毕业两年以上、大二为主、部分大一）、小组不超过3人、公开项目学生申请截止2026-06-15、自主立项截止2026-06-29、导师审核截止2026-07-10、AI+X项目中期遴选后每项1万元资助。官网未公布GPA硬性门槛，故gpa_requirement置null。",
+      "applicability": "北大校内最主流的本科生科研入口之一，经济、金融、管理、数据科学等方向均可通过导师项目或自主立项参与；适合作为国内读研或海外硕士申请的研究经历起点。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "中国北京",
+      "language": "中文",
+      "research_field": [
+        "经济学",
+        "金融学",
+        "工商管理",
+        "数据科学",
+        "人工智能",
+        "人文社科",
+        "理工科"
+      ],
+      "duration": "跨学期，通常利用大二或大三学年及前后两个暑期",
+      "funding": "AI+X项目中期审核并被遴选后按每项1万元资助；其他项目在中期审核时申请，按导师和院系评议结果资助",
+      "gpa_requirement": null,
+      "language_requirement": null,
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "经济学",
+        "金融学",
+        "会计学",
+        "工商管理",
+        "数学与统计",
+        "计算机科学",
+        "数据科学",
+        "人工智能"
+      ],
+      "target_years": "大二为主，部分大一",
+      "academic_requirements": "学有余力；部分院系有额外成绩或课程要求，需以院系规定为准",
+      "skill_requirements": [
+        "文献检索",
+        "基础研究设计",
+        "数据分析（按项目要求）"
+      ],
+      "experience_requirements": "无硬性科研经历要求，但需获得导师接收",
+      "nationality_restrictions": "仅限北京大学在读本科生",
+      "financial_support": "AI+X专项1万元/项；其他项目按中期评审资助",
+      "preparation_suggestions": [
+        "提前阅读目标导师近三年论文，准备一页研究兴趣说明",
+        "在大二上学期确定方向并联系导师",
+        "若申请AI+X专项，补充Python/机器学习基础"
+      ],
+      "graduate_application_value": "可作为研究能力与学术潜力的直接证据，尤其适合作为国内推免、海外经济学/金融学硕士申请中的研究经历；项目本身不保证录取结果。",
+      "target_majors_normalized": [
+        "经济学",
+        "金融学",
+        "会计学",
+        "工商管理",
+        "数学与统计",
+        "计算机科学",
+        "数据科学",
+        "人工智能"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-06-29",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-202",
+      "category": "research",
+      "name": "上海交通大学大学生研究计划（PRP）",
+      "organization": "上海交通大学教务处、大学生创新实践网；安泰经济与管理学院等院系参与立项",
+      "description": "上海交通大学面向本科生的教师立项研究计划（Participation in Research Program，PRP），由教师提出项目、本科生申请加入，在教师指导下参与科研训练。安泰经管学院设有经济、金融、管理、商业分析等方向的项目。",
+      "target_audience": "上海交通大学 1–3 年级在校本科生（距毕业超过一年）",
+      "eligibility": [
+        "上海交通大学 1–3 年级在校本科生（距毕业时间超过一年）",
+        "不得有在研未结题的 PRP 项目",
+        "本期只能参与一项 PRP 项目",
+        "具体专业与先修课程要求由立项教师设定"
+      ],
+      "requirements": [
+        "通过上海交通大学大学生创新实践网报名系统选择 PRP 项目（cxcy.sjtu.edu.cn，需校内网络或交大 VPN）",
+        "第一轮报名：2026-06-08 至 2026-06-21（第 15–16 教学周）",
+        "第二轮报名：暂定下学期第 1–2 周，具体时间以教务处通知为准",
+        "不得有在研未结题的 PRP 项目；本期只能参与一项 PRP 项目",
+        "按项目要求完成研究任务并参加结题验收"
+      ],
+      "application_method": "按教务处通知要求，通过上海交通大学大学生创新实践网报名系统（https://cxcy.sjtu.edu.cn/pt/System/Home）选择 PRP 项目提交申请；该系统仅限校内网络或经交大 VPN 访问。报名轮次以教务处通知为准：第一轮 2026-06-08 至 2026-06-21，第二轮为下学期第 1–2 周（具体时间届时通知）。",
+      "deadline": null,
+      "status": "第50期报名已结束（第一轮 2026-06-08 至 2026-06-21；第二轮按通知为下学期第1–2周，具体日期以教务处通知为准）",
+      "status_code": "closed",
+      "official_url": "https://www.jwc.sjtu.edu.cn/info/1030/127071.htm",
+      "source_urls": [
+        "https://www.jwc.sjtu.edu.cn/info/1030/127071.htm",
+        "https://cxcy.sjtu.edu.cn/pt/System/Home",
+        "https://uitp.sjtu.edu.cn/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-03 复核上海交大教务处 2026-06-05 通知：第一轮 2026-06-08 至 2026-06-21；第二轮为下学期第 1–2 周，具体时间届时通知。报名对象为 1–3 年级、距毕业超过一年的在校本科生；不得有在研未结题 PRP，本期只能参与一项。第 51 期学生报名尚未公布。\n2026-12-03 独立验收复核（WorkBuddy）：教务处通知原文确认第一轮 2026-06-08—2026-06-21、第二轮暂定下学期第1–2周、报名对象 1–3 年级（距毕业超过一年）、不得有在研未结题 PRP、本期只能参与一项。另核实报名入口：官方通知给出 cxcy.sjtu.edu.cn/pt/System/Home，校外访问返回 campus restriction 需 VPN；原 official_url 所用 uitp.sjtu.edu.cn 当日无法访问。据此把 official_url 改为教务处通知页、报名入口写入 application_method，requirements 改写为明确两轮结构。",
+      "applicability": "交大校内覆盖面最广的本科生科研入口，安泰经管学院项目可直接支撑金融、经济、管理方向的研究经历；适合大一至大三学生每学期滚动参与。",
+      "quality_grade": "B",
+      "availability": "仅供参考",
+      "region": "中国上海",
+      "language": "中文",
+      "research_field": [
+        "经济学",
+        "金融学",
+        "工商管理",
+        "商业分析",
+        "数据科学",
+        "管理科学与工程"
+      ],
+      "duration": "通常为一学期或暑期，以项目安排为准",
+      "funding": null,
+      "gpa_requirement": null,
+      "language_requirement": null,
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "经济学",
+        "金融学",
+        "会计学",
+        "工商管理",
+        "数据科学",
+        "管理科学与工程"
+      ],
+      "target_years": "大一至大四（以项目要求为准）",
+      "academic_requirements": "无统一GPA门槛，由立项教师筛选",
+      "skill_requirements": [
+        "按项目要求，可能包括数据分析、文献综述、编程"
+      ],
+      "experience_requirements": "无硬性科研经历要求",
+      "nationality_restrictions": "仅限上海交通大学在读本科生",
+      "financial_support": "官网未统一公布；以项目与院系安排为准",
+      "preparation_suggestions": [
+        "关注大学生创新实践网的立项清单",
+        "提前联系立项教师，说明可投入时间与技能",
+        "准备好成绩单与一页简历"
+      ],
+      "graduate_application_value": "可形成课程外的研究经历与结题成果，对国内推免和海外商科/经济学硕士申请有辅助价值；含金量取决于项目深度与个人产出。",
+      "target_majors_normalized": [
+        "经济学",
+        "金融学",
+        "会计学",
+        "工商管理",
+        "数据科学",
+        "管理科学与工程"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "上海"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "closed_unknown_date",
+      "deadline_display_text": "已截止，具体日期官方未公布",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-203",
+      "category": "research",
+      "name": "清华大学五道口金融学院不动产金融研究中心实习研究助理",
+      "organization": "清华大学五道口金融学院不动产金融研究中心",
+      "description": "聚焦不动产金融研究的智库实习研究助理岗位，参与房地产政策、REITs、城市更新等议题的资料检索、分析与研究写作，并参与闭门研讨、专家访谈和行业调研。日常工作以线上为主，每周一次线下汇报。",
+      "target_audience": "在校全日制本科生/研究生，经济、金融或不动产相关专业优先",
+      "eligibility": [
+        "在校全日制本科生或研究生",
+        "经济、金融或不动产相关专业优先",
+        "实习时间不少于一个学期",
+        "每周可进行一次线下工作汇报，会议和调研期间按要求到岗"
+      ],
+      "requirements": [
+        "具备优秀的文稿撰写能力，能快速理解资料、提炼观点并形成清晰文字",
+        "具备较强的逻辑分析和沟通表达能力",
+        "熟练使用大模型及AI智能体辅助研究，有Codex等工具使用经验者优先",
+        "有相关研究或智库实习经历者优先"
+      ],
+      "application_method": "将个人简历、研究成果或代表作等材料以邮件附件发送至 rcref@pbcsf.tsinghua.edu.cn，邮件主题及简历命名为“姓名+实习研究助理+方向”。",
+      "deadline": null,
+      "status": "2026-09-08发布，未写截止日期，招满即止",
+      "status_code": "rolling",
+      "official_url": "https://www.pbcsf.tsinghua.edu.cn/info/1143/10600.htm",
+      "source_urls": [
+        "https://www.pbcsf.tsinghua.edu.cn/info/1143/10600.htm",
+        "https://www.pbcsf.tsinghua.edu.cn/gywm/zpxx/zyzp.htm"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问清华大学五道口金融学院官网招聘正文。确认岗位为智库研究方向实习研究助理（1–2名）、本科生可申请、经济金融不动产优先、线上为主每周一次线下汇报、实习不少于一学期、连续3个月以上可开具实习证明、提供实习补贴。官网未写截止日期，按滚动招聘处理。",
+      "applicability": "金融/经济本科生可直接申请的智库研究岗位，研究方向与REITs、房地产政策、城市更新高度相关；适合作为金融硕士申请中的研究经历，也可用于积累政策研究写作样本。",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "region": "中国北京（线上为主，每周一次线下）",
+      "language": "中文",
+      "research_field": [
+        "不动产金融",
+        "REITs",
+        "房地产政策",
+        "城市更新"
+      ],
+      "duration": "不少于一个学期；实习证明需连续3个月以上",
+      "funding": "提供实习补贴，按工作量与完成效果综合评估",
+      "gpa_requirement": null,
+      "language_requirement": null,
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "工商管理",
+        "数据科学"
+      ],
+      "target_years": "大二至大四、研究生",
+      "academic_requirements": "无明确GPA门槛，重视研究写作能力",
+      "skill_requirements": [
+        "中文研究写作",
+        "资料检索",
+        "逻辑分析",
+        "大模型/AI工具使用"
+      ],
+      "experience_requirements": "有研究或智库实习经历者优先，非硬性",
+      "nationality_restrictions": null,
+      "financial_support": "实习补贴",
+      "preparation_suggestions": [
+        "准备1–2篇政策/行业研究写作样本",
+        "熟悉REITs、房地产政策基本框架",
+        "邮件中明确可投入时长与每周线下时间"
+      ],
+      "graduate_application_value": "清华五道口智库的研究经历在金融硕士申请中具有较强辨识度，可体现政策研究与非结构化信息处理能力；不构成录取承诺。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "会计学",
+        "工商管理",
+        "数据科学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京"
+      ],
+      "degree_level": "graduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "rolling",
+      "deadline_display_text": "滚动申请，无固定截止日",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-204",
+      "category": "research",
+      "name": "清华大学五道口金融学院金融风险防范与化解研究中心实习研究助理",
+      "organization": "清华大学五道口金融学院金融风险防范与化解研究中心",
+      "description": "依托清华五道口金融学院的金融风险研究平台，方向包括科技保险与新兴风险保障、不良资产处置、银行风险与金融稳定、人工智能/机器学习在金融风险管理中的应用、金融监管与政策研究。招聘实习研究助理1–2名。",
+      "target_audience": "优秀本科生/硕士生，具备经济金融理论基础",
+      "eligibility": [
+        "优秀本科生或硕士生",
+        "具备扎实的经济金融理论基础",
+        "具备良好的学术规范意识和严谨的科研态度",
+        "具有较强的中英文写作与沟通能力"
+      ],
+      "requirements": [
+        "协助文献梳理、数据收集与处理、案例分析",
+        "协助研究报告撰写、格式校对、参考文献整理",
+        "在金融风险、保险、银行、不良资产、金融科技、人工智能与机器学习等领域有一定研究积累者优先",
+        "有高水平学术成果、重要课题或政策研究成果者优先"
+      ],
+      "application_method": "将个人简历及兴趣方向发送至朱老师邮箱 zhuy@pbcsf.tsinghua.edu.cn，邮件主题及简历命名为“姓名+实习研究助理”。",
+      "deadline": null,
+      "status": "2026-03-27发布，未写截止日期，按滚动招聘处理；建议投递前邮件确认岗位是否仍开放",
+      "status_code": "rolling",
+      "official_url": "https://www.pbcsf.tsinghua.edu.cn/info/1143/10302.htm",
+      "source_urls": [
+        "https://www.pbcsf.tsinghua.edu.cn/info/1143/10302.htm",
+        "https://www.pbcsf.tsinghua.edu.cn/gywm/zpxx/zyzp.htm"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02访问清华五道口金融学院官网招聘正文。确认研究方向、岗位职责、本科生可申请、中英文写作要求、助研劳务报酬、工作证明及推荐意见。官网未写截止日期，按滚动招聘处理；因发布时间为2026-03-27，投递前需邮件确认名额。\n2026-12-03 第三轮：duration 已为“按项目（未统一）”，不再写未经确认的具体周期。",
+      "applicability": "适合金融工程、金融学、经济学、数据科学背景学生积累金融风险与监管研究经历；涉及机器学习应用，也可作为金融科技方向的申请素材。",
+      "quality_grade": "A",
+      "availability": "可直接推荐",
+      "region": "中国北京",
+      "language": "中文/英文",
+      "research_field": [
+        "金融风险",
+        "银行与不良资产",
+        "科技保险",
+        "金融监管",
+        "机器学习在金融中的应用"
+      ],
+      "duration": "未明确，按中心项目安排",
+      "funding": "按有关规定支付助研劳务报酬；表现良好可提供工作证明及推荐意见",
+      "gpa_requirement": null,
+      "language_requirement": "中英文写作与沟通能力",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "金融学",
+        "经济学",
+        "金融工程",
+        "数据科学",
+        "统计学",
+        "计算机科学"
+      ],
+      "target_years": "大二至大四、研究生",
+      "academic_requirements": "扎实的经济金融理论基础；无明确GPA门槛",
+      "skill_requirements": [
+        "中英文研究写作",
+        "数据分析",
+        "文献综述",
+        "机器学习（优先）"
+      ],
+      "experience_requirements": "相关领域研究积累或政策研究成果优先",
+      "nationality_restrictions": null,
+      "financial_support": "助研劳务报酬",
+      "preparation_suggestions": [
+        "准备一篇金融风险/银行/不良资产方向的研究样本",
+        "熟悉中国金融监管框架与基础计量方法",
+        "邮件中说明可投入时间与相关课程背景"
+      ],
+      "graduate_application_value": "可体现金融风险领域的专业积累与政策研究能力，对金融硕士、金融工程硕士申请有辅助价值；研究产出质量比岗位名称更重要。",
+      "target_majors_normalized": [
+        "金融学",
+        "经济学",
+        "金融工程",
+        "数据科学",
+        "统计学",
+        "计算机科学"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "北京"
+      ],
+      "degree_level": "graduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "rolling",
+      "deadline_display_text": "滚动申请，无固定截止日",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-205",
+      "category": "research",
+      "name": "香港大学经管学院本科生研究奖学金计划（URFP）",
+      "organization": "香港大学经济及工商管理学院（HKU Business School）",
+      "description": "面向港大经管学院优秀本科生的研究奖学金计划，学生在导师指导下完成学位论文/研究论文，并可修读两门研究生课程。研究实习可作为研究学习的一部分，设有海外及香港/内地研究实习奖。",
+      "target_audience": "香港大学经管学院 BBA(IBGM)、BEcon、BEcon&Fin、BFin(AMPB)、BSc(QFin) 课程本科生",
+      "eligibility": [
+        "修读 BBA(IBGM)、BEcon、BEcon&Fin、BFin(AMPB) 或 BSc(QFin) 课程",
+        "专业前10%或累计GPA不低于3.50",
+        "一般在最后一年修读；研究兴趣突出者可提前",
+        "申请前需找到经管学院助理教授及以上职称的导师并确定论文题目"
+      ],
+      "requirements": [
+        "提交由导师签署的 Statement of Intent 和更新后的CV",
+        "修读 ECON4294 / FINA4392 Dissertation（12学分）",
+        "从指定研究生课程中修读两门（12学分）",
+        "完成研究论文/学位论文，参与研究实习者需额外提交实习报告"
+      ],
+      "application_method": "将导师签署的 Statement of Intent 与CV发送至经管学院 Ms. Miyuki Ng（miyuking@hku.hk）；如申请研究实习奖，同时提交 Attachment II。",
+      "deadline": "2026-03-06",
+      "status": "2026–27学年申请已截止（2026-03-06）；2027–28学年安排尚未公布",
+      "status_code": "closed",
+      "official_url": "https://ug.hkubs.hku.hk/support-and-development/research-opportunities/undergraduate-research-fellowship-programme-urfp",
+      "source_urls": [
+        "https://ug.hkubs.hku.hk/support-and-development/research-opportunities/undergraduate-research-fellowship-programme-urfp",
+        "https://tl.hku.hk/urfp/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问港大经管学院URFP页面。确认2026–27申请已关闭、截止2026-03-06、GPA 3.50或专业前10%、适用五个本科课程、最后一年为主、需先确定导师、两门研究生课程与论文要求、海外研究实习奖最高HK$40,000、香港/内地HK$15,000。",
+      "applicability": "港大经管学院内部最直接的经济/金融研究通道，适合计划申请经济学、金融学硕士或博士的学生；研究实习奖可支持海外研究经历。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "中国香港",
+      "language": "英语",
+      "research_field": [
+        "经济学",
+        "金融学",
+        "计量经济学",
+        "货币政策",
+        "微观/宏观理论",
+        "博弈论"
+      ],
+      "duration": "学年内；研究实习一般安排在学期之间的假期，海外实习不少于8周",
+      "funding": "海外研究实习奖最高HK$40,000（不少于8周）；香港/内地研究实习奖HK$15,000",
+      "gpa_requirement": "累计GPA 3.50及以上，或专业前10%",
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "经济学",
+        "金融学",
+        "计量经济学",
+        "商业经济"
+      ],
+      "target_years": "最后一年为主，研究潜力突出者可提前",
+      "academic_requirements": "GPA 3.50或专业前10%",
+      "skill_requirements": [
+        "经济学理论基础",
+        "计量/数据分析",
+        "英文学术写作"
+      ],
+      "experience_requirements": "无硬性科研经历要求，但需导师接收",
+      "nationality_restrictions": "仅限香港大学经管学院指定本科课程学生",
+      "financial_support": "研究实习奖HK$40,000（海外）/HK$15,000（香港或内地）",
+      "preparation_suggestions": [
+        "大三上学期确定论文方向并联系导师",
+        "准备研究计划书（Statement of Intent）",
+        "如申请海外研究实习，提前确认接收单位与签证"
+      ],
+      "graduate_application_value": "港大经管URFP带研究生课程与论文产出，是申请经济学/金融学MPhil/PhD的有力研究信号；对授课型硕士亦有帮助，但不保证录取。",
+      "target_majors_normalized": [
+        "经济学",
+        "金融学",
+        "计量经济学",
+        "商业经济"
+      ],
+      "target_major_groups": [
+        "商科"
+      ],
+      "country": "中国",
+      "cities": [
+        "香港"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [
+        {
+          "operator": ">=",
+          "value": 3.5,
+          "scale": "4.0",
+          "audience": null,
+          "connector": "or",
+          "source_field": "gpa_requirement",
+          "raw_text": "累计GPA 3.50及以上"
+        },
+        {
+          "operator": "top",
+          "value": 10,
+          "scale": "percent",
+          "audience": null,
+          "connector": "or",
+          "source_field": "gpa_requirement",
+          "raw_text": "或专业前10%"
+        }
+      ],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-03-06",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-206",
+      "category": "research",
+      "name": "香港科技大学本科生研究计划（UROP）",
+      "organization": "香港科技大学 Undergraduate Research Opportunities Program",
+      "description": "港科大面向本校本科生的学分制研究计划，学生加入教师研究项目，按UROP课程代码注册，完成研究报告。设有UROP 1000/1100/2100/3100/3200/4100等层级，暑期与学期内均可参与。",
+      "target_audience": "香港科技大学全日制学位课程本科生",
+      "eligibility": [
+        "已注册港科大全日制学位课程并完成至少两个学期",
+        "UROP 1000：累计平均分CGA不低于3.00",
+        "UROP 1100：CGA不低于3.30（同一导师指导下完成UROP 1000者可豁免）",
+        "UROP 3200：完成两次UROP 1100或UROP 1100+2100，且处于大二暑期或以上",
+        "非本地学生申请UROP 1000需提交香港入境事务处的不反对通知书（NOL）"
+      ],
+      "requirements": [
+        "在UROP项目库选择项目并先与导师沟通",
+        "通过UROP在线系统提交申请，上传成绩单、CV，非本地生附NOL",
+        "每学期只能提交一个申请",
+        "完成项目后提交8–12页英文会议/期刊格式报告",
+        "完成负责任研究行为（RCR）在线培训"
+      ],
+      "application_method": "登录港科大UROP在线系统（https://uropos.ust.hk/），选择项目并上传材料；获批后在SIS选课。",
+      "deadline": null,
+      "status": "官网仅说明项目按学期/批次组织，未显示当前是否开放；状态无法确认",
+      "status_code": "unknown",
+      "official_url": "https://urop.hkust.edu.hk/For_Students",
+      "source_urls": [
+        "https://urop.hkust.edu.hk/For_Students",
+        "https://urop.hkust.edu.hk/schedule",
+        "https://urop.hkust.edu.hk/FAQ"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02访问港科大UROP学生页、日程页与FAQ。确认CGA 3.00/3.30门槛、两个学期要求、非本地生NOL要求、每学期一个申请、报告8–12页、RCR培训；日程页显示1月1–25日申请、1月27日导师推荐。因2027年具体日期未公布，deadline置null、status_code置upcoming。\n2026-12-03 第三轮：状态无官方确定证据，status 改 unknown、availability 仅供参考。",
+      "applicability": "港科大校内全学科研究入口，商科、经济学、计算机、数据科学学生均可寻找对应导师；适合作为申请研究型硕士或博士的早期研究经历。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国香港",
+      "language": "英语",
+      "research_field": [
+        "全学科（理工、商科、人文社科）"
+      ],
+      "duration": "一学期；一般每周至少3个项目小时",
+      "funding": "部分项目或赞助提供奖学金/津贴，未统一公布",
+      "gpa_requirement": "UROP 1000 CGA 3.00；UROP 1100 CGA 3.30",
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "经济学",
+        "金融学",
+        "工商管理",
+        "计算机科学",
+        "数据科学",
+        "人工智能",
+        "数学与统计"
+      ],
+      "target_years": "完成至少两个学期后；UROP 3200需大二暑期及以上",
+      "academic_requirements": "CGA 3.00（UROP 1000）/3.30（UROP 1100）",
+      "skill_requirements": [
+        "按项目要求，可能包括编程、数据分析、实验技能"
+      ],
+      "experience_requirements": "无硬性科研经历要求",
+      "nationality_restrictions": "仅限港科大在读本科生；非本地生需NOL",
+      "financial_support": "以项目/赞助为准",
+      "preparation_suggestions": [
+        "提前浏览UROP项目库并联系导师",
+        "准备英文CV与成绩单",
+        "非本地生提前办理NOL"
+      ],
+      "graduate_application_value": "港科大UROP有学分与研究报告产出，可作为研究能力的可验证证据；对申请香港、新加坡、英国研究型项目有辅助价值。",
+      "target_majors_normalized": [
+        "经济学",
+        "金融学",
+        "工商管理",
+        "计算机科学",
+        "数据科学",
+        "人工智能",
+        "数学与统计"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "香港"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [
+        {
+          "operator": ">=",
+          "value": 3.0,
+          "scale": "CGA",
+          "audience": "UROP 1000",
+          "connector": "audience",
+          "source_field": "gpa_requirement",
+          "raw_text": "UROP 1000 CGA 3.00"
+        },
+        {
+          "operator": ">=",
+          "value": 3.3,
+          "scale": "CGA",
+          "audience": "UROP 1100",
+          "connector": "audience",
+          "source_field": "gpa_requirement",
+          "raw_text": "UROP 1100 CGA 3.30"
+        }
+      ],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "unknown",
+      "deadline_display_text": "开放状态无法确认",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-207",
+      "category": "research",
+      "name": "香港中文大学暑期本科生研究计划（SURP）",
+      "organization": "香港中文大学暑期项目办公室",
+      "description": "面向海外大学本科生的8周暑期研究计划，学生在港中大导师指导下参与研究，注册3学分课程“Independent Research on International Studies”，项目提供160多个研究课题，最多接待约180名国际本科生。",
+      "target_audience": "海外非中国大学全日制高年级本科生",
+      "eligibility": [
+        "目前在海外、非中国大学就读的全日制本科生",
+        "高年级本科生（senior undergraduate）",
+        "学业表现良好（good academic standing）",
+        "项目期间可全程参与8周研究"
+      ],
+      "requirements": [
+        "通过港中大暑期项目在线系统提交申请",
+        "选择研究课题（建议选择多个以提高录取机会）",
+        "研究以英语进行，部分项目有额外语言要求",
+        "每周投入至少20小时",
+        "完成3学分课程要求"
+      ],
+      "application_method": "通过港中大暑期项目官网（https://www.summer.cuhk.edu.hk/surp/）在线申请；非交换伙伴院校学生可作为付费学生申请。",
+      "deadline": "2026-02-13",
+      "status": "2026年批次已于2026-02-13截止；2027年批次尚未公布",
+      "status_code": "closed",
+      "official_url": "https://www.summer.cuhk.edu.hk/surp/",
+      "source_urls": [
+        "https://www.summer.cuhk.edu.hk/surp/",
+        "https://www.summer.cuhk.edu.hk/surp_faq/",
+        "https://www.cuhk.edu.hk/oal/CUHK_Summer_Brochure.pdf"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问港中大SURP主页与FAQ。确认2026年项目期2026-06-21至2026-08-15、8周、160+课题、约180人、3学分、每周20小时、海外非中国大学高年级本科生资格、2026-02-13申请截止。2027年日期未公布。",
+      "applicability": "适合在欧美或其他海外大学就读的本科生申请，可作为跨地区研究经历；对申请香港、英国、新加坡硕士有直接的地域与学术网络价值。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "中国香港",
+      "language": "英语",
+      "research_field": [
+        "全学科（160+研究课题）"
+      ],
+      "duration": "8周（2026-06-21至2026-08-15）",
+      "funding": "以自费为主；具体费用、住宿与奖学金见官网 Fees 页面",
+      "gpa_requirement": "good academic standing（未量化）",
+      "language_requirement": "英语；部分项目有额外要求",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "全学科"
+      ],
+      "target_years": "高年级本科生",
+      "academic_requirements": "学业表现良好",
+      "skill_requirements": [
+        "英语研究沟通",
+        "按课题要求的研究方法"
+      ],
+      "experience_requirements": "无硬性科研经历要求",
+      "nationality_restrictions": "仅限海外、非中国大学在读本科生",
+      "financial_support": "以自费为主，奖学金/费用减免以官网为准",
+      "preparation_suggestions": [
+        "提前筛选3–5个研究课题并阅读导师论文",
+        "准备英文成绩单、CV与个人陈述",
+        "确认签证与住宿安排"
+      ],
+      "graduate_application_value": "8周港中大研究经历与3学分成绩单可作为海外硕士申请的国际化研究证据；课题匹配度与导师推荐信比项目本身更重要。",
+      "target_majors_normalized": [
+        "全学科"
+      ],
+      "target_major_groups": [
+        "全学科"
+      ],
+      "country": "中国",
+      "cities": [
+        "香港"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-02-13",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-208",
+      "category": "research",
+      "name": "新加坡国立大学本科生研究计划（NUS UROP）",
+      "organization": "新加坡国立大学（National University of Singapore）",
+      "description": "NUS面向本校本科生的学分制研究计划，学生跨学科参与教师研究项目，约130小时（13周、每周10小时），可获得4个模块学分。设有UROP+REx增强选项，面向计算机学院学生。",
+      "target_audience": "新加坡国立大学在读本科生",
+      "eligibility": [
+        "已申报主修专业（declared a major）",
+        "在主修专业已完成至少24个模块学分（MCs）",
+        "累计平均分CAP不低于3.2；计算机学院要求3.8",
+        "UROP+REx仅面向计算机学院UROP参与者"
+      ],
+      "requirements": [
+        "确定研究项目与导师",
+        "按学期完成UROP注册",
+        "投入约130小时（13周、每周10小时）",
+        "完成项目要求并获得4个模块学分"
+      ],
+      "application_method": "通过NUS本科生研究官网了解项目与注册流程，联系导师并在相应学期注册UROP课程。",
+      "deadline": null,
+      "status": "按学期滚动开放；具体学期申请窗口以NUS官网为准",
+      "status_code": "rolling",
+      "official_url": "https://www.nus.edu.sg/undergraduate-research",
+      "source_urls": [
+        "https://www.nus.edu.sg/undergraduate-research",
+        "https://www.science.nus.edu.sg/undergraduates/undergraduate-research/urops/urops-registration-and-timeline/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问NUS本科生研究官网FAQ。确认UROP面向已申报主修、完成至少24 MCs、CAP≥3.2（计算机学院3.8）的NUS学生；约130小时、13周、每周10小时、4学分；UROP+REx面向计算机学院。官网未给统一截止日期，按滚动处理。",
+      "applicability": "NUS校内跨学科研究入口，适合经济、金融、数据科学、计算机学生；对申请新加坡、英国、香港硕士有本地研究经历加成。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "新加坡",
+      "language": "英语",
+      "research_field": [
+        "全学科（含商科、经济学、计算机、数据科学）"
+      ],
+      "duration": "约13周、130小时",
+      "funding": null,
+      "gpa_requirement": "CAP 3.2；计算机学院3.8",
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "经济学",
+        "金融学",
+        "工商管理",
+        "计算机科学",
+        "数据科学",
+        "人工智能",
+        "数学与统计"
+      ],
+      "target_years": "完成至少24 MCs后",
+      "academic_requirements": "CAP 3.2（计算机学院3.8）",
+      "skill_requirements": [
+        "按项目要求"
+      ],
+      "experience_requirements": "无硬性科研经历要求",
+      "nationality_restrictions": "仅限新加坡国立大学在读本科生",
+      "financial_support": "未统一公布",
+      "preparation_suggestions": [
+        "尽早确定主修并完成24 MCs",
+        "联系目标导师，准备CV与成绩单",
+        "计算机学院学生可关注UROP+REx"
+      ],
+      "graduate_application_value": "可作为NUS校内研究能力的学分证明，对申请研究型硕士有辅助价值；对校外申请者参考意义有限。",
+      "target_majors_normalized": [
+        "经济学",
+        "金融学",
+        "工商管理",
+        "计算机科学",
+        "数据科学",
+        "人工智能",
+        "数学与统计"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "新加坡",
+      "cities": [
+        "新加坡"
+      ],
+      "degree_level": "unknown",
+      "graduation_years": [],
+      "gpa_rules": [
+        {
+          "operator": ">=",
+          "value": 3.2,
+          "scale": "CAP",
+          "audience": "一般",
+          "connector": "audience",
+          "source_field": "gpa_requirement",
+          "raw_text": "CAP 3.2"
+        },
+        {
+          "operator": ">=",
+          "value": 3.8,
+          "scale": "CAP",
+          "audience": "计算机学院",
+          "connector": "audience",
+          "source_field": "gpa_requirement",
+          "raw_text": "计算机学院3.8"
+        }
+      ],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "rolling",
+      "deadline_display_text": "滚动申请，无固定截止日",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-209",
+      "category": "research",
+      "name": "EPFL 生命科学学院暑期研究项目（SRP）",
+      "organization": "EPFL School of Life Sciences",
+      "description": "EPFL生命科学学院面向国际本科生的8周实验室科研项目，覆盖生物学、生物物理、化学、生物工程、生物信息学、定量生物学及相关领域。学生在EPFL研究组完成独立项目，2027年项目期为7月5日至8月27日。",
+      "target_audience": "国际本科生或硕士一年级学生，生命科学及相关领域",
+      "eligibility": [
+        "生命科学、生物学、生物物理、化学、生物工程、生物信息学、定量生物学或相关领域",
+        "项目开始时已完成至少两年本科学习，或处于硕士第一年",
+        "项目全程为在读注册学生",
+        "英语工作能力"
+      ],
+      "requirements": [
+        "提交CV",
+        "动机信（按要求详细说明）",
+        "官方成绩单",
+        "两位推荐人的联系方式",
+        "护照复印件",
+        "通过EPFL SRP申请系统提交"
+      ],
+      "application_method": "通过EPFL生命科学学院SRP官网的申请入口提交材料；2027年申请已关闭。",
+      "deadline": "2026-11-15",
+      "status": "2027年暑期项目申请已关闭（截止 2026-11-15 23:59 CET）；结果将于2026年12月第二周前发送",
+      "status_code": "closed",
+      "official_url": "https://www.epfl.ch/schools/sv/education/summer-research-program/",
+      "source_urls": [
+        "https://www.epfl.ch/schools/sv/education/summer-research-program/",
+        "https://www.epfl.ch/schools/sv/education/summer-research-program/faqs/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问EPFL SRP主页与FAQ。确认2027年项目期2027-07-05至2027-08-27、8周、国际本科/硕士一年级、生命科学相关领域、已完成至少两年本科、申请已关闭。官网未在主页列出统一截止日期与资助金额，故deadline与funding置null。\n2026-12-03 审计修复 RES-209-FEE/RES-209-DL：官网 FAQ 明列 CHF 3,600 与 11-15 23:59 CET；年份按 2027 项目周期确定为 2026。\n2026-12-03 第二轮：项目开展年份 2027；申请截止 2026-11-15；官网 FAQ 未标年份，按 2027 项目周期确定。",
+      "applicability": "欧洲顶尖理工院校的生命科学实验室经历，适合申请生物、生物医学、生物工程方向硕士；对跨学科生物信息学申请者尤其有价值。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "瑞士",
+      "language": "英语",
+      "research_field": [
+        "生命科学",
+        "生物物理",
+        "化学",
+        "生物工程",
+        "生物信息学",
+        "定量生物学"
+      ],
+      "duration": "8周（2027-07-05至2027-08-27）",
+      "funding": null,
+      "gpa_requirement": null,
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "生物科学",
+        "生物工程",
+        "生物信息学",
+        "化学",
+        "生物医学"
+      ],
+      "target_years": "本科已完成至少两年；硕士一年级",
+      "academic_requirements": "生命科学相关专业；无明确GPA门槛",
+      "skill_requirements": [
+        "实验室技能（按项目）",
+        "英语沟通"
+      ],
+      "experience_requirements": "无硬性科研经历要求",
+      "nationality_restrictions": null,
+      "financial_support": "官网未统一列出，需查看录取通知/FAQ",
+      "preparation_suggestions": [
+        "提前联系EPFL研究组并阅读其论文",
+        "准备英文CV、动机信与成绩单",
+        "确认签证与住宿"
+      ],
+      "graduate_application_value": "EPFL实验室经历在欧洲生物医学/生物工程硕士申请中有较高认可度；实际价值取决于项目产出与导师推荐信。",
+      "fee": "CHF 3,600（资助/生活津贴）",
+      "fee_currency": "CHF",
+      "target_majors_normalized": [
+        "生物科学",
+        "生物工程",
+        "生物信息学",
+        "化学",
+        "生物医学"
+      ],
+      "target_major_groups": [
+        "理工",
+        "医药"
+      ],
+      "country": "瑞士",
+      "cities": [],
+      "degree_level": "any",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": {
+        "fee_type": "funding",
+        "amount_min": 3600,
+        "amount_max": 3600,
+        "currency": "CHF",
+        "scope": "资助/生活津贴",
+        "raw_text": "CHF 3,600（资助/生活津贴）"
+      },
+      "deadline_status": "published",
+      "deadline_display_text": "2026-11-15",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-210",
+      "category": "research",
+      "name": "DAAD RISE Germany 暑期科研实习",
+      "organization": "德国学术交流中心（DAAD）",
+      "description": "面向在北美、英国、爱尔兰高校就读本科生的德国暑期科研实习，学生在德国高校/研究机构完成约3个月研究项目。2027年实习可在5月15日至7月15日之间开始，DAAD提供每月992欧元奖学金、保险与差旅补贴。",
+      "target_audience": "在美国、加拿大、英国或爱尔兰高校就读的本科生，专业为生物、化学、计算机、物理、地球科学或工程",
+      "eligibility": [
+        "目前在美国、加拿大、英国或爱尔兰的高校攻读学士学位",
+        "专业为生物学、化学、计算机科学、物理学、地球科学、工程或密切相关领域",
+        "国际学生需证明在申请截止前已在上述国家高校就读超过12个月",
+        "实习开始时已完成至少两年本科课程",
+        "实习结束后仍保持本科学籍",
+        "德国公民需证明在德国境外居住6年以上"
+      ],
+      "requirements": [
+        "每个项目提交一封动机信",
+        "CV",
+        "课程列表（不超过1页）",
+        "大学成绩单",
+        "在读证明（含预计毕业时间）",
+        "推荐信（至少博士学位持有者，由推荐人线上提交）"
+      ],
+      "application_method": "通过DAAD RISE Germany实习数据库在线申请（需先注册DAAD ID）；推荐信由推荐人通过系统链接提交。",
+      "deadline": null,
+      "status": "2027年暑期批次申请已截止（2026-11-30）；推荐信截止2026-12-15",
+      "status_code": "closed",
+      "official_url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/what-applicants-need-to-know/",
+      "source_urls": [
+        "https://www.daad.de/rise/en/rise-germany/find-an-internship/what-applicants-need-to-know/",
+        "https://www.daad.de/rise/en/rise-germany/find-an-internship/faq/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02访问DAAD RISE Germany申请要求页与FAQ。确认2027年申请窗口2026-10-15至2026-11-30、推荐信截止2026-12-15、实习开始2027-05-15至2027-07-15、3个月、992欧元/月、保险与差旅补贴、四国高校限制、至少两年本科、国际学生12个月就读要求。\n2026-12-03 第三轮：deadline 无官方确认，置 null；保留项目周期说明。",
+      "applicability": "适合在美英加爱高校就读的理工科本科生；对申请德国及欧洲研究型硕士有直接价值，但中国内地高校学生不符合资格。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "德国",
+      "language": "英语（多数岗位不要求德语）",
+      "research_field": [
+        "生物学",
+        "化学",
+        "计算机科学",
+        "物理学",
+        "地球科学",
+        "工程"
+      ],
+      "duration": "3个月（2027-05-15至2027-07-15之间开始）",
+      "funding": "DAAD奖学金992欧元/月、医疗/意外/责任保险、国际旅费补贴及160欧元会议津贴；加拿大学生由Mitacs提供7,000加元",
+      "gpa_requirement": null,
+      "language_requirement": "英语；多数岗位不要求德语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "生物科学",
+        "化学",
+        "计算机科学",
+        "物理学",
+        "地球科学",
+        "工程"
+      ],
+      "target_years": "已完成至少两年本科",
+      "academic_requirements": "相关理工科专业；无明确GPA门槛",
+      "skill_requirements": [
+        "实验室/编程技能（按项目）",
+        "英语沟通"
+      ],
+      "experience_requirements": "无硬性科研经历要求",
+      "nationality_restrictions": "仅限在美国、加拿大、英国、爱尔兰高校就读的本科生；德国公民需在境外居住6年以上",
+      "financial_support": "992欧元/月+保险+差旅补贴",
+      "preparation_suggestions": [
+        "提前筛选10–15个德国教授项目并逐一写动机信",
+        "准备课程列表与在读证明（含预计毕业时间）",
+        "提前联系推荐人并预留线上提交时间"
+      ],
+      "graduate_application_value": "德国研究机构实习经历对申请德国/欧洲理工科硕士有较强匹配度；奖学金本身也是可验证的竞争性经历。",
+      "target_majors_normalized": [
+        "生物科学",
+        "化学",
+        "计算机科学",
+        "物理学",
+        "地球科学",
+        "工程"
+      ],
+      "target_major_groups": [
+        "理工",
+        "医药"
+      ],
+      "country": "德国",
+      "cities": [],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "closed_unknown_date",
+      "deadline_display_text": "已截止，具体日期官方未公布",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-211",
+      "category": "research",
+      "name": "美联储理事会研究助理项目（Research Assistant）",
+      "organization": "Board of Governors of the Federal Reserve System",
+      "description": "美联储理事会每年招聘一批研究助理（RA），与经济学家合作开展原创经济研究与政策分析，为期两年。RA分布在金融稳定、国际金融、货币政策、研究与统计等部门，多数成员之后进入经济学/金融学博士项目。",
+      "target_audience": "经济学、统计学、数学、金融学、数据科学、计算机科学、公共政策等专业本科或硕士毕业生",
+      "eligibility": [
+        "经济学、统计学、数学、金融学、数据科学、计算机科学、公共政策或相关专业学士/硕士学位",
+        "具备经济学原理、定量技术和数据分析知识",
+        "有Stata、R、Python、MatLab、Linux/Unix、VBA等统计软件或编程经验",
+        "必须为美国公民（Research Assistant岗位）"
+      ],
+      "requirements": [
+        "求职信",
+        "简历",
+        "所有就读院校的非官方成绩单",
+        "1–2封推荐信（至少1封，最多2封）",
+        "通过美联储理事会RA申请门户提交PDF材料"
+      ],
+      "application_method": "通过美联储理事会RA申请门户（https://insights.servicenowservices.com/rar_portal）在线申请，需使用login.gov账号。",
+      "deadline": "2026-10-15",
+      "status": "2027年入职批次申请已截止（2026-08-17至2026-10-15）；下一轮通常在2027年秋季",
+      "status_code": "closed",
+      "official_url": "https://www.federalreserve.gov/careers-research-assistants.htm",
+      "source_urls": [
+        "https://www.federalreserve.gov/careers-research-assistants.htm",
+        "https://www.fedeconjobs.org/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问美联储理事会Research Assistants页面。确认两年项目、申请窗口8月17日至10月15日、面试10–11月及次年2–5月、起薪夏季入职、本科/硕士学历要求、美国公民身份要求、Stata/R/Python等技能要求、申请材料清单。",
+      "applicability": "经济学/金融学方向最具代表性的博士预备研究岗位之一，适合计划申请经济学PhD的本科生；对金融硕士申请也有强信号，但国籍限制严格。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "美国华盛顿特区",
+      "language": "英语",
+      "research_field": [
+        "经济学",
+        "金融学",
+        "货币政策",
+        "金融稳定",
+        "国际金融",
+        "计量经济学"
+      ],
+      "duration": "2年",
+      "funding": "薪资+福利+搬迁补助+学费补助（具体金额未公开）",
+      "gpa_requirement": null,
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "经济学",
+        "金融学",
+        "统计学",
+        "数学",
+        "数据科学",
+        "计算机科学",
+        "公共政策"
+      ],
+      "target_years": "本科应届毕业生或硕士毕业生",
+      "academic_requirements": "经济学、统计、数学等背景；重视高级经济学、计量与编程课程",
+      "skill_requirements": [
+        "Stata/R/Python",
+        "计量经济学",
+        "数据分析",
+        "英文写作"
+      ],
+      "experience_requirements": "研究助理或独立研究经历优先，非硬性",
+      "nationality_restrictions": "美国公民",
+      "financial_support": "薪资、福利、搬迁补助、学费补助",
+      "preparation_suggestions": [
+        "修读高级微观/宏观、计量经济学与编程课程",
+        "积累RA或独立研究经历",
+        "准备1–2封学术推荐信",
+        "提前确认美国公民身份要求"
+      ],
+      "graduate_application_value": "美联储RA是经济学PhD申请的高价值跳板，可提供政策研究经验与经济学家推荐信；不保证博士录取。",
+      "target_majors_normalized": [
+        "经济学",
+        "金融学",
+        "统计学",
+        "数学",
+        "数据科学",
+        "计算机科学",
+        "公共政策"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工",
+        "人文社科"
+      ],
+      "country": "美国",
+      "cities": [
+        "华盛顿特区"
+      ],
+      "degree_level": "any",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-10-15",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-212",
+      "category": "research",
+      "name": "浙江大学经济学院SRTP/国创/省创项目",
+      "organization": "浙江大学经济学院本科生教育科",
+      "description": "浙江大学经济学院组织申报的国家级、省级、校级和院级大学生创新创业训练计划（含SRTP），学生以个人或团队形式在导师指导下完成研究项目。学院统一组织匿名评审与答辩，按综合成绩推荐不同级别。",
+      "target_audience": "浙江大学经济学院在读本科生",
+      "eligibility": [
+        "浙江大学经济学院在读本科生",
+        "以项目负责人身份申报",
+        "往年已获得立项的学生或团队当年只能申报更高等级项目",
+        "未按期结题的学生或团队不得再次申报"
+      ],
+      "requirements": [
+        "在3月24日至4月6日期间登录管理网站线上申报",
+        "准备立项答辩材料，包括选题、研究内容、文献综述、创新点、研究方法、进度安排、成员分工等",
+        "参加匿名评审（30%）与答辩（70%）",
+        "项目立项后原则上不得退出，须按时完成"
+      ],
+      "application_method": "登录浙江大学本科生科研训练管理网站（kyjs.zju.edu.cn/srts）在线申报，并按学院通知参加答辩。",
+      "deadline": "2026-04-06",
+      "status": "2026年度申报已截止（2026-03-24至2026-04-06）；2027年度通知尚未发布",
+      "status_code": "closed",
+      "official_url": "http://www.cec.zju.edu.cn/2026/0318/c36122a3141788/page.htm",
+      "source_urls": [
+        "http://www.cec.zju.edu.cn/2026/0318/c36122a3141788/page.htm",
+        "http://kyjs.zju.edu.cn/preview/detail?newsId=10253"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问浙江大学经济学院《关于2026年国创、省创和校院两级SRTP项目申报的补充通知》。确认申报时间2026-03-24至2026-04-06、匿名评审30%+答辩70%、答辩拟安排4月17日、项目负责人限制、已立项/未结题限制。资助金额未在通知列出。",
+      "applicability": "浙大经济学院本科生最直接的研究训练入口，适合经济学、金融学、国际经济与贸易、财政学学生；可作为国内推免与海外硕士申请的研究基础。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "中国浙江",
+      "language": "中文",
+      "research_field": [
+        "经济学",
+        "金融学",
+        "国际经济与贸易",
+        "财政学",
+        "产业经济学"
+      ],
+      "duration": "通常为1年（以立项通知为准）",
+      "funding": "国创/省创/校院级项目资助，具体金额未在通知列出",
+      "gpa_requirement": null,
+      "language_requirement": null,
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "经济学",
+        "金融学",
+        "国际经济与贸易",
+        "财政学",
+        "会计学"
+      ],
+      "target_years": "大二至大四（以项目要求为准）",
+      "academic_requirements": "无统一GPA门槛；学院匿名评审+答辩排序",
+      "skill_requirements": [
+        "文献综述",
+        "研究设计",
+        "计量/数据分析"
+      ],
+      "experience_requirements": "无硬性科研经历要求",
+      "nationality_restrictions": "仅限浙江大学经济学院本科生",
+      "financial_support": "国创/省创/校院级资助",
+      "preparation_suggestions": [
+        "提前联系导师确定选题",
+        "准备规范的研究综述与研究方法部分",
+        "按答辩要求准备Word版申报材料"
+      ],
+      "graduate_application_value": "国家级/省级大创项目在國內推免与海外硕士申请中均可作为研究能力证明；项目级别与个人贡献比名称更重要。",
+      "target_majors_normalized": [
+        "经济学",
+        "金融学",
+        "国际经济与贸易",
+        "财政学",
+        "会计学"
+      ],
+      "target_major_groups": [
+        "商科"
+      ],
+      "country": "中国",
+      "cities": [
+        "浙江"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-04-06",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-213",
+      "category": "research",
+      "name": "厦门大学本科生科研攀登计划",
+      "organization": "厦门大学教务处、科学技术处、社会科学研究处",
+      "description": "厦门大学设立的本科生科研项目，重点资助优秀本科生进入省部级及以上重点实验室，由教师牵头立项、择优选择学生参与。研究周期一般为2年，重点项目资助不超过5万元/项，普通项目不超过3万元/项。",
+      "target_audience": "厦门大学全日制在读本科生",
+      "eligibility": [
+        "厦门大学全日制在校本科生",
+        "可个人或团队申报，团队人数不超过5人",
+        "每个个人或团队只能申请一个项目，不得重复交叉申报",
+        "在研项目不超过2个",
+        "基础学科拔尖学生培养计划和强基计划学生不超过团队一半"
+      ],
+      "requirements": [
+        "关注学校公示的教师开放课题",
+        "在6月27日至7月3日联系指导老师，由导师择优确定成员",
+        "在7月4日至7月7日由学生团队负责人登录厦门大学本科生创新网申报",
+        "研究周期一般为2年，须在成员毕业前结题",
+        "结项需答辩通过，并具备竞赛奖项、论文或专利之一"
+      ],
+      "application_method": "学生团队负责人登录厦门大学本科生创新网（http://cxw.xmu.edu.cn/）“科研攀登”模块申报，实验室所属学院审核。",
+      "deadline": "2026-07-07",
+      "status": "2026年度申报已截止（学生申报2026-07-04至2026-07-07）；2027年度通知尚未发布",
+      "status_code": "closed",
+      "official_url": "https://jwc.xmu.edu.cn/info/1951/69172.htm",
+      "source_urls": [
+        "https://jwc.xmu.edu.cn/info/1951/69172.htm",
+        "https://jwc.xmu.edu.cn/info/1951/69192.htm"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问厦门大学教务处《关于组织2026年厦门大学本科生科研攀登计划项目申报的通知》。确认教师牵头立项、学生个人/团队≤5人、每团队限1项、在研≤2项、7月4–7日学生申报、研究周期2年、重点项目≤5万元/项、普通项目≤3万元/项、结项需竞赛/论文/专利之一。",
+      "applicability": "适合厦大本科生进入国家重点实验室参与科研，经济、金融、统计、数据科学方向均可寻找对应课题；项目资助额度较高，适合作为长期研究主线。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "中国福建",
+      "language": "中文",
+      "research_field": [
+        "全学科（重点实验室方向）",
+        "经济学",
+        "金融学",
+        "统计学",
+        "数据科学"
+      ],
+      "duration": "一般为2年",
+      "funding": "重点项目不超过5万元/项；普通项目不超过3万元/项",
+      "gpa_requirement": null,
+      "language_requirement": null,
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "经济学",
+        "金融学",
+        "统计学",
+        "数据科学",
+        "计算机科学",
+        "理工科"
+      ],
+      "target_years": "大二至大四（须在毕业前结题）",
+      "academic_requirements": "无统一GPA门槛；由导师择优",
+      "skill_requirements": [
+        "按课题要求"
+      ],
+      "experience_requirements": "无硬性科研经历要求",
+      "nationality_restrictions": "仅限厦门大学全日制本科生",
+      "financial_support": "重点项目≤5万元/项；普通项目≤3万元/项",
+      "preparation_suggestions": [
+        "提前浏览重点实验室开放课题",
+        "主动联系导师并说明可投入2年",
+        "准备研究方案与团队分工"
+      ],
+      "graduate_application_value": "国家级大创推荐+重点实验室经历，对国内推免和海外研究型硕士申请均有较高价值；结项成果（论文/竞赛/专利）是关键。",
+      "target_majors_normalized": [
+        "经济学",
+        "金融学",
+        "统计学",
+        "数据科学",
+        "计算机科学",
+        "理工科"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "福建"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-07-07",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-214",
+      "category": "research",
+      "name": "多伦多大学计算机系本科生暑期研究项目（UGSRP）",
+      "organization": "University of Toronto Department of Computer Science",
+      "description": "多伦多大学计算机系暑期本科生研究项目，涵盖NSERC Undergraduate Student Research Award（USRA）、University of Toronto Excellence Awards（UTEA）和系内DCS Award。学生与教授合作开展16周研究，资助金额12,000加元。",
+      "target_audience": "多伦多大学计算机科学专业二年级及以上全日制本科生",
+      "eligibility": [
+        "多伦多大学计算机科学专业二年级或以上全日制本科生",
+        "累计平均分至少B+",
+        "NSERC USRA仅限加拿大公民或永久居民",
+        "UTEA对加拿大公民、永久居民及持有效学生签证的国际学生开放",
+        "暑期工作期间须保持全日制学生身份"
+      ],
+      "requirements": [
+        "在申请期内提交申请",
+        "申请NSERC USRA者自动被考虑UTEA和DCS Award",
+        "国际学生应单独提交UTEA申请",
+        "与导师匹配后确认暑期研究安排"
+      ],
+      "application_method": "通过多伦多大学计算机系UGSRP页面进入申请系统（仅对当前U of T学生开放）。",
+      "deadline": "2027-01-08",
+      "status": "2027 批次申请开放中（2026-11-27 至 2027-01-08）",
+      "status_code": "open",
+      "official_url": "https://web.cs.toronto.edu/undergraduate/ugsrp",
+      "source_urls": [
+        "https://web.cs.toronto.edu/undergraduate/ugsrp",
+        "https://www.nserc-crsng.gc.ca/Students-Etudiants/UG-PC/USRA-BRPC_eng.asp"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问多伦多大学计算机系UGSRP页面。确认2026年申请期2025-11-28至2026-01-07、16周（通常5月1日至8月31日）、12,000加元、二年级以上全日制CS学生、累计平均B+、NSERC USRA加拿大公民/PR限制、UTEA对国际学生开放。\n2026-12-03 审计修复 RES-214-DL：截止日由 2026-01-07 更新为 2027-01-08。",
+      "applicability": "加拿大计算机/人工智能方向本科生的重要暑期研究资助，适合申请CS/AI硕士；国际学生可通过UTEA参与，但资助来源与资格不同。",
+      "quality_grade": "A",
+      "availability": "有条件推荐",
+      "region": "加拿大",
+      "language": "英语",
+      "research_field": [
+        "计算机科学",
+        "人工智能",
+        "机器学习",
+        "数据科学"
+      ],
+      "duration": "16周（通常5月1日至8月31日）",
+      "funding": "12,000加元（含NSERC/UofT与导师贡献）",
+      "gpa_requirement": "累计平均分至少B+",
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "计算机科学",
+        "人工智能",
+        "数据科学",
+        "数学与统计"
+      ],
+      "target_years": "二年级及以上",
+      "academic_requirements": "计算机科学专业；累计平均B+",
+      "skill_requirements": [
+        "编程",
+        "机器学习/算法基础（按项目）"
+      ],
+      "experience_requirements": "无硬性科研经历要求",
+      "nationality_restrictions": "NSERC USRA仅限加拿大公民/永久居民；UTEA对持有效签证的国际学生开放",
+      "financial_support": "12,000加元",
+      "preparation_suggestions": [
+        "提前联系教授并确定暑期项目",
+        "准备成绩单与CV",
+        "国际学生确认UTEA资格与签证状态"
+      ],
+      "graduate_application_value": "16周带资助的CS研究经历对申请加拿大/美国CS硕士有直接价值；导师推荐信与项目产出是核心。",
+      "target_majors_normalized": [
+        "计算机科学",
+        "人工智能",
+        "数据科学",
+        "数学与统计"
+      ],
+      "target_major_groups": [
+        "理工",
+        "商科"
+      ],
+      "country": "加拿大",
+      "cities": [],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2027-01-08",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-301",
+      "category": "research",
+      "name": "牛津大学 Rudolf Peierls 理论物理中心本科生暑期研究项目（UROP）",
+      "organization": "University of Oxford, Rudolf Peierls Centre for Theoretical Physics",
+      "description": "牛津大学理论物理中心面向任何大学本科二年级及以上学生的暑期研究项目，2026 年预计招收 6–8 人。项目通常从 7 月 1 日前后开始，持续约 8 周，每周 30 小时，按生活工资标准支付。",
+      "target_audience": "任何大学本科二年级及以上学生，具备理论物理/数学基础",
+      "eligibility": [
+        "目前为本科二年级及以上",
+        "就读于任何大学均可申请",
+        "2026 年秋季开始博士项目者通常不予录取",
+        "因英国签证规定，申请人必须已具备在英国工作的权利"
+      ],
+      "requirements": [
+        "提交一页 PDF 申请，说明申请动机与感兴趣的导师",
+        "提供联系方式、年级、课程与已取得的本科考试成绩",
+        "说明编程经验与既往研究经历",
+        "提供一位学术推荐人的联系方式，推荐人须在截止前直接发送推荐信"
+      ],
+      "application_method": "在 2026-03-23 中午 12:00 前将一页 PDF 申请发送至 tpadmin@physics.ox.ac.uk，邮件主题注明“UROP”；推荐人同时发送推荐信。",
+      "deadline": "2026-03-23",
+      "status": "2026 年项目申请已截止；官网说明 2027 年初更新 2027 项目信息",
+      "status_code": "closed",
+      "official_url": "https://www.physics.ox.ac.uk/research/subdepartment/rudolf-peierls-centre-theoretical-physics/undergraduate-research",
+      "source_urls": [
+        "https://www.physics.ox.ac.uk/research/subdepartment/rudolf-peierls-centre-theoretical-physics/undergraduate-research"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问牛津大学物理系 Rudolf Peierls 中心 UROP 页面。确认 2026 年招收 6–8 人、任何大学本科二年级及以上可申请、需现有英国工作权利、约 8 周、每周 30 小时、生活工资、2026-03-23 中午截止。2027 年信息尚未发布。",
+      "applicability": "英国顶尖理论物理研究组的暑期研究经历，适合申请物理、数学、量化金融等方向的研究生；对国际学生的主要门槛是英国工作权利。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "英国牛津",
+      "language": "英语",
+      "research_field": [
+        "理论物理",
+        "凝聚态物理",
+        "粒子物理",
+        "天体物理",
+        "等离子体物理",
+        "软物质"
+      ],
+      "duration": "约 8 周（通常从 2026-07-01 前后开始），每周 30 小时",
+      "funding": "按牛津生活工资标准支付（2026 年 4 月起 £14.06/小时）",
+      "gpa_requirement": null,
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "物理学",
+        "数学与应用数学",
+        "计算机科学",
+        "工程物理"
+      ],
+      "target_years": "本科二年级及以上",
+      "academic_requirements": "无明确 GPA 门槛；需具备理论物理与数学基础",
+      "skill_requirements": [
+        "理论物理基础",
+        "数学推导",
+        "编程（优先）"
+      ],
+      "experience_requirements": "有研究经历者优先，非硬性",
+      "nationality_restrictions": "需已具备在英国工作的权利（英国签证规定）",
+      "financial_support": "按生活工资标准支付，30 小时/周",
+      "preparation_suggestions": [
+        "提前阅读目标导师近三年论文",
+        "准备一页研究兴趣陈述与成绩单",
+        "确认英国工作权利并提前联系推荐人"
+      ],
+      "graduate_application_value": "牛津理论物理研究组的暑期经历对物理、数学、量化方向申请有较强学术信号；实际价值取决于项目产出与推荐信。",
+      "target_majors_normalized": [
+        "物理学",
+        "数学与应用数学",
+        "计算机科学",
+        "工程物理"
+      ],
+      "target_major_groups": [
+        "理工"
+      ],
+      "country": "英国",
+      "cities": [
+        "牛津"
+      ],
+      "degree_level": "any",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-03-23",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-302",
+      "category": "research",
+      "name": "帝国理工学院本科生研究机会计划（UROP）",
+      "organization": "Imperial College London",
+      "description": "帝国理工学院面向校内外本科生的研究机会计划，学生在教师研究组参与真实科研项目。典型项目为暑期 6–10 周全职，最短约 4 周、最长约 12 周，也可在学期内兼职。2026-11-30 新规：外部学生不得在学期内兼职 UROP；暑期项目仍可申请。",
+      "target_audience": "帝国理工学院及外部本科生（外部学生视资格与安排）",
+      "eligibility": [
+        "帝国理工及外部本科生均可申请，外部学生需满足具体项目资格",
+        "通常在第 2 个或倒数第 2 个暑期参与",
+        "需自行联系导师并确定项目",
+        "外部学生需自行确认签证与工作许可"
+      ],
+      "requirements": [
+        "联系目标研究组/导师并确定研究项目",
+        "完成 UROP Placement Registration form",
+        "按项目安排完成研究并参加结项要求"
+      ],
+      "application_method": "通过帝国理工 UROP 官网了解流程，直接联系研究组/导师；确定项目后完成在线注册。",
+      "deadline": null,
+      "status": "全年滚动，以学生与导师自行匹配为主；暑期项目通常提前数月安排",
+      "status_code": "rolling",
+      "official_url": "https://www.imperial.ac.uk/urop",
+      "source_urls": [
+        "https://www.imperial.ac.uk/urop",
+        "https://www.imperial.ac.uk/students/undergraduate-research-opportunities-programme/what-is-urop/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问帝国理工 UROP 主页与 What is UROP 页面。确认校内外学生均可参与（外部视资格）、典型 6–10 周、最短 4 周、最长 12 周、需自行联系导师并注册。官网未设统一截止日期，按滚动处理；外部学生奖学金资格有限。\n2026-12-03 审计修复 RES-302-DS：外部学生学期内不得兼职 UROP。",
+      "applicability": "英国理工科与医学方向覆盖面广的科研入口，适合主动联系导师的学生；外部学生可获得研究经历但通常无校内奖学金。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "英国伦敦",
+      "language": "英语",
+      "research_field": [
+        "理工科",
+        "医学",
+        "生物工程",
+        "计算机科学",
+        "数据科学"
+      ],
+      "duration": "典型 6–10 周；最短约 4 周，最长约 12 周",
+      "funding": "帝国理工学生可申请 UROP 奖学金；外部学生可安排无奖学金的研究实习",
+      "gpa_requirement": null,
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "理工科",
+        "医学",
+        "生物医学工程",
+        "计算机科学",
+        "数据科学"
+      ],
+      "target_years": "本科（通常第 2 或倒数第 2 个暑期）",
+      "academic_requirements": "无统一 GPA 门槛，由导师筛选",
+      "skill_requirements": [
+        "按项目要求，可能包括实验、编程、数据分析"
+      ],
+      "experience_requirements": "无硬性研究经历要求",
+      "nationality_restrictions": "外部学生需自行确认签证与工作许可",
+      "financial_support": "帝国理工学生可申请奖学金；外部学生通常无奖学金",
+      "preparation_suggestions": [
+        "提前 3–6 个月联系目标导师",
+        "准备 CV、成绩单与一页研究兴趣",
+        "外部学生提前确认签证与保险"
+      ],
+      "graduate_application_value": "帝国理工研究组经历对英国及欧洲理工科/医学硕士申请有直接价值；外部学生需用项目产出弥补无奖学金背景。",
+      "target_majors_normalized": [
+        "理工科",
+        "医学",
+        "生物医学工程",
+        "计算机科学",
+        "数据科学"
+      ],
+      "target_major_groups": [
+        "理工",
+        "医药",
+        "商科"
+      ],
+      "country": "英国",
+      "cities": [
+        "伦敦"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "rolling",
+      "deadline_display_text": "滚动申请，无固定截止日",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-303",
+      "category": "research",
+      "name": "UCL 生命系统物理研究所本科生暑期研究奖学金（IPLS Summer Research Studentships）",
+      "organization": "University College London, Institute for the Physics of Living Systems",
+      "description": "UCL 生命系统物理研究所面向本科生的暑期研究奖学金，支持在生物与物理交叉领域完成 210 小时研究项目，提供 £3,108 奖学金。2026 年申请截止 3 月 2 日。",
+      "target_audience": "在英国高校就读的本科二至四年级学生，基础科学专业",
+      "eligibility": [
+        "本科二、三或四年级（BSc/MSci）",
+        "注册基础科学学位，包括生物、物理、化学、工程、计算机科学等",
+        "任何 UK/EU 或国际学生，但须在英国高校就读",
+        "同一学年不能参加超过一个 UCL 暑期研究奖学金项目"
+      ],
+      "requirements": [
+        "在线提交申请并选择具体项目",
+        "提交已完成课程的成绩单",
+        "入围者参加导师面试",
+        "录取后与导师共同提交一页研究计划"
+      ],
+      "application_method": "UCL 学生通过 UCL 在线表单申请；外部学生通过 external student 表单申请，并在截止前将成绩单发送至 Dr. Jas Gill-Thind。",
+      "deadline": "2026-03-02",
+      "status": "2026 年申请已截止（2026-03-02 中午 12:00）",
+      "status_code": "closed",
+      "official_url": "https://www.ucl.ac.uk/mathematical-physical-sciences/physics-living-systems/study-training/ipls-undergraduate-summer-research-studentships-2026",
+      "source_urls": [
+        "https://www.ucl.ac.uk/mathematical-physical-sciences/physics-living-systems/study-training/ipls-undergraduate-summer-research-studentships-2026"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-02访问 UCL IPLS 2026 暑期研究奖学金页面。确认 210 小时、6 周×35 小时或 10 周×21 小时、£3,108 奖学金、本科二至四年级、UK/EU/国际学生但须在英国高校就读、2026-03-02 中午截止、面试 3 月 16–27 日。\n2026-12-03 第三轮：fee 保持 null；官方未公布金额，不以第三方 3,108 英镑替代。",
+      "applicability": "适合生物物理、生物医学工程、生命科学方向学生积累跨学科研究经历；对申请英国生物医学/生物工程硕士有直接价值。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "英国伦敦",
+      "language": "英语",
+      "research_field": [
+        "生物物理",
+        "生命科学",
+        "生物医学",
+        "跨学科研究"
+      ],
+      "duration": "210 小时（6 周×35 小时或 10 周×21 小时），可在 2026 年 6–8 月完成",
+      "funding": "£3,108 奖学金（伦敦生活工资 £14.80×210 小时）",
+      "gpa_requirement": null,
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "生物科学",
+        "物理学",
+        "化学",
+        "生物医学工程",
+        "计算机科学"
+      ],
+      "target_years": "本科二至四年级",
+      "academic_requirements": "基础科学专业；无明确 GPA 门槛",
+      "skill_requirements": [
+        "生物/物理基础",
+        "实验或数据分析（按项目）"
+      ],
+      "experience_requirements": "无硬性研究经历要求",
+      "nationality_restrictions": "须在英国高校就读；UK/EU/国际学生均可",
+      "financial_support": "£3,108 奖学金",
+      "preparation_suggestions": [
+        "提前查看可选项目并联系导师",
+        "准备成绩单与一页研究兴趣",
+        "外部学生注意提交成绩单的额外要求"
+      ],
+      "graduate_application_value": "UCL 生物物理交叉研究经历对英国生物医学、生物工程、物理方向硕士申请有较强匹配度；奖学金本身也是竞争性证明。",
+      "target_majors_normalized": [
+        "生物科学",
+        "物理学",
+        "化学",
+        "生物医学工程",
+        "计算机科学"
+      ],
+      "target_major_groups": [
+        "理工",
+        "医药"
+      ],
+      "country": "英国",
+      "cities": [
+        "伦敦"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-03-02",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-304",
+      "category": "research",
+      "name": "剑桥大学经济系 Gwalior Austin Robinson Fund 本科生研究助理",
+      "organization": "University of Cambridge, Faculty of Economics",
+      "description": "剑桥大学经济系 Gwalior Austin Robinson Fund 面向经济学院注册本科生设立的暑期研究助学金。2027 年项目自 7 月 1 日起 4 周，每周最多 10 小时，支持 1–3 名本科生参与经济系教师主导的研究项目；资助总额不超过 £1,000/年。申请截止 2027-04-23。",
+      "target_audience": "剑桥大学经济系及相关专业本科生",
+      "eligibility": [
+        "须为剑桥大学经济学院（Faculty of Economics）注册在读本科生",
+        "申请须基于经济系教师主导的 faculty-led project，主题偏应用经济学，优先发展经济学方向",
+        "由经济系 UTO/Postdoc/CTO/TRF/JRF 等具备提名资格的教师提名",
+        "资助期自 2027-07-01 起 4 周（或由基金管理人另行确定日期），每周工作至多 10 小时，按 TES 临时雇佣合同聘用"
+      ],
+      "requirements": [
+        "填写官方申请表（forms.cloud.microsoft/e/s28daCt73Z），须基于 faculty-led project",
+        "提交最新简历（CV）",
+        "提交不超过 1 页 A4 的研究/学习计划说明",
+        "提交两封推荐信，其中一封须来自将指导该研究的教师",
+        "由经济系教师提名（nomination），由基金管理人评审"
+      ],
+      "application_method": "通过剑桥大学经济系 Gwalior Austin Robinson Fund 页面了解并申请；具体申请入口以院系通知为准。",
+      "deadline": "2027-04-23",
+      "status": "2027 申请开放中，截止 2027-04-23；仅限剑桥大学经济学院注册本科生",
+      "status_code": "open",
+      "official_url": "https://www.econ.cam.ac.uk/teaching/gwalior-austin-robinson-fund",
+      "source_urls": [
+        "https://www.econ.cam.ac.uk/teaching/gwalior-austin-robinson-fund"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02 访问剑桥大学经济系 Gwalior Austin Robinson Fund 页面。确认面向剑桥本科生、4 周、每周最多 10 小时、每年 1–3 名研究助理、TES 合同。官网未列 2027 年具体日期与金额，故 deadline 置 null、status_code 置 unknown。\n2026-12-03 审计修复 RES-304-UN/RES-304-DE/RES-304-ST/RES-304-FE：仅限剑桥经济学院注册本科生；截止 2027-04-23；资助≤£1,000。\n2026-12-03 独立验收复核（WorkBuddy）：重新访问官方页并取得原文——资助总额\"not expected to be more than £1000 per year\"（系年度总额上限，非个人固定津贴）；\"tenable for 4 weeks from 1 July 2027\"；\"up to 10 hours per week\"；\"1-3 undergraduate research assistants\"；\"must be registered as an Undergraduate Student of the University in the Faculty of Economics\"；申请截止\"by Friday, 23 April 2027\"。据此确认 deadline 与金额均有官方依据，仅校正 fee 口径表述并把官方申请材料清单补入 requirements。",
+      "applicability": "剑桥经济系内部的经济学研究助理机会，适合计划申请经济学/金融学硕士或博士的剑桥本科生；对校外学生不适用。",
+      "quality_grade": "B",
+      "availability": "有条件推荐",
+      "region": "英国剑桥",
+      "language": "英语",
+      "research_field": [
+        "经济学",
+        "应用经济学",
+        "经济政策",
+        "计量经济学"
+      ],
+      "duration": "4 周，每周最多 10 小时",
+      "funding": "暑期研究助学金（金额未在页面公开）",
+      "gpa_requirement": null,
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "经济学",
+        "金融学",
+        "数学与统计"
+      ],
+      "target_years": "剑桥大学本科生",
+      "academic_requirements": "无明确 GPA 门槛",
+      "skill_requirements": [
+        "经济学基础",
+        "计量/数据分析",
+        "Stata/R/Python（按项目）"
+      ],
+      "experience_requirements": "有研究经历者优先",
+      "nationality_restrictions": "仅限剑桥大学本科生",
+      "financial_support": "暑期研究助学金（金额未公开）",
+      "preparation_suggestions": [
+        "提前联系经济系教师并了解项目",
+        "准备 CV、成绩单与编程技能说明",
+        "关注经济系年度申请通知"
+      ],
+      "graduate_application_value": "剑桥经济系研究助理经历对经济学/金融学研究生申请有较强学术信号；对校外申请者仅作项目参考。",
+      "fee": "不超过 GBP 1,000/年（暑期研究助理资助总额上限，非个人固定津贴）",
+      "fee_currency": "GBP",
+      "accepts_undergraduate": true,
+      "target_majors_normalized": [
+        "经济学",
+        "金融学",
+        "数学与统计"
+      ],
+      "target_major_groups": [
+        "商科",
+        "理工"
+      ],
+      "country": "英国",
+      "cities": [
+        "剑桥"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": {
+        "fee_type": "funding",
+        "amount_min": 0,
+        "amount_max": 1000,
+        "currency": "GBP",
+        "scope": "暑期研究助理资助总额上限/年，非个人固定津贴",
+        "raw_text": "不超过 GBP 1,000/年（暑期研究助理资助总额上限，非个人固定津贴）"
+      },
+      "deadline_status": "published",
+      "deadline_display_text": "2027-04-23",
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-305",
+      "category": "research",
+      "name": "LSE 国际关系系本科生研究实习（UGRA）",
+      "organization": "LSE Department of International Relations",
+      "description": "LSE 国际关系系本科生研究实习计划，学生作为 Undergraduate Research Intern（UGRA）协助教师完成在研项目。2026/27 学年申请已于 2026-10-26 09:00 截止。",
+      "target_audience": "LSE 国际关系系二、三年级本科生（含联合学位）",
+      "eligibility": [
+        "LSE 国际关系系二、三年级本科生",
+        "联合学位学生可申请",
+        "国际关系 General Course 修读 200/300 级课程的学生可申请",
+        "项目期间主要居住在英国并拥有英国银行账户",
+        "自行确认签证允许参与该项目"
+      ],
+      "requirements": [
+        "按院系要求提交申请",
+        "学术表现与项目技能匹配",
+        "按实习指导完成研究任务"
+      ],
+      "application_method": "通过 LSE 国际关系系本科生研究实习页面申请；2026/27 申请已于 2026-10-26 09:00 截止。",
+      "deadline": "2026-10-26",
+      "status": "2026/27 申请已于 2026-10-26 09:00 截止；2027/28 安排尚未公布",
+      "status_code": "closed",
+      "official_url": "https://www.lse.ac.uk/international-relations/current-students/professional-development-opportunities/internships",
+      "source_urls": [
+        "https://www.lse.ac.uk/international-relations/current-students/professional-development-opportunities/internships"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-03",
+      "verification_notes": "2026-12-03 复核 LSE 国际关系系实习页面：标题为 'Undergraduate Research Assistant Internship Scheme - NOW CLOSED for 2026/27'，正文明确 'The application deadline was 9.00am on Monday 26 October 2026.'。资格：IR 系二、三年级本科生（含 joint degree），不含 Study Abroad；需主要居住在英国并拥有英国银行账户。",
+      "applicability": "适合国际关系、政治学、社会学、公共政策方向学生积累社会科学研究经历；对申请英国社科硕士有直接价值。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "英国伦敦",
+      "language": "英语",
+      "research_field": [
+        "国际关系",
+        "政治学",
+        "社会科学",
+        "公共政策"
+      ],
+      "duration": "按项目安排，通常为学年内",
+      "funding": "带薪（具体费率见 Internship Guidance，未在页面列明）",
+      "gpa_requirement": null,
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "国际关系",
+        "政治学",
+        "社会学",
+        "公共政策",
+        "历史学"
+      ],
+      "target_years": "本科二、三年级",
+      "academic_requirements": "无明确 GPA 门槛；按学术表现与技能匹配筛选",
+      "skill_requirements": [
+        "社会科学研究方法",
+        "文献综述",
+        "英文写作"
+      ],
+      "experience_requirements": "有研究经历者优先",
+      "nationality_restrictions": "LSE 国际关系系学生；需在英国居住并有英国银行账户",
+      "financial_support": "带薪",
+      "preparation_suggestions": [
+        "提前了解教师在研项目",
+        "准备写作样本与研究方法说明",
+        "确认签证允许工作并开设英国银行账户"
+      ],
+      "graduate_application_value": "LSE IR 研究实习对英国社会科学硕士申请有较强匹配度，可体现研究协助与英文写作能力。",
+      "target_majors_normalized": [
+        "国际关系",
+        "政治学",
+        "社会学",
+        "公共政策",
+        "历史学"
+      ],
+      "target_major_groups": [
+        "人文社科"
+      ],
+      "country": "英国",
+      "cities": [
+        "伦敦"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-10-26",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-306",
+      "category": "research",
+      "name": "大阪大学理学研究科国际暑期项目（ISP）",
+      "organization": "The University of Osaka, Graduate School of Science",
+      "description": "大阪大学理学研究科面向日本以外高校理科本科生/硕士生的 6 周研究实习，学生进入理学研究科研究组完成课题、口头报告并获得 4 学分。2027 年项目期为 7 月 13 日至 8 月 24 日，学费 57,600 日元，设有少量奖学金。",
+      "target_audience": "日本以外高校自然科学相关专业本科生或硕士生",
+      "eligibility": [
+        "日本以外高校在读本科生或硕士生",
+        "专业为数学、物理、化学、生物、高分子、地球与空间科学等自然科学",
+        "项目期间保持在读，且不在项目期间毕业或转学段",
+        "累计 GPA 高于 2.1/3.0",
+        "全程参加迎新、交换活动与最终发表"
+      ],
+      "requirements": [
+        "提交申请材料包、提名人与声明",
+        "一封推荐信",
+        "上一学年官方成绩单",
+        "英语能力证明（TOEFL/IELTS/TOEIC 等）",
+        "日语能力证明（如适用）",
+        "选择三个研究组/导师"
+      ],
+      "application_method": "通过大阪大学理学研究科 ISP 在线系统申请；2027 年申请期为 2026-11-30 13:00 至 2027-01-08 17:00（日本时间）。",
+      "deadline": "2027-01-08",
+      "status": "2027 项目申请开放中（2026-11-30 至 2027-01-08 17:00 JST）；项目期 2027-07-13 至 2027-08-24",
+      "status_code": "open",
+      "official_url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
+      "source_urls": [
+        "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问大阪大学理学研究科 ISP 页面。确认 2026 项目期、2026-01-13 截止、GPA>2.1/3.0、学费 57,600 日元、奖学金总额 50,000 日元以上、4 学分、本科/硕士资格、需英语证明与推荐信。\n2026-12-03 审计修复 RES-306-ST/RES-306-DL：2027 申请期 2026-11-30 至 2027-01-08 17:00 JST；项目期 2027-07-13 至 08-24。",
+      "applicability": "日本顶尖国立大学理学研究实习，适合申请日本或欧美理科硕士；学费较低且有奖学金，但需自行承担住宿与生活费。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "日本大阪",
+      "language": "英语（日语能力为加分项）",
+      "research_field": [
+        "数学",
+        "物理学",
+        "化学",
+        "生物科学",
+        "高分子科学",
+        "地球与空间科学"
+      ],
+      "duration": "6 周（2026-07-16 至 2026-08-27）",
+      "funding": "学费 57,600 日元；少量奖学金总额 50,000 日元以上；宿舍 20,000–100,000 日元/月",
+      "gpa_requirement": "累计 GPA 高于 2.1/3.0",
+      "language_requirement": "TOEFL/IELTS/TOEIC 等英语证明",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "数学",
+        "物理学",
+        "化学",
+        "生物科学",
+        "地球科学",
+        "材料科学"
+      ],
+      "target_years": "本科或硕士在读",
+      "academic_requirements": "自然科学相关专业；GPA>2.1/3.0",
+      "skill_requirements": [
+        "理科实验/理论能力",
+        "英语沟通"
+      ],
+      "experience_requirements": "无硬性研究经历要求",
+      "nationality_restrictions": "日本以外高校在读学生",
+      "financial_support": "学费 57,600 日元；奖学金 50,000 日元以上；宿舍与生活费自理",
+      "preparation_suggestions": [
+        "提前选择三个研究组并阅读导师论文",
+        "准备英语成绩与推荐信",
+        "确认签证、住宿与生活费用"
+      ],
+      "graduate_application_value": "大阪大学理学研究经历对申请日本/欧美理科硕士有直接价值，4 学分与结业证书可作为研究能力证明。",
+      "target_majors_normalized": [
+        "数学",
+        "物理学",
+        "化学",
+        "生物科学",
+        "地球科学",
+        "材料科学"
+      ],
+      "target_major_groups": [
+        "理工",
+        "医药"
+      ],
+      "country": "日本",
+      "cities": [
+        "大阪"
+      ],
+      "degree_level": "any",
+      "graduation_years": [],
+      "gpa_rules": [
+        {
+          "operator": ">",
+          "value": 2.1,
+          "scale": "3.0",
+          "audience": null,
+          "connector": "or",
+          "source_field": "gpa_requirement",
+          "raw_text": "累计 GPA 高于 2.1/3.0"
+        }
+      ],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2027-01-08",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-307",
+      "category": "research",
+      "name": "东北大学 STEM 暑期项目（TSSP）",
+      "organization": "Tohoku University",
+      "description": "东北大学 STEM 暑期项目，面向伙伴院校大一、大二理工科本科生，为期 4 周，包含前沿科学课程、实验室实践、灾害科学、日语与文化体验及结业发表。2026 年招收 30 人，项目费 389,000 日元（含住宿）。",
+      "target_audience": "东北大学伙伴院校全日制理工科大一、大二本科生",
+      "eligibility": [
+        "就读于东北大学公布的伙伴院校",
+        "全日制本科在读",
+        "理工科（STEM）专业，大一/大二更匹配",
+        "须由本校提名",
+        "可全程参加 2026-06-21 至 2026-07-18 的项目"
+      ],
+      "requirements": [
+        "获得本校国际处提名",
+        "完成在线申请并上传材料",
+        "支付项目费用 389,000 日元（含住宿）",
+        "自行承担机票、餐饮、保险与个人支出"
+      ],
+      "application_method": "由伙伴院校国际处提名后，通过东北大学提供的在线申请表提交；2026 年截止 2026-03-03 12:00（日本时间）。",
+      "deadline": "2026-03-03",
+      "status": "2026 年项目申请已截止；项目期 2026-06-21 至 2026-07-18",
+      "status_code": "closed",
+      "official_url": "https://www.insc.tohoku.ac.jp/english/short/tssp/",
+      "source_urls": [
+        "https://www.insc.tohoku.ac.jp/english/short/tssp/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问东北大学 TSSP 页面。确认 2026 项目期、30 人、伙伴院校提名、大一/大二理工科、2026-03-03 截止、项目费 200,000 日元+住宿 189,000 日元=389,000 日元、JASSO 奖学金 80,000 日元、8 ECTS。伙伴院校含清华、UCL、York、UEA、NUS 等。",
+      "applicability": "适合大一/大二理工科学生早期进入日本顶尖国立大学实验室；对申请日本硕士有直接体验价值，但仅限伙伴院校提名学生。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "日本仙台",
+      "language": "英语",
+      "research_field": [
+        "自旋电子学",
+        "生物分子设计",
+        "机器人",
+        "材料科学",
+        "信息科学",
+        "灾害科学"
+      ],
+      "duration": "4 周（2026-06-21 至 2026-07-18）",
+      "funding": "项目费 389,000 日元（含住宿与早餐）；JASSO 奖学金 80,000 日元（符合条件者）",
+      "gpa_requirement": null,
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "理工科",
+        "计算机科学",
+        "材料科学",
+        "地球科学",
+        "机器人工程"
+      ],
+      "target_years": "大一、大二",
+      "academic_requirements": "伙伴院校全日制理工科本科生",
+      "skill_requirements": [
+        "理工科基础",
+        "英语沟通"
+      ],
+      "experience_requirements": "无硬性研究经历要求",
+      "nationality_restrictions": "仅限东北大学伙伴院校在读本科生，需本校提名",
+      "financial_support": "JASSO 奖学金 80,000 日元；项目费含住宿",
+      "preparation_suggestions": [
+        "确认本校是否为伙伴院校并争取提名",
+        "准备英语成绩与motivation材料",
+        "预算机票、餐饮与保险费用"
+      ],
+      "graduate_application_value": "东北大学实验室体验对申请日本理工科硕士有直接帮助；项目证书与 8 ECTS 可作为短期研究经历。",
+      "target_majors_normalized": [
+        "理工科",
+        "计算机科学",
+        "材料科学",
+        "地球科学",
+        "机器人工程"
+      ],
+      "target_major_groups": [
+        "理工"
+      ],
+      "country": "日本",
+      "cities": [
+        "仙台"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-03-03",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-308",
+      "category": "research",
+      "name": "澳门大学应用物理与材料工程研究所优秀内地大学生暑期夏令营",
+      "organization": "University of Macau, Institute of Applied Physics and Materials Engineering (IAPME)",
+      "description": "澳门大学 IAPME 面向内地优秀大学生的 4 天暑期夏令营，包含教授讲座、校园与实验室参观、参与教授研究项目。2026 年活动期为 7 月 13–16 日，报名截止 4 月 30 日，提供住宿、开营晚宴、实验耗材与校内午餐。",
+      "target_audience": "内地高校物理、化学、材料、能源、环境等专业大三/大四本科生或应届硕士生",
+      "eligibility": [
+        "有意申请澳门大学 IAPME 硕士或博士",
+        "专业为物理、化学、材料科学与工程、能源、环境工程或相关领域",
+        "平均分 75 以上，或专业前 20%，或 GPA≥3.0",
+        "当前大三/大四本科生或即将毕业的硕士生"
+      ],
+      "requirements": [
+        "在 2026-04-30 前完成在线报名",
+        "自行办理有效旅行证件与澳门出入境签证",
+        "自行承担往返澳门交通、自由活动费用与旅行保险"
+      ],
+      "application_method": "通过澳门大学 IAPME 暑期夏令营页面在线报名；2026 年报名截止 2026-04-30。",
+      "deadline": "2026-04-30",
+      "status": "2026 年夏令营报名已截止；活动期 2026-07-13 至 2026-07-16",
+      "status_code": "closed",
+      "official_url": "https://iapme.um.edu.mo/summer-camp-2026/",
+      "source_urls": [
+        "https://iapme.um.edu.mo/summer-camp-2026/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问澳门大学 IAPME 2026 暑期夏令营页面。确认活动期 2026-07-13 至 07-16、报名截止 2026-04-30、GPA≥3.0 或均分≥75 或前 20%、大三/大四或硕士应届、免费住宿/开营晚宴/实验耗材/校内午餐。",
+      "applicability": "澳门高校中少数明确面向内地本科生开放的科研体验项目，适合材料、物理、能源方向学生了解澳门大学研究生项目；对申请澳门/粤港澳高校硕士有直接价值。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "中国澳门",
+      "language": "中文/英语",
+      "research_field": [
+        "应用物理",
+        "材料科学",
+        "能源材料",
+        "环境材料",
+        "量子信息"
+      ],
+      "duration": "4 天（2026-07-13 至 2026-07-16）",
+      "funding": "免费住宿、开营晚宴、实验耗材与校内午餐；交通、签证与保险自理",
+      "gpa_requirement": "GPA≥3.0 或均分≥75 或专业前20%",
+      "language_requirement": "中文/英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "物理学",
+        "化学",
+        "材料科学与工程",
+        "能源工程",
+        "环境工程"
+      ],
+      "target_years": "大三、大四或硕士应届",
+      "academic_requirements": "GPA≥3.0 或均分≥75 或专业前20%",
+      "skill_requirements": [
+        "材料/物理/化学基础"
+      ],
+      "experience_requirements": "无硬性研究经历要求",
+      "nationality_restrictions": "内地高校学生",
+      "financial_support": "免费住宿、餐饮与实验耗材；交通签证自理",
+      "preparation_suggestions": [
+        "提前了解 IAPME 导师方向",
+        "准备成绩单与英语成绩",
+        "办理港澳通行证与签注"
+      ],
+      "graduate_application_value": "澳门大学科研体验可帮助判断是否申请澳门硕士/博士，对有粤港澳升学意向的学生有直接参考价值。",
+      "target_majors_normalized": [
+        "物理学",
+        "化学",
+        "材料科学与工程",
+        "能源工程",
+        "环境工程"
+      ],
+      "target_major_groups": [
+        "理工"
+      ],
+      "country": "中国",
+      "cities": [
+        "澳门"
+      ],
+      "degree_level": "graduate",
+      "graduation_years": [],
+      "gpa_rules": [
+        {
+          "operator": ">=",
+          "value": 3.0,
+          "scale": "4.0",
+          "audience": null,
+          "connector": "or",
+          "source_field": "gpa_requirement",
+          "raw_text": "GPA≥3.0"
+        },
+        {
+          "operator": ">=",
+          "value": 75,
+          "scale": "100",
+          "audience": null,
+          "connector": "or",
+          "source_field": "gpa_requirement",
+          "raw_text": "均分≥75"
+        },
+        {
+          "operator": "top",
+          "value": 20,
+          "scale": "percent",
+          "audience": null,
+          "connector": "or",
+          "source_field": "gpa_requirement",
+          "raw_text": "专业前20%"
+        }
+      ],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2026-04-30",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    },
+    {
+      "id": "RES-309",
+      "category": "research",
+      "name": "Mayo Clinic 生物医学暑期本科生研究奖学金（SURF）",
+      "organization": "Mayo Clinic Graduate School of Biomedical Sciences",
+      "description": "Mayo Clinic 面向美国高校本科生开放的 10 周暑期生物医学研究项目，2027 年项目期为 2027-06-01 至 2027-08-06，每年约招收 180 名学生。学生在导师实验室参与生物医学、临床与转化研究，并参加科研伦理、职业发展等培训。",
+      "target_audience": "已完成至少两年本科课程、计划申请生物医学/医学相关研究生项目的美国高校在读本科生",
+      "eligibility": [
+        "就读于美国高校的本科在读学生",
+        "已完成至少两年本科课程（通常为 rising junior 或 rising senior）",
+        "GPA 不低于 3.0（4.0 制）",
+        "国际学生须具备 CPT 或 OPT 工作授权",
+        "项目不提供签证赞助"
+      ],
+      "requirements": [
+        "在线提交申请",
+        "提交成绩单、推荐信与个人陈述",
+        "说明研究兴趣与导师/方向偏好",
+        "2027 年项目申请期为 2026-11-01 至 2027-02-03"
+      ],
+      "application_method": "通过 Mayo Clinic 研究生院 SURF 官方页面在线申请；2027 年申请截止 2027-02-03。",
+      "deadline": "2027-02-03",
+      "status": "2027 年 SURF 申请开放中（2026-11-01 至 2027-02-03）；项目期 2027-06-01 至 2027-08-06",
+      "status_code": "open",
+      "official_url": "https://college.mayo.edu/academics/biomedical-research-training/summer-undergraduate-research-fellowship-surf/",
+      "source_urls": [
+        "https://college.mayo.edu/academics/biomedical-research-training/summer-undergraduate-research-fellowship-surf/"
+      ],
+      "source_type": "官方",
+      "verified_at": "2026-12-02",
+      "verification_notes": "2026-12-02访问 Mayo Clinic 官方 SURF 页面。确认项目为 10 周、2027-06-01 至 2027-08-06、约 180 人、申请期 2026-11-01 至 2027-02-03、面向美国高校已完成两年课程的本科生、GPA≥3.0、国际学生需 CPT/OPT 且无签证赞助。",
+      "applicability": "美国顶级医学中心提供的结构化生物医学暑期科研项目，适合临床医学、生物医学、公共卫生方向本科生积累实验室与转化研究经历；但仅限美国高校在读学生，中国内地本科生通常不满足资格。",
+      "quality_grade": "A",
+      "availability": "仅供参考",
+      "region": "美国（明尼苏达州罗切斯特等校区）",
+      "language": "英语",
+      "research_field": [
+        "生物医学",
+        "临床与转化研究",
+        "公共卫生",
+        "医学数据科学"
+      ],
+      "duration": "10 周（2027-06-01 至 2027-08-06）",
+      "funding": "提供暑期津贴；具体金额、住宿与差旅安排以官网公布为准",
+      "gpa_requirement": "GPA≥3.0（4.0 制）",
+      "language_requirement": "英语",
+      "undergraduate_eligible": true,
+      "target_majors": [
+        "临床医学",
+        "生物医学",
+        "生物科学",
+        "公共卫生",
+        "生物统计",
+        "计算机科学（医学数据方向）"
+      ],
+      "target_years": "已完成至少两年本科课程（rising junior/senior）",
+      "academic_requirements": "GPA≥3.0（4.0 制），已完成至少两年本科课程",
+      "skill_requirements": [
+        "生物医学基础",
+        "实验或数据分析基础",
+        "英语科研沟通"
+      ],
+      "experience_requirements": "无硬性科研经历要求，但有实验室经历者更具竞争力",
+      "nationality_restrictions": "须为美国高校在读学生；国际学生需 CPT/OPT，项目不提供签证赞助",
+      "financial_support": "提供暑期津贴；住宿与差旅以官网说明为准",
+      "preparation_suggestions": [
+        "提前联系 Mayo Clinic 相关方向导师了解课题组",
+        "准备个人陈述，突出研究兴趣与职业目标",
+        "国际学生提前确认 CPT/OPT 资格与学校国际学生办公室流程"
+      ],
+      "graduate_application_value": "Mayo Clinic 科研经历对申请美国 MD/PhD、生物医学硕士与公共卫生硕士有较强背书作用；但资格限制使其对中国内地本科生主要是参考价值。",
+      "target_majors_normalized": [
+        "临床医学",
+        "生物医学",
+        "生物科学",
+        "公共卫生",
+        "生物统计",
+        "计算机科学（医学数据方向）"
+      ],
+      "target_major_groups": [
+        "医药",
+        "理工"
+      ],
+      "country": "美国",
+      "cities": [
+        "罗切斯特"
+      ],
+      "degree_level": "undergraduate",
+      "graduation_years": [],
+      "gpa_rules": [
+        {
+          "operator": ">=",
+          "value": 3.0,
+          "scale": "4.0",
+          "audience": null,
+          "connector": "or",
+          "source_field": "gpa_requirement",
+          "raw_text": "GPA≥3.0（4.0 制）"
+        }
+      ],
+      "language_rules": [],
+      "source_type_detail": null,
+      "source_reliability": "A",
+      "resource_nature": "opportunity",
+      "fee_details": null,
+      "deadline_status": "published",
+      "deadline_display_text": "2027-02-03",
+      "accepts_undergraduate": true,
+      "match_status": "ok",
+      "match_notes": null
+    }
+  ]
+}
