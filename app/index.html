@@ -24349,10 +24349,10 @@ const NAV = [
 
 const BUILTIN_DB = (() => {
   try { return JSON.parse(document.getElementById('programs-data').textContent); }
-  catch (e) { console.error('内置项目库解析失败', e); return { programs: [], _meta: {} }; }
+  catch (e) { console.error('默认项目库解析失败', e); return { programs: [], _meta: {} }; }  // 解析失败则返回空库
 })();
 
-/* ★ 内嵌资源库（file:// 双击打开时使用；http 模式会被 fetch 覆盖） */
+/* ★ 内嵌资源库（file:// 双击打开时自动使用；http 模式会被 fetch 覆盖） */
 const EMBEDDED_RESOURCES = (() => {
   try {
     const el = document.getElementById('resources-data');
@@ -25015,8 +25015,8 @@ function pageDashboard() {
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
         <button class="btn primary lg" data-act="nav" data-id="profile">${icon('user', 15)} ${t('手动填写画像', 'Fill in manually')}</button>
         <label class="btn lg" style="cursor:pointer">${icon('upload', 15)} ${t('上传简历', 'Upload resume')}<input type="file" class="hidden" id="resumeInputHome" accept=".pdf,.doc,.docx,.txt"></label>
-        <button class="btn lg" data-act="demo" data-id="A">${t('加载示例画像 A', 'Load sample A')}</button>
-        <button class="btn lg" data-act="demo" data-id="B">${t('加载示例画像 B', 'Load sample B')}</button>
+        <button class="btn lg" data-act="demo" data-id="A">${t('加载示例画像 A', 'Load example A')}</button>
+        <button class="btn lg" data-act="demo" data-id="B">${t('加载示例画像 B', 'Load example B')}</button>
       </div>
       <div class="inline-note" style="margin-top:18px">${t('项目库当前有 ', 'The library currently has ')}<b>${DB.programs.length}</b>${t(' 个项目（', ' programs (')}${dbSourceLabel()}${t('）。可在「数据管理」中导入或清空。', '). Import or clear it in Data Management.')}</div>
     </div>`;
@@ -25400,7 +25400,7 @@ function openPreview(j) {
  * 面板：数据管理 / 核验状态 / AI 设置 / 经历编辑 / 课程编辑
  * ================================================================== */
 const DB_SOURCE_TEXT = {
-  builtin: ['内置虚拟项目库', 'Built-in demo library'],
+  builtin: ['内嵌项目库', 'Embedded library'],
   datafile: ['data/programs.json', 'data/programs.json'],
   imported: ['已导入的文件', 'Imported file'],
   cleared: ['已清空', 'Cleared']
@@ -25452,7 +25452,7 @@ function dataPanel() {
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
         <button class="btn" data-act="clear-profile">${icon('refresh', 14)} ${t('清空简历数据', 'Clear profile data')}</button>
         <button class="btn" data-act="clear-db">${icon('trash', 14)} ${t('清空项目数据', 'Clear program library')}</button>
-        <button class="btn" data-act="restore-db">${icon('refresh', 14)} ${t('恢复内置虚拟项目库', 'Restore built-in demo library')}</button>
+        <button class="btn" data-act="restore-db">${icon('refresh', 14)} ${t('恢复默认项目库', 'Restore default library')}</button>
       </div>
       <div class="divider"></div>
       <h3 class="card-title" style="font-size:var(--fs-6);margin:0 0 8px">${t('整体备份', 'Full Backup')}</h3>
@@ -26046,7 +26046,7 @@ function improvementRows() {
   const pend = uniq(all.flatMap(m => m.unknownList.map(c => ({ c, kind: 'slate' }))));
   const rows = [...lows.slice(0, 2), ...pend.slice(0, 3)].slice(0, 4);
   if (!rows.length) return `<div class="improve-row"><span class="improve-ico">${icon('check', 15)}</span>
-    <div class="improve-txt"><b>${t('全部演示条件均已核对', 'All demo conditions checked')}</b><span>${t('暂无需要补齐的缺口', 'No gaps to fill right now')}</span></div></div>`;
+    <div class="improve-txt"><b>${t('示例画像条件已核对', 'All example conditions checked')}</b><span>${t('暂无需要补齐的缺口', 'No gaps to fill right now')}</span></div></div>`;
   return rows.map(({ c, kind }) => `<div class="improve-row">
     <span class="improve-ico">${icon(kind === 'red' ? 'alert' : 'info', 15)}</span>
     <div class="improve-txt"><b>${t(c.zh, c.en)}</b><span>${esc(c.res.why)}</span></div>
@@ -26826,18 +26826,18 @@ function pageCompetitiveness() {
   <div class="comp-top">
     <section class="card radar-card"><h2 class="card-title">${t('能力维度概览 Capability Overview', 'Capability Overview')}</h2>
       <p class="card-sub">${t('6 维准备情况 · 虚线为演示数据固定参考线（非真实统计）', '6-axis readiness · dashed line is fixed demo data (not real statistics)')}</p>
-      <div class="radar-legend"><span><i class="legend-dot" style="background:#93C5FD"></i>${t('演示数据 · 固定参考线', 'Demo data · fixed reference')}</span>
+      <div class="radar-legend"><span><i class="legend-dot" style="background:#93C5FD"></i>${t('示例数据 · 固定参考线', 'Example data · fixed reference')}</span>
         <span><i class="legend-dot" style="background:#3B82C4"></i>${t('我的画像', 'My Profile')}</span></div>
       <div style="font-size:var(--fs-2);color:#94A3B8;text-align:center;margin:6px 0 2px">${radarMissingNote()}</div>
       <div class="radar-wrap">${radarSVG()}</div>
     </section>
     <div class="insights">
       <section class="insight green"><h3>${icon('shield', 17)} ${t('你的优势 Your Strengths', 'Your Strengths')}</h3>
-        <ul><li><b>${t('学业表现', 'Academic Excellence')}:</b> ${isFilled(f.gpa) ? (f.gpa + ' / ' + (f.scale || '—') + (String(f.scale) === '4.0' && fnum(f.gpa) >= 3.5 ? t('（达到演示门槛线）', ' (meets demo threshold)') : '')) : t('未提供 GPA', 'GPA not provided')}</li>
+        <ul><li><b>${t('学业表现', 'Academic Excellence')}:</b> ${isFilled(f.gpa) ? (f.gpa + ' / ' + (f.scale || '—') + (String(f.scale) === '4.0' && fnum(f.gpa) >= 3.5 ? t('（达到门槛线）', ' (meets threshold line)') : '')) : t('未提供 GPA', 'GPA not provided')}</li>
           <li><b>${t('严谨定量训练', 'Rigorous Quantitative Prep')}:</b> ${isFilled(f.quant) ? (t('已确认 ', 'Confirmed ') + f.quant + t(' 门定量课程', ' quantitative course(s)')) : t('未确认', 'Not confirmed')}</li>
           <li><b>${t('相关学科背景', 'Relevant Subject Background')}:</b> ${isFilled(f.major) ? f.major : t('未提供专业', 'Major not provided')}</li></ul></section>
       <section class="insight amber"><h3>${icon('alert', 17)} ${t('待提升方向 Areas to Improve', 'Areas to Improve')}</h3>
-        <ul><li><b>${t('语言成绩缺失', 'Missing English Proficiency')}:</b> ${langV === t('未提供 / 待考', 'Not provided / Pending') ? t('未提供任何语言成绩（演示门槛 IELTS 7.5+ / TOEFL 100+）', 'No language score provided (demo threshold IELTS 7.5+ / TOEFL 100+)') : langV}</li>
+        <ul><li><b>${t('语言成绩缺失', 'Missing English Proficiency')}:</b> ${langV === t('未提供 / 待考', 'Not provided / Pending') ? t('未提供任何语言成绩（演示门槛 IELTS 7.5+ / TOEFL 100+）', 'No language score provided (threshold IELTS 7.5+ / TOEFL 100+)') : langV}</li>
           <li><b>${t('科研经历', 'Research Experience')}:</b> ${isFilled(f.research) ? (t('已确认 ', 'Confirmed ') + f.research + t(' 段', ' entr(ies)')) : t('未确认（不自动计入）', 'Not confirmed (not auto-counted)')}</li>
           <li><b>${t('实习实践', 'Internship Practice')}:</b> ${internV}</li></ul></section>
     </div>
@@ -27023,8 +27023,8 @@ document.addEventListener('click', e => {
         okText: t('确认清空', 'Clear'), act: 'clear-db' };
       render(true); break;
     case 'restore-db':
-      state.confirm = { title: t('恢复内置虚拟项目库', 'Restore built-in demo library'),
-        body: t('将用内置的 7 个虚拟项目替换当前项目库。', 'This replaces the current library with the 7 built-in demo programs.'),
+      state.confirm = { title: t('恢复默认项目库', 'Restore default library'),
+        body: t('将恢复默认的项目库（301 条真实硕士项目）。', 'This will restore the default library of 301 real master programs.'),
         okText: t('确认恢复', 'Restore'), act: 'restore-db' };
       render(true); break;
     case 'clear-profile':
@@ -27161,7 +27161,7 @@ document.addEventListener('click', e => {
       } else if (c.act === 'restore-db') {
         state.dbCleared = false;
         loadProgramsFrom(BUILTIN_DB, 'builtin');
-        saveState(); render(); toast(t('已恢复内置虚拟项目库', 'Built-in demo library restored'));
+        saveState(); render(); toast(t('已恢复默认项目库', 'Default library restored'));
       } else if (c.act === 'clear-profile') {
         profileStore[state.demo] = { form: blankForm(), experiences: emptyExp(), courses: [] };
         applyProfile(profileStore[state.demo]);
@@ -27304,7 +27304,7 @@ document.addEventListener('click', e => {
     case 'export-compare': exportCompare(); break;
     /* ---------- 详情页 ---------- */
     case 'advisor-ask-gap': state.advisorOpen = true; askAi(t('我还缺什么？请结合资源库推荐能补齐缺口的实习、科研、竞赛或语言考试资源。', 'What am I missing? Recommend internships, research, competitions or language tests from the resource library to close the gaps.')); break;
-    case 'notify': toast(t('Demo 模式：该操作暂未接入真实后端', 'Demo Mode: this action is not connected to a backend')); break;
+    case 'notify': toast(t('离线模式：该操作暂未启用', 'Offline mode: this action is not available')); break;
     case 'advisor-open': state.advisorOpen = true; render(true); break;
     case 'advisor-close': state.advisorOpen = false; render(true); break;
     case 'quick': state.advisorOpen = true; askAi(id); break;
@@ -27368,8 +27368,8 @@ document.addEventListener('click', e => {
       break;
     }
     case 'cancel-form': state.profileError = false; state.errKeys = []; state.lastErrors = []; render(true); toast(t('已恢复示例数据', 'Sample data restored')); break;
-    case 'add-course': toast(t('Demo 模式：可在此添加课程与成绩', 'Demo Mode: add a course and grade here')); break;
-    case 'add-exp': toast(t('Demo 模式：可添加一段新经历', 'Demo Mode: add a new experience')); break;
+    case 'add-course': toast(t('可在此添加课程与成绩', 'Add a course and grade here')); break;
+    case 'add-exp': toast(t('可添加一段新经历', 'Add a new experience here')); break;
     case 'interest': {
       const s = new Set(state.form.interests);
       s.has(id) ? s.delete(id) : s.add(id); state.form.interests = [...s]; render(true);
@@ -27543,7 +27543,7 @@ function chipPop(pillSel, countSel) {
 
 /* ==================================================================
  * 启动：载入本地保存 → 载入项目库 → 读取服务端 AI 配置 → 首次渲染
- * 项目库优先级：已导入的（localStorage）> data/programs.json > 内嵌虚拟库
+ * 项目库优先级：已导入的（localStorage）> data/programs.json > 内嵌默认库
  * ================================================================== */
 async function boot() {
   loadState();
