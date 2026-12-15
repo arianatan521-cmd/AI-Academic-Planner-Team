@@ -24440,6 +24440,19 @@ const AI_VENDORS = [
     ]
   },
   {
+    id: 'minimax',
+    name: 'MiniMax 海螺',
+    zh: 'MiniMax · 海螺 AI',
+    baseUrl: 'https://api.minimaxi.com/v1',
+    note: '海外用户请改用 https://api.minimax.io/v1',
+    models: [
+      { id: 'MiniMax-M3', name: 'MiniMax-M3（1M 上下文）' },
+      { id: 'MiniMax-M2.7', name: 'MiniMax-M2.7' },
+      { id: 'MiniMax-M2.7-highspeed', name: 'MiniMax-M2.7 极速版' },
+      { id: 'MiniMax-Text-01', name: 'MiniMax-Text-01' }
+    ]
+  },
+  {
     id: 'custom',
     name: 'Custom 自定义',
     zh: '自定义 / 私有化部署',
@@ -25681,7 +25694,7 @@ function aiPanel() {
       <div class="form-field" style="margin-bottom:12px">
         <label>${t('AI 厂商', 'Provider')}</label>
         <select class="input" id="aiVendor" onchange="onAiVendorChange(this.value)">
-          ${AI_VENDORS.map(v => `<option value="${v.id}" ${v.id === vendorId ? 'selected' : ''}>${v.name}${v.note ? ' (' + v.note + ')' : ''}</option>`).join('')}
+          ${AI_VENDORS.map(v => `<option value="${v.id}" ${v.id === vendorId ? 'selected' : ''}>${v.name}</option>`).join('')}
         </select>
         ${vendor && vendor.note ? `<div class="inline-note" style="margin-top:4px">${esc(vendor.note)}</div>` : ''}
       </div>

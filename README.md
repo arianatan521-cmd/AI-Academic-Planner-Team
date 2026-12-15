@@ -24,7 +24,35 @@
 - ❌ 不替代学校官网（所有信息标注来源，以官方为准）
 - ❌ 不申请任何账号或代为提交申请材料
 
-## 2. 目录结构
+## 2. 在线访问（不用装任何环境）
+
+### 方式 A：GitHub Pages（推荐，需仓库管理员开启一次）
+
+开启后固定网址：**https://arianatan521-cmd.github.io/ai-**
+
+开启步骤（仓库 owner 操作，只需一次）：
+1. 打开 https://github.com/arianatan521-cmd/ai-/settings/pages
+2. **Source** 选择 `GitHub Actions`
+3. 到 https://github.com/arianatan521-cmd/ai-/actions 点 `Deploy app to GitHub Pages` → `Run workflow`
+4. 等 1 分钟后访问上面的网址
+
+> 仓库里已内置 `.github/workflows/pages.yml`，之后每次改 `app/` 并 push 会自动重新部署。
+
+### 方式 B：htmlpreview 即时预览（现在就能用，无需任何设置）
+
+打开这个链接即可直接看到网页：
+
+**https://htmlpreview.github.io/?https://github.com/arianatan521-cmd/ai-/blob/main/app/index.html**
+
+> 该方式通过第三方代理渲染 GitHub 上的原始 HTML。项目库/资源库数据已内嵌在 index.html 里，所以浏览、匹配、资源检索都能正常用；**AI 顾问和简历解析依赖本地 Python 服务，网页版不可用**。
+
+### 方式 C：本地双击（功能最全的前端）
+
+下载 `app/index.html` 后双击打开即可。
+
+---
+
+## 3. 目录结构
 
 ```
 ai-/
@@ -33,7 +61,14 @@ ai-/
 ├── .env.example               # 环境变量模板（不含真实密钥）
 ├── DATA.md                    # 数据字典与质量核查文档
 │
-├── Pathfinder_AI_修改版_WorkBuddy/   # 🖥️ 主应用：前端 + 简历解析服务
+├── app/                        # 🚀 主应用（最终交付版）
+│   ├── index.html              # 单页前端（内联 CSS/JS，内嵌 301 项目 + 101 资源，双击即可用）
+│   ├── server.py               # 本地服务：简历解析 + 项目库导入导出 + AI 转发
+│   ├── data/programs.json      # 301 条真实硕士项目
+│   ├── data/resources_v2.json  # 101 条真实资源
+│   └── 使用说明.md
+│
+├── Pathfinder_AI_修改版_WorkBuddy/   # 🖥️ 早期版本（保留参考，功能少于 app/）
 │   ├── index.html             # 单页前端（内联 CSS/JS，中英双语）
 │   ├── server.py              # 简历解析本地服务（Python 3 标准库）
 │   ├── requirements.txt       # Python 依赖（简历解析服务）
@@ -70,7 +105,7 @@ ai-/
 | `members/成员3/过程记录/` | AI 交互日志导出 + 迭代笔记 |
 | `members/成员3/交付物/` | 最终提交的文件 |
 
-## 3. 环境准备与依赖安装
+## 4. 环境准备与依赖安装
 
 ### 环境要求
 
@@ -95,35 +130,43 @@ python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/s
 cd ../
 ```
 
-## 4. API Key 配置与切换说明
+## 5. API Key 配置说明
 
-### 当前版本 API 使用情况
+### 不需要任何 Key 也能用
 
-> ⚠️ **当前版本尚未接入在线 LLM API**。画像匹配使用前端启发式规则（GPA 达标、地区匹配、专业契合度），无需外部 API。
->
-> server.py 中的简历解析同样使用启发式规则（正则匹配学校/专业/GPA/语言分数），不调用 LLM。
+项目库浏览、画像匹配、行动规划、资源检索**全部在前端本地完成**，不调用任何外部 API，无需 Key。
 
-### 如果后续接入 LLM
+### AI 顾问（可选）需要填写 Key
 
-1. 复制 `.env.example` 为 `.env`：
-   ```bash
-   cp .env.example .env
-   ```
+把模型接到 AI 顾问上需要一把 Key，在网页里的 **左侧栏 → AI 设置** 中配置：
 
-2. 填入你自己的凭据（支持 OpenAI 兼容格式）：
-   ```env
-   LLM_API_KEY=sk-你的密钥
-   LLM_BASE_URL=https://api.deepseek.com/v1
-   LLM_MODEL_NAME=deepseek-chat
-   ```
+1. **选择厂商**（下拉框，共 10 个预设）
+   | 厂商 | Base URL（自动填充） |
+   |---|---|
+   | DeepSeek | `https://api.deepseek.com` |
+   | OpenAI | `https://api.openai.com` |
+   | Anthropic | `https://api.anthropic.com/v1` |
+   | 通义千问 | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
+   | 智谱清言 | `https://open.bigmodel.cn/api/paas/v4` |
+   | Kimi 月之暗面 | `https://api.moonshot.cn/v1` |
+   | 豆包 | `https://ark.cn-beijing.volces.com/api/v3` |
+   | SiliconFlow | `https://api.siliconflow.cn/v1` |
+   | **MiniMax 海螺** | `https://api.minimaxi.com/v1`（海外用 `https://api.minimax.io/v1`） |
+   | Custom 自定义 | 手动填写 |
 
-3. 代码中读取方式：
-   ```python
-   import os
-   api_key = os.environ.get("LLM_API_KEY")
-   base_url = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com/v1")
-   model = os.environ.get("LLM_MODEL_NAME", "deepseek-chat")
-   ```
+2. **选择模型**（下拉框自动跟随厂商切换）
+3. **只填 API Key** — Base URL 已自动填好且锁定，不用手动输入
+4. 点 **保存** → **测试连接**
+
+> 🔐 **密钥安全**：Key 只写入运行 `server.py` 那台机器的 `.env` 文件，不会回传浏览器、不进 localStorage、不打印日志。
+
+### 也支持手动写 .env
+
+```env
+DEEPSEEK_API_KEY=你的密钥
+# 或使用 .env.example 里的变量名
+```
+
 
 ### 安全红线
 
@@ -131,7 +174,7 @@ cd ../
 - ❌ **严禁**在代码中硬编码 API Key（如 `sk-` 开头的密钥字符串）
 - ✅ 只能提交不含真实密钥的 `.env.example`
 
-## 5. 启动方式与测试样例
+## 6. 启动方式与测试样例
 
 ### 启动方式
 
