@@ -16486,302 +16486,6 @@ body.dark-sidebar :focus-visible{outline-color:#9dc6f8}
     }
   ]
 }</script>
-<script>
-/* AI Academic Planner — UI prototype (design spec v-final)
-   Single-page, bilingual, interactive front-end. No backend / no build step. */
-'use strict';
-
-/* ------------------------------------------------------------------ *
- * 0. Helpers
- * ------------------------------------------------------------------ */
-const $ = (s, r = document) => r.querySelector(s);
-const app = $('#app');
-const state = {
-  lang: 'zh',
-  page: 'dashboard',
-  demo: 'empty',
-  userMenu: false,
-  darkSidebar: false,
-  navOpen: false,
-  advisorOpen: false,
-  tab: 'academic',
-  openDropdown: null,
-  search: '',
-  /* 列表筛选：与画像目标领域完全独立，只影响显示结果与数量 */
-  filters: { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' },
-  fav: new Set(),
-  compare: new Set(),
-  detailId: null,
-  taskFilter: 'all',
-  planStage: 'now',
-  profileError: false,
-  errKeys: [],
-  lastErrors: [],
-  locateIdx: 0,
-  upload: null,
-  preview: null,
-  favPanelOpen: false,
-  advisorDraft: '',
-  advisorMessages: [],
-  aiPanelOpen: false,
-  dataPanelOpen: false,
-  verifyPanelOpen: false,
-  importPreview: null,
-  expModal: null,
-  courseModal: null,
-  aiBusy: false,
-  aiError: null,
-  /* AI 配置：密钥只存服务端，前端只保存 baseUrl / model 与状态 */
-  aiConfig: { baseUrl: 'https://api.deepseek.com', model: 'deepseek-chat', status: 'unconfigured', message: '' },
-  form: {
-    school: '', college: '', major: '', level: '', year: '', enroll: '', grad: '', region: '',
-    gpa: '', scale: '', rank: '', ielts: '', toefl: '', gre: '', planned: '',
-    degreeTarget: '', entryYear: '', interests: [], fields: [],
-    quant: '', research: '', intern: ''
-  },
-  /* 经历三栏：可增删改，参与保存 */
-  experiences: { research: [], intern: [], competition: [] },
-  /* 核心课程与成绩：真实课程列表 */
-  courses: [],
-  /* 个人总览 · 近期行动（个人 todolist，按画像分别保存） */
-  todos: {},
-  todoSeed: {},
-  todoModal: null,
-  pendingTask: null,
-  /* 资源库（V2）：独立于项目库 */
-  resCategory: 'internship',
-  resFilters: { region: '', undergrad: '', lang: '', showClosed: false },
-  resDetail: null
-};
-/* ---- 画像隔离：每个画像有独立表单 + 独立经历 + 独立课程，切换时不互相沿用 ---- */
-const FORM_BASE = JSON.parse(JSON.stringify(state.form));
-const blankForm = () => Object.fromEntries(Object.keys(FORM_BASE).map(k => [k, Array.isArray(FORM_BASE[k]) ? [] : '']));
-const emptyExp = () => ({ research: [], intern: [], competition: [] });
-const FORM_PRESETS = {
-  A: { school: 'Stanford University', college: 'School of Humanities & Sciences',
-       major: 'B.S. Economics & Computer Science', level: 'Bachelor', year: 'Junior (Year 3)',
-       enroll: '2022-09', grad: '2026-05', region: 'United States',
-       gpa: '3.72', scale: '4.0', rank: 'Top 15%',
-       ielts: '', toefl: '102', gre: '328', planned: '2027-01',
-       degreeTarget: 'Master', entryYear: '2027 Fall',
-       interests: ['Econometrics', 'Macroeconomics', 'Python'], fields: ['Economics & Finance'],
-       quant: '4', research: '1', intern: '1' },
-  B: { school: '华中师范大学', college: '', major: '应用数学', level: 'Bachelor', year: '大三',
-       enroll: '2023-09', grad: '2027-06', region: 'China', gpa: '3.2', scale: '4.0', rank: '',
-       ielts: '', toefl: '', gre: '315', planned: '2027-01',
-       degreeTarget: 'Master', entryYear: '2027 Fall',
-       interests: ['数学建模', '图神经网络'], fields: ['Mathematics & Statistics'],
-       quant: '3', research: '1', intern: '0' }
-};
-const EXP_PRESETS = {
-  A: {
-    research: [{ id: 'e1', title: '本科生科研助理 — 市场均衡预测建模', org: '经济学系 · Stanford Empirical Lab', period: '2024.09 – 至今',
-      body: '方法与工具：合成控制、向量自回归、Python (Pandas/Statsmodels)、R、LaTeX。成果：合作完成城市市场动态工作论文，已投递本科生经济学期刊，并在 2025 秋季研讨会报告。', tags: ['学术研究', 'Economics', 'Published'] }],
-    intern: [{ id: 'e2', title: '量化研究实习生 — 资产定价因子回测', org: '某资产管理公司', period: '2025.06 – 2025.09（12 周）',
-      body: '搭建 Python 回测框架，完成 4 个因子组合的样本外检验，产出 20 页研究报告供投资团队使用。', tags: ['Internship', 'Python', 'Finance'] }],
-    competition: [{ id: 'e3', title: '全国大学生数学建模竞赛 · 一等奖', org: '2025 · 校级推荐 / 前 2%', period: '2025', body: '', tags: [] }]
-  },
-  B: { research: [], intern: [], competition: [] }
-};
-const COURSE_PRESETS = {
-  A: [{ id: 'c1', name: 'Econometrics', score: 'A', scale: '4.0', term: '2024-Fall' }, { id: 'c2', name: 'Macroeconomics', score: 'A-', scale: '4.0', term: '2025-Spring' }],
-  B: [{ id: 'c3', name: '数学分析', score: '88', scale: '100', term: '2024-Fall' }]
-};
-/* 每个画像独立保存表单 + 经历 + 课程 */
-const profileStore = {};
-function snapshotProfile() {
-  return { form: JSON.parse(JSON.stringify(state.form)), experiences: JSON.parse(JSON.stringify(state.experiences)), courses: JSON.parse(JSON.stringify(state.courses)) };
-}
-function applyProfile(snap) {
-  state.form = snap.form;
-  state.experiences = snap.experiences || emptyExp();
-  state.courses = snap.courses || [];
-}
-function switchDemo(id) {
-  profileStore[state.demo] = snapshotProfile();
-  if (!profileStore[id]) {
-    if (id === 'empty') profileStore[id] = { form: blankForm(), experiences: emptyExp(), courses: [] };
-    else if (FORM_PRESETS[id]) profileStore[id] = {
-      form: JSON.parse(JSON.stringify(FORM_PRESETS[id])),
-      experiences: JSON.parse(JSON.stringify(EXP_PRESETS[id] || emptyExp())),
-      courses: JSON.parse(JSON.stringify(COURSE_PRESETS[id] || []))
-    };
-    else profileStore[id] = { form: blankForm(), experiences: emptyExp(), courses: [] };
-  }
-  state.demo = id;
-  applyProfile(profileStore[id]);
-  state.preview = null; state.upload = null;
-  state.profileError = false; state.errKeys = [];
-  _mCache.clear();
-}
-/* ==================================================================
- * 本地保存（localStorage）：刷新不丢
- * 存：画像表单、经历、课程、任务勾选、项目库（导入后）、收藏、对比、筛选、语言
- * 不存：DeepSeek API Key —— 密钥只放服务端，绝不进浏览器
- * ================================================================== */
-const STORE_KEY = 'pathfinder_v4_state';
-const SCHEMA_VERSION = 2;
-function saveState() {
-  try {
-    const payload = {
-      schemaVersion: SCHEMA_VERSION,
-      lang: state.lang, demo: state.demo,
-      profiles: Object.assign({}, profileStore, { [state.demo]: snapshotProfile() }),
-      fav: [...state.fav], compare: [...state.compare],
-      filters: state.filters, search: state.search,
-      resCategory: state.resCategory, resFilters: state.resFilters,
-      taskFilter: state.taskFilter, planStage: state.planStage,
-      taskDone: TASKS.filter(x => x.done).map(x => x.id),
-      tasks: TASKS.map(x => Object.assign({}, x)),
-      todos: state.todos || {}, todoSeed: state.todoSeed || {},
-      dbCleared: !!state.dbCleared,
-      importedDb: DB.source === 'imported'
-        ? { programs: DB.programs.map(p => p.raw), _meta: DB.meta, importedAt: DB.importedAt } : null,
-      aiBaseUrl: state.aiConfig.baseUrl, aiModel: state.aiConfig.model
-    };
-    localStorage.setItem(STORE_KEY, JSON.stringify(payload));
-  } catch (e) { console.warn('保存失败（隐私模式或超出容量）', e); }
-}
-function loadState() {
-  let raw = null;
-  try { raw = localStorage.getItem(STORE_KEY); } catch (e) { return false; }
-  if (!raw) return false;
-  let d; try { d = JSON.parse(raw); } catch (e) { return false; }
-  if (!d) return false;
-  if (d.schemaVersion !== SCHEMA_VERSION) {
-    if (d.schemaVersion !== 1) return false;
-    // v1 → v2：保留画像、待办等个人数据；丢弃旧的导入项目库和旧筛选，强制改读 data/programs.json
-    d.schemaVersion = SCHEMA_VERSION;
-    d.importedDb = null;
-    d.dbCleared = false;
-    d.filters = null;
-    d.search = '';
-  }
-  if (d.lang) state.lang = d.lang;
-  if (d.profiles && typeof d.profiles === 'object') {
-    Object.keys(d.profiles).forEach(k => { profileStore[k] = d.profiles[k]; });
-    if (d.demo && profileStore[d.demo]) { state.demo = d.demo; applyProfile(profileStore[d.demo]); }
-  }
-  state.fav = new Set(d.fav || []);
-  state.compare = new Set(d.compare || []);
-  if (d.filters) state.filters = Object.assign({ region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }, d.filters);
-  state.search = d.search || '';
-  if (d.resCategory) state.resCategory = d.resCategory;
-  if (d.resFilters) state.resFilters = Object.assign({ region: '', undergrad: '', lang: '', showClosed: false }, d.resFilters);
-  state.taskFilter = d.taskFilter || 'all';
-  state.planStage = d.planStage || 'now';
-  state.dbCleared = !!d.dbCleared;
-  if (Array.isArray(d.tasks) && d.tasks.length) {
-    TASKS = d.tasks.map(x => Object.assign({}, x));
-    TASKS.forEach(x => { if (!x.stage) x.stage = 'now'; });
-  } else if (Array.isArray(d.taskDone)) { const set = new Set(d.taskDone); TASKS.forEach(x => { x.done = set.has(x.id); }); }
-  state.todos = (d.todos && typeof d.todos === 'object') ? d.todos : {};
-  state.todoSeed = (d.todoSeed && typeof d.todoSeed === 'object') ? d.todoSeed : {};
-  if (d.aiBaseUrl) state.aiConfig.baseUrl = d.aiBaseUrl;
-  if (d.aiModel) state.aiConfig.model = d.aiModel;
-  state._savedDb = d.importedDb || null;
-  return true;
-}
-function clearSavedState() { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
-
-/* 自动保存：任何输入 / 勾选 / 点击改动都在 300ms 内落盘，关页前再兜底存一次。
-   这样「本地保存」不依赖用户记得点「保存并继续」。 */
-let _saveTimer = null;
-function scheduleSave() { clearTimeout(_saveTimer); _saveTimer = setTimeout(saveState, 300); }
-window.addEventListener('pagehide', saveState);
-window.addEventListener('beforeunload', saveState);
-
-const t = (zh, en) => state.lang === 'zh' ? zh : en;
-const zh = () => state.lang === 'zh';
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-/* 数值与「是否已填」判定：匹配引擎、完成度、差距表共用 */
-const fnum = v => { const n = parseFloat(String(v == null ? '' : v).trim()); return Number.isFinite(n) ? n : null; };
-const isFilled = v => String(v == null ? '' : v).trim() !== '';
-
-const PATHS = {
-  home: 'M3 10.6 12 3.2l9 7.4V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
-  user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2|M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
-  target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18|M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8|M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2',
-  layers: 'M12 3 3 8l9 5 9-5z|M3 13l9 5 9-5|M3 17.5l9 5 9-5',
-  scale: 'M12 3v18|M5 7h14|M5 7 2 14h6z|M19 7l-3 7h6z|M8 21h8',
-  chart: 'M4 19V5|M4 19h16|M7 15l4-5 3 2 5-7',
-  calendar: 'M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v13A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5z|M8 3v4|M16 3v4|M4 10h16',
-  bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9|M10 21h4',
-  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16|m21 21-4.3-4.3',
-  heart: 'M20.8 4.9a5.4 5.4 0 0 0-7.7 0L12 6l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 21l8.8-8.4a5.4 5.4 0 0 0 0-7.7z',
-  compass: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|m15.5 8.5-2.1 5-5 2.1 2.1-5z',
-  sparkle: 'M12 2.5 13.8 8 19.5 9.8 13.8 11.6 12 17.2 10.2 11.6 4.5 9.8 10.2 8z|M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z',
-  arrowR: 'M5 12h14|m13 6 6 6-6 6', arrowL: 'M19 12H5|m11 18-6-6 6-6',
-  plus: 'M12 5v14|M5 12h14', minus: 'M5 12h14',
-  check: 'm20 6-11 11-5-5', close: 'M18 6 6 18|M6 6l12 12',
-  chevD: 'm6 9 6 6 6-6', chevR: 'm9 6 6 6-6 6',
-  upload: 'M12 16V4|m8 8 4-4 4 4|M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3',
-  edit: 'M12 20h9|M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z',
-  trash: 'M3 6h18|M8 6V4h8v2|M19 6l-1 15H6L5 6|M10 11v6|M14 11v6',
-  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|M12 6v6l4 2',
-  external: 'M14 4h6v6|M20 4l-9 9|M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6',
-  filter: 'M4 6h16|M7 12h10|M10 18h4',
-  share: 'M12 16V3|m8 7 4-4 4 4|M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5',
-  download: 'M12 3v13|m8 12 4 4 4-4|M4 18v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2',
-  refresh: 'M20 11a8 8 0 1 0-2.3 6.3|M20 5v6h-6',
-  send: 'm4 12 16-8-6 16-2.5-6.5z|M11.5 13.5 20 4',
-  mic: 'M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3|M5 11a7 7 0 0 0 14 0|M12 18v3',
-  clip: 'M20 11.5 12 19.5a5 5 0 0 1-7-7l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8L9.8 17.3a1.8 1.8 0 0 1-2.5-2.5l7.8-7.8',
-  info: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|M12 11v6|M12 7.5v.5',
-  alert: 'M12 3 2 20h20z|M12 9v5|M12 17v.5',
-  book: 'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z|M4 17.5h16',
-  flask: 'M9 3h6|M10 3v6L4.5 19a1 1 0 0 0 .9 1.5h13.2a1 1 0 0 0 .9-1.5L14 9V3|M7 15h10',
-  award: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12|M8.5 14 7 22l5-2.5L17 22l-1.5-8',
-  globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|M2 12h20|M12 2a15 15 0 0 1 0 20|M12 2a15 15 0 0 0 0 20',
-  grid: 'M4 4h7v7H4z|M13 4h7v7h-7z|M4 13h7v7H4z|M13 13h7v7h-7z',
-  compare: 'M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5|M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5|M12 3v18',
-  sliders: 'M4 7h10|M18 7h2|M4 17h2|M10 17h10|M14 4v6|M6 14v6',
-  menu: 'M4 7h16|M4 12h16|M4 17h16',
-  help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 1-1 1.7|M12 17v.5',
-  logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4|M16 17l5-5-5-5|M21 12H9',
-  file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z|M14 2v6h6|M8 13h8|M8 17h6',
-  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10|m9 12 2 2 4-4',
-  link: 'M10 13a5 5 0 0 0 7.1 0l2.6-2.6a5 5 0 0 0-7.1-7.1L11 4.9|M14 11a5 5 0 0 0-7.1 0l-2.6 2.6a5 5 0 0 0 7.1 7.1l1.6-1.6',
-  star: 'm12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z',
-  trend: 'M3 17l6-6 4 4 8-8|M15 7h6v6',
-  pin: 'M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11|M12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
-  grip: 'M9 5h.01|M9 12h.01|M9 19h.01|M15 5h.01|M15 12h.01|M15 19h.01'
-};
-function icon(name, size = 16, cls = '') {
-  const d = PATHS[name] || '';
-  const paths = d.split('|').map(p => `<path d="${p}"/>`).join('');
-  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
-}
-function logo(cls, mark) { return `<span class="logo-tile ${cls}">${mark}</span>`; }
-function toast(msg) {
-  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2300);
-}
-function pill(kind, label) { return `<span class="pill ${kind}">${label}</span>`; }
-function matchPill(kind) {
-  const map = {
-    strong: ['green', t('强匹配 Strong Match', 'Strong Match')],
-    potential: ['amber', t('潜在匹配 Potential Match', 'Potential Match')],
-    domestic: ['blue', t('符合基本报考资格', 'Eligible (exam route)')],
-    review: ['red', t('需核验 Needs Review', 'Needs Review')]
-  };
-  const [k, l] = map[kind] || map.review;
-  return pill(k, l);
-}
-
-/* ------------------------------------------------------------------ *
- * 1. Data
- * ------------------------------------------------------------------ */
-const NAV = [
-  { id: 'dashboard', icon: 'home', zh: '个人总览', en: 'Dashboard' },
-  { id: 'profile', icon: 'user', zh: '学业画像', en: 'My Profile' },
-  { id: 'match', icon: 'target', zh: '项目匹配', en: 'Program Match' },
-  { id: 'resources', icon: 'layers', zh: '资源库', en: 'Resources' },
-  { id: 'compare', icon: 'compare', zh: '项目对比', en: 'Compare Programs' },
-  { id: 'competitiveness', icon: 'chart', zh: '竞争力分析', en: 'Competitiveness' },
-  { id: 'plan', icon: 'calendar', zh: '行动规划', en: 'Action Plan' }
-];
-/* ---- 项目库：内嵌 JSON 兜底（file:// 双击可用）；http 环境下优先读 data/programs.json ---- */
 <script type="application/json" id="resources-data">{
   "_meta": {
     "dataset": "AI Academic Planner 资源库 V2",
@@ -24345,12 +24049,310 @@ const NAV = [
     }
   ]
 }</script>
+
+<script>
+/* AI Academic Planner — UI prototype (design spec v-final)
+   Single-page, bilingual, interactive front-end. No backend / no build step. */
+'use strict';
+
+/* ------------------------------------------------------------------ *
+ * 0. Helpers
+ * ------------------------------------------------------------------ */
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app');
+const state = {
+  lang: 'zh',
+  page: 'dashboard',
+  demo: 'empty',
+  userMenu: false,
+  darkSidebar: false,
+  navOpen: false,
+  advisorOpen: false,
+  tab: 'academic',
+  openDropdown: null,
+  search: '',
+  /* 列表筛选：与画像目标领域完全独立，只影响显示结果与数量 */
+  filters: { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' },
+  fav: new Set(),
+  compare: new Set(),
+  detailId: null,
+  taskFilter: 'all',
+  planStage: 'now',
+  profileError: false,
+  errKeys: [],
+  lastErrors: [],
+  locateIdx: 0,
+  upload: null,
+  preview: null,
+  favPanelOpen: false,
+  advisorDraft: '',
+  advisorMessages: [],
+  aiPanelOpen: false,
+  dataPanelOpen: false,
+  verifyPanelOpen: false,
+  importPreview: null,
+  expModal: null,
+  courseModal: null,
+  aiBusy: false,
+  aiError: null,
+  /* AI 配置：密钥只存服务端，前端只保存 baseUrl / model 与状态 */
+  aiConfig: { baseUrl: 'https://api.deepseek.com', model: 'deepseek-chat', status: 'unconfigured', message: '' },
+  form: {
+    school: '', college: '', major: '', level: '', year: '', enroll: '', grad: '', region: '',
+    gpa: '', scale: '', rank: '', ielts: '', toefl: '', gre: '', planned: '',
+    degreeTarget: '', entryYear: '', interests: [], fields: [],
+    quant: '', research: '', intern: ''
+  },
+  /* 经历三栏：可增删改，参与保存 */
+  experiences: { research: [], intern: [], competition: [] },
+  /* 核心课程与成绩：真实课程列表 */
+  courses: [],
+  /* 个人总览 · 近期行动（个人 todolist，按画像分别保存） */
+  todos: {},
+  todoSeed: {},
+  todoModal: null,
+  pendingTask: null,
+  /* 资源库（V2）：独立于项目库 */
+  resCategory: 'internship',
+  resFilters: { region: '', undergrad: '', lang: '', showClosed: false },
+  resDetail: null
+};
+/* ---- 画像隔离：每个画像有独立表单 + 独立经历 + 独立课程，切换时不互相沿用 ---- */
+const FORM_BASE = JSON.parse(JSON.stringify(state.form));
+const blankForm = () => Object.fromEntries(Object.keys(FORM_BASE).map(k => [k, Array.isArray(FORM_BASE[k]) ? [] : '']));
+const emptyExp = () => ({ research: [], intern: [], competition: [] });
+const FORM_PRESETS = {
+  A: { school: 'Stanford University', college: 'School of Humanities & Sciences',
+       major: 'B.S. Economics & Computer Science', level: 'Bachelor', year: 'Junior (Year 3)',
+       enroll: '2022-09', grad: '2026-05', region: 'United States',
+       gpa: '3.72', scale: '4.0', rank: 'Top 15%',
+       ielts: '', toefl: '102', gre: '328', planned: '2027-01',
+       degreeTarget: 'Master', entryYear: '2027 Fall',
+       interests: ['Econometrics', 'Macroeconomics', 'Python'], fields: ['Economics & Finance'],
+       quant: '4', research: '1', intern: '1' },
+  B: { school: '华中师范大学', college: '', major: '应用数学', level: 'Bachelor', year: '大三',
+       enroll: '2023-09', grad: '2027-06', region: 'China', gpa: '3.2', scale: '4.0', rank: '',
+       ielts: '', toefl: '', gre: '315', planned: '2027-01',
+       degreeTarget: 'Master', entryYear: '2027 Fall',
+       interests: ['数学建模', '图神经网络'], fields: ['Mathematics & Statistics'],
+       quant: '3', research: '1', intern: '0' }
+};
+const EXP_PRESETS = {
+  A: {
+    research: [{ id: 'e1', title: '本科生科研助理 — 市场均衡预测建模', org: '经济学系 · Stanford Empirical Lab', period: '2024.09 – 至今',
+      body: '方法与工具：合成控制、向量自回归、Python (Pandas/Statsmodels)、R、LaTeX。成果：合作完成城市市场动态工作论文，已投递本科生经济学期刊，并在 2025 秋季研讨会报告。', tags: ['学术研究', 'Economics', 'Published'] }],
+    intern: [{ id: 'e2', title: '量化研究实习生 — 资产定价因子回测', org: '某资产管理公司', period: '2025.06 – 2025.09（12 周）',
+      body: '搭建 Python 回测框架，完成 4 个因子组合的样本外检验，产出 20 页研究报告供投资团队使用。', tags: ['Internship', 'Python', 'Finance'] }],
+    competition: [{ id: 'e3', title: '全国大学生数学建模竞赛 · 一等奖', org: '2025 · 校级推荐 / 前 2%', period: '2025', body: '', tags: [] }]
+  },
+  B: { research: [], intern: [], competition: [] }
+};
+const COURSE_PRESETS = {
+  A: [{ id: 'c1', name: 'Econometrics', score: 'A', scale: '4.0', term: '2024-Fall' }, { id: 'c2', name: 'Macroeconomics', score: 'A-', scale: '4.0', term: '2025-Spring' }],
+  B: [{ id: 'c3', name: '数学分析', score: '88', scale: '100', term: '2024-Fall' }]
+};
+/* 每个画像独立保存表单 + 经历 + 课程 */
+const profileStore = {};
+function snapshotProfile() {
+  return { form: JSON.parse(JSON.stringify(state.form)), experiences: JSON.parse(JSON.stringify(state.experiences)), courses: JSON.parse(JSON.stringify(state.courses)) };
+}
+function applyProfile(snap) {
+  state.form = snap.form;
+  state.experiences = snap.experiences || emptyExp();
+  state.courses = snap.courses || [];
+}
+function switchDemo(id) {
+  profileStore[state.demo] = snapshotProfile();
+  if (!profileStore[id]) {
+    if (id === 'empty') profileStore[id] = { form: blankForm(), experiences: emptyExp(), courses: [] };
+    else if (FORM_PRESETS[id]) profileStore[id] = {
+      form: JSON.parse(JSON.stringify(FORM_PRESETS[id])),
+      experiences: JSON.parse(JSON.stringify(EXP_PRESETS[id] || emptyExp())),
+      courses: JSON.parse(JSON.stringify(COURSE_PRESETS[id] || []))
+    };
+    else profileStore[id] = { form: blankForm(), experiences: emptyExp(), courses: [] };
+  }
+  state.demo = id;
+  applyProfile(profileStore[id]);
+  state.preview = null; state.upload = null;
+  state.profileError = false; state.errKeys = [];
+  _mCache.clear();
+}
+/* ==================================================================
+ * 本地保存（localStorage）：刷新不丢
+ * 存：画像表单、经历、课程、任务勾选、项目库（导入后）、收藏、对比、筛选、语言
+ * 不存：DeepSeek API Key —— 密钥只放服务端，绝不进浏览器
+ * ================================================================== */
+const STORE_KEY = 'pathfinder_v4_state';
+const SCHEMA_VERSION = 2;
+function saveState() {
+  try {
+    const payload = {
+      schemaVersion: SCHEMA_VERSION,
+      lang: state.lang, demo: state.demo,
+      profiles: Object.assign({}, profileStore, { [state.demo]: snapshotProfile() }),
+      fav: [...state.fav], compare: [...state.compare],
+      filters: state.filters, search: state.search,
+      resCategory: state.resCategory, resFilters: state.resFilters,
+      taskFilter: state.taskFilter, planStage: state.planStage,
+      taskDone: TASKS.filter(x => x.done).map(x => x.id),
+      tasks: TASKS.map(x => Object.assign({}, x)),
+      todos: state.todos || {}, todoSeed: state.todoSeed || {},
+      dbCleared: !!state.dbCleared,
+      importedDb: DB.source === 'imported'
+        ? { programs: DB.programs.map(p => p.raw), _meta: DB.meta, importedAt: DB.importedAt } : null,
+      aiBaseUrl: state.aiConfig.baseUrl, aiModel: state.aiConfig.model
+    };
+    localStorage.setItem(STORE_KEY, JSON.stringify(payload));
+  } catch (e) { console.warn('保存失败（隐私模式或超出容量）', e); }
+}
+function loadState() {
+  let raw = null;
+  try { raw = localStorage.getItem(STORE_KEY); } catch (e) { return false; }
+  if (!raw) return false;
+  let d; try { d = JSON.parse(raw); } catch (e) { return false; }
+  if (!d) return false;
+  if (d.schemaVersion !== SCHEMA_VERSION) {
+    if (d.schemaVersion !== 1) return false;
+    // v1 → v2：保留画像、待办等个人数据；丢弃旧的导入项目库和旧筛选，强制改读 data/programs.json
+    d.schemaVersion = SCHEMA_VERSION;
+    d.importedDb = null;
+    d.dbCleared = false;
+    d.filters = null;
+    d.search = '';
+  }
+  if (d.lang) state.lang = d.lang;
+  if (d.profiles && typeof d.profiles === 'object') {
+    Object.keys(d.profiles).forEach(k => { profileStore[k] = d.profiles[k]; });
+    if (d.demo && profileStore[d.demo]) { state.demo = d.demo; applyProfile(profileStore[d.demo]); }
+  }
+  state.fav = new Set(d.fav || []);
+  state.compare = new Set(d.compare || []);
+  if (d.filters) state.filters = Object.assign({ region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }, d.filters);
+  state.search = d.search || '';
+  if (d.resCategory) state.resCategory = d.resCategory;
+  if (d.resFilters) state.resFilters = Object.assign({ region: '', undergrad: '', lang: '', showClosed: false }, d.resFilters);
+  state.taskFilter = d.taskFilter || 'all';
+  state.planStage = d.planStage || 'now';
+  state.dbCleared = !!d.dbCleared;
+  if (Array.isArray(d.tasks) && d.tasks.length) {
+    TASKS = d.tasks.map(x => Object.assign({}, x));
+    TASKS.forEach(x => { if (!x.stage) x.stage = 'now'; });
+  } else if (Array.isArray(d.taskDone)) { const set = new Set(d.taskDone); TASKS.forEach(x => { x.done = set.has(x.id); }); }
+  state.todos = (d.todos && typeof d.todos === 'object') ? d.todos : {};
+  state.todoSeed = (d.todoSeed && typeof d.todoSeed === 'object') ? d.todoSeed : {};
+  if (d.aiBaseUrl) state.aiConfig.baseUrl = d.aiBaseUrl;
+  if (d.aiModel) state.aiConfig.model = d.aiModel;
+  state._savedDb = d.importedDb || null;
+  return true;
+}
+function clearSavedState() { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+
+/* 自动保存：任何输入 / 勾选 / 点击改动都在 300ms 内落盘，关页前再兜底存一次。
+   这样「本地保存」不依赖用户记得点「保存并继续」。 */
+let _saveTimer = null;
+function scheduleSave() { clearTimeout(_saveTimer); _saveTimer = setTimeout(saveState, 300); }
+window.addEventListener('pagehide', saveState);
+window.addEventListener('beforeunload', saveState);
+
+const t = (zh, en) => state.lang === 'zh' ? zh : en;
+const zh = () => state.lang === 'zh';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* 数值与「是否已填」判定：匹配引擎、完成度、差距表共用 */
+const fnum = v => { const n = parseFloat(String(v == null ? '' : v).trim()); return Number.isFinite(n) ? n : null; };
+const isFilled = v => String(v == null ? '' : v).trim() !== '';
+
+const PATHS = {
+  home: 'M3 10.6 12 3.2l9 7.4V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2|M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+  target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18|M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8|M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2',
+  layers: 'M12 3 3 8l9 5 9-5z|M3 13l9 5 9-5|M3 17.5l9 5 9-5',
+  scale: 'M12 3v18|M5 7h14|M5 7 2 14h6z|M19 7l-3 7h6z|M8 21h8',
+  chart: 'M4 19V5|M4 19h16|M7 15l4-5 3 2 5-7',
+  calendar: 'M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v13A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5z|M8 3v4|M16 3v4|M4 10h16',
+  bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9|M10 21h4',
+  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16|m21 21-4.3-4.3',
+  heart: 'M20.8 4.9a5.4 5.4 0 0 0-7.7 0L12 6l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 21l8.8-8.4a5.4 5.4 0 0 0 0-7.7z',
+  compass: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|m15.5 8.5-2.1 5-5 2.1 2.1-5z',
+  sparkle: 'M12 2.5 13.8 8 19.5 9.8 13.8 11.6 12 17.2 10.2 11.6 4.5 9.8 10.2 8z|M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z',
+  arrowR: 'M5 12h14|m13 6 6 6-6 6', arrowL: 'M19 12H5|m11 18-6-6 6-6',
+  plus: 'M12 5v14|M5 12h14', minus: 'M5 12h14',
+  check: 'm20 6-11 11-5-5', close: 'M18 6 6 18|M6 6l12 12',
+  chevD: 'm6 9 6 6 6-6', chevR: 'm9 6 6 6-6 6',
+  upload: 'M12 16V4|m8 8 4-4 4 4|M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3',
+  edit: 'M12 20h9|M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z',
+  trash: 'M3 6h18|M8 6V4h8v2|M19 6l-1 15H6L5 6|M10 11v6|M14 11v6',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|M12 6v6l4 2',
+  external: 'M14 4h6v6|M20 4l-9 9|M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6',
+  filter: 'M4 6h16|M7 12h10|M10 18h4',
+  share: 'M12 16V3|m8 7 4-4 4 4|M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5',
+  download: 'M12 3v13|m8 12 4 4 4-4|M4 18v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2',
+  refresh: 'M20 11a8 8 0 1 0-2.3 6.3|M20 5v6h-6',
+  send: 'm4 12 16-8-6 16-2.5-6.5z|M11.5 13.5 20 4',
+  mic: 'M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3|M5 11a7 7 0 0 0 14 0|M12 18v3',
+  clip: 'M20 11.5 12 19.5a5 5 0 0 1-7-7l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8L9.8 17.3a1.8 1.8 0 0 1-2.5-2.5l7.8-7.8',
+  info: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|M12 11v6|M12 7.5v.5',
+  alert: 'M12 3 2 20h20z|M12 9v5|M12 17v.5',
+  book: 'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z|M4 17.5h16',
+  flask: 'M9 3h6|M10 3v6L4.5 19a1 1 0 0 0 .9 1.5h13.2a1 1 0 0 0 .9-1.5L14 9V3|M7 15h10',
+  award: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12|M8.5 14 7 22l5-2.5L17 22l-1.5-8',
+  globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|M2 12h20|M12 2a15 15 0 0 1 0 20|M12 2a15 15 0 0 0 0 20',
+  grid: 'M4 4h7v7H4z|M13 4h7v7h-7z|M4 13h7v7H4z|M13 13h7v7h-7z',
+  compare: 'M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5|M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5|M12 3v18',
+  sliders: 'M4 7h10|M18 7h2|M4 17h2|M10 17h10|M14 4v6|M6 14v6',
+  menu: 'M4 7h16|M4 12h16|M4 17h16',
+  help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 1-1 1.7|M12 17v.5',
+  logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4|M16 17l5-5-5-5|M21 12H9',
+  file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z|M14 2v6h6|M8 13h8|M8 17h6',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10|m9 12 2 2 4-4',
+  link: 'M10 13a5 5 0 0 0 7.1 0l2.6-2.6a5 5 0 0 0-7.1-7.1L11 4.9|M14 11a5 5 0 0 0-7.1 0l-2.6 2.6a5 5 0 0 0 7.1 7.1l1.6-1.6',
+  star: 'm12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z',
+  trend: 'M3 17l6-6 4 4 8-8|M15 7h6v6',
+  pin: 'M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11|M12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
+  grip: 'M9 5h.01|M9 12h.01|M9 19h.01|M15 5h.01|M15 12h.01|M15 19h.01'
+};
+function icon(name, size = 16, cls = '') {
+  const d = PATHS[name] || '';
+  const paths = d.split('|').map(p => `<path d="${p}"/>`).join('');
+  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+}
+function logo(cls, mark) { return `<span class="logo-tile ${cls}">${mark}</span>`; }
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2300);
+}
+function pill(kind, label) { return `<span class="pill ${kind}">${label}</span>`; }
+function matchPill(kind) {
+  const map = {
+    strong: ['green', t('强匹配 Strong Match', 'Strong Match')],
+    potential: ['amber', t('潜在匹配 Potential Match', 'Potential Match')],
+    domestic: ['blue', t('符合基本报考资格', 'Eligible (exam route)')],
+    review: ['red', t('需核验 Needs Review', 'Needs Review')]
+  };
+  const [k, l] = map[kind] || map.review;
+  return pill(k, l);
+}
+
+/* ------------------------------------------------------------------ *
+ * 1. Data
+ * ------------------------------------------------------------------ */
+const NAV = [
+  { id: 'dashboard', icon: 'home', zh: '个人总览', en: 'Dashboard' },
+  { id: 'profile', icon: 'user', zh: '学业画像', en: 'My Profile' },
+  { id: 'match', icon: 'target', zh: '项目匹配', en: 'Program Match' },
+  { id: 'resources', icon: 'layers', zh: '资源库', en: 'Resources' },
+  { id: 'compare', icon: 'compare', zh: '项目对比', en: 'Compare Programs' },
+  { id: 'competitiveness', icon: 'chart', zh: '竞争力分析', en: 'Competitiveness' },
+  { id: 'plan', icon: 'calendar', zh: '行动规划', en: 'Action Plan' }
+];
+/* ---- 项目库：内嵌 JSON 兜底（file:// 双击可用）；http 环境下优先读 data/programs.json ---- */
+
 const BUILTIN_DB = (() => {
   try { return JSON.parse(document.getElementById('programs-data').textContent); }
   catch (e) { console.error('内置项目库解析失败', e); return { programs: [], _meta: {} }; }
 })();
 
-/* ★ 内嵌资源库（file:// 双击打开时使用；http 模式会被 resources_v2.json 覆盖） */
+/* ★ 内嵌资源库（file:// 双击打开时使用；http 模式会被 fetch 覆盖） */
 const EMBEDDED_RESOURCES = (() => {
   try {
     const el = document.getElementById('resources-data');
@@ -24358,6 +24360,9 @@ const EMBEDDED_RESOURCES = (() => {
   } catch (e) { console.warn('内嵌资源库解析失败', e); }
   return { _meta: {}, records: [] };
 })();
+
+/* ★ 内嵌资源库（file:// 双击打开时使用；http 模式会被 resources_v2.json 覆盖） */
+
 
 /* 运行时项目库（唯一数据源，所有页面都读这里） */
 const DB = { programs: [], meta: {}, source: 'builtin', importedAt: null, resources: [], resourcesMeta: {} };
