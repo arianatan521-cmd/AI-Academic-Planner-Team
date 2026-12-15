@@ -24347,6 +24347,161 @@ const NAV = [
 ];
 /* ---- 项目库：内嵌 JSON 兜底（file:// 双击可用）；http 环境下优先读 data/programs.json ---- */
 
+/* ================================================================
+ * AI 厂商预设（选择厂商/模型后自动填充 URL，Key 只让用户填）
+ * 所有厂商都支持 OpenAI 兼容 API 格式
+ * ================================================================ */
+const AI_VENDORS = [
+  {
+    id: 'deepseek',
+    name: 'DeepSeek',
+    zh: '深度求索',
+    baseUrl: 'https://api.deepseek.com',
+    models: [
+      { id: 'deepseek-chat', name: 'DeepSeek-V3 (deepseek-chat)' },
+      { id: 'deepseek-reasoner', name: 'DeepSeek-R1 (deepseek-reasoner)' }
+    ]
+  },
+  {
+    id: 'openai',
+    name: 'OpenAI',
+    zh: 'OpenAI',
+    baseUrl: 'https://api.openai.com',
+    models: [
+      { id: 'gpt-4o', name: 'GPT-4o' },
+      { id: 'gpt-4o-mini', name: 'GPT-4o-mini' },
+      { id: 'gpt-4-turbo', name: 'GPT-4 Turbo' }
+    ]
+  },
+  {
+    id: 'anthropic',
+    name: 'Anthropic',
+    zh: 'Anthropic (兼容模式)',
+    baseUrl: 'https://api.anthropic.com/v1',
+    note: '通过 OpenAI 兼容网关接入',
+    models: [
+      { id: 'claude-3-5-sonnet-latest', name: 'Claude 3.5 Sonnet' },
+      { id: 'claude-3-opus-latest', name: 'Claude 3 Opus' }
+    ]
+  },
+  {
+    id: 'qwen',
+    name: 'Alibaba 通义',
+    zh: '阿里云 · 通义千问',
+    baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+    models: [
+      { id: 'qwen-max', name: '通义千问-Max' },
+      { id: 'qwen-plus', name: '通义千问-Plus' },
+      { id: 'qwen-turbo', name: '通义千问-Turbo' }
+    ]
+  },
+  {
+    id: 'zhipu',
+    name: 'Zhipu 智谱',
+    zh: '智谱 AI · 清言',
+    baseUrl: 'https://open.bigmodel.cn/api/paas/v4',
+    models: [
+      { id: 'glm-4-plus', name: 'GLM-4-Plus' },
+      { id: 'glm-4-flash', name: 'GLM-4-Flash' },
+      { id: 'glm-4-air', name: 'GLM-4-Air' }
+    ]
+  },
+  {
+    id: 'moonshot',
+    name: 'Moonshot 月之暗面',
+    zh: '月之暗面 · Kimi',
+    baseUrl: 'https://api.moonshot.cn/v1',
+    models: [
+      { id: 'moonshot-v1-8k', name: 'Moonshot V1 8K' },
+      { id: 'moonshot-v1-32k', name: 'Moonshot V1 32K' },
+      { id: 'moonshot-v1-128k', name: 'Moonshot V1 128K' }
+    ]
+  },
+  {
+    id: 'doubao',
+    name: 'ByteDance 豆包',
+    zh: '字节跳动 · 豆包',
+    baseUrl: 'https://ark.cn-beijing.volces.com/api/v3',
+    models: [
+      { id: 'doubao-pro-32k', name: 'Doubao Pro 32K' },
+      { id: 'doubao-lite-32k', name: 'Doubao Lite 32K' }
+    ]
+  },
+  {
+    id: 'siliconflow',
+    name: 'SiliconFlow',
+    zh: 'SiliconFlow (聚合)',
+    baseUrl: 'https://api.siliconflow.cn/v1',
+    note: '聚合多家开源模型',
+    models: [
+      { id: 'Qwen/Qwen2.5-72B-Instruct', name: 'Qwen2.5-72B-Instruct' },
+      { id: 'deepseek-ai/DeepSeek-V3', name: 'DeepSeek-V3 (SF)' },
+      { id: '01-ai/Yi-1.5-34B-Chat', name: 'Yi-1.5-34B-Chat' }
+    ]
+  },
+  {
+    id: 'custom',
+    name: 'Custom 自定义',
+    zh: '自定义 / 私有化部署',
+    baseUrl: '',
+    models: []
+  }
+];
+
+// 根据 baseUrl 匹配厂商（用于加载已有配置时回显）
+function matchVendorByUrl(url) {
+  if (!url) return 'custom';
+  for (const v of AI_VENDORS) {
+    if (v.baseUrl && url.replace(/\/$/, '') === v.baseUrl.replace(/\/$/, '')) return v.id;
+  }
+  return 'custom';
+}
+
+// AI 厂商/模型下拉变更时自动填充 URL
+function onAiVendorChange(vendorId) {
+  const vendor = AI_VENDORS.find(v => v.id === vendorId);
+  if (!vendor) return;
+  
+  const urlInput = document.getElementById('aiBaseUrl');
+  
+  if (vendor.id === 'custom') {
+    // Custom: empty editable fields
+    if (urlInput) {
+      urlInput.value = '';
+      urlInput.removeAttribute('readonly');
+      urlInput.style.background = '';
+      urlInput.style.color = '';
+      urlInput.placeholder = 'https://api.your-provider.com/v1';
+    }
+    // Replace model <select> with text <input>
+    const modelField = document.getElementById('aiModel')?.closest('.form-field');
+    if (modelField) {
+      modelField.innerHTML = `<label>${t('模型名', 'Model')}</label>
+        <input class="input" id="aiModel" placeholder="your-model-name">`;
+    }
+  } else {
+    // Preset vendor: fill URL (readonly), populate model dropdown
+    if (urlInput) {
+      urlInput.value = vendor.baseUrl;
+      urlInput.setAttribute('readonly', 'true');
+      urlInput.style.background = 'var(--ice)';
+      urlInput.style.color = '#6b7280';
+      // Update note text if exists
+      const note = urlInput.parentElement.querySelector('.inline-note');
+      if (note) note.textContent = vendor.baseUrl;
+    }
+    // Replace model field with dropdown
+    const modelField = document.getElementById('aiModel')?.closest('.form-field');
+    if (modelField && vendor.models.length) {
+      modelField.innerHTML = `<label>${t('模型', 'Model')}</label>
+        <select class="input" id="aiModel">
+          ${vendor.models.map(m => `<option value="${m.id}">${m.name}</option>`).join('')}
+        </select>`;
+    }
+  }
+}
+
+
 const BUILTIN_DB = (() => {
   try { return JSON.parse(document.getElementById('programs-data').textContent); }
   catch (e) { console.error('默认项目库解析失败', e); return { programs: [], _meta: {} }; }  // 解析失败则返回空库
@@ -25517,13 +25672,40 @@ function aiPanel() {
       <button class="close" style="margin-left:auto;color:#98a1ab;padding:4px" data-act="ai-panel-close" aria-label="close">${icon('close', 16)}</button></div>
     <div class="modal-body">
       <div class="inline-note" style="margin:0 0 14px">${t('密钥只保存在服务端的 .env 文件里，不会写进网页、不会进浏览器本地存储、不会出现在日志中。', 'The key is stored only in the server-side .env file — never in the page, browser storage or logs.')}</div>
+      ${(() => {
+        const vendorId = matchVendorByUrl(c.baseUrl);
+        const vendor = AI_VENDORS.find(v => v.id === vendorId);
+        const models = vendor ? vendor.models : [];
+        const isCustom = vendorId === 'custom';
+        return `
+      <div class="form-field" style="margin-bottom:12px">
+        <label>${t('AI 厂商', 'Provider')}</label>
+        <select class="input" id="aiVendor" onchange="onAiVendorChange(this.value)">
+          ${AI_VENDORS.map(v => `<option value="${v.id}" ${v.id === vendorId ? 'selected' : ''}>${v.name}${v.note ? ' (' + v.note + ')' : ''}</option>`).join('')}
+        </select>
+        ${vendor && vendor.note ? `<div class="inline-note" style="margin-top:4px">${esc(vendor.note)}</div>` : ''}
+      </div>
+      ${isCustom ? `
       <div class="form-field" style="margin-bottom:12px"><label>Base URL</label>
-        <input class="input" id="aiBaseUrl" value="${esc(c.baseUrl)}" placeholder="https://api.deepseek.com"></div>
+        <input class="input" id="aiBaseUrl" value="${esc(c.baseUrl)}" placeholder="https://api.your-provider.com/v1"></div>
       <div class="form-field" style="margin-bottom:12px"><label>${t('模型名', 'Model')}</label>
-        <input class="input" id="aiModel" value="${esc(c.model)}" placeholder="deepseek-chat"></div>
+        <input class="input" id="aiModel" value="${esc(c.model)}" placeholder="your-model-name"></div>
+      ` : `
+      <div class="form-field" style="margin-bottom:12px"><label>${t('模型', 'Model')}</label>
+        <select class="input" id="aiModel">
+          ${models.map(m => `<option value="${m.id}" ${m.id === c.model ? 'selected' : ''}>${m.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-field" style="margin-bottom:12px"><label>Base URL ${t('（已自动填充）', '(auto-filled)')}</label>
+        <input class="input" id="aiBaseUrl" value="${esc(vendor.baseUrl)}" readonly style="background:var(--ice);color:#6b7280">
+        <div class="inline-note" style="margin-top:4px">${esc(vendor.baseUrl)}</div>
+      </div>
+      `}
       <div class="form-field" style="margin-bottom:14px"><label>API Key</label>
         <input class="input" id="aiKey" type="password" placeholder="${t('留空表示不修改已有密钥', 'Leave blank to keep the existing key')}">
         <div class="inline-note" style="margin-top:6px">${t('默认隐藏。留空保存则保留服务端已有密钥。', 'Hidden by default. Saving with it blank keeps the existing server key.')}</div></div>
+        `;
+      })()}
       ${c.message ? `<div class="alert-bar" style="margin-bottom:12px"><span>${esc(c.message)}</span></div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn primary" data-act="ai-save">${icon('check', 14)} ${t('保存', 'Save')}</button>
@@ -27040,8 +27222,12 @@ document.addEventListener('click', e => {
     /* ---------- AI 设置 ---------- */
     case 'ai-panel-open': state.aiPanelOpen = true; state.aiConfig.message = ''; render(true); break;
     case 'ai-panel-close': state.aiPanelOpen = false; render(true); break;
-    case 'ai-save': {
+    
+
+case 'ai-save': {
       const baseUrl = ($('#aiBaseUrl') || {}).value || '', model = ($('#aiModel') || {}).value || '', key = ($('#aiKey') || {}).value || '';
+      if (!baseUrl) { state.aiConfig.message = t('请先选择 AI 厂商或填写 Base URL', 'Please select a provider or enter Base URL'); render(true); break; }
+      if (!model) { state.aiConfig.message = t('请先选择模型或填写模型名', 'Please select or enter a model'); render(true); break; }
       apiPost('/api/ai/config', { baseUrl, model, key }).then(j => {
         if (j && j.ok) {
           state.aiConfig.baseUrl = j.baseUrl; state.aiConfig.model = j.model;
