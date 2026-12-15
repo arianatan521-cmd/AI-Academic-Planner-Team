@@ -25159,7 +25159,7 @@ async function askAi(question) {
     ]);
     state.advisorMessages.pop();
     if (j && j.ok) {
-      state.advisorMessages.push({ role: 'ai', html: mdToHtml(j.reply) });
+      state.advisorMessages.push({ role: 'ai', html: mdToHtml(stripThink(j.reply)) });
       state.aiConfig.status = 'connected';
     } else {
       state.aiError = (j && (j.zh || j.en)) || t('请求失败', 'Request failed');
@@ -25208,7 +25208,7 @@ function advisor() {
   }).join('') : '';
   return `<aside class="advisor">
     <div class="adv-head">
-      <h3>${icon('sparkle', 17, '')} ${t('AI 升学顾问', 'AI Academic Advisor')}</h3>
+      <h3>${icon('sparkle', 17, '')} ${t('AI 升学顾问', 'AI Academic Advisor')}<span style="font-size:10px;font-weight:400;color:#98a1ab;margin-left:6px">v2026.12.15-r3</span></h3>
       ${pill(aiStatusKind(), aiStatusLabel())}
       <button class="close" data-act="advisor-close" aria-label="close">${icon('close', 17)}</button>
     </div>
