@@ -24474,7 +24474,24 @@ function matchVendorByUrl(url) {
 function onAiVendorChange(vendorId) {
   const vendor = AI_VENDORS.find(v => v.id === vendorId);
   if (!vendor) return;
-  
+
+  // 厂商提示文案（如 MiniMax 的海外地址）跟随切换更新
+  const vendorField = document.getElementById('aiVendor')?.closest('.form-field');
+  if (vendorField) {
+    let hint = vendorField.querySelector('.inline-note');
+    if (vendor.note) {
+      if (!hint) {
+        hint = document.createElement('div');
+        hint.className = 'inline-note';
+        hint.style.marginTop = '4px';
+        vendorField.appendChild(hint);
+      }
+      hint.textContent = vendor.note;
+    } else if (hint) {
+      hint.remove();
+    }
+  }
+
   const urlInput = document.getElementById('aiBaseUrl');
   
   if (vendor.id === 'custom') {
