@@ -25019,7 +25019,19 @@ async function apiPost(path, payload) {
 async function refreshAiStatus() {
   try {
     const base = apiBase === null ? await findApi() : apiBase;
-    if (base === null) { state.aiConfig.status = 'unconfigured'; return; }
+    hasLocalService = base !== null;
+    if (base === null) {
+      // 无本地服务：改为读取浏览器内保存的直连配置
+      const lk = loadLocalAiKey();
+      if (lk && lk.key) {
+        if (lk.baseUrl) state.aiConfig.baseUrl = lk.baseUrl;
+        if (lk.model) state.aiConfig.model = lk.model;
+        if (state.aiConfig.status === 'unconfigured' || state.aiConfig.status === 'disconnected') state.aiConfig.status = 'configured_untested';
+      } else {
+        state.aiConfig.status = 'unconfigured';
+      }
+      return;
+    }
     const r = await fetch(base + '/api/ai/config', { cache: 'no-store' });
     if (!r.ok) return;
     const j = await r.json();
@@ -25106,12 +25118,10 @@ async function askAi(question) {
   state.advisorMessages.push({ role: 'ai', pending: true });
   render(true);
   try {
-    const j = await apiPost('/api/ai/chat', {
-      messages: [
-        { role: 'system', content: aiSystemPrompt() },
-        { role: 'user', content: '【上下文】\n' + buildAiContext() + '\n\n【用户问题】\n' + question }
-      ]
-    });
+    const j = await callAiChat([
+      { role: 'system', content: aiSystemPrompt() },
+      { role: 'user', content: '【上下文】\n' + buildAiContext() + '\n\n【用户问题】\n' + question }
+    ]);
     state.advisorMessages.pop();
     if (j && j.ok) {
       state.advisorMessages.push({ role: 'ai', html: esc(j.reply).replace(/\n/g, '<br>') });
@@ -25549,6 +25559,7 @@ function pageProfile() {
 /* ---- Resume upload & editable preview (修改Prompt 学业画像 §3–4) ---- */
 const API_PORTS = [8765, 8766, 8767, 8768];   // 仅 file:// 打开时用于回退探测
 let apiBase = null;
+let hasLocalService = false;   // 是否检测到本地 Python 服务（决定密钥存 .env 还是浏览器）
 async function findApi() {
   // 从服务根路径（http://127.0.0.1:端口/）打开时优先用同源相对路径：
   // 端口顺延到 8766/8767/8768 也无需改动 HTML。
@@ -25701,7 +25712,9 @@ function aiPanel() {
       ${pill(aiStatusKind(), aiStatusLabel())}
       <button class="close" style="margin-left:auto;color:#98a1ab;padding:4px" data-act="ai-panel-close" aria-label="close">${icon('close', 16)}</button></div>
     <div class="modal-body">
-      <div class="inline-note" style="margin:0 0 14px">${t('密钥只保存在服务端的 .env 文件里，不会写进网页、不会进浏览器本地存储、不会出现在日志中。', 'The key is stored only in the server-side .env file — never in the page, browser storage or logs.')}</div>
+      <div class="inline-note" style="margin:0 0 14px">${hasLocalService
+        ? t('密钥只保存在服务端的 .env 文件里，不会写进网页、不会进浏览器本地存储、不会出现在日志中。', 'The key is stored only in the server-side .env file — never in the page, browser storage or logs.')
+        : t('当前为网页直连模式：密钥只保存在你本机浏览器（localStorage），不上传任何服务器，请求由浏览器直接发往厂商。需要厂商允许跨域调用 —— DeepSeek、MiniMax、通义千问、Kimi、豆包、SiliconFlow 均支持；智谱与 OpenAI 官方接口不支持。', 'Direct mode: the key stays in your browser only, and requests go straight to the provider. The provider must allow CORS (DeepSeek, MiniMax, Qwen, Moonshot, Doubao, SiliconFlow do; Zhipu and OpenAI do not).')}</div>
       ${(() => {
         const vendorId = matchVendorByUrl(c.baseUrl);
         const vendor = AI_VENDORS.find(v => v.id === vendorId);
@@ -25982,23 +25995,33 @@ async function importProgramFile(file) {
 }
 
 async function parseTranscript(file) {
-  if (location.protocol === 'file:') { toast(t('成绩单解析需要先启动本地服务：python3 server.py', 'Transcript parsing needs the local service')); return; }
-  const fd = new FormData(); fd.append('file', file);
   state.upload = { phase: 'loading', name: file.name }; render(true);
-  try {
-    const base = apiBase === null ? await findApi() : apiBase;
-    if (base === null) { state.upload = { phase: 'error', name: file.name, msg: t('本地服务未启动', 'Local service not running') }; render(true); return; }
-    const r = await fetch(base + '/api/parse-resume', { method: 'POST', body: fd });
-    const j = await r.json();
-    if (!r.ok) { state.upload = { phase: 'error', name: file.name, msg: (j.error && (j.error.zh || j.error.en)) || t('解析失败', 'Parse failed') }; render(true); return; }
-    state.upload = { phase: 'done', name: file.name };
-    const list = (j.courses || []).map((c, i) => Object.assign({ id: 'tc' + i, enabled: true }, c));
-    if (!list.length) { toast(t('没有在文件里识别出「课程名 + 成绩」的行，请手动添加', 'No "course + score" lines found — add manually')); render(true); return; }
-    state.transcriptPreview = { name: file.name, courses: list };
-    render(true);
-  } catch (e) {
-    state.upload = { phase: 'error', name: file.name, msg: t('网络异常，请重试', 'Network error') }; render(true);
+  let j = null;
+  const base = apiBase === null ? await findApi() : apiBase;
+  if (base !== null) {
+    const fd = new FormData(); fd.append('file', file);
+    try {
+      const r = await fetch(base + '/api/parse-resume', { method: 'POST', body: fd });
+      if (r.ok) j = await r.json();
+      else {
+        const e2 = await r.json().catch(() => null);
+        state.upload = { phase: 'error', name: file.name, msg: (e2 && e2.error && (e2.error.zh || e2.error.en)) || t('解析失败', 'Parse failed') };
+        render(true); return;
+      }
+    } catch (e) { j = null; /* 服务断开 → 浏览器内解析 */ }
   }
+  if (!j) {
+    try { j = await localParseResume(file); }
+    catch (e) {
+      state.upload = { phase: 'error', name: file.name, msg: (e && e.message) || t('解析失败', 'Parse failed') };
+      render(true); return;
+    }
+  }
+  state.upload = { phase: 'done', name: file.name };
+  const list = (j.courses || []).map((c, i) => Object.assign({ id: 'tc' + i, enabled: true }, c));
+  if (!list.length) { toast(t('没有在文件里识别出「课程名 + 成绩」的行，请手动添加', 'No "course + score" lines found — add manually')); render(true); return; }
+  state.transcriptPreview = { name: file.name, courses: list };
+  render(true);
 }
 function transcriptModal() {
   const pv = state.transcriptPreview;
@@ -26096,6 +26119,274 @@ function previewModal() {
         <button class="btn primary" data-act="pv-apply">${icon('check', 14)} ${t('确认写入画像', 'Confirm apply')}</button></div>
     </div></div>`;
 }
+/* ==================================================================
+ * 纯前端模式（无本地服务）：AI 直连 + 简历解析全部在浏览器内完成
+ * 触发条件：GitHub Pages / htmlpreview / 双击 file:// 打开
+ * ================================================================== */
+
+/* ---------- 1. AI 直连（BYOK：密钥只存本机浏览器） ---------- */
+const AI_KEY_STORE = 'pathfinder_v4_ai_key_local';
+function saveLocalAiKey(cfg) { try { localStorage.setItem(AI_KEY_STORE, JSON.stringify(cfg)); } catch (e) { /* 隐私模式 */ } }
+function loadLocalAiKey() { try { const r = localStorage.getItem(AI_KEY_STORE); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+function clearLocalAiKey() { try { localStorage.removeItem(AI_KEY_STORE); } catch (e) { /* ignore */ } }
+function aiEndpoint(baseUrl) { return String(baseUrl || '').replace(/\/+$/, '') + '/chat/completions'; }
+
+async function aiDirectChat(messages, opts) {
+  const cfg = loadLocalAiKey();
+  if (!cfg || !cfg.key) return { ok: false, code: 'not_configured', zh: '尚未填写 API Key', en: 'No API key configured' };
+  const o = opts || {};
+  let r;
+  try {
+    r = await fetch(aiEndpoint(cfg.baseUrl), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
+      body: JSON.stringify({
+        model: cfg.model, messages, stream: false,
+        temperature: o.temperature == null ? 0.3 : o.temperature,
+        max_tokens: o.maxTokens || 2000
+      })
+    });
+  } catch (e) {
+    return {
+      ok: false, code: 'cors',
+      zh: '浏览器直连失败：该厂商可能不允许网页直接调用（CORS）。建议改用 DeepSeek / MiniMax / 通义千问 / Kimi / 豆包 / SiliconFlow，或在本地运行 server.py。',
+      en: 'Direct browser call blocked (CORS). Try DeepSeek / MiniMax / Qwen / Moonshot / Doubao / SiliconFlow, or run server.py locally.'
+    };
+  }
+  let j = null;
+  try { j = await r.json(); } catch (e) { j = null; }
+  if (!r.ok) {
+    const detail = (j && j.error && (j.error.message || j.error.code)) || ('HTTP ' + r.status);
+    if (r.status === 401 || r.status === 403) return { ok: false, code: 'auth', zh: 'API Key 无效或无权限：' + detail, en: 'Invalid API key: ' + detail };
+    if (r.status === 404) return { ok: false, code: 'endpoint', zh: '接口地址或模型名不正确：' + detail, en: 'Wrong endpoint or model: ' + detail };
+    if (r.status === 429) return { ok: false, code: 'rate', zh: '请求过于频繁或余额不足：' + detail, en: 'Rate limited or out of quota: ' + detail };
+    return { ok: false, code: 'http', zh: '请求失败：' + detail, en: 'Request failed: ' + detail };
+  }
+  const txt = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+  if (!txt) return { ok: false, code: 'empty', zh: '模型没有返回内容', en: 'Empty response from model' };
+  return { ok: true, reply: String(txt).trim() };
+}
+
+async function aiDirectTest() {
+  const res = await aiDirectChat([{ role: 'user', content: 'ping' }], { temperature: 0, maxTokens: 8 });
+  return res.ok ? { ok: true, status: 'connected' } : res;
+}
+
+/* 有本地服务就走服务端；没有则自动改走浏览器直连 */
+async function callAiChat(messages) {
+  let base = null;
+  try { base = apiBase === null ? await findApi() : apiBase; } catch (e) { base = null; }
+  if (base !== null) {
+    try {
+      const r = await fetch(base + '/api/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }) });
+      return await r.json();
+    } catch (e) { /* 服务断开 → 转直连 */ }
+  }
+  return await aiDirectChat(messages);
+}
+
+async function callAiTest() {
+  let base = null;
+  try { base = apiBase === null ? await findApi() : apiBase; } catch (e) { base = null; }
+  if (base !== null) {
+    try {
+      const r = await fetch(base + '/api/ai/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      return await r.json();
+    } catch (e) { /* 服务断开 → 转直连 */ }
+  }
+  return await aiDirectTest();
+}
+
+/* ---------- 2. 文件 → 文本（全部在浏览器内，依赖 CDN 解析库） ---------- */
+function loadExternalScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error('load failed: ' + src));
+    document.head.appendChild(s);
+  });
+}
+
+let _pdfJsPromise = null;
+function ensurePdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (_pdfJsPromise) return _pdfJsPromise;
+  const CDNS = [
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+    'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+    'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'
+  ];
+  _pdfJsPromise = CDNS.reduce((p, url) => p.catch(() => loadExternalScript(url)), Promise.reject())
+    .then(() => {
+      const lib = window.pdfjsLib;
+      lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      return lib;
+    })
+    .catch(() => {
+      _pdfJsPromise = null;
+      throw new Error(t('PDF 解析库加载失败（需要联网）。可把 PDF 另存为 TXT，或直接在表单手动填写。',
+        'Failed to load the PDF library (needs internet). Save the PDF as TXT, or fill the form manually.'));
+    });
+  return _pdfJsPromise;
+}
+
+async function pdfToText(file) {
+  const lib = await ensurePdfJs();
+  const buf = await file.arrayBuffer();
+  const doc = await lib.getDocument({ data: new Uint8Array(buf) }).promise;
+  const out = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i);
+    const content = await page.getTextContent();
+    out.push(content.items.map(it => it.str || '').join(' '));
+  }
+  return out.join('\n');
+}
+
+let _jszipPromise = null;
+function ensureJSZip() {
+  if (window.JSZip) return Promise.resolve(window.JSZip);
+  if (_jszipPromise) return _jszipPromise;
+  const CDNS = [
+    'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+    'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+    'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
+  ];
+  _jszipPromise = CDNS.reduce((p, url) => p.catch(() => loadExternalScript(url)), Promise.reject())
+    .then(() => window.JSZip)
+    .catch(() => {
+      _jszipPromise = null;
+      throw new Error(t('DOCX 解析库加载失败（需要联网）。请另存为 TXT，或手动填写。',
+        'Failed to load the DOCX library (needs internet). Save as TXT, or fill manually.'));
+    });
+  return _jszipPromise;
+}
+
+async function docxToText(file) {
+  const JSZip = await ensureJSZip();
+  const zip = await JSZip.loadAsync(await file.arrayBuffer());
+  const entry = zip.file('word/document.xml');
+  if (!entry) throw new Error(t('这不是有效的 DOCX 文件', 'Not a valid DOCX file'));
+  const xml = await entry.async('string');
+  const dom = new DOMParser().parseFromString(xml, 'application/xml');
+  const paras = Array.from(dom.getElementsByTagNameNS('*', 'p'));
+  const lines = paras.map(p => Array.from(p.getElementsByTagNameNS('*', 't')).map(x => x.textContent || '').join(''));
+  const text = lines.join('\n').trim();
+  if (!text) throw new Error(t('文档中没有可提取的文本', 'No extractable text in the document'));
+  return text;
+}
+
+async function extractTextLocal(file) {
+  const name = String(file.name || '').toLowerCase();
+  if (/\.txt$/.test(name)) return await file.text();
+  if (/\.pdf$/.test(name)) return await pdfToText(file);
+  if (/\.docx$/.test(name)) return await docxToText(file);
+  if (/\.doc$/.test(name)) throw new Error(t('浏览器无法读取旧版 .doc，请在 Word 里另存为 .docx 或 TXT 后重试。',
+    'Legacy .doc cannot be read in the browser — save as .docx or TXT first.'));
+  throw new Error(t('暂不支持该格式', 'Unsupported format'));
+}
+
+/* ---------- 3. 字段规则匹配（规则与 server.py 完全一致） ---------- */
+function nfkcText(s) { try { return String(s || '').normalize('NFKC'); } catch (e) { return String(s || ''); } }
+function toMonthJs(y, m) {
+  const yy = parseInt(y, 10), mm = parseInt(m, 10);
+  if (yy >= 2000 && yy <= 2040 && mm >= 1 && mm <= 12) return String(yy).padStart(4, '0') + '-' + String(mm).padStart(2, '0');
+  return null;
+}
+function matchFieldsLocal(rawText) {
+  const text = nfkcText(rawText);
+  const fields = {}, highlights = [];
+  const snip = (m) => text.slice(Math.max(0, m.index - 24), m.index + m[0].length + 24).replace(/\n/g, ' ').trim();
+  const put = (key, value, m) => { if (value && !(key in fields)) fields[key] = { value: String(value), snippet: m ? snip(m) : '' }; };
+  const lines = text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+
+  // 学校：靠前 12 行里含高校关键词的一行
+  const schoolPat = /(大学|学院|University|College|Institute|School of|Polytechnic)/i;
+  const excludePat = /(学院奖|奖学金|商学院奖|College of Arts|成绩单|Transcript)/;
+  for (const l of lines.slice(0, 12)) {
+    if (schoolPat.test(l) && !excludePat.test(l)) {
+      const val = l.replace(/^(curriculum vitae|resume|简历|个人简历)[:：\s]*/i, '').trim();
+      if (val && val.length <= 60) {
+        const at = text.indexOf(val);
+        put('school', val, { index: at < 0 ? 0 : at, 0: val });
+        break;
+      }
+    }
+  }
+
+  // 专业
+  let m = text.match(/(?:专业|Major)[:：\s]*([\u4e00-\u9fa5A-Za-z][\u4e00-\u9fa5A-Za-z &·]+)/i);
+  if (m) put('major', m[1].trim().slice(0, 30), m);
+  else {
+    m = text.match(/\b(B\.?S\.?|B\.?A\.?|Bachelor)[^\n]{0,60}?(in|of)\s+([A-Z][A-Za-z &]+)/);
+    if (m) put('major', m[3].trim().slice(0, 30), m);
+  }
+
+  // 年级
+  m = text.match(/(大一|大二|大三|大四|Freshman|Sophomore|Junior|Senior|Year\s*[1-5])/i);
+  if (m) put('year', m[1], m);
+
+  // 预计毕业 → YYYY-MM
+  const MONTH = '(20\\d{2})\\s*[./\\-年]\\s*(\\d{1,2})\\s*月?';
+  m = text.match(new RegExp('(?:预计毕业|Expected\\s*Graduation|Expected)[^0-9]{0,16}' + MONTH, 'i'));
+  if (!m) m = text.match(new RegExp('(?:毕业|Graduation)[^0-9]{0,12}' + MONTH, 'i'));
+  if (m) { const v = toMonthJs(m[1], m[2]); if (v) put('grad', v, m); }
+
+  // GPA（含满分制）
+  m = text.match(/GPA[:：\s]*([0-4]\.\d{1,2})(?:\s*\/\s*(4\.0|4\.3|5\.0|100))?/i);
+  if (m) { put('gpa', m[1], m); if (m[2]) put('scale', m[2], m); }
+
+  // IELTS
+  m = text.match(/IELTS[:：\s]*([6-9](?:\.5|\.0)?)(?![\d])/i);
+  if (m) put('ielts', m[1], m);
+
+  // TOEFL
+  m = text.match(/TOEFL[:：\s]*(\d{2,3})(?![\d])/i);
+  if (m && +m[1] >= 60 && +m[1] <= 120) put('toefl', m[1], m);
+
+  // GRE
+  m = text.match(/GRE[:：\s]*(3[0-2]\d|2[6-9]\d)(?![\d])/i);
+  if (m) put('gre', m[1], m);
+
+  // 经历摘录（最多 5 条）
+  const hlPat = /(实习|项目|研究|论文|竞赛|intern|research|project|thesis|competition)/i;
+  for (const l of lines) {
+    if (highlights.length >= 5) break;
+    if (hlPat.test(l) && l.length > 8 && l.length < 90) highlights.push(l);
+  }
+  return { fields, highlights };
+}
+
+/* ---------- 4. 成绩单：课程名 + 成绩行 ---------- */
+function extractCoursesLocal(rawText) {
+  const text = rawText || '';
+  const gradeSrc = '(A\\+|A-|A|B\\+|B-|B|C\\+|C-|C|D\\+|D|F|P|100|[0-9]{1,2}(?:\\.[0-9])?)';
+  const nameSrc = '([A-Za-z\\u4e00-\\u9fa5][A-Za-z\\u4e00-\\u9fa50-9\\s&/\\-()（）·]{1,42}?)';
+  const pat = new RegExp('^\\s*' + nameSrc + '\\s*[:：]?\\s+' + gradeSrc + '\\s*$');
+  const out = [], seen = new Set();
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.length > 80) continue;
+    const mm = pat.exec(line);
+    if (!mm) continue;
+    const nm = (mm[1] || '').trim(), sc = (mm[2] || '').trim();
+    if (nm.length < 2 || seen.has(nm.toLowerCase())) continue;
+    if (/^[0-9]+$/.test(nm)) continue;
+    seen.add(nm.toLowerCase());
+    out.push({ name: nm, score: sc, scale: '', term: '' });
+    if (out.length >= 40) break;
+  }
+  return out;
+}
+
+/* ---------- 5. 统一入口：浏览器内解析一份文件 ---------- */
+async function localParseResume(file) {
+  const text = await extractTextLocal(file);
+  const r = matchFieldsLocal(text);
+  return { ok: true, fileName: file.name, text: text, fields: r.fields, highlights: r.highlights, courses: extractCoursesLocal(text) };
+}
+
 async function parseResume(file) {
   if (!/\.pdf$|\.docx?$|\.txt$/i.test(file.name)) {
     state.upload = { phase: 'error', name: file.name, msg: t('暂不支持该格式。首版支持含文本的 PDF、DOC、DOCX 与 UTF-8 TXT。', 'Unsupported format. Supported: text-based PDF, DOC, DOCX and UTF-8 TXT.') };
@@ -26111,32 +26402,37 @@ async function parseResume(file) {
   }
   state.upload = { phase: 'parsing', name: file.name };
   render(true);
+  let j = null;
   const base = apiBase === null ? await findApi() : apiBase;
-  if (base === null) {
-    state.upload = { phase: 'error', name: file.name, msg: t('无法连接解析服务。请在交付目录运行 python3 server.py，并从终端打印的网址打开页面（不要双击 file:// 打开）；也可直接在表单手动填写。', 'Cannot reach the parsing service. Run python3 server.py in the delivery folder and open the URL printed in the terminal (do not double-click the file:// entry), or fill the form manually.') };
-    render(true); return;
+  if (base !== null) {
+    apiBase = base;
+    const fm = new FormData(); fm.append('file', file);
+    try {
+      const r = await fetch(base + '/api/parse-resume', { method: 'POST', body: fm });
+      if (r.ok) {
+        j = await r.json();
+      } else {
+        let msg = t(`解析服务返回错误（HTTP ${r.status}）`, `Parsing service error (HTTP ${r.status})`);
+        try { const e2 = await r.json(); if (e2 && e2.error) msg = zh() ? (e2.error.zh || msg) : (e2.error.en || msg); } catch (e3) { /* non-JSON */ }
+        state.upload = { phase: 'error', name: file.name, msg: msg };
+        render(true); return;
+      }
+    } catch (e) { j = null; /* 服务断开 → 自动改走浏览器内解析 */ }
   }
-  apiBase = base;
-  const fm = new FormData(); fm.append('file', file);
-  try {
-    const r = await fetch(base + '/api/parse-resume', { method: 'POST', body: fm });
-    if (!r.ok) {
-      let msg = t(`解析服务返回错误（HTTP ${r.status}）`, `Parsing service error (HTTP ${r.status})`);
-      try { const j = await r.json(); if (j && j.error) msg = zh() ? (j.error.zh || msg) : (j.error.en || msg); } catch (e) { /* non-JSON */ }
-      throw new Error(msg);
+  if (!j) {
+    // 无本地服务：浏览器内解析（PDF → pdf.js，DOCX → JSZip，TXT 直接读）
+    try {
+      j = await localParseResume(file);
+    } catch (e) {
+      state.upload = { phase: 'error', name: file.name, msg: (e && e.message) || t('解析失败', 'Parse failed') };
+      render(true); return;
     }
-    const j = await r.json();
-    if (!j.fields || !Object.keys(j.fields).length) {
-      state.upload = { phase: 'error', name: file.name, msg: t('未能从文件中识别出任何字段（可能是无文字的扫描件）。请手填或更换文件。', 'No fields recognized (possibly a scanned image without text). Fill the form manually or try another file.') };
-    } else {
-      state.upload = { phase: 'done', name: file.name };
-      openPreview(j);
-    }
-  } catch (e) {
-    const net = e instanceof TypeError;
-    state.upload = { phase: 'error', name: file.name, msg: net
-      ? t('与解析服务的连接中断，请重试；或直接在表单手动填写。', 'Connection to the parsing service was interrupted — retry, or fill the form manually.')
-      : e.message };
+  }
+  if (!j.fields || !Object.keys(j.fields).length) {
+    state.upload = { phase: 'error', name: file.name, msg: t('未能从文件中识别出任何字段（可能是无文字的扫描件）。请手填或更换文件。', 'No fields recognized (possibly a scanned image without text). Fill the form manually or try another file.') };
+  } else {
+    state.upload = { phase: 'done', name: file.name };
+    openPreview(j);
   }
   render(true);
 }
@@ -27268,19 +27564,32 @@ case 'ai-save': {
           state.aiConfig.message = (j && j.error && (j.error.zh || j.error.en)) || t('保存失败', 'Save failed');
           render(true);
         }
-      }).catch(() => { state.aiConfig.message = t('本地服务未启动，请先运行 python3 server.py', 'Local service not running'); render(true); });
+      }).catch(() => {
+        // 无本地服务 → 走浏览器直连：密钥只保存在本机浏览器，不上传任何服务器
+        const prev = loadLocalAiKey();
+        const useKey = key || (prev && prev.key) || '';
+        if (!useKey) {
+          state.aiConfig.message = t('请填写 API Key（网页版不会上传到任何服务器，只保存在你本机浏览器）', 'Enter an API key (kept only in your browser, never uploaded)');
+          render(true); return;
+        }
+        saveLocalAiKey({ baseUrl, model, key: useKey });
+        state.aiConfig.baseUrl = baseUrl; state.aiConfig.model = model;
+        state.aiConfig.status = 'configured_untested';
+        state.aiConfig.message = t('已保存到本机浏览器（直连模式）。可以点「测试连接」确认。', 'Saved in this browser (direct mode). Use "Test connection".');
+        render(true);
+      });
       break;
     }
     case 'ai-test': {
       state.aiConfig.message = t('正在测试连接…', 'Testing connection…'); render(true);
-      apiPost('/api/ai/test', {}).then(j => {
+      callAiTest().then(j => {
         if (j && j.ok) { state.aiConfig.status = 'connected'; state.aiConfig.message = t('连接成功', 'Connected'); }
         else { state.aiConfig.status = 'failed'; state.aiConfig.message = (j && (j.zh || j.en)) || t('连接失败', 'Connection failed'); }
         render(true);
-      }).catch(() => { state.aiConfig.status = 'failed'; state.aiConfig.message = t('本地服务未启动，请先运行 python3 server.py', 'Local service not running'); render(true); });
+      }).catch(() => { state.aiConfig.status = 'failed'; state.aiConfig.message = t('连接失败，请重试', 'Connection failed — retry'); render(true); });
       break;
     }
-    case 'ai-disconnect': state.aiConfig.status = state.aiConfig.status === 'unconfigured' ? 'unconfigured' : 'disconnected'; state.aiConfig.message = t('已断开（服务端密钥未删除）', 'Disconnected (server key kept)'); render(true); break;
+    case 'ai-disconnect': clearLocalAiKey(); state.aiConfig.status = state.aiConfig.status === 'unconfigured' ? 'unconfigured' : 'disconnected'; state.aiConfig.message = t('已断开（本机保存的密钥也已清除）', 'Disconnected (local key cleared)'); render(true); break;
     case 'ai-delete':
       state.confirm = { title: t('删除密钥', 'Delete API key'),
         body: t('将删除服务端 .env 中的 API Key。删除后 AI 顾问会提示「请先配置」。', 'This deletes the API key from the server .env file.'),
@@ -27390,8 +27699,12 @@ case 'ai-save': {
       } else if (c.act === 'ai-delete') {
         const base = apiBase;
         (base === null ? findApi() : Promise.resolve(base)).then(b => {
-          if (b === null) { state.aiConfig.message = t('本地服务未启动', 'Local service not running'); render(true); return; }
+          if (b === null) {
+            clearLocalAiKey();
+            state.aiConfig.status = 'unconfigured'; state.aiConfig.message = t('本机保存的密钥已删除', 'Local key deleted'); render(true); return;
+          }
           fetch(b + '/api/ai/config', { method: 'DELETE' }).then(() => {
+            clearLocalAiKey();
             state.aiConfig.status = 'unconfigured'; state.aiConfig.message = t('密钥已删除', 'Key deleted'); render(true);
           });
         });
