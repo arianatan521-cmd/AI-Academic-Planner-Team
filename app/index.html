@@ -24258,6 +24258,37 @@ window.addEventListener('beforeunload', saveState);
 const t = (zh, en) => state.lang === 'zh' ? zh : en;
 const zh = () => state.lang === 'zh';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// 剥离推理模型混入回答里的 <think>… 思考过程，只保留最终回答
+function stripThink(s) {
+  if (s == null) return '';
+  s = String(s);
+  if (s.indexOf('</think>') !== -1) {
+    // 最终回答总在最后一个 </think> 之后（其前的思考块、问题回显一并丢弃）
+    s = s.split('</think>').pop();
+  } else if (s.trim().indexOf('<think>') === 0) {
+    // 以 <think> 开头但没有闭合（被截断）：整段基本是思考，无最终回答
+    s = '';
+  } else if (s.indexOf('<think>') !== -1) {
+    // <think> 在中间但未闭合：取其之前的部分作为回答
+    s = s.split('<think>')[0];
+  }
+  s = s.replace(/<\/?think>/g, '');
+  return s.trim();
+}
+
+// 轻量 Markdown 渲染：先 esc 防 XSS，再转换常用标记（粗体/行内代码/标题/列表/换行）
+function mdToHtml(text) {
+  if (text == null) return '';
+  let s = esc(String(text));
+  s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');          // 行内代码 `x`
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');          // 粗体 **x**
+  s = s.replace(/__([^_\n]+)__/g, '<b>$1</b>');              // 粗体 __x__
+  s = s.replace(/^\s{0,3}#{1,4}\s*(.+)$/gm, '<b>$1</b>');    // 标题 # ~ ####
+  s = s.replace(/^\s*[-*]\s+/gm, '• ');                     // 无序列表 - / *
+  s = s.replace(/\r?\n/g, '<br>');                           // 换行
+  return s;
+}
 /* 数值与「是否已填」判定：匹配引擎、完成度、差距表共用 */
 const fnum = v => { const n = parseFloat(String(v == null ? '' : v).trim()); return Number.isFinite(n) ? n : null; };
 const isFilled = v => String(v == null ? '' : v).trim() !== '';
@@ -25056,6 +25087,7 @@ function aiSystemPrompt() {
     '9. 项目库中没有的信息，一律回答「未公开 / 待核实」。',
     '10. 不得擅自补写用户没有填写的经历。',
     '11. 核验状态为 Pending 或 Outdated 的条件，必须提示需要重新核实。',
+    '12. 直接输出最终回答：不要输出 <think> 标签、思维链或任何「思考过程 / 推理过程」的原始内容；把依据用一两句话融入「事实 / 建议」即可。',
     '回答使用简体中文，控制在 400 字以内，可用简短分段。'
   ].join('\n');
 }
@@ -25127,7 +25159,7 @@ async function askAi(question) {
     ]);
     state.advisorMessages.pop();
     if (j && j.ok) {
-      state.advisorMessages.push({ role: 'ai', html: esc(j.reply).replace(/\n/g, '<br>') });
+      state.advisorMessages.push({ role: 'ai', html: mdToHtml(j.reply) });
       state.aiConfig.status = 'connected';
     } else {
       state.aiError = (j && (j.zh || j.en)) || t('请求失败', 'Request failed');
@@ -26314,7 +26346,8 @@ async function aiDirectChat(messages, opts) {
     if (r.status === 400) return { ok: false, code: 'bad_request', zh: '请求被服务商拒绝（常见原因：模型名不对、上下文过长、或参数不被支持）：' + detail, en: 'Request rejected (common: wrong model name, context too long, or unsupported param): ' + detail };
     return { ok: false, code: 'http', zh: '请求失败（HTTP ' + r.status + '）：' + detail, en: 'Request failed (HTTP ' + r.status + '): ' + detail };
   }
-  // 兼容多种响应结构：优先 message.content；为空则回退 reasoning_content / text / output
+  // 兼容多种响应结构：优先 message.content；为空则回退 text / output
+  // 注意：不再用 reasoning_content 兜底——它是思考过程，不应作为最终回答展示
   const ch = (j && j.choices && j.choices[0]) || null;
   const msg = ch && ch.message;
   let txt = '';
@@ -26322,13 +26355,13 @@ async function aiDirectChat(messages, opts) {
     const c = msg.content;
     if (typeof c === 'string') txt = c;
     else if (Array.isArray(c)) txt = c.map(x => (x && (x.text || x.content)) || '').join('');
-    if (!String(txt).trim() && typeof msg.reasoning_content === 'string') txt = msg.reasoning_content;
   }
   if (!txt && ch && typeof ch.text === 'string') txt = ch.text;
   if (!txt && j && typeof j.output === 'string') txt = j.output;
+  txt = stripThink(txt);   // 剥离 <think>… 思考过程，只保留最终回答
   if (!String(txt).trim()) {
     const rawSnippet = rawText ? rawText.slice(0, 300) : '(空响应)';
-    return { ok: false, code: 'empty', zh: '模型没有返回可显示的内容（可能选了推理模型、回答在 reasoning_content 中未取到，或响应结构不同）。原始响应片段：' + rawSnippet, en: 'No displayable content (maybe a reasoning model put the answer in reasoning_content, or a different response shape). Raw snippet: ' + rawSnippet };
+    return { ok: false, code: 'empty', zh: '模型没有返回可显示的最终回答（可能只返回了思考过程，或响应结构不同）。原始响应片段：' + rawSnippet, en: 'No displayable final answer (maybe only reasoning was returned, or a different response shape). Raw snippet: ' + rawSnippet };
   }
   return { ok: true, reply: String(txt).trim() };
 }
