@@ -2,13 +2,13 @@
   "_meta": {
     "dataset": "AI Academic Planner 项目库（国内 + 境外）",
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-13",
-    "programCount": 301,
+    "lastUpdated": "2026-12-16",
+    "programCount": 294,
     "conditionCount": 150,
-    "source": "飞书项目库导出（国内 105 + 境外 196）",
-    "sourceFile": "期末项目资料/飞书导出/AI_Academic_Planner_301_programs.xlsx",
-    "sourceSha256": "1dc693b1b306f4ae809c7e7315927d2846c3e797f813e95be538710ddd93f46d",
-    "warning": "数据来自飞书项目库导出；核验状态以每条记录的 verification_status 为准。",
+    "source": "本地核查版 xlsx 2.0（国内 100 + 境外 194）",
+    "sourceFile": "New data/国内经济金融硕士升学项目库2.0.xlsx + 境外经济金融硕士升学项目库2.0.xlsx",
+    "sourceSha256": null,
+    "warning": "数据来自本地核查版 xlsx 2.0；核验状态以每条记录的 verification_status 为准。",
     "conditionTypes": [
       "gpa",
       "english",
@@ -597,7 +597,7 @@
       "prerequisites": "101政治 / 201英语一 / 303数学三 / 431金融学综合",
       "application_deadline": "",
       "official_url": "",
-      "source_url": "https://www.phbs.pku.edu.cn/info/1801/164251.htm",
+      "source_url": "http://www.phbs.edu.cn/info/1801/164261.htm",
       "verification_status": "Pending",
       "last_verified": "2026-12-05",
       "notes": "来源等级：第三方转载官网原文；第三方来源编号：T17,T18；【地区修正】汇丰商学院位于深圳，原地区填\"北京\"有误，已改为\"深圳\"（官网 phbs.pku.edu.cn）。北大汇丰金融复试线366/单科政治55、英语60、数学90、专业课90来自北极星考研转载学院复试通知；官网S15为港澳台复试通知及名单页，内地统考原文未在检索中找到，院线需在phbs.pku.edu.cn核实。拟招170(推免119/统考51)、复录比1.25来自第三方。学费学制未查到官方数据，留空。",
@@ -641,7 +641,7 @@
       "prerequisites": "详见招生专业目录",
       "application_deadline": "",
       "official_url": "",
-      "source_url": "https://www.phbs.pku.edu.cn/info/1801/164251.htm",
+      "source_url": "http://www.phbs.edu.cn/info/1801/164261.htm",
       "verification_status": "Pending",
       "last_verified": "2026-12-05",
       "notes": "来源等级：第三方转载官网原文；第三方来源编号：T17；【地区修正】汇丰商学院位于深圳，原地区填\"北京\"有误，已改为\"深圳\"（官网 phbs.pku.edu.cn）。复试线386、进面25人来自北极星考研转载学院复试通知；官网S15为港澳台复试通知页，内地统考原文需在phbs.pku.edu.cn核实。单科线未明确，留空。初试科目来自第三方成绩单截图。",
@@ -1785,7 +1785,7 @@
       "prerequisites": "101政治 / 201英语一 / 303数学三 / 431金融学综合",
       "application_deadline": "",
       "official_url": "https://www.shsmu.edu.cn//yjsy/info/1068/7889.htm",
-      "source_url": "https://mf.saif.sjtu.edu.cn/mf_mobile/content/show/138-776.html",
+      "source_url": "https://yzb.sjtu.edu.cn/post/3503",
       "verification_status": "Verified",
       "last_verified": "2026-12-05",
       "notes": "来源等级：官方(校线)+第三方(学院录取)；官方来源编号：S07(校线)；第三方来源编号：T22；高金自2021级起仅招推免、2026恢复统考；复试线370、进复试10人全录、复录比1:1来自高金官网港澳台复试办法及第三方录取梳理。学费2026级15.8万/2年、2027级起18.8万/2年(官网公示)。此为本次补入的重点遗漏学院。",
@@ -2104,50 +2104,6 @@
       "conditions": []
     },
     {
-      "id": "cn-048",
-      "university": "浙江大学",
-      "university_en": "",
-      "program_name": "金融硕士(025100,iMF)（国际联合商学院）",
-      "country": "China",
-      "country_zh": "中国",
-      "region": "CN",
-      "degree": "Master",
-      "degree_zh": "专硕",
-      "field": "Economics & Finance",
-      "description": "985 · 杭州 · 国际联合商学院。2026 复试线待核验。初试科目：101政治 / 204英语二 / 303数学三 / 431金融学综合。招生计划 43，推免 —，统考 —，复录比 —。",
-      "gpa_requirement": {
-        "display": "国内统考路径，不以 GPA 为统一门槛；推免参考本科成绩排名。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "国内统考路径，不以 GPA 为统一门槛；推免参考本科成绩排名。"
-      },
-      "language_requirement": {
-        "display": "统考外语单科线待核验；不要求 IELTS/TOEFL。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "统考外语单科线待核验；不要求 IELTS/TOEFL。"
-      },
-      "gre_gmat_requirement": {
-        "display": "国内统考不要求 GRE/GMAT。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "国内统考不要求 GRE/GMAT。"
-      },
-      "academic_background": "统考以初试分数为主；复试综合考察本科成绩单、科研/竞赛。推免看重GPA排名、英语水平与实习/科研背景。 GRE/GMAT一般不作为国内统考申请要求。",
-      "prerequisites": "101政治 / 204英语二 / 303数学三 / 431金融学综合",
-      "application_deadline": "",
-      "official_url": "https://zibs.zju.edu.cn/2026/0320/c81951a3142792/page.htm",
-      "source_url": "https://zibs.zju.edu.cn/2026/0320/c81951a3142792/page.htm",
-      "verification_status": "Verified",
-      "last_verified": "2026-12-05",
-      "notes": "来源等级：官方(学院官网原文)；官方来源编号：S28(浙大国际联合商学院复试录取方案)；【地区修正】原填\"浙江\"与其他浙大条目口径不一，统一为\"杭州\"。本次打捞新发现的遗漏项目。浙大国际联合商学院官网细则(zibs.zju.edu.cn/2026/0320/c81951a3142792)：金融(iMF)统考43人(含8个阿拉尔大学城专项)。分数线执行学校专业学位基本要求，官网正文表格为图片、具体单科与总分数字未解析，故分数线留空，需到官网核对，未编造。",
-      "duration": "",
-      "tuition": "未查到官方数据",
-      "logo": "gen",
-      "mark": "浙江",
-      "conditions": []
-    },
-    {
       "id": "cn-049",
       "university": "中山大学",
       "university_en": "",
@@ -2181,56 +2137,12 @@
       "prerequisites": "101政治 / 204英语二 / 396经济类综合 / 431金融学综合",
       "application_deadline": "",
       "official_url": "https://lingnan.sysu.edu.cn/LNPM/sites/default/files/2026-03/%E5%B2%AD%E5%8D%97%E5%AD%A6%E9%99%A2%EF%BC%88%E6%B7%B1%E5%9C%B3%E7%BB%8F%E6%B5%8E%E7%A0%94%E7%A9%B6%E9%99%A2%EF%BC%892026%E5%B9%B4%E7%A1%95%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E5%A4%8D%E8%AF%95%E7%BB%93%E6%9E%9C.pdf",
-      "source_url": "https://lingnan.sysu.edu.cn/LNPM/sites/default/files/2026-03/岭南学院（深圳经济研究院）2026年硕士研究生复试结果.pdf",
+      "source_url": "https://lingnan.sysu.edu.cn/postgraduateprogram/sites/default/files/2026-03/100%E3%80%81104-%E5%B2%AD%E5%8D%97%E5%AD%A6%E9%99%A2%E3%80%81%E5%B2%AD%E5%8D%97%E5%AD%A6%E9%99%A2%EF%BC%88%E6%B7%B1%E5%9C%B3%E7%BB%8F%E6%B5%8E%E7%A0%94%E7%A9%B6%E9%99%A2%EF%BC%892026%E5%B9%B4%E5%85%A8%E6%97%A5%E5%88%B6%E7%A1%95%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E5%A4%8D%E8%AF%95%E5%BD%95%E5%8F%96%E7%BB%86%E5%88%99_1_3.pdf",
       "verification_status": "Verified",
       "last_verified": "2026-12-05",
       "notes": "来源等级：官方(复试结果PDF)+第三方(细则)；官方来源编号：S10(岭南学院官网PDF)；第三方来源编号：T12,T24；【地区修正】岭南学院官网(lingnan.sysu.edu.cn/node/3818)明确\"自2026级起金融专业硕士统一调整至深圳校区培养\"，地区改为\"深圳\"。★核查说明:表中URL为拟录取名单PDF(含考生初试分380,非\"复试线380\"原文);复试线380依据中公转载中大校线(src16:金融380)佐证,两者一致。数据可用,但请知悉该PDF本身是名单而非分数线公告。",
       "duration": "2 年",
       "tuition": "未查到官方数据",
-      "logo": "gen",
-      "mark": "中山",
-      "conditions": []
-    },
-    {
-      "id": "cn-050",
-      "university": "中山大学",
-      "university_en": "",
-      "program_name": "数字经济硕士(MDE,025800)（岭南学院）",
-      "country": "China",
-      "country_zh": "中国",
-      "region": "CN",
-      "degree": "Master",
-      "degree_zh": "专硕",
-      "field": "Economics & Finance",
-      "description": "985 · 广州/深圳 · 岭南学院。2026 复试线待核验。初试科目：101政治 / 204英语二 / 658经济学基础 / 829数字经济基础。招生计划 198，推免 —，统考 198，复录比 —。",
-      "gpa_requirement": {
-        "display": "国内统考路径，不以 GPA 为统一门槛；推免参考本科成绩排名。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "国内统考路径，不以 GPA 为统一门槛；推免参考本科成绩排名。"
-      },
-      "language_requirement": {
-        "display": "统考外语单科线待核验；不要求 IELTS/TOEFL。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "统考外语单科线待核验；不要求 IELTS/TOEFL。"
-      },
-      "gre_gmat_requirement": {
-        "display": "国内统考不要求 GRE/GMAT。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "国内统考不要求 GRE/GMAT。"
-      },
-      "academic_background": "统考以初试分数为主；复试综合考察本科成绩单、科研/竞赛。推免看重GPA排名、英语水平与实习/科研背景。 GRE/GMAT一般不作为国内统考申请要求。",
-      "prerequisites": "101政治 / 204英语二 / 658经济学基础 / 829数字经济基础",
-      "application_deadline": "",
-      "official_url": "https://mp.weixin.qq.com/s?__biz=MzA5NTUwNzA3OQ==&mid=2652999161&idx=1&sn=66a80ad7fa51e4209c614338160b64a0",
-      "source_url": "https://lingnan.sysu.edu.cn/LNPM/sites/default/files/2026-03/岭南学院（深圳经济研究院）2026年硕士研究生复试结果.pdf",
-      "verification_status": "Verified",
-      "last_verified": "2026-12-05",
-      "notes": "来源等级：官方(学院官方公众号简章)；官方来源编号：S11(岭南学院专硕中心官方简章)；【地区说明】2027数字经济硕士(MDE)招生简章：广州138人/深圳60人，两地开班，地区保留\"广州/深圳\"。2027级数字经济硕士(MDE)官方招生简章：非全日制、拟招198人(广州138/深圳60)、学费7.6万/年、学制3年、初试101/204/658/829。2026复试线未查到(为2027新项目)。",
-      "duration": "3 年",
-      "tuition": "7.6万/年(2027简章官方)",
       "logo": "gen",
       "mark": "中山",
       "conditions": []
@@ -3204,94 +3116,6 @@
       "conditions": []
     },
     {
-      "id": "cn-073",
-      "university": "厦门大学",
-      "university_en": "",
-      "program_name": "金融硕士(025100)（经济学院金融系）",
-      "country": "China",
-      "country_zh": "中国",
-      "region": "CN",
-      "degree": "Master",
-      "degree_zh": "专硕",
-      "field": "Economics & Finance",
-      "description": "985 · 厦门 · 经济学院金融系。2026 复试线待核验。初试科目：详见招生专业目录。招生计划 —，推免 —，统考 —，复录比 —。",
-      "gpa_requirement": {
-        "display": "国内统考路径，不以 GPA 为统一门槛；推免参考本科成绩排名。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "国内统考路径，不以 GPA 为统一门槛；推免参考本科成绩排名。"
-      },
-      "language_requirement": {
-        "display": "统考外语单科线 50（英语一/英语二）；不要求 IELTS/TOEFL。",
-        "normalized_value": 50.0,
-        "scale": null,
-        "official_text": "统考外语单科线 50（英语一/英语二）；不要求 IELTS/TOEFL。"
-      },
-      "gre_gmat_requirement": {
-        "display": "国内统考不要求 GRE/GMAT。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "国内统考不要求 GRE/GMAT。"
-      },
-      "academic_background": "统考以初试分数为主；复试综合考察本科成绩单、科研/竞赛。推免看重GPA排名、英语水平与实习/科研背景。 GRE/GMAT一般不作为国内统考申请要求。",
-      "prerequisites": "详见招生专业目录",
-      "application_deadline": "",
-      "official_url": "https://zs.xmu.edu.cn/info/1174/35512.htm",
-      "source_url": "https://zs.xmu.edu.cn/info/1174/35512.htm",
-      "verification_status": "Pending",
-      "last_verified": "2026-12-05",
-      "notes": "来源等级：存疑(官网未列此专业分数)；官方来源编号：S17(厦大招生网官网)；第三方来源编号：T26；★核查发现问题:厦大官网校线(zs.xmu.edu.cn/info/1174/35512.htm)明确\"经济学专业学位各学科专业(不含金融[0251]、应用统计[0252])=350\",即金融不执行350。院系单独划线官网未查到(第三方有350/375两种说法),故不填数字,留空待核实。",
-      "duration": "2 年",
-      "tuition": "未查到官方数据",
-      "logo": "gen",
-      "mark": "厦门",
-      "conditions": []
-    },
-    {
-      "id": "cn-074",
-      "university": "厦门大学",
-      "university_en": "",
-      "program_name": "金融硕士/经济学学硕（王亚南经济研究院）",
-      "country": "China",
-      "country_zh": "中国",
-      "region": "CN",
-      "degree": "Master",
-      "degree_zh": "专硕",
-      "field": "Economics & Finance",
-      "description": "985 · 厦门 · 王亚南经济研究院。2026 复试线待核验。初试科目：详见招生专业目录。招生计划 —，推免 —，统考 —，复录比 —。",
-      "gpa_requirement": {
-        "display": "国内统考路径，不以 GPA 为统一门槛；推免参考本科成绩排名。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "国内统考路径，不以 GPA 为统一门槛；推免参考本科成绩排名。"
-      },
-      "language_requirement": {
-        "display": "统考外语单科线 50（英语一/英语二）；不要求 IELTS/TOEFL。",
-        "normalized_value": 50.0,
-        "scale": null,
-        "official_text": "统考外语单科线 50（英语一/英语二）；不要求 IELTS/TOEFL。"
-      },
-      "gre_gmat_requirement": {
-        "display": "国内统考不要求 GRE/GMAT。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "国内统考不要求 GRE/GMAT。"
-      },
-      "academic_background": "统考以初试分数为主；复试综合考察本科成绩单、科研/竞赛。推免看重GPA排名、英语水平与实习/科研背景。 GRE/GMAT一般不作为国内统考申请要求。",
-      "prerequisites": "详见招生专业目录",
-      "application_deadline": "",
-      "official_url": "https://zs.xmu.edu.cn/info/1174/35512.htm",
-      "source_url": "https://zs.xmu.edu.cn/info/1174/35512.htm",
-      "verification_status": "Pending",
-      "last_verified": "2026-12-05",
-      "notes": "来源等级：存疑(官网未列此专业分数)；官方来源编号：S17(厦大招生网官网)；第三方来源编号：T04；★核查发现问题:厦大官网校线排除金融[0251]的350线,王亚南经济研究院金融/经济学学硕具体线官网未查到,留空待核实。",
-      "duration": "2 年",
-      "tuition": "未查到官方数据",
-      "logo": "gen",
-      "mark": "厦门",
-      "conditions": []
-    },
-    {
       "id": "cn-075",
       "university": "厦门大学",
       "university_en": "",
@@ -3331,50 +3155,6 @@
       "notes": "来源等级：官方；官方来源编号：S17(厦大招生网官网)；第三方来源编号：T27；厦大招生网官网：经济学其他学科专业330、单科50/80(应用经济学学硕执行此线)。",
       "duration": "3 年",
       "tuition": "0.8万/年(学硕标准)",
-      "logo": "gen",
-      "mark": "厦门",
-      "conditions": []
-    },
-    {
-      "id": "cn-076",
-      "university": "厦门大学",
-      "university_en": "",
-      "program_name": "应用统计(025200)（经济学院）",
-      "country": "China",
-      "country_zh": "中国",
-      "region": "CN",
-      "degree": "Master",
-      "degree_zh": "专硕",
-      "field": "Mathematics & Statistics",
-      "description": "985 · 厦门 · 经济学院。2026 复试线待核验。初试科目：详见招生专业目录。招生计划 —，推免 —，统考 —，复录比 —。",
-      "gpa_requirement": {
-        "display": "国内统考路径，不以 GPA 为统一门槛；推免参考本科成绩排名。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "国内统考路径，不以 GPA 为统一门槛；推免参考本科成绩排名。"
-      },
-      "language_requirement": {
-        "display": "统考外语单科线 50（英语一/英语二）；不要求 IELTS/TOEFL。",
-        "normalized_value": 50.0,
-        "scale": null,
-        "official_text": "统考外语单科线 50（英语一/英语二）；不要求 IELTS/TOEFL。"
-      },
-      "gre_gmat_requirement": {
-        "display": "国内统考不要求 GRE/GMAT。",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "国内统考不要求 GRE/GMAT。"
-      },
-      "academic_background": "统考以初试分数为主；复试综合考察本科成绩单、科研/竞赛。推免看重GPA排名、英语水平与实习/科研背景。 GRE/GMAT一般不作为国内统考申请要求。",
-      "prerequisites": "详见招生专业目录",
-      "application_deadline": "",
-      "official_url": "https://zs.xmu.edu.cn/info/1174/35512.htm",
-      "source_url": "https://zs.xmu.edu.cn/info/1174/35512.htm",
-      "verification_status": "Pending",
-      "last_verified": "2026-12-05",
-      "notes": "来源等级：存疑(官网未列此专业分数)；官方来源编号：S17(厦大招生网官网)；★核查发现问题:厦大官网校线明确\"不含应用统计[0252]\",应统350无法从官网证实(第三方有350/365两种说法),留空待到经济学院官网核实。",
-      "duration": "2 年",
-      "tuition": "未查到官方数据",
       "logo": "gen",
       "mark": "厦门",
       "conditions": []
@@ -8874,16 +8654,16 @@
         "official_text": "良好本科学位(官方)"
       },
       "language_requirement": {
-        "display": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-        "normalized_value": 6.5,
+        "display": "雅思7.0/托福100(旧制)或5.0(新制)",
+        "normalized_value": 7.0,
         "scale": null,
-        "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)"
+        "official_text": "雅思7.0/托福100(旧制)或5.0(新制)"
       },
       "gre_gmat_requirement": {
-        "display": "GMAT/GRE可选(官网)",
+        "display": "GMAT/GRE可选",
         "normalized_value": null,
         "scale": null,
-        "official_text": "GMAT/GRE可选(官网)"
+        "official_text": "GMAT/GRE可选"
       },
       "academic_background": "良好本科学位(任何专业)",
       "prerequisites": "",
@@ -8893,25 +8673,25 @@
       "verification_status": "Verified",
       "last_verified": "2026-12-06",
       "notes": "来源编号：S-NUS；本科直申适配：✓本科可申；来源等级：官方",
-      "duration": "16个月",
+      "duration": "1年",
       "tuition": "官网项目页公布(官网口径区间S$4万-6.6万；动态加载未能抓取，待人工核对)",
       "logo": "gen",
       "mark": "新加",
       "conditions": [
         {
           "type": "english",
-          "label_zh": "英语：IELTS ≥ 6.5 或 TOEFL ≥ 92",
-          "label_en": "English: IELTS ≥ 6.5 or TOEFL ≥ 92",
+          "label_zh": "英语：IELTS ≥ 7 或 TOEFL ≥ 100",
+          "label_en": "English: IELTS ≥ 7 or TOEFL ≥ 100",
           "threshold_value": null,
           "unit": "",
           "is_minimum": true,
           "applicable_scope": "所有申请者",
-          "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
+          "official_text": "雅思7.0/托福100(旧制)或5.0(新制)",
           "source_url": "https://mscfin.nus.edu.sg/",
           "verification_status": "Verified",
           "last_verified": "2026-12-06",
-          "ielts": 6.5,
-          "toefl": 92.0
+          "ielts": 7.0,
+          "toefl": 100.0
         }
       ]
     },
@@ -8934,22 +8714,22 @@
         "official_text": "良好本科学位(官方)"
       },
       "language_requirement": {
-        "display": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-        "normalized_value": 6.5,
+        "display": "雅思7.0/托福100(旧制)或5.0(新制)",
+        "normalized_value": 7.0,
         "scale": null,
-        "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)"
+        "official_text": "雅思7.0/托福100(旧制)或5.0(新制)"
       },
       "gre_gmat_requirement": {
-        "display": "视项目而定，多数可选/建议",
+        "display": "GRE/GMAT强烈建议(非强制)",
         "normalized_value": null,
         "scale": null,
-        "official_text": "视项目而定，多数可选/建议"
+        "official_text": "GRE/GMAT强烈建议(非强制)"
       },
       "academic_background": "良好本科学位(任何专业)",
       "prerequisites": "",
       "application_deadline": "",
-      "official_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
-      "source_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
+      "official_url": "https://msba.nus.edu.sg/",
+      "source_url": "https://msba.nus.edu.sg/",
       "verification_status": "Verified",
       "last_verified": "2026-12-06",
       "notes": "来源编号：S-NUS；本科直申适配：✓本科可申；来源等级：官方",
@@ -8960,78 +8740,18 @@
       "conditions": [
         {
           "type": "english",
-          "label_zh": "英语：IELTS ≥ 6.5 或 TOEFL ≥ 92",
-          "label_en": "English: IELTS ≥ 6.5 or TOEFL ≥ 92",
+          "label_zh": "英语：IELTS ≥ 7 或 TOEFL ≥ 100",
+          "label_en": "English: IELTS ≥ 7 or TOEFL ≥ 100",
           "threshold_value": null,
           "unit": "",
           "is_minimum": true,
           "applicable_scope": "所有申请者",
-          "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-          "source_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
+          "official_text": "雅思7.0/托福100(旧制)或5.0(新制)",
+          "source_url": "https://msba.nus.edu.sg/",
           "verification_status": "Verified",
           "last_verified": "2026-12-06",
-          "ielts": 6.5,
-          "toefl": 92.0
-        }
-      ]
-    },
-    {
-      "id": "sg-003",
-      "university": "新加坡国立大学",
-      "university_en": "",
-      "program_name": "MSc in Accounting 会计学硕士",
-      "country": "Singapore",
-      "country_zh": "新加坡",
-      "region": "SG",
-      "degree": "Master",
-      "degree_zh": "授课硕士",
-      "field": "Business & Management",
-      "description": "新加坡 · 顶尖 · 商学院。官方名录收录(Master of Science (Accounting))；学费/标化待人工核对。",
-      "gpa_requirement": {
-        "display": "良好本科学位(官方)",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "良好本科学位(官方)"
-      },
-      "language_requirement": {
-        "display": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-        "normalized_value": 6.5,
-        "scale": null,
-        "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)"
-      },
-      "gre_gmat_requirement": {
-        "display": "视项目而定，多数可选/建议",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "视项目而定，多数可选/建议"
-      },
-      "academic_background": "良好本科学位(任何专业)",
-      "prerequisites": "",
-      "application_deadline": "",
-      "official_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
-      "source_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
-      "verification_status": "Verified",
-      "last_verified": "2026-12-06",
-      "notes": "来源编号：S-NUS；本科直申适配：✓本科可申；来源等级：官方",
-      "duration": "1年",
-      "tuition": "官网项目页公布(官网口径区间S$4万-6.6万；动态加载未能抓取，待人工核对)",
-      "logo": "gen",
-      "mark": "新加",
-      "conditions": [
-        {
-          "type": "english",
-          "label_zh": "英语：IELTS ≥ 6.5 或 TOEFL ≥ 92",
-          "label_en": "English: IELTS ≥ 6.5 or TOEFL ≥ 92",
-          "threshold_value": null,
-          "unit": "",
-          "is_minimum": true,
-          "applicable_scope": "所有申请者",
-          "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-          "source_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
-          "verification_status": "Verified",
-          "last_verified": "2026-12-06",
-          "ielts": 6.5,
-          "toefl": 92.0
+          "ielts": 7.0,
+          "toefl": 100.0
         }
       ]
     },
@@ -9054,22 +8774,22 @@
         "official_text": "良好本科学位(官方)"
       },
       "language_requirement": {
-        "display": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-        "normalized_value": 6.5,
+        "display": "雅思7.0/托福100(旧制)或5.0(新制)",
+        "normalized_value": 7.0,
         "scale": null,
-        "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)"
+        "official_text": "雅思7.0/托福100(旧制)或5.0(新制)"
       },
       "gre_gmat_requirement": {
-        "display": "视项目而定，多数可选/建议",
+        "display": "GMAT/GRE可选",
         "normalized_value": null,
         "scale": null,
-        "official_text": "视项目而定，多数可选/建议"
+        "official_text": "GMAT/GRE可选"
       },
       "academic_background": "良好本科学位(任何专业)",
       "prerequisites": "",
       "application_deadline": "",
-      "official_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
-      "source_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
+      "official_url": "https://mscmgt.nus.edu.sg/",
+      "source_url": "https://mscmgt.nus.edu.sg/",
       "verification_status": "Verified",
       "last_verified": "2026-12-06",
       "notes": "来源编号：S-NUS；本科直申适配：✓本科可申；来源等级：官方",
@@ -9080,18 +8800,18 @@
       "conditions": [
         {
           "type": "english",
-          "label_zh": "英语：IELTS ≥ 6.5 或 TOEFL ≥ 92",
-          "label_en": "English: IELTS ≥ 6.5 or TOEFL ≥ 92",
+          "label_zh": "英语：IELTS ≥ 7 或 TOEFL ≥ 100",
+          "label_en": "English: IELTS ≥ 7 or TOEFL ≥ 100",
           "threshold_value": null,
           "unit": "",
           "is_minimum": true,
           "applicable_scope": "所有申请者",
-          "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-          "source_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
+          "official_text": "雅思7.0/托福100(旧制)或5.0(新制)",
+          "source_url": "https://mscmgt.nus.edu.sg/",
           "verification_status": "Verified",
           "last_verified": "2026-12-06",
-          "ielts": 6.5,
-          "toefl": 92.0
+          "ielts": 7.0,
+          "toefl": 100.0
         }
       ]
     },
@@ -9114,22 +8834,22 @@
         "official_text": "良好本科学位(官方)"
       },
       "language_requirement": {
-        "display": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-        "normalized_value": 6.5,
+        "display": "雅思7.0/托福100(旧制)或5.0(新制)",
+        "normalized_value": 7.0,
         "scale": null,
-        "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)"
+        "official_text": "雅思7.0/托福100(旧制)或5.0(新制)"
       },
       "gre_gmat_requirement": {
-        "display": "视项目而定，多数可选/建议",
+        "display": "GMAT/GRE可选",
         "normalized_value": null,
         "scale": null,
-        "official_text": "视项目而定，多数可选/建议"
+        "official_text": "GMAT/GRE可选"
       },
       "academic_background": "良好本科学位(任何专业)",
       "prerequisites": "",
       "application_deadline": "",
-      "official_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
-      "source_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
+      "official_url": "https://mscmai.nus.edu.sg/",
+      "source_url": "https://mscmai.nus.edu.sg/",
       "verification_status": "Verified",
       "last_verified": "2026-12-06",
       "notes": "来源编号：S-NUS；本科直申适配：✓本科可申；来源等级：官方",
@@ -9140,18 +8860,18 @@
       "conditions": [
         {
           "type": "english",
-          "label_zh": "英语：IELTS ≥ 6.5 或 TOEFL ≥ 92",
-          "label_en": "English: IELTS ≥ 6.5 or TOEFL ≥ 92",
+          "label_zh": "英语：IELTS ≥ 7 或 TOEFL ≥ 100",
+          "label_en": "English: IELTS ≥ 7 or TOEFL ≥ 100",
           "threshold_value": null,
           "unit": "",
           "is_minimum": true,
           "applicable_scope": "所有申请者",
-          "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-          "source_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
+          "official_text": "雅思7.0/托福100(旧制)或5.0(新制)",
+          "source_url": "https://mscmai.nus.edu.sg/",
           "verification_status": "Verified",
           "last_verified": "2026-12-06",
-          "ielts": 6.5,
-          "toefl": 92.0
+          "ielts": 7.0,
+          "toefl": 100.0
         }
       ]
     },
@@ -9174,22 +8894,22 @@
         "official_text": "良好本科学位(官方)"
       },
       "language_requirement": {
-        "display": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-        "normalized_value": 6.5,
+        "display": "雅思7.0/托福100(旧制)或5.0(新制)",
+        "normalized_value": 7.0,
         "scale": null,
-        "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)"
+        "official_text": "雅思7.0/托福100(旧制)或5.0(新制)"
       },
       "gre_gmat_requirement": {
-        "display": "视项目而定，多数可选/建议",
+        "display": "GMAT/GRE可选",
         "normalized_value": null,
         "scale": null,
-        "official_text": "视项目而定，多数可选/建议"
+        "official_text": "GMAT/GRE可选"
       },
       "academic_background": "良好本科学位(任何专业)",
       "prerequisites": "",
       "application_deadline": "",
-      "official_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
-      "source_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
+      "official_url": "https://mschcma.nus.edu.sg/",
+      "source_url": "https://mschcma.nus.edu.sg/",
       "verification_status": "Verified",
       "last_verified": "2026-12-06",
       "notes": "来源编号：S-NUS；本科直申适配：✓本科可申；来源等级：官方",
@@ -9200,18 +8920,18 @@
       "conditions": [
         {
           "type": "english",
-          "label_zh": "英语：IELTS ≥ 6.5 或 TOEFL ≥ 92",
-          "label_en": "English: IELTS ≥ 6.5 or TOEFL ≥ 92",
+          "label_zh": "英语：IELTS ≥ 7 或 TOEFL ≥ 100",
+          "label_en": "English: IELTS ≥ 7 or TOEFL ≥ 100",
           "threshold_value": null,
           "unit": "",
           "is_minimum": true,
           "applicable_scope": "所有申请者",
-          "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-          "source_url": "https://bschool.nus.edu.sg/programmes/graduate-programmes/",
+          "official_text": "雅思7.0/托福100(旧制)或5.0(新制)",
+          "source_url": "https://mschcma.nus.edu.sg/",
           "verification_status": "Verified",
           "last_verified": "2026-12-06",
-          "ielts": 6.5,
-          "toefl": 92.0
+          "ielts": 7.0,
+          "toefl": 100.0
         }
       ]
     },
@@ -9234,44 +8954,44 @@
         "official_text": "良好本科学位(官方)"
       },
       "language_requirement": {
-        "display": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-        "normalized_value": 6.5,
+        "display": "雅思6.0/托福85",
+        "normalized_value": 6.0,
         "scale": null,
-        "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)"
+        "official_text": "雅思6.0/托福85"
       },
       "gre_gmat_requirement": {
-        "display": "视项目而定，多数可选/建议",
+        "display": "GRE/GMAT可选",
         "normalized_value": null,
         "scale": null,
-        "official_text": "视项目而定，多数可选/建议"
+        "official_text": "GRE/GMAT可选"
       },
       "academic_background": "良好本科学位(任何专业)",
       "prerequisites": "",
       "application_deadline": "",
-      "official_url": "https://www.math.nus.edu.sg/graduates/msqf/",
-      "source_url": "https://www.math.nus.edu.sg/graduates/msqf/",
+      "official_url": "https://www.math.nus.edu.sg/pg/mqf/",
+      "source_url": "https://www.math.nus.edu.sg/pg/mqf/",
       "verification_status": "Verified",
       "last_verified": "2026-12-06",
       "notes": "来源编号：S-NUS；本科直申适配：✓本科可申；来源等级：官方",
-      "duration": "1年",
+      "duration": "1-2年",
       "tuition": "官网项目页公布(官网口径区间S$4万-6.6万；动态加载未能抓取，待人工核对)",
       "logo": "gen",
       "mark": "新加",
       "conditions": [
         {
           "type": "english",
-          "label_zh": "英语：IELTS ≥ 6.5 或 TOEFL ≥ 92",
-          "label_en": "English: IELTS ≥ 6.5 or TOEFL ≥ 92",
+          "label_zh": "英语：IELTS ≥ 6 或 TOEFL ≥ 85",
+          "label_en": "English: IELTS ≥ 6 or TOEFL ≥ 85",
           "threshold_value": null,
           "unit": "",
           "is_minimum": true,
           "applicable_scope": "所有申请者",
-          "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-          "source_url": "https://www.math.nus.edu.sg/graduates/msqf/",
+          "official_text": "雅思6.0/托福85",
+          "source_url": "https://www.math.nus.edu.sg/pg/mqf/",
           "verification_status": "Verified",
           "last_verified": "2026-12-06",
-          "ielts": 6.5,
-          "toefl": 92.0
+          "ielts": 6.0,
+          "toefl": 85.0
         }
       ]
     },
@@ -9294,44 +9014,44 @@
         "official_text": "良好本科学位(官方)"
       },
       "language_requirement": {
-        "display": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
+        "display": "雅思6.5/托福85(旧制)或4.5(新制)",
         "normalized_value": 6.5,
         "scale": null,
-        "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)"
+        "official_text": "雅思6.5/托福85(旧制)或4.5(新制)"
       },
       "gre_gmat_requirement": {
-        "display": "视项目而定，多数可选/建议",
+        "display": "GMAT/GRE可选",
         "normalized_value": null,
         "scale": null,
-        "official_text": "视项目而定，多数可选/建议"
+        "official_text": "GMAT/GRE可选"
       },
       "academic_background": "良好本科学位(任何专业)",
       "prerequisites": "",
       "application_deadline": "",
-      "official_url": "https://rmi.nus.edu.sg/education/msc-financial-engineering/",
-      "source_url": "https://rmi.nus.edu.sg/education/msc-financial-engineering/",
+      "official_url": "https://rmi.nus.edu.sg/mfe-program/admission/",
+      "source_url": "https://rmi.nus.edu.sg/mfe-program/admission/",
       "verification_status": "Verified",
       "last_verified": "2026-12-06",
       "notes": "来源编号：S-NUS；本科直申适配：✓本科可申；来源等级：官方",
-      "duration": "1年",
+      "duration": "1-2年(全日制)",
       "tuition": "官网项目页公布(官网口径区间S$4万-6.6万；动态加载未能抓取，待人工核对)",
       "logo": "gen",
       "mark": "新加",
       "conditions": [
         {
           "type": "english",
-          "label_zh": "英语：IELTS ≥ 6.5 或 TOEFL ≥ 92",
-          "label_en": "English: IELTS ≥ 6.5 or TOEFL ≥ 92",
+          "label_zh": "英语：IELTS ≥ 6.5 或 TOEFL ≥ 85",
+          "label_en": "English: IELTS ≥ 6.5 or TOEFL ≥ 85",
           "threshold_value": null,
           "unit": "",
           "is_minimum": true,
           "applicable_scope": "所有申请者",
-          "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-          "source_url": "https://rmi.nus.edu.sg/education/msc-financial-engineering/",
+          "official_text": "雅思6.5/托福85(旧制)或4.5(新制)",
+          "source_url": "https://rmi.nus.edu.sg/mfe-program/admission/",
           "verification_status": "Verified",
           "last_verified": "2026-12-06",
           "ielts": 6.5,
-          "toefl": 92.0
+          "toefl": 85.0
         }
       ]
     },
@@ -9354,22 +9074,22 @@
         "official_text": "良好本科学位(官方)"
       },
       "language_requirement": {
-        "display": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-        "normalized_value": 6.5,
+        "display": "雅思6.0/托福85(写作22)",
+        "normalized_value": 6.0,
         "scale": null,
-        "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)"
+        "official_text": "雅思6.0/托福85(写作22)"
       },
       "gre_gmat_requirement": {
-        "display": "视项目而定，多数可选/建议",
+        "display": "GRE/GMAT建议(非强制)",
         "normalized_value": null,
         "scale": null,
-        "official_text": "视项目而定，多数可选/建议"
+        "official_text": "GRE/GMAT建议(非强制)"
       },
       "academic_background": "良好本科学位(任何专业)",
       "prerequisites": "",
       "application_deadline": "",
-      "official_url": "https://www.fas.nus.edu.sg/econ/graduate/masters.html",
-      "source_url": "https://www.fas.nus.edu.sg/econ/graduate/masters.html",
+      "official_url": "https://fass.nus.edu.sg/ecs/admission-requirement/",
+      "source_url": "https://fass.nus.edu.sg/ecs/admission-requirement/",
       "verification_status": "Verified",
       "last_verified": "2026-12-06",
       "notes": "来源编号：S-NUS；本科直申适配：✓本科可申；来源等级：官方",
@@ -9380,18 +9100,78 @@
       "conditions": [
         {
           "type": "english",
-          "label_zh": "英语：IELTS ≥ 6.5 或 TOEFL ≥ 92",
-          "label_en": "English: IELTS ≥ 6.5 or TOEFL ≥ 92",
+          "label_zh": "英语：IELTS ≥ 6 或 TOEFL ≥ 85",
+          "label_en": "English: IELTS ≥ 6 or TOEFL ≥ 85",
           "threshold_value": null,
           "unit": "",
           "is_minimum": true,
           "applicable_scope": "所有申请者",
-          "official_text": "雅思6.5(总/读写6.5)/托福92-93(旧制)或4.5(新制)(官方English Test Scores文件)",
-          "source_url": "https://www.fas.nus.edu.sg/econ/graduate/masters.html",
+          "official_text": "雅思6.0/托福85(写作22)",
+          "source_url": "https://fass.nus.edu.sg/ecs/admission-requirement/",
           "verification_status": "Verified",
           "last_verified": "2026-12-06",
-          "ielts": 6.5,
-          "toefl": 92.0
+          "ielts": 6.0,
+          "toefl": 85.0
+        }
+      ]
+    },
+    {
+      "id": "sg-025",
+      "university": "新加坡国立大学",
+      "university_en": "",
+      "program_name": "MSc in Accounting and Financial Analytics 会计与财务分析硕士",
+      "country": "Singapore",
+      "country_zh": "新加坡",
+      "region": "SG",
+      "degree": "Master",
+      "degree_zh": "授课硕士",
+      "field": "Business & Management",
+      "description": "新加坡 · 顶尖 · 商学院。官网mscacc.nus.edu.sg确认语言要求(雅思7.0/托福100)、GMAT/GRE可选；学费待人工核对该项目页。",
+      "gpa_requirement": {
+        "display": "良好本科学位(官方)",
+        "normalized_value": null,
+        "scale": null,
+        "official_text": "良好本科学位(官方)"
+      },
+      "language_requirement": {
+        "display": "雅思7.0/托福100(旧制)或5.0(新制)",
+        "normalized_value": 7.0,
+        "scale": null,
+        "official_text": "雅思7.0/托福100(旧制)或5.0(新制)"
+      },
+      "gre_gmat_requirement": {
+        "display": "GMAT/GRE可选",
+        "normalized_value": null,
+        "scale": null,
+        "official_text": "GMAT/GRE可选"
+      },
+      "academic_background": "良好本科学位(任何专业)",
+      "prerequisites": "",
+      "application_deadline": "",
+      "official_url": "https://mscacc.nus.edu.sg/",
+      "source_url": "https://mscacc.nus.edu.sg/",
+      "verification_status": "Verified",
+      "last_verified": "2026-12-05",
+      "notes": "来源编号：S-NUS；本科直申适配：✓本科可申；来源等级：官方",
+      "duration": "1年",
+      "tuition": "官网项目页公布(官网口径区间S$4万-6.6万；待人工核对)",
+      "logo": "gen",
+      "mark": "新加",
+      "conditions": [
+        {
+          "type": "english",
+          "label_zh": "英语：IELTS ≥ 7 或 TOEFL ≥ 100",
+          "label_en": "English: IELTS ≥ 7 or TOEFL ≥ 100",
+          "threshold_value": null,
+          "unit": "",
+          "is_minimum": true,
+          "applicable_scope": "所有申请者",
+          "official_text": "雅思7.0/托福100(旧制)或5.0(新制)",
+          "source_url": "https://mscacc.nus.edu.sg/",
+          "verification_status": "Verified",
+          "last_verified": "2026-12-05",
+          "ielts": 7.0,
+          "toefl": 100.0
         }
       ]
     },
@@ -13318,50 +13098,6 @@
       ]
     },
     {
-      "id": "us-014",
-      "university": "康奈尔大学",
-      "university_en": "",
-      "program_name": "MEng in ORIE(金融工程方向)",
-      "country": "United States",
-      "country_zh": "美国",
-      "region": "US",
-      "degree": "Master",
-      "degree_zh": "授课硕士",
-      "field": "Engineering",
-      "description": "美国 · 顶尖 · ORIE系(工学院)。★2026-12-06 用户浏览器打开 duffield.cornell.edu/orie/meng/meng-admissions-requirements-ithaca/ 并截图，已核实：先修课清单、GRE/GMAT二选一(GRE优先)、2封推荐信(3封优先)、简历必填、异步视频面试、学术目的陈述≤1000字、个人陈述≤1000字、送分代码2098。★学制/学费/语言分数线截图未列，仍留「官网待核」，绝不自补。本科可申的金融方向为ORIE的MEng(金融工程方向)；Johnson以MBA为主。",
-      "gpa_requirement": {
-        "display": "认可本科学位；官网该页未列具体GPA线",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "认可本科学位；官网该页未列具体GPA线"
-      },
-      "language_requirement": {
-        "display": "官网该页未列语言分数线，待人工核对",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "官网该页未列语言分数线，待人工核对"
-      },
-      "gre_gmat_requirement": {
-        "display": "GRE/GMAT须提交其一，GRE优先(官网原文)；康奈尔在校生可免GRE；送分代码2098",
-        "normalized_value": 2098.0,
-        "scale": null,
-        "official_text": "GRE/GMAT须提交其一，GRE优先(官网原文)；康奈尔在校生可免GRE；送分代码2098"
-      },
-      "academic_background": "先修课(官网)：工程微积分/线性代数/概率统计/编程；金融工程方向另需两学期概率统计+随机过程、一门入门金融课，强烈推荐微分方程与Python/R",
-      "prerequisites": "",
-      "application_deadline": "",
-      "official_url": "https://www.orie.cornell.edu/academics/meng",
-      "source_url": "https://www.orie.cornell.edu/academics/meng",
-      "verification_status": "Pending",
-      "last_verified": "2026-12-06",
-      "notes": "来源编号：S-CORNELL；本科直申适配：✓本科可申(MEng)；来源等级：待核实",
-      "duration": "官网待核",
-      "tuition": "官网待核",
-      "logo": "gen",
-      "mark": "康奈",
-      "conditions": []
-    },
-    {
       "id": "us-015",
       "university": "卡内基梅隆大学",
       "university_en": "",
@@ -15602,50 +15338,6 @@
           "last_verified": "2026-12-06"
         }
       ]
-    },
-    {
-      "id": "kr-001",
-      "university": "高丽大学",
-      "university_en": "",
-      "program_name": "金融/经营学英文授课硕士",
-      "country": "South Korea",
-      "country_zh": "韩国",
-      "region": "KR",
-      "degree": "Master",
-      "degree_zh": "授课硕士",
-      "field": "Economics & Finance",
-      "description": "韩国 · 顶尖 · 商学院(KUBS)。★2026-12-06 用户浏览器打开 graduate.korea.ac.kr 语言能力要求页并截图，已核实上述韩语/英语语言门槛与工商管理类、经济学申请者的特殊要求。★学费/学制/GPA具体线/标化/具体项目名称截图未列，仍留待核实，绝不自补。图中2人去向需核实具体项目。",
-      "gpa_requirement": {
-        "display": "本科(相关背景,官网该页未列具体GPA线)",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "本科(相关背景,官网该页未列具体GPA线)"
-      },
-      "language_requirement": {
-        "display": "韩语TOPIK 3级以上(经营学系6级/未来科学与技术商务系5级)；或英语托福iBT 71+(2026-01-21后考试为35)/学术雅思5.5+/新TEPS 326+/CEFR B2(官网)；工商管理类(管理/金融/市场营销/会计/全球商务/信息系统/LSOM/战略商务)英语资格必修；经济学须同时提交韩语+英语成绩",
-        "normalized_value": 3.0,
-        "scale": null,
-        "official_text": "韩语TOPIK 3级以上(经营学系6级/未来科学与技术商务系5级)；或英语托福iBT 71+(2026-01-21后考试为35)/学术雅思5.5+/新TEPS 326+/CEFR B2(官网)；工商管理类(管理/金融/市场营销/会计/全球商务/信息系统/LSOM/战略商务)英语资格必修；经济学须同时提交韩语+英语成绩"
-      },
-      "gre_gmat_requirement": {
-        "display": "官网该页未列，待人工核对",
-        "normalized_value": null,
-        "scale": null,
-        "official_text": "官网该页未列，待人工核对"
-      },
-      "academic_background": "按项目要求(官网该页未列具体专业清单)",
-      "prerequisites": "",
-      "application_deadline": "",
-      "official_url": "https://graduate.korea.ac.kr",
-      "source_url": "https://graduate.korea.ac.kr",
-      "verification_status": "Pending",
-      "last_verified": "2026-12-06",
-      "notes": "来源编号：S-KOREA；本科直申适配：△待核实：官网无法抓取；来源等级：待核实",
-      "duration": "2年",
-      "tuition": "官网待核",
-      "logo": "gen",
-      "mark": "高丽",
-      "conditions": []
     }
   ]
 }
