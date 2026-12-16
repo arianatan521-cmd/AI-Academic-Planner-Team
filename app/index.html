@@ -840,6 +840,30 @@ body.dark-sidebar :focus-visible{outline-color:#9dc6f8}
 .months button{padding:5px}
 .form-actions{flex-wrap:wrap}
 .form-actions [data-act="rd-clear"]{margin-right:auto;color:#984535}
+/* ---- v4.0 推荐决策面板 ---- */
+.v4-panel{margin-top:18px}
+.v4-cat{margin-top:14px}
+.v4-cat-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.v4-rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.v4-rec{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.v4-rec-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.v4-rec-name{font-weight:700;color:var(--navy);font-size:var(--fs-4);line-height:1.4}
+.v4-rec-prog{font-size:var(--fs-3);color:var(--muted);margin-top:2px}
+.v4-rec-tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.v4-rec-metrics{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-3);color:#40506a;margin-top:8px}
+.v4-rec-metrics b{color:#8794a8;font-weight:600;margin-right:2px}
+.v4-rec-why{font-size:var(--fs-3);color:var(--muted);line-height:1.6;margin-top:6px}
+.v4-rec-foot{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.v4-pool-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.v4-pool{margin-top:8px;display:flex;flex-direction:column}
+.v4-pool-row{display:grid;grid-template-columns:minmax(220px,1.6fr) minmax(260px,1.5fr) minmax(200px,1.3fr) auto;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px dashed #edf0f4;font-size:var(--fs-3)}
+.v4-pool-main{display:flex;flex-direction:column;min-width:0}
+.v4-pool-main b{color:var(--navy);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v4-pool-main span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v4-pool-metrics{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#40506a}
+.v4-pool-why{color:var(--muted)}
+.v4-pool-act{display:flex;gap:10px;justify-content:flex-end}
+@media (max-width:900px){.v4-pool-row{grid-template-columns:1fr}.v4-pool-act{justify-content:flex-start}}
 </style>
 <!-- VERSION_FONTS_START -->
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Crimson+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -23781,6 +23805,8 @@ const state = {
   filters: { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' },
   fav: new Set(),
   compare: new Set(),
+  recManual: new Set(),
+  poolOpen: false,
   detailId: null,
   taskFilter: 'all',
   planStage: 'now',
@@ -24433,6 +24459,7 @@ function switchDemo(id) {
   state.upload = null;
   state.profileError = false; state.errKeys = [];
   _mCache.clear();
+  _v4Cache = null;
 }
 /* ==================================================================
  * 本地保存（localStorage）：刷新不丢
@@ -24448,6 +24475,7 @@ function saveState() {
       lang: state.lang, demo: state.demo,
       profiles: Object.assign({}, profileStore, { [state.demo]: draft?.before || snapshotProfile() }),
       fav: [...state.fav], compare: [...state.compare],
+      recManual: [...(state.recManual || [])],
       filters: state.filters, search: state.search,
       resCategory: state.resCategory, resFilters: state.resFilters,
       taskFilter: state.taskFilter, planStage: state.planStage,
@@ -24486,6 +24514,7 @@ function loadState() {
   }
   state.fav = new Set(d.fav || []);
   state.compare = new Set(d.compare || []);
+  state.recManual = new Set(d.recManual || []);
   if (d.filters) state.filters = Object.assign({ region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }, d.filters);
   state.search = d.search || '';
   if (d.resCategory) state.resCategory = d.resCategory;
@@ -24901,6 +24930,7 @@ function pruneOrphanState() {
   [...state.compare].forEach(id => { if (!ids.has(id)) state.compare.delete(id); });
   if (state.detailId && !ids.has(state.detailId)) state.detailId = DB.programs[0] ? DB.programs[0].id : null;
   _mCache.clear();
+  _v4Cache = null;
 }
 
 /* 单条条件评估 → { st: 'met'|'unmet'|'unknown', why } */
@@ -24985,7 +25015,37 @@ const MATCH_CFG = {
   FIT: { A_MAJOR: 85, B_MAJOR: 65, DIR_ALIGNED: 85, DIR_PARTIAL: 65, QUANT_MIN: 4 },
   /* 英国学位等级只作提示，不参与硬性数值比较 */
   UK_CLASS_HINT: { '2:1': 3.3 },
-  NOW: { y: 2026, m: 12 }
+  NOW: { y: 2026, m: 12 },
+  /* ===== v4.0 第三层：相对竞争力与推荐名额（全部集中配置） ===== */
+  V4: {
+    /* 正式推荐名额：冲刺/匹配/保底；总数不得超过 MAX_REC */
+    QUOTA: { reach: 5, match: 8, safe: 5 },
+    MAX_REC: 18,
+    /* MAD 标准化：同体系样本数下限；不足或 MAD=0 时使用备用尺度 */
+    MIN_MAD_SAMPLE: 8,
+    SIGMA_FALLBACK: {
+      'gpa:4.0': 0.25, 'gpa:5.0': 0.30, 'gpa:100': 3.0,
+      'lang:IELTS': 0.5, 'lang:TOEFL': 7.0, 'lang:PTE': 7.0,
+      'gre:GRE': 6.0, 'gre:GMAT': 30.0
+    },
+    /* 单个维度 z 值截断，避免单一维度极端值掩盖其他维度 */
+    Z_CAP: 3.0,
+    /* 保底：A 类 + 条件已核实 + D ≥ 1.0 + Coverage ≥ 60% + 至少 2 个可比较维度 */
+    D_SAFE: 1.0,
+    SAFE_MIN_COVERAGE: 0.60,
+    SAFE_MIN_DIMS: 2,
+    /* 匹配：A 类 D ≥ -0.6；B 类需 D ≥ 0（不满足则归冲刺） */
+    D_MATCH_LOW: -0.6,
+    /* 方案B 权重（仅用于对比实验，默认采用方案A 词典序） */
+    LAMBDA: 0.5,
+    SCHEME: 'lexicographic',
+    /* 帕累托支配判定容差：至少在一个指标上严格优于该幅度 */
+    PARETO_EPS: { S: 2, D: 0.3, COV: 0.05 },
+    /* 候选池一次展示数量 */
+    POOL_PREVIEW: 12,
+    /* 正式推荐中同一院校最多入选数（选校组合多样性；0 = 关闭） */
+    MAX_PER_SCHOOL: 2
+  }
 };
 const MATCH_DIM_LABEL = {
   gpa: ['GPA 学业成绩', 'GPA'],
@@ -25547,6 +25607,309 @@ function scoreProgram(p, form, exps) {
     statusCounts, dims, hard, strengths, gaps, missingDims
   };
 }
+/* ==================================================================
+ * v4.0 第三层：项目相对竞争力 + 推荐决策（纯规则，不读取第一/二层的结论）
+ * z_ij = d_j (x_j - r_ij) / sigma_j
+ * sigma_j = 1.4826 * MAD(同考试体系 / 同评分制度下项目公布的要求)
+ * D_i = Σ alpha_j z_ij / Σ alpha_j（只对可比较维度重新归一化）
+ * 第三层只做“选谁进推荐”，不修改第一层 A/B/C/X 与第二层 S_i
+ * ================================================================== */
+function mRound2(n) { return Math.round(n * 100) / 100; }
+/* 第三层自带排序权重，保证引擎可独立测试（不依赖页面层常量） */
+const V4_FIT_ORDER = { A: 0, B: 1, C: 2, X: 3, DOM: 4 };
+const V4_QUAL_ORDER = { PASS: 0, UNVERIFIED: 1, FAIL: 2, DOMESTIC: 3 };
+function mMedian(arr) {
+  const s = (arr || []).slice().sort((a, b) => a - b);
+  const n = s.length;
+  if (!n) return null;
+  return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+}
+/* 取项目在某维度的“可比较参考标准”；不可比较时返回 null，绝不编造 */
+function mV4Ref(p, dim) {
+  if (dim === 'gpa') {
+    const req = mParseGpaReq(p);
+    if (!req || req.value == null || req.scale === 'UK_CLASS') return null;
+    const cond = (p.conds || []).find(c => c.type === 'gpa' && c.val != null);
+    const type = cond && cond.min === true ? 'minimum' : (req.isReference ? 'average' : 'minimum');
+    return { dim: 'gpa', system: req.scale, value: req.value, type, source: req.source, text: req.text, isReference: !!req.isReference };
+  }
+  if (dim === 'lang') {
+    const req = mParseLangReq(p);
+    if (req.kind !== 'EXAM') return null;
+    const exams = req.exams || {};
+    if (!Object.keys(exams).length) return null;
+    return { dim: 'lang', exams, type: req.isReference ? 'average' : 'minimum', subRequired: !!req.subRequired, source: req.source, text: req.text };
+  }
+  if (dim === 'gre') {
+    const req = mParseGreReq(p);
+    if (!['REQUIRED', 'OPTIONAL'].includes(req.status)) return null;
+    if (req.GRE == null && req.GMAT == null) return null;
+    return { dim: 'gre', GRE: req.GRE, GMAT: req.GMAT, type: 'reference', source: 'text', text: req.text, status: req.status };
+  }
+  return null;
+}
+/* 标准化尺度：同体系项目要求的中位数绝对偏差；记录样本量与来源 */
+function mV4BuildScales(programs) {
+  const buckets = {
+    'gpa:4.0': [], 'gpa:5.0': [], 'gpa:100': [],
+    'lang:IELTS': [], 'lang:TOEFL': [], 'lang:PTE': [],
+    'gre:GRE': [], 'gre:GMAT': []
+  };
+  (programs || []).forEach(p => {
+    if (isDomesticExam(p)) return;
+    const g = mV4Ref(p, 'gpa');
+    if (g && g.type === 'minimum' && buckets['gpa:' + g.system]) buckets['gpa:' + g.system].push(g.value);
+    const l = mV4Ref(p, 'lang');
+    if (l && l.type === 'minimum' && l.exams) Object.keys(l.exams).forEach(ex => {
+      if (buckets['lang:' + ex]) buckets['lang:' + ex].push(l.exams[ex]);
+    });
+    const r = mV4Ref(p, 'gre');
+    if (r) {
+      if (r.GRE != null) buckets['gre:GRE'].push(r.GRE);
+      if (r.GMAT != null) buckets['gre:GMAT'].push(r.GMAT);
+    }
+  });
+  const out = {};
+  Object.keys(buckets).forEach(k => {
+    const vals = buckets[k];
+    const n = vals.length;
+    let sigma = null, mad = null, median = null, source = '', robustRange = null;
+    if (n >= MATCH_CFG.V4.MIN_MAD_SAMPLE) {
+      median = mMedian(vals);
+      mad = mMedian(vals.map(v => Math.abs(v - median)));
+      const s2 = vals.slice().sort((a, b) => a - b);
+      const q = f => s2[Math.min(s2.length - 1, Math.max(0, Math.round(f * (s2.length - 1))))];
+      robustRange = mRound2(q(0.9) - q(0.1));
+      /* MAD 稳定条件：MAD>0，且 1.4826·MAD 不低于稳健跨度（P90-P10）的 20%；
+         否则说明要求值高度堆积在少数档位（如托福 79/80），MAD 不能代表离散程度 */
+      if (mad != null && mad > 0 && robustRange > 0 && 1.4826 * mad >= 0.2 * robustRange) {
+        sigma = 1.4826 * mad; source = 'mad';
+      }
+    }
+    if (sigma == null) {
+      sigma = MATCH_CFG.V4.SIGMA_FALLBACK[k];
+      source = n >= MATCH_CFG.V4.MIN_MAD_SAMPLE ? 'fallback-unstable' : 'fallback-small-sample';
+    }
+    out[k] = { sigma: mRound2(sigma), mad: mad == null ? null : mRound2(mad), median, robustRange, n, source };
+  });
+  return out;
+}
+/* 单个维度的标准化差异；口径不可比 / 数据缺失 → null */
+function mV4Z(p, form, scales, dim) {
+  if (!scales) return null;
+  if (dim === 'gpa') {
+    const ref = mV4Ref(p, 'gpa');
+    if (!ref) return null;
+    if (!isFilled(form.gpa) || !isFilled(form.scale)) return null;
+    const us = mNormScale(form.scale);
+    if (us !== ref.system) return null;
+    const x = fnum(form.gpa);
+    if (x == null || ref.value == null || ref.value <= 0) return null;
+    const key = 'gpa:' + ref.system, sc = scales[key];
+    if (!sc) return null;
+    const z = mClamp((x - ref.value) / sc.sigma, -MATCH_CFG.V4.Z_CAP, MATCH_CFG.V4.Z_CAP);
+    return { dim, z: mRound2(z), rawZ: mRound2((x - ref.value) / sc.sigma), x, r: ref.value, unit: ref.system, type: ref.type, key, sigma: sc.sigma, n: sc.n, scaleSource: sc.source, ref, refText: ref.text };
+  }
+  if (dim === 'lang') {
+    const ref = mV4Ref(p, 'lang');
+    if (!ref) return null;
+    const user = mUserLang(form);
+    let best = null;
+    Object.keys(user).forEach(ex => {
+      const R = ref.exams[ex];
+      if (R == null) return;
+      const key = 'lang:' + ex, sc = scales[key];
+      if (!sc) return;
+      const raw = (user[ex] - R) / sc.sigma;
+      const z = mClamp(raw, -MATCH_CFG.V4.Z_CAP, MATCH_CFG.V4.Z_CAP);
+      const cand = { dim, z: mRound2(z), rawZ: mRound2(raw), x: user[ex], r: R, unit: ex, type: ref.type, key, sigma: sc.sigma, n: sc.n, scaleSource: sc.source, ref, refText: ref.text, subRequired: ref.subRequired };
+      if (!best || cand.z > best.z) best = cand;
+    });
+    return best;
+  }
+  if (dim === 'gre') {
+    const ref = mV4Ref(p, 'gre');
+    if (!ref) return null;
+    const g = fnum(form.gre);
+    if (g == null) return null;
+    const exam = (g >= 260 && g <= 340) ? 'GRE' : (g >= 400 && g <= 800) ? 'GMAT' : null;
+    if (!exam) return null;
+    const R = ref[exam];
+    if (R == null) return null;
+    const key = 'gre:' + exam, sc = scales[key];
+    if (!sc) return null;
+    const raw = (g - R) / sc.sigma;
+    const z = mClamp(raw, -MATCH_CFG.V4.Z_CAP, MATCH_CFG.V4.Z_CAP);
+    return { dim, z: mRound2(z), rawZ: mRound2(raw), x: g, r: R, unit: exam, type: ref.type, key, sigma: sc.sigma, n: sc.n, scaleSource: sc.source, ref, refText: ref.text, status: ref.status };
+  }
+  return null;
+}
+/* 项目相对要求优势指数 D_i：只对可比较维度按原权重重新归一化 */
+function mV4D(p, form, scales) {
+  const dims = ['gpa', 'lang', 'gre'].map(d => mV4Z(p, form, scales, d)).filter(Boolean);
+  if (!dims.length) return { D: null, n: 0, dims: [], coverage: 0, basis: 'none', reliable: false };
+  let ws = 0, sum = 0;
+  dims.forEach(d => { const w = MATCH_CFG.W[d.dim]; ws += w; sum += w * d.z; });
+  const D = sum / ws;
+  const hasMin = dims.some(d => d.type === 'minimum');
+  const hasAvg = dims.some(d => d.type === 'average');
+  const hasRef = dims.some(d => d.type === 'reference');
+  const basis = hasMin && (hasAvg || hasRef) ? 'mixed' : hasAvg ? 'average' : hasRef ? 'reference' : 'minimum';
+  return { D: mRound2(D), n: dims.length, dims, coverage: Math.round(ws * 100) / 100, basis, reliable: dims.length >= MATCH_CFG.V4.SAFE_MIN_DIMS };
+}
+function mV4Row(p, form, exps, scales) {
+  const m = scoreProgram(p, form, exps);
+  const v4 = mV4D(p, form, scales);
+  return { p, m, v4, dominated: false, by: null, v4tier: null, reason: '' };
+}
+/* 方案A：词典序（等级 → 资格 → D → Coverage → S） */
+function mV4Compare(a, b) {
+  const fa = V4_FIT_ORDER[a.m.level] == null ? 1 : V4_FIT_ORDER[a.m.level];
+  const fb = V4_FIT_ORDER[b.m.level] == null ? 1 : V4_FIT_ORDER[b.m.level];
+  if (fa !== fb) return fa - fb;
+  const qa = V4_QUAL_ORDER[a.m.qual] == null ? 1 : V4_QUAL_ORDER[a.m.qual];
+  const qb = V4_QUAL_ORDER[b.m.qual] == null ? 1 : V4_QUAL_ORDER[b.m.qual];
+  if (qa !== qb) return qa - qb;
+  const da = a.v4.D, db = b.v4.D;
+  if (da != null && db == null) return -1;
+  if (da == null && db != null) return 1;
+  if (da != null && db != null && Math.abs(da - db) > 1e-9) return db - da;
+  if (a.m.coverage !== b.m.coverage) return b.m.coverage - a.m.coverage;
+  const sa = a.m.score == null ? -1 : a.m.score, sb = b.m.score == null ? -1 : b.m.score;
+  return sb - sa;
+}
+/* 方案B：R = λ·f(D) + (1-λ)·S；f(D)=50+50·tanh(D/1.5)，无 D 的项目排在后面 */
+function mV4SchemeBValue(r, lambda) {
+  if (r.v4.D == null) return null;
+  const f = 50 + 50 * Math.tanh(r.v4.D / 1.5);
+  const s = r.m.pct == null ? 50 : r.m.pct;
+  return mRound2(lambda * f + (1 - lambda) * s);
+}
+function mV4Order(rows, scheme, lambda) {
+  if (scheme === 'weighted') {
+    return rows.slice().sort((a, b) => {
+      const ra = mV4SchemeBValue(a, lambda), rb = mV4SchemeBValue(b, lambda);
+      if (ra != null && rb == null) return -1;
+      if (ra == null && rb != null) return 1;
+      if (ra != null && rb != null && Math.abs(ra - rb) > 1e-9) return rb - ra;
+      return mV4Compare(a, b);
+    });
+  }
+  return rows.slice().sort(mV4Compare);
+}
+/* 帕累托：同适配等级内，S / Coverage / D 均不低且至少一项明显更高 → 被支配
+   缺失 D 不按 0 处理；Coverage 更低的项目不会仅因 Coverage 被判支配 */
+function mV4Pareto(rows) {
+  const eps = MATCH_CFG.V4.PARETO_EPS;
+  const byLevel = {};
+  rows.forEach(r => { const lv = r.m.level; (byLevel[lv] = byLevel[lv] || []).push(r); });
+  Object.keys(byLevel).forEach(lv => {
+    const list = byLevel[lv];
+    list.forEach(b => {
+      const dominators = list.filter(a => {
+        if (a === b) return false;
+        const sa = a.m.score, sb = b.m.score;
+        if (sa == null || sb == null) return false;
+        if (sa < sb) return false;
+        if (a.m.coverage < b.m.coverage) return false;
+        const bothD = a.v4.D != null && b.v4.D != null;
+        if (bothD && a.v4.D < b.v4.D) return false;
+        const sBetter = sa >= sb + eps.S;
+        const dBat = bothD && a.v4.D >= b.v4.D + eps.D;
+        /* 只有 Coverage 更高不算支配，必须有 S 或 D 的实质优势 */
+        return sBetter || dBat;
+      });
+      if (dominators.length) {
+        b.dominated = true;
+        b.by = dominators[0].p.id;
+      }
+    });
+  });
+  return rows;
+}
+/* 推荐决策层：名额分配 + 候选池；只处理 A/B，C/X/国内统考不进入 */
+function mV4Recommend(programs, form, exps, opts) {
+  const o = opts || {};
+  const cfg = Object.assign({}, MATCH_CFG.V4, o, { QUOTA: Object.assign({}, MATCH_CFG.V4.QUOTA, o.QUOTA || {}) });
+  const scales = o.scales || mV4BuildScales(programs);
+  const all = (programs || []).map(p => mV4Row(p, form, exps, scales));
+  const eligible = all.filter(r => ['A', 'B'].includes(r.m.level));
+  const sorted = mV4Order(eligible, cfg.SCHEME, cfg.LAMBDA);
+  mV4Pareto(sorted);
+  const isSafe = r => r.m.level === 'A' && r.m.qual === 'PASS' && r.v4.D != null &&
+    r.v4.D >= cfg.D_SAFE && r.m.coverage >= cfg.SAFE_MIN_COVERAGE && r.v4.n >= cfg.SAFE_MIN_DIMS;
+  const isMatch = r => !isSafe(r) && (
+    (r.m.level === 'A' && r.v4.D != null && r.v4.D >= cfg.D_MATCH_LOW) ||
+    (r.m.level === 'B' && r.v4.D != null && r.v4.D >= 0));
+  const safeCand = sorted.filter(isSafe);
+  const matchCand = sorted.filter(isMatch);
+  const reachCand = sorted.filter(r => !isSafe(r) && !isMatch(r));
+  /* 正式推荐要求至少 1 个可比较维度：没有任何可比较要求时无法判断“冲刺/匹配/保底”，
+     归入候选池并标注原因（允许名额未填满） */
+  const recEligible = r => r.v4.D != null;
+  const schoolCount = {};
+  const maxPerSchool = cfg.MAX_PER_SCHOOL || 0;
+  const take = (arr, n) => {
+    const out = [];
+    for (let i = 0; i < arr.length && out.length < Math.max(0, n); i++) {
+      const r = arr[i];
+      if (!recEligible(r)) continue;
+      const key = r.p.schoolZh || r.p.schoolEn || r.p.id;
+      if (maxPerSchool > 0 && (schoolCount[key] || 0) >= maxPerSchool) continue;
+      schoolCount[key] = (schoolCount[key] || 0) + 1;
+      out.push(r);
+    }
+    return out;
+  };
+  const rec = {
+    safe: take(safeCand, cfg.QUOTA.safe),
+    match: take(matchCand, cfg.QUOTA.match),
+    reach: take(reachCand, cfg.QUOTA.reach)
+  };
+  const recIds = new Set();
+  Object.keys(rec).forEach(k => rec[k].forEach(r => { r.v4tier = k; recIds.add(r.p.id); }));
+  const pool = sorted.filter(r => !recIds.has(r.p.id));
+  /* 候选池原因：区分“没有可比要求 / 院校上限 / 名额已满”，不把结构性原因说成数据不足 */
+  const schoolKey = r => r.p.schoolZh || r.p.schoolEn || r.p.id;
+  const catOfRow = {};
+  safeCand.forEach(r => { catOfRow[r.p.id] = 'safe'; });
+  matchCand.forEach(r => { catOfRow[r.p.id] = 'match'; });
+  reachCand.forEach(r => { catOfRow[r.p.id] = 'reach'; });
+  const finalSchool = {};
+  Object.keys(rec).forEach(k => rec[k].forEach(r => { const s = schoolKey(r); finalSchool[s] = (finalSchool[s] || 0) + 1; }));
+  const catOf = r => {
+    if (r.v4.D == null) return t('项目未公布与学生口径一致的可比较要求，无法归入冲刺/匹配/保底', 'No comparable requirement in the same scale — cannot assign a tier');
+    const cat = catOfRow[r.p.id];
+    const label = cat === 'safe' ? t('保底', 'safe') : cat === 'match' ? t('匹配', 'match') : t('冲刺', 'reach');
+    const capBlocked = maxPerSchool > 0 && (finalSchool[schoolKey(r)] || 0) >= maxPerSchool;
+    let why = capBlocked
+      ? t('同一院校在正式推荐中已达 ' + maxPerSchool + ' 个上限', 'School already has ' + maxPerSchool + ' recommended programs')
+      : t(label + '名额已满（候选顺位靠后）', 'The ' + label + ' slots were filled by higher-ranked candidates');
+    if (r.v4.n < cfg.SAFE_MIN_DIMS) why += t('；D 仅由 ' + r.v4.n + ' 个维度支撑，谨慎参考', '; D rests on only ' + r.v4.n + ' dimension(s)');
+    return why;
+  };
+  pool.forEach(r => { r.reason = catOf(r); });
+  const countLevel = (lv) => all.filter(r => r.m.level === lv).length;
+  const avgCov = arr => arr.length ? Math.round(arr.reduce((s, r) => s + r.m.coverage, 0) / arr.length * 100) : 0;
+  const dimsHist = {};
+  all.forEach(r => { dimsHist[r.v4.n] = (dimsHist[r.v4.n] || 0) + 1; });
+  return {
+    all, sorted, rec, pool, scales,
+    stats: {
+      total: all.length,
+      level: { A: countLevel('A'), B: countLevel('B'), C: countLevel('C'), X: countLevel('X'), DOM: countLevel('DOM') },
+      recCount: recIds.size,
+      poolCount: pool.length,
+      dominated: all.filter(r => r.dominated).length,
+      dominatedIds: all.filter(r => r.dominated).map(r => r.p.id),
+      dimsHist,
+      basisHist: all.reduce((o2, r) => { o2[r.v4.basis] = (o2[r.v4.basis] || 0) + 1; return o2; }, {}),
+      avgCoverage: { safe: avgCov(rec.safe), match: avgCov(rec.match), reach: avgCov(rec.reach), pool: avgCov(pool) },
+      qualInRec: Object.keys(rec).reduce((o2, k) => { const c = {}; rec[k].forEach(r => { c[r.m.qual] = (c[r.m.qual] || 0) + 1; }); o2[k] = c; return o2; }, {}),
+      failInRec: Object.keys(rec).reduce((s, k) => s + rec[k].filter(r => r.m.qual === 'FAIL' || r.m.level === 'C' || r.m.level === 'X').length, 0)
+    }
+  };
+}
 /* ==== MATCH-ENGINE-END ==== */
 
 /* 项目匹配计算：兼容旧调用（conds / met / checked 等字段保留） */
@@ -25649,6 +26012,115 @@ function confPill(m) {
   };
   const [k, l] = map[m.confidence] || map.low;
   return pill(k, l);
+}
+
+/* ===== v4.0 第三层：推荐决策 UI 辅助 ===== */
+const V4_CAT = {
+  reach: ['冲刺', 'Reach', 'violet'],
+  match: ['匹配', 'Match', 'blue'],
+  safe: ['保底', 'Safe', 'green'],
+  manual: ['手动加入', 'Added manually', 'amber']
+};
+const v4CatText = k => { const x = V4_CAT[k] || V4_CAT.match; return state.lang === 'zh' ? x[0] : x[1]; };
+const V4_BASIS = {
+  minimum: ['相对项目最低申请门槛', 'vs published minimum requirement'],
+  average: ['相对录取参考成绩', 'vs admitted-average reference'],
+  reference: ['相对项目公布的参考分', 'vs published reference score'],
+  mixed: ['混合参考标准（最低门槛 + 参考分）', 'mixed reference standards'],
+  none: ['无可比较要求', 'no comparable requirement']
+};
+const v4BasisText = b => { const x = V4_BASIS[b] || V4_BASIS.none; return state.lang === 'zh' ? x[0] : x[1]; };
+const dText = v4 => (v4 && v4.D != null) ? (v4.D > 0 ? '+' : '') + v4.D.toFixed(2) + 'σ' : t('不可算', 'N/A');
+const V4_SIGMA_SRC = {
+  mad: ['MAD 实测', 'MAD'],
+  'fallback-unstable': ['备用尺度（MAD 不稳定）', 'fallback (unstable MAD)'],
+  'fallback-small-sample': ['备用尺度（样本不足）', 'fallback (small sample)']
+};
+const v4SigmaSrcText = s => { const x = V4_SIGMA_SRC[s] || ['备用尺度', 'fallback']; return state.lang === 'zh' ? x[0] : x[1]; };
+let _v4Cache = null;
+function v4Result() {
+  const key = JSON.stringify(state.form) + '|' + JSON.stringify(state.experiences || {}) + '|' + DB.programs.length + '|' + (DB.source || '');
+  if (_v4Cache && _v4Cache.key === key) return _v4Cache.val;
+  const val = mV4Recommend(DB.programs, state.form, state.experiences || {});
+  _v4Cache = { key, val };
+  return val;
+}
+function v4ReasonText(r, cat) {
+  const m = r.m, v4 = r.v4;
+  const pts = [];
+  pts.push(fitText(m));
+  pts.push(m.qual === 'PASS' ? t('必要条件已核实通过', 'Necessary conditions verified') : t('部分必要条件未核实', 'Some conditions unverified'));
+  if (v4.D != null) pts.push(t('D=' + dText(v4) + '（' + v4BasisText(v4.basis) + '，' + v4.n + ' 维可比）', 'D=' + dText(v4) + ' (' + v4BasisText(v4.basis) + ', ' + v4.n + ' dims)'));
+  pts.push(t('Coverage ' + m.coveragePct + '%', 'Coverage ' + m.coveragePct + '%'));
+  if (cat === 'safe') {
+    pts.push(t('信息与条件足以支撑保底', 'Enough verified information for a safe pick'));
+    if (v4.basis === 'minimum') pts.push(t('优势相对最低门槛计算，不代表录取概率', 'Advantage is measured against minimum requirements — not admission probability'));
+  }
+  if (cat === 'match' && v4.D != null && v4.D >= MATCH_CFG.V4.D_SAFE) pts.push(t('相对优势已超过保底线，但 Coverage 或可比较维度不足，暂不认定为保底', 'Advantage exceeds the safe line, but coverage/comparable dimensions are insufficient for a safe label'));
+  if (cat === 'reach') pts.push(t('存在相对劣势但仍值得尝试', 'Relative disadvantage, still worth trying'));
+  return pts.join(' · ');
+}
+function v4RecCard(r, cat) {
+  const p = r.p, m = r.m, v4 = r.v4;
+  return `<article class="v4-rec">
+    <div class="v4-rec-top">
+      <div style="min-width:0"><div class="v4-rec-name">${esc(pname(p))}</div><div class="v4-rec-prog">${esc(p.program)}</div></div>
+      <div class="v4-rec-tags">${pill(V4_CAT[cat][2], v4CatText(cat))}${fitPill(m)}</div>
+    </div>
+    <div class="v4-rec-metrics">
+      <span><b>D</b> ${dText(v4)}</span>
+      <span><b>S</b> ${m.pct == null ? '—' : m.pct}</span>
+      <span><b>Coverage</b> ${m.coveragePct}%</span>
+      <span><b>${t('可比维度', 'Dims')}</b> ${v4.n}</span>
+    </div>
+    <div class="v4-rec-why">${esc(v4ReasonText(r, cat))}</div>
+    <div class="v4-rec-foot">
+      <button class="link-btn" data-act="detail" data-id="${esc(p.id)}">${t('查看详情', 'Details')}</button>
+      ${cat === 'manual' ? `<button class="link-btn" data-act="rec-remove" data-id="${esc(p.id)}">${t('移出推荐', 'Remove')}</button>` : `<button class="link-btn" data-act="rec-add" data-id="${esc(p.id)}">${t('加入推荐', 'Add to list')}</button>`}
+    </div>
+  </article>`;
+}
+function v4PoolRow(r) {
+  const p = r.p, m = r.m, v4 = r.v4;
+  return `<div class="v4-pool-row">
+    <div class="v4-pool-main"><b>${esc(pname(p))}</b><span>${esc(p.program)}</span></div>
+    <div class="v4-pool-metrics">${fitPill(m)}<span>S ${m.pct == null ? '—' : m.pct}</span><span>D ${dText(v4)}</span><span>${m.coveragePct}%</span><span>${v4.n}${t(' 维', ' dims')}</span></div>
+    <div class="v4-pool-why">${esc(r.reason)}${r.dominated ? ' · ' + t('同等级内存在更优项目（帕累托支配）', 'dominated at the same fit level') : ''}</div>
+    <div class="v4-pool-act"><button class="link-btn" data-act="detail" data-id="${esc(p.id)}">${t('详情', 'Details')}</button><button class="link-btn" data-act="rec-add" data-id="${esc(p.id)}">${t('加入推荐', 'Add')}</button></div>
+  </div>`;
+}
+function v4Panel() {
+  const R = v4Result();
+  const manual = [...(state.recManual || [])].map(id => R.sorted.find(r => r.p.id === id)).filter(Boolean);
+  const catBlock = k => {
+    const arr = R.rec[k];
+    if (!arr.length) return '';
+    return `<div class="v4-cat">
+      <div class="v4-cat-head">${pill(V4_CAT[k][2], v4CatText(k))}<span class="label">${arr.length} / ${MATCH_CFG.V4.QUOTA[k]} ${t('个名额', 'slots')}</span></div>
+      <div class="v4-rec-grid">${arr.map(r => v4RecCard(r, k)).join('')}</div>
+    </div>`;
+  };
+  const manualBlock = manual.length ? `<div class="v4-cat">
+      <div class="v4-cat-head">${pill('amber', v4CatText('manual'))}<span class="label">${manual.length} ${t('个手动加入（不计入名额）', 'manually added (outside quota)')}</span></div>
+      <div class="v4-rec-grid">${manual.map(r => v4RecCard(r, 'manual')).join('')}</div>
+    </div>` : '';
+  const poolList = state.poolOpen ? R.pool : R.pool.slice(0, MATCH_CFG.V4.POOL_PREVIEW);
+  const st = R.stats;
+  return `<section class="card v4-panel">
+    <div class="head-row" style="align-items:flex-start">
+      <div><h2 class="card-title">${t('推荐决策层 · 正式推荐', 'Decision layer · Recommended')}</h2>
+        <p class="card-sub">${t('由适配等级、必要条件核实、相对要求优势 D、Coverage 与五维得分共同决定；名额未填满代表数据不足以支撑该类别，不强行凑数。',
+          'Determined by fit tier, verified conditions, relative advantage D, coverage and the five-dimension score. Unfilled slots mean the data does not support that category.')}</p></div>
+      <div style="text-align:right"><div class="value big-num">${st.recCount} / ${MATCH_CFG.V4.MAX_REC}</div><div class="label">${t('正式推荐 / 上限', 'recommended / cap')}</div></div>
+    </div>
+    ${catBlock('reach')}${catBlock('match')}${catBlock('safe')}${manualBlock}
+    ${st.recCount === 0 ? `<div class="inline-note">${t('当前画像没有满足正式推荐条件的项目，可在下方候选池手动加入。', 'No program meets the recommendation criteria yet — add from the candidate pool below.')}</div>` : ''}
+    <div class="v4-pool-head">
+      <div><b>${t('候选池', 'Candidate pool')}</b> <span class="label">${st.poolCount} ${t('个项目 · 已符合 A/B 适配但未进入正式推荐', 'A/B-fit programs not in the recommendation list')}</span></div>
+      ${R.pool.length > MATCH_CFG.V4.POOL_PREVIEW ? `<button class="link-btn" data-act="pool-toggle">${state.poolOpen ? t('收起', 'Collapse') : t('展开全部', 'Show all')}</button>` : ''}
+    </div>
+    <div class="v4-pool">${poolList.map(v4PoolRow).join('')}</div>
+  </section>`;
 }
 
 /* ---- 核验状态：Verified / Pending / Outdated 三态 ---- */
@@ -25916,7 +26388,7 @@ function sidebar() {
   <aside class="sidebar">
     <div class="brand">
       <span class="brand-mark">${icon('compass', 30)}</span>
-      <div style="min-width:0"><div class="brand-name">AI Academic Planner</div><div class="brand-sub">Your future, mapped.<span class="brand-ver">v3.0</span></div></div>
+      <div style="min-width:0"><div class="brand-name">AI Academic Planner</div><div class="brand-sub">Your future, mapped.<span class="brand-ver">v4.0</span></div></div>
     </div>
     <nav class="nav">
       <div class="nav-caption">${t('工作台 WORKSPACE', 'WORKSPACE')}</div>
@@ -26195,12 +26667,13 @@ function pageDashboard() {
     gpa: (String(f.gpa || '').trim() && String(f.scale || '').trim()) ? `${f.gpa} / ${f.scale}` : nv,
     target: String(f.targetRegion || f.region || '').trim() || nv
   };
-  /* 推荐从当前画像的五维加权结果产生：分层优先 → 综合得分降序 → 覆盖率 → 核验状态 */
-  const results = DB.programs.filter(p => ['A', 'B'].includes(matchOf(p).level)).slice().sort(matchCompare).slice(0, 3).map(p => ({ p, m: matchOf(p) }));
-  const rec = results.map(({ p, m }) => `<div class="rec-item" role="button" tabindex="0" data-act="detail" data-id="${p.id}" aria-label="${esc(pname(p))} ${esc(p.program)}">
+  /* 推荐从 v4 决策层产生：正式推荐（含名额与相对优势）优先，其次候选池 */
+  const R4 = v4Result();
+  const results = [...R4.rec.safe, ...R4.rec.match, ...R4.rec.reach].slice(0, 3).map(r => ({ p: r.p, m: r.m, v4: r.v4 }));
+  const rec = results.map(({ p, m, v4 }) => `<div class="rec-item" role="button" tabindex="0" data-act="detail" data-id="${p.id}" aria-label="${esc(pname(p))} ${esc(p.program)}">
       ${logo(p.logo, p.mark)}
       <div class="rec-main"><div class="rec-name">${pname(p)}</div><div class="rec-prog">${p.program}</div>
-        <div class="rec-meta"><span>${fitText(m)}</span><span>${t('竞争力', 'Competitiveness')}: ${pctText(m, p)}</span><span>${confText(m)}</span><span>Deadline: ${p.deadline || t('待核验', 'Pending')}</span></div>
+        <div class="rec-meta"><span>${fitText(m)}</span><span>D ${dText(v4)}</span><span>${t('竞争力', 'Competitiveness')}: ${pctText(m, p)}</span><span>${confText(m)}</span><span>Deadline: ${p.deadline || t('待核验', 'Pending')}</span></div>
         <div class="rec-reason">${matchSummary(m, p)}</div></div>
       <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${fitPill(m)}${matchPill(matchKind(m, p))}</div>
     </div>`).join('');
@@ -27837,6 +28310,8 @@ function pageMatch() {
     ${state.moreFilters ? moreFiltersHtml() : ''}
     ${filterTags()}
   </div>
+  ${v4Panel()}
+  <div class="analysis-h" style="margin:30px 0 6px">${t('全部项目 · 按适配等级分组', 'All programs · grouped by fit tier')} <span class="label">${DB.programs.length} ${t('个项目 · 含 C 类与暂不符合（单独展示）', 'programs · including tier C and ineligible')}</span></div>
   ${fitBuckets.map(({ lv, items }) => items.length ? `<div class="analysis-h" style="margin:26px 0 6px">${lv === 'A' ? t('A 类 · 明确适配', 'Tier A · Clear fit') : lv === 'B' ? t('B 类 · 有条件适配', 'Tier B · Conditional fit') : lv === 'C' ? t('C 类 · 适配性较弱', 'Tier C · Weak fit') : t('明确不符合必要申请条件', 'Not eligible')} <span class="label">${items.length} ${t('个项目', 'programs')}${lv === 'C' ? ' · ' + t('不进入正常推荐', 'not recommended') : ''}</span></div><div class="program-grid" id="programGrid${lv}">${items.map(programCard).join('')}</div>` : '').join('')}
   ${domesticPrograms.length ? `<div class="analysis-h" style="margin:26px 0 6px">${t('国内统考项目 Domestic Exam Programs', 'Domestic Exam Programs')} <span class="label">${domesticPrograms.length} ${t('个项目 · 独立分类，不参与普通申请排序', 'programs · separate track')}</span></div><div class="program-grid" id="programGridDomestic">${domesticPrograms.map(programCard).join('')}</div>` : ''}
   <div id="emptyFilter" style="display:none;padding:40px 20px;text-align:center;color:#64748B;border:1px dashed #CBD5E1;border-radius:12px;margin-top:16px">
@@ -27863,6 +28338,10 @@ function pageDetail() {
       <div style="margin-top:12px">${t('项目库为空或该项目已被移除。', 'The library is empty or this program was removed.')}</div>
       <button class="btn primary" style="margin-top:14px" data-act="data-panel-open">${t('打开数据管理', 'Open Data Management')}</button></div>`;
   const m = matchOf(p);
+  const v4R = v4Result();
+  const v4info = mV4D(p, state.form, v4R.scales);
+  const recHit = ['safe', 'match', 'reach'].find(k => v4R.rec[k].some(r => r.p.id === p.id)) || null;
+  const poolHit = v4R.pool.find(r => r.p.id === p.id) || null;
   const has = v => v != null && String(v).trim() !== '';
   const nd = () => pill('slate tiny', t('待核验', 'Pending'));
   const regionParts = [p.countryZh || p.country, p.degreeZh || p.degree, p.field].filter(has);
@@ -27913,6 +28392,11 @@ function pageDetail() {
         <div style="font-size:var(--fs-3);color:var(--muted);margin-top:8px;line-height:1.7">
           <div><b>${t('第一层 · 项目适配性', 'Layer 1 · Fitness')}：</b>${fitText(m)}${m.fit.conflicts.length ? ' · ' + esc(m.fit.conflicts[0].why) : ''}</div>
           <div><b>${t('第二层 · 匹配程度', 'Layer 2 · Tier')}：</b>${tierText(m.tier)} · ${esc(m.tierWhy)}</div>
+          <div><b>${t('第三层 · 相对要求优势', 'Layer 3 · Relative advantage')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : (v4info.D == null
+            ? t('暂不可算 — 项目未公布与学生口径一致的可比较要求', 'N/A — no comparable requirement in the same scale')
+            : 'D = ' + dText(v4info) + ' · ' + v4BasisText(v4info.basis) + ' · ' + v4info.n + t(' 个维度可比', ' comparable dims'))}</div>
+          <div><b>${t('推荐决策', 'Decision')}：</b>${recHit ? t('正式推荐（' + v4CatText(recHit) + '）', 'Recommended (' + v4CatText(recHit) + ')') : (state.recManual && state.recManual.has(p.id) ? t('手动加入推荐', 'Manually added') : (poolHit ? t('候选池：', 'Candidate pool: ') + poolHit.reason : t('不进入推荐（' + fitText(m) + '）', 'Not recommended (' + fitText(m) + ')')))}</div>
+          ${['A', 'B'].includes(m.level) && !recHit ? `<button class="btn sm" style="margin-top:8px" data-act="rec-add" data-id="${p.id}">${t('加入推荐列表', 'Add to recommendation')}</button>` : ''}
           <div><b>${t('信息可信度', 'Confidence')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : confText(m)}</div>
           <div><b>${t('资格状态', 'Eligibility')}：</b>${qualText(m)}</div>
           ${isDomesticExam(p) ? '' : `<div>${t('综合竞争力 = 五维加权得分（权重 30/20/20/15/15），仅对有效维度归一化，只在同一适配等级内排序。', 'Competitiveness = weighted five-dimension score (30/20/20/15/15), normalised over available dimensions; only used within the same fitness tier.')}</div>`}
@@ -27929,6 +28413,10 @@ function pageDetail() {
         <ul class="fit-list">
           ${m.dims.map(d => `<li>${!d.valid ? icon('info', 13) : d.score >= 80 ? icon('check', 13) : d.score >= 65 ? icon('info', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.key][0], MATCH_DIM_LABEL[d.key][1]))}</b>${d.valid ? ' ' + Math.round(d.score) + t(' 分', ' pts') : ''} <span class="muted">（${t('权重', 'weight')} ${Math.round(d.weight * 100)}% · ${esc(dimStatusText(d))}）${esc(d.why)}</span></span></li>`).join('')}
         </ul>
+        <div class="analysis-h">${t('相对要求差异（z 分数）', 'Relative requirement gap (z)')} <span class="label">D ${dText(v4info)}</span></div>
+        ${v4info.dims.length ? `<ul class="fit-list">
+          ${v4info.dims.map(d => `<li>${d.z >= 0 ? icon('check', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.dim][0], MATCH_DIM_LABEL[d.dim][1]))}</b> — <b>${d.z > 0 ? '+' : ''}${d.z}σ</b> · ${t('你的', 'yours')} ${d.x} vs ${t('项目', 'program')} ${d.r}（${d.unit}） · <span class="muted">σ=${d.sigma}（${v4SigmaSrcText(d.scaleSource)}，n=${d.n}）· ${v4BasisText(d.type === 'reference' ? 'reference' : d.type)}${d.subRequired ? ' · ' + t('含单项要求，未自动核对', 'band requirement not auto-checked') : ''}</span></span></li>`).join('')}
+        </ul>` : `<div class="inline-note">${t('项目没有公布口径一致的 GPA / 语言 / GRE 数值要求，无法计算相对优势；缺失维度不计 0 分，也不做未经官方认可的换算。', 'No comparable numeric requirement in the same scale — relative advantage cannot be computed. Missing dimensions are not treated as zero and are not converted.')}</div>`}
         <div class="analysis-h">${t('硬性条件检查 Hard Requirements', 'Hard Requirements')}</div>
         <ul class="fit-list">
           ${m.hard.map(h => `<li>${h.state === 'PASS' ? icon('check', 13) : h.state === 'FAIL' ? icon('alert', 13) : h.state === 'UNKNOWN' ? icon('info', 13) : icon('check', 13)} <span>${esc(h.label)} — <b>${h.state === 'PASS' ? t('满足', 'Met') : h.state === 'FAIL' ? t('未满足', 'Unmet') : h.state === 'UNKNOWN' ? t('待核实', 'Unverified') : t('不适用', 'N/A')}</b> · <span class="muted">${esc(h.why)}</span></span></li>`).join('')}
@@ -29243,6 +29731,9 @@ case 'ai-save': {
     }
     case 'clear-filters': state.filters = { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }; state.search = ''; state.openDropdown = null; saveState(); render(true); toast(t('筛选条件已清空', 'All filters cleared')); break;
     case 'fav': state.fav.has(id) ? state.fav.delete(id) : state.fav.add(id); saveState(); render(true); toast(state.fav.has(id) ? t('已收藏', 'Saved') : t('已取消收藏', 'Removed')); break;
+    case 'rec-add': state.recManual.add(id); saveState(); render(true); toast(t('已加入推荐列表（手动）', 'Added to the recommendation list')); break;
+    case 'rec-remove': state.recManual.delete(id); saveState(); render(true); toast(t('已移出推荐列表', 'Removed from the recommendation list')); break;
+    case 'pool-toggle': state.poolOpen = !state.poolOpen; render(true); break;
     case 'fav-panel': state.favPanelOpen = !state.favPanelOpen; render(true); break;
     case 'compare-toggle': {
       if (!state.compare.has(id) && state.compare.size >= 4) {
