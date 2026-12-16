@@ -24937,7 +24937,7 @@ function pageDashboard() {
       <p style="margin:0 0 20px">${t('当前画像是空白的。你可以上传简历自动填写，也可以手动填写；也可以先加载一份示例画像熟悉流程。', 'Your profile is blank. Upload a resume, fill it in manually, or load a sample profile to explore.')}</p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
         <button class="btn primary lg" data-act="nav" data-id="profile">${icon('user', 15)} ${t('手动填写画像', 'Fill in manually')}</button>
-        <label class="btn lg" style="cursor:pointer">${icon('upload', 15)} ${t('上传简历', 'Upload resume')}<input type="file" class="hidden" id="resumeInputHome" accept=".pdf,.doc,.docx,.txt"></label>
+        <label class="btn lg" style="cursor:pointer">${icon('upload', 15)} ${t('上传简历', 'Upload resume')}<input type="file" class="hidden" id="resumeInputHome" accept=".pdf,.docx,.txt"></label>
         <button class="btn lg" data-act="demo" data-id="A">${t('加载示例画像 A', 'Load example A')}</button>
         <button class="btn lg" data-act="demo" data-id="B">${t('加载示例画像 B', 'Load example B')}</button>
       </div>
@@ -25193,7 +25193,7 @@ function pageProfile() {
           ${courseListHtml()}
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
             <button class="course-add" data-act="course-add">${icon('plus', 12)} ${t('添加课程', 'Add Course')}</button>
-            <label class="course-add" style="cursor:pointer">${icon('upload', 12)} ${t('上传成绩单自动提取', 'Upload transcript')}<input type="file" class="hidden" id="transcriptInput" accept=".pdf,.doc,.docx,.txt"></label>
+            <label class="course-add" style="cursor:pointer">${icon('upload', 12)} ${t('上传成绩单自动提取', 'Upload transcript')}<input type="file" class="hidden" id="transcriptInput" accept=".pdf,.docx,.txt"></label>
           </div>
         </div>
       </div>
@@ -25205,6 +25205,9 @@ function pageProfile() {
     form = `<section class="card" style="margin-top:20px"><h2 class="card-title">${t('基本信息 Basic Info', 'Basic Info')}</h2>
       <p class="card-sub">${t('用于计算年级、申请批次与时间线', 'Used to compute year, application rounds and timeline')}</p>
       <div class="form-grid">
+        ${formField(t('姓名', 'Name'), 'name')}
+        ${formField(t('邮箱', 'Email'), 'email', { type: 'email' })}
+        ${formField(t('电话', 'Phone'), 'phone')}
         ${formField(t('当前学校', 'Current University'), 'school', { required: true })}
         ${formField(t('学院', 'School / College'), 'college')}
         ${formField(t('本科专业', 'Undergraduate Major'), 'major', { required: true })}
@@ -25276,8 +25279,8 @@ function pageProfile() {
       ${completionBar()}
       <div class="page-sub">${t('完整填写后可启用 AI 画像审查与项目匹配', 'Complete your profile for AI matching')}</div></div>
     <div class="tool-row">
-      <label class="btn" style="cursor:pointer">${icon('upload', 15)} ${t('上传成绩单 (PDF/Word)', 'Upload Transcript (PDF/Word)')}<input type="file" class="hidden" id="transcriptInput2" accept=".pdf,.doc,.docx,.txt"></label>
-      <label class="btn" style="cursor:pointer">${icon('file', 15)} ${t('上传简历（真实解析）', 'Upload Resume (real parsing)')}<input type="file" class="hidden" id="resumeInput" accept=".pdf,.doc,.docx,.txt"></label>
+      <label class="btn" style="cursor:pointer">${icon('upload', 15)} ${t('上传成绩单 (PDF/Word)', 'Upload Transcript (PDF/Word)')}<input type="file" class="hidden" id="transcriptInput2" accept=".pdf,.docx,.txt"></label>
+      <label class="btn" style="cursor:pointer">${icon('file', 15)} ${t('上传简历（真实解析）', 'Upload Resume (real parsing)')}<input type="file" class="hidden" id="resumeInput" accept=".pdf,.docx,.txt"></label>
       <button class="btn primary" data-act="match-go">${icon('sparkle', 15)} ${t('匹配项目', 'Match Programs')}</button>
     </div>
   </div>
@@ -25308,6 +25311,7 @@ async function findApi() {
 function openPreview(j) {
   const f = state.form;
   const defs = [
+    ['name', t('姓名', 'Name')], ['email', t('邮箱', 'Email')], ['phone', t('电话', 'Phone')],
     ['school', t('当前学校', 'Current University')], ['major', t('本科专业', 'Undergraduate Major')],
     ['year', t('当前年级', 'Current Year')], ['grad', t('预计毕业时间', 'Expected Graduation')],
     ['gpa', 'GPA'], ['scale', t('GPA 满分制', 'GPA Scale')],
@@ -26110,56 +26114,99 @@ function loadExternalScript(src) {
 }
 
 let _pdfJsPromise = null;
+/* 解析库优先读仓库内置的 app/vendor/（离线也能用），读不到再回退 CDN */
+const PDF_LIB_SOURCES = [
+  'vendor/pdf.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+  'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'
+];
+const JSZIP_SOURCES = [
+  'vendor/jszip.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+  'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+  'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
+];
+function loadFirstScript(urls) {
+  return urls.reduce((p, url) => p.catch(() => loadExternalScript(url).then(() => url)), Promise.reject());
+}
 function ensurePdfJs() {
   if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
   if (_pdfJsPromise) return _pdfJsPromise;
-  const CDNS = [
-    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-    'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
-    'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'
-  ];
-  _pdfJsPromise = CDNS.reduce((p, url) => p.catch(() => loadExternalScript(url)), Promise.reject())
-    .then(() => {
+  _pdfJsPromise = loadFirstScript(PDF_LIB_SOURCES)
+    .then(url => {
       const lib = window.pdfjsLib;
-      lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      // worker 与主库同目录同名，避免“库和 worker 版本/来源不一致”
+      lib.GlobalWorkerOptions.workerSrc = url.replace(/pdf(\.min)?\.js$/, 'pdf.worker.min.js');
       return lib;
     })
     .catch(() => {
       _pdfJsPromise = null;
-      throw new Error(t('PDF 解析库加载失败（需要联网）。可把 PDF 另存为 TXT，或直接在表单手动填写。',
-        'Failed to load the PDF library (needs internet). Save the PDF as TXT, or fill the form manually.'));
+      throw new Error(t('PDF 解析库加载失败（请检查是否缺少 vendor/pdf.min.js 或网络不可用）。可把 PDF 另存为 TXT，或直接在表单手动填写。',
+        'Failed to load the PDF library. Save the PDF as TXT, or fill the form manually.'));
     });
   return _pdfJsPromise;
+}
+
+/* pdf.js 的 getTextContent() 只给文本片段、不给换行。
+ * 旧实现直接 items.join(' ') 会把整页压成一行、并在汉字/数字间插空格，
+ * 导致「学校」识别不到、GPA/IELTS 等正则失配。这里按 Y 坐标重建行。 */
+function pdfItemsToLines(items) {
+  const rows = [];
+  (items || []).forEach(it => {
+    const str = (it && it.str) || '';
+    if (!str.trim()) return;
+    const tr = it.transform || [1, 0, 0, 1, 0, 0];
+    const x = tr[4] || 0, y = tr[5] || 0;
+    const h = Math.abs(it.height || tr[3] || 10) || 10;
+    let row = rows.find(r => Math.abs(r.y - y) <= Math.max(2, h * 0.5));
+    if (!row) { row = { y, items: [] }; rows.push(row); }
+    row.items.push({ x, w: it.width || 0, str, h });
+  });
+  rows.sort((a, b) => b.y - a.y);
+  return rows.map(r => {
+    const parts = r.items.sort((a, b) => a.x - b.x);
+    let out = '';
+    let endX = null;
+    parts.forEach(p => {
+      if (out && endX != null) {
+        const prev = out.slice(-1), next = p.str.charAt(0);
+        const bothAscii = /[A-Za-z0-9]$/.test(prev) && /^[A-Za-z0-9]/.test(next);
+        const gap = p.x - endX;
+        // 汉字之间绝不插空格，只有英文/数字相邻或列间距很大时才补空格
+        if ((bothAscii || gap > p.h * 2.5) && !/\s$/.test(out) && !/^\s/.test(p.str)) out += ' ';
+      }
+      out += p.str;
+      endX = p.x + (p.w || 0);
+    });
+    return out.replace(/\s+/g, ' ').trim();
+  }).filter(Boolean);
 }
 
 async function pdfToText(file) {
   const lib = await ensurePdfJs();
   const buf = await file.arrayBuffer();
   const doc = await lib.getDocument({ data: new Uint8Array(buf) }).promise;
-  const out = [];
+  const pages = [];
   for (let i = 1; i <= doc.numPages; i++) {
     const page = await doc.getPage(i);
     const content = await page.getTextContent();
-    out.push(content.items.map(it => it.str || '').join(' '));
+    const lines = pdfItemsToLines(content.items);
+    if (lines.length) pages.push(lines.join('\n'));
   }
-  return out.join('\n');
+  return pages.join('\n');
 }
 
 let _jszipPromise = null;
 function ensureJSZip() {
   if (window.JSZip) return Promise.resolve(window.JSZip);
   if (_jszipPromise) return _jszipPromise;
-  const CDNS = [
-    'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
-    'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
-    'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
-  ];
-  _jszipPromise = CDNS.reduce((p, url) => p.catch(() => loadExternalScript(url)), Promise.reject())
+  _jszipPromise = loadFirstScript(JSZIP_SOURCES)
     .then(() => window.JSZip)
     .catch(() => {
       _jszipPromise = null;
-      throw new Error(t('DOCX 解析库加载失败（需要联网）。请另存为 TXT，或手动填写。',
-        'Failed to load the DOCX library (needs internet). Save as TXT, or fill manually.'));
+      throw new Error(t('DOCX 解析库加载失败（请检查是否缺少 vendor/jszip.min.js 或网络不可用）。请另存为 TXT，或手动填写。',
+        'Failed to load the DOCX library. Save as TXT, or fill manually.'));
     });
   return _jszipPromise;
 }
@@ -26183,8 +26230,8 @@ async function extractTextLocal(file) {
   if (/\.txt$/.test(name)) return await file.text();
   if (/\.pdf$/.test(name)) return await pdfToText(file);
   if (/\.docx$/.test(name)) return await docxToText(file);
-  if (/\.doc$/.test(name)) throw new Error(t('浏览器无法读取旧版 .doc，请在 Word 里另存为 .docx 或 TXT 后重试。',
-    'Legacy .doc cannot be read in the browser — save as .docx or TXT first.'));
+  if (/\.doc$/.test(name)) throw new Error(t('不支持旧版 .doc：浏览器内无法解析，请用 Word 另存为 .docx 或 TXT 后重试。',
+    'Legacy .doc is not supported — save it as .docx or TXT and retry.'));
   throw new Error(t('暂不支持该格式', 'Unsupported format'));
 }
 
@@ -26196,30 +26243,49 @@ function toMonthJs(y, m) {
   return null;
 }
 function matchFieldsLocal(rawText) {
-  const text = nfkcText(rawText);
+  // NFKC 修 CJK 兼容字（⼤→大）；再把汉字之间被 PDF 插进去的空格合掉，避免“上海财 经大学”
+  const text = nfkcText(rawText).replace(/([\u4e00-\u9fa5])[ \t\u00a0]+(?=[\u4e00-\u9fa5])/g, '$1');
   const fields = {}, highlights = [];
   const snip = (m) => text.slice(Math.max(0, m.index - 24), m.index + m[0].length + 24).replace(/\n/g, ' ').trim();
   const put = (key, value, m) => { if (value && !(key in fields)) fields[key] = { value: String(value), snippet: m ? snip(m) : '' }; };
   const lines = text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
 
-  // 学校：靠前 12 行里含高校关键词的一行
-  const schoolPat = /(大学|学院|University|College|Institute|School of|Polytechnic)/i;
+  // 学校：优先「教育背景」区块，其次全文靠前位置；整页被压成一行时也能截出校名
   const excludePat = /(学院奖|奖学金|商学院奖|College of Arts|成绩单|Transcript)/;
-  for (const l of lines.slice(0, 12)) {
-    if (schoolPat.test(l) && !excludePat.test(l)) {
-      const val = l.replace(/^(curriculum vitae|resume|简历|个人简历)[:：\s]*/i, '').trim();
-      if (val && val.length <= 60) {
-        const at = text.indexOf(val);
-        put('school', val, { index: at < 0 ? 0 : at, 0: val });
-        break;
-      }
+  const uniRe = /([\u4e00-\u9fa5A-Za-z·]{2,24}?(?:大学|学院|University|College|Institute|Polytechnic))/g;
+  const stripLabels = (s) => s.replace(/(教育背景|教育经历|学历背景|Education|个人简历|简历)[:：\s]*/ig, '');
+  const pickSchool = (segment) => {
+    if (!segment) return null;
+    uniRe.lastIndex = 0;
+    let m2;
+    while ((m2 = uniRe.exec(segment)) !== null) {
+      const cand = m2[1].trim();
+      const around = segment.slice(Math.max(0, m2.index - 6), m2.index + cand.length + 6);
+      if (excludePat.test(around)) continue;
+      if (cand.length >= 4 && cand.length <= 30) return { val: cand, m: m2 };
+    }
+    return null;
+  };
+  const eduIdx = text.search(/(教育背景|教育经历|学历背景|Education)/i);
+  let schoolHit = pickSchool(eduIdx >= 0 ? stripLabels(text.slice(eduIdx, eduIdx + 160)) : '');
+  if (!schoolHit) schoolHit = pickSchool(stripLabels(text.slice(0, 800)));
+  if (!schoolHit) {
+    for (const l of lines.slice(0, 12)) {
+      if (excludePat.test(l)) continue;
+      const v = l.replace(/^(curriculum vitae|resume|简历|个人简历)[:：\s]*/i, '').trim();
+      if (v && v.length <= 60 && /(大学|学院|University|College|Institute)/i.test(v)) { schoolHit = { val: v, m: null }; break; }
     }
   }
+  if (schoolHit) put('school', schoolHit.val, schoolHit.m || { index: 0, 0: schoolHit.val });
 
-  // 专业
-  let m = text.match(/(?:专业|Major)[:：\s]*([\u4e00-\u9fa5A-Za-z][\u4e00-\u9fa5A-Za-z &·]+)/i);
-  if (m) put('major', m[1].trim().slice(0, 30), m);
-  else {
+  // 专业（PDF 压平后常紧跟「年级/GPA」等标签，遇到下一个标签就截断）
+  let m = text.match(/(?:专业|Major)[:：\s]*([^\n]{1,40})/i);
+  if (m) {
+    let v = m[1].split(/(?:年级|预计毕业|毕业时间|学制|GPA|雅思|IELTS|托福|TOEFL|电话|邮箱|E-?mail|Tel|手机|排名)/i)[0];
+    v = v.replace(/^[:：\s]+/, '').replace(/[\s,，;；/、]+$/, '').trim();
+    if (v && v.length <= 30) put('major', v, m);
+  }
+  if (!fields.major) {
     m = text.match(/\b(B\.?S\.?|B\.?A\.?|Bachelor)[^\n]{0,60}?(in|of)\s+([A-Z][A-Za-z &]+)/);
     if (m) put('major', m[3].trim().slice(0, 30), m);
   }
@@ -26228,26 +26294,39 @@ function matchFieldsLocal(rawText) {
   m = text.match(/(大一|大二|大三|大四|Freshman|Sophomore|Junior|Senior|Year\s*[1-5])/i);
   if (m) put('year', m[1], m);
 
-  // 预计毕业 → YYYY-MM
+  // 姓名 / 邮箱 / 电话（简历抬头常见）
+  m = text.match(/(?:姓\s*名|Name)[:：\s]*([\u4e00-\u9fa5A-Za-z·.'\- ]{1,30})/i);
+  if (m) {
+    const v = m[1].split(/(?:邮箱|E-?mail|电话|手机|Tel|地址|教育|学校|专业|年级|GPA)/i)[0].trim();
+    if (v) put('name', v, m);
+  }
+  m = text.match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/) ||
+      text.replace(/\s+/g, '').match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/);
+  if (m) put('email', m[0], m);
+  m = text.match(/(?:\+?86[\s\-]?)?1[3-9]\d{9}/) || text.replace(/[^\d]/g, '').match(/1[3-9]\d{9}/);
+  if (m) put('phone', m[0].replace(/[^\d+]/g, ''), { index: 0, 0: m[0] });
+
+  // 预计毕业 → YYYY-MM（用去空白文本，兼容 PDF 把“3. 68”拆开的情况）
+  const numText = text.replace(/\s+/g, '');
   const MONTH = '(20\\d{2})\\s*[./\\-年]\\s*(\\d{1,2})\\s*月?';
-  m = text.match(new RegExp('(?:预计毕业|Expected\\s*Graduation|Expected)[^0-9]{0,16}' + MONTH, 'i'));
-  if (!m) m = text.match(new RegExp('(?:毕业|Graduation)[^0-9]{0,12}' + MONTH, 'i'));
+  m = numText.match(new RegExp('(?:预计毕业|Expected\\s*Graduation|Expected)[^0-9]{0,16}' + MONTH, 'i'));
+  if (!m) m = numText.match(new RegExp('(?:毕业|Graduation)[^0-9]{0,12}' + MONTH, 'i'));
   if (m) { const v = toMonthJs(m[1], m[2]); if (v) put('grad', v, m); }
 
   // GPA（含满分制）
-  m = text.match(/GPA[:：\s]*([0-4]\.\d{1,2})(?:\s*\/\s*(4\.0|4\.3|5\.0|100))?/i);
+  m = numText.match(/GPA[:：]*([0-4]\.\d{1,2})(?:\/(4\.0|4\.3|5\.0|100))?/i);
   if (m) { put('gpa', m[1], m); if (m[2]) put('scale', m[2], m); }
 
   // IELTS
-  m = text.match(/IELTS[:：\s]*([6-9](?:\.5|\.0)?)(?![\d])/i);
+  m = numText.match(/IELTS[:：]*([6-9](?:\.5|\.0)?)(?![\d])/i);
   if (m) put('ielts', m[1], m);
 
   // TOEFL
-  m = text.match(/TOEFL[:：\s]*(\d{2,3})(?![\d])/i);
+  m = numText.match(/TOEFL[:：]*(\d{2,3})(?![\d])/i);
   if (m && +m[1] >= 60 && +m[1] <= 120) put('toefl', m[1], m);
 
   // GRE
-  m = text.match(/GRE[:：\s]*(3[0-2]\d|2[6-9]\d)(?![\d])/i);
+  m = numText.match(/GRE[:：]*(3[0-2]\d|2[6-9]\d)(?![\d])/i);
   if (m) put('gre', m[1], m);
 
   // 经历摘录（最多 5 条）
@@ -26290,7 +26369,7 @@ async function localParseResume(file) {
 
 async function parseResume(file) {
   if (!/\.pdf$|\.docx?$|\.txt$/i.test(file.name)) {
-    state.upload = { phase: 'error', name: file.name, msg: t('暂不支持该格式。首版支持含文本的 PDF、DOC、DOCX 与 UTF-8 TXT。', 'Unsupported format. Supported: text-based PDF, DOC, DOCX and UTF-8 TXT.') };
+    state.upload = { phase: 'error', name: file.name, msg: t('暂不支持该格式。支持含文本的 PDF、DOCX 与 UTF-8 TXT；旧版 .doc 请先用 Word 另存为 .docx。', 'Unsupported format. Supported: text-based PDF, DOCX and UTF-8 TXT — re-save legacy .doc as .docx first.') };
     render(true); return;
   }
   if (file.size > 10 * 1024 * 1024) {

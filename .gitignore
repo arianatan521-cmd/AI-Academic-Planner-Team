@@ -13,6 +13,8 @@ dist/
 build/
 *.min.js
 *.min.css
+# 网页内置的解析库（离线可用，需要随仓库一起提交）
+!app/vendor/*.min.js
 
 # 本地敏感配置
 .env
