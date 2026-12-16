@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -25109,7 +25109,9 @@ function mParseLangReq(p) {
   else if (Object.keys(exams).length) kind = 'EXAM';
   else if (/雅思|IELTS|托福|TOEFL|英语|PTE|Duolingo|多邻国/i.test(txt) && !/不要求\s*(?:IELTS|雅思|TOEFL|托福)/i.test(txt)) kind = 'UNKNOWN';
   const isReference = /录取均|录取者均|平均|中位|约|档|建议|第三方|待复核|拟定|typical/i.test(txt);
-  return { exams, kind, text: txt, source, isReference };
+  /* 是否含单项/小分要求（画像只采集总分，无法自动核对单项） */
+  const subRequired = /单项|小分|写作[^。；]{0,8}\d|口语[^。；]{0,8}\d|阅读[^。；]{0,8}\d|听力[^。；]{0,8}\d|sub-?score|each band/i.test(txt);
+  return { exams, kind, text: txt, source, isReference, subRequired };
 }
 /* 项目 GRE/GMAT 要求：REQUIRED / OPTIONAL / NOT_REQUIRED / CONDITIONAL / UNKNOWN */
 function mGreStatus(txt) {
@@ -25139,22 +25141,31 @@ function mParseGreReq(p) {
 function isDomesticExam(p) {
   return !!p && p.region === 'CN' && !(p.conds || []).some(c => c.type === 'gpa' || c.type === 'english');
 }
+/* 维度状态：区分「项目不要求 / 项目未披露 / 学生未提供 / 口径不可比」 */
+const MATCH_DIM_STATUS = {
+  scored: ['已参与评分', 'Scored'],
+  not_required: ['项目不要求', 'Not required'],
+  not_disclosed: ['项目未披露', 'Not disclosed'],
+  not_provided: ['待你补充', 'Not provided'],
+  incomparable: ['口径不可比', 'Incomparable'],
+  domestic: ['国内统考不适用', 'Domestic route']
+};
 function mDimBase(key, req) {
-  return { key, weight: MATCH_CFG.W[key], valid: false, score: null, req: req || null, why: '' };
+  return { key, weight: MATCH_CFG.W[key], valid: false, score: null, req: req || null, why: '', status: 'not_provided' };
 }
 function mDimGpa(p, form) {
   const req = mParseGpaReq(p);
   const d = mDimBase('gpa', req);
-  if (!req) return { ...d, why: t('项目未公布 GPA 门槛，缺少评价基准（不按满分处理）', 'No GPA threshold published — no scoring baseline (not treated as full marks)') };
-  if (req.scale === 'UK_CLASS') return { ...d, why: t('项目按英国学位等级（如 2:1）要求，未给出可与 GPA 制式比较的门槛', 'Requires a UK degree class (e.g. 2:1), which is not directly comparable to a GPA scale') };
-  if (!isFilled(form.gpa) || !isFilled(form.scale)) return { ...d, why: t('未提供 GPA 或满分制', 'GPA or scale not provided') };
+  if (!req) return { ...d, status: 'not_disclosed', why: t('项目未公布 GPA 门槛，缺少评价基准（不按满分处理）', 'No GPA threshold published — no scoring baseline (not treated as full marks)') };
+  if (req.scale === 'UK_CLASS') return { ...d, status: 'incomparable', why: t('项目按英国学位等级（如 2:1）要求，未给出可与 GPA 制式比较的门槛', 'Requires a UK degree class (e.g. 2:1), which is not directly comparable to a GPA scale') };
+  if (!isFilled(form.gpa) || !isFilled(form.scale)) return { ...d, status: 'not_provided', why: t('未提供 GPA 或满分制', 'GPA or scale not provided') };
   const us = mNormScale(form.scale);
-  if (us !== req.scale) return { ...d, why: t('GPA 制式不同（你的 ' + us + ' 制 / 项目 ' + req.scale + ' 制），不做未经说明的线性换算', 'Different GPA scales (' + us + ' vs ' + req.scale + ') — no unsupported linear conversion') };
+  if (us !== req.scale) return { ...d, status: 'incomparable', why: t('GPA 制式不同（你的 ' + us + ' 制 / 项目 ' + req.scale + ' 制），不做未经说明的线性换算', 'Different GPA scales (' + us + ' vs ' + req.scale + ') — no unsupported linear conversion') };
   const U = fnum(form.gpa), R = req.value, D = MATCH_CFG.GPA_D[req.scale] || 0.5;
-  if (U == null || R == null || R <= 0) return { ...d, why: t('GPA 数值无效，无法比较', 'Invalid GPA value') };
+  if (U == null || R == null || R <= 0) return { ...d, status: 'incomparable', why: t('GPA 数值无效，无法比较', 'Invalid GPA value') };
   const raw = U >= R ? Math.min(100, 80 + 20 * (U - R) / D) : Math.max(0, 80 * U / R);
   const score = mClamp(mRound1(raw), 0, 100);
-  return { ...d, valid: true, score, why: t('你的 GPA ' + U + '/' + req.scale + ' vs 项目门槛 ' + R + '/' + req.scale + ' → ' + score + ' 分', 'Your GPA ' + U + '/' + req.scale + ' vs threshold ' + R + '/' + req.scale + ' → ' + score) };
+  return { ...d, status: 'scored', valid: true, score, why: t('你的 GPA ' + U + '/' + req.scale + ' vs 项目门槛 ' + R + '/' + req.scale + ' → ' + score + ' 分', 'Your GPA ' + U + '/' + req.scale + ' vs threshold ' + R + '/' + req.scale + ' → ' + score) };
 }
 function mUserLang(form) {
   const out = {};
@@ -25166,11 +25177,11 @@ function mUserLang(form) {
 function mDimLang(p, form) {
   const req = mParseLangReq(p);
   const d = mDimBase('lang', req);
-  if (req.kind === 'NONE') return { ...d, why: t('项目未公布语言成绩门槛，该维度不参与评分', 'No language threshold published — dimension not scored') };
-  if (req.kind === 'CN_EXAM') return { ...d, why: t('国内统考外语单科线与 IELTS/TOEFL 不可比，该维度不参与评分', 'Domestic exam foreign-language line is not comparable with IELTS/TOEFL') };
-  if (req.kind === 'UNKNOWN') return { ...d, why: t('项目要求语言成绩但未公布可比较的分数线', 'Language proof required but no comparable score published') };
+  if (req.kind === 'NONE') return { ...d, status: 'not_required', why: t('项目未要求语言成绩，该维度不参与评分', 'No language requirement — dimension not scored') };
+  if (req.kind === 'CN_EXAM') return { ...d, status: 'domestic', why: t('国内统考外语单科线与 IELTS/TOEFL 不可比，该维度不参与评分', 'Domestic exam foreign-language line is not comparable with IELTS/TOEFL') };
+  if (req.kind === 'UNKNOWN') return { ...d, status: 'not_disclosed', why: t('项目要求语言成绩但未公布可比较的分数线', 'Language proof required but no comparable score published') };
   const user = mUserLang(form);
-  if (!Object.keys(user).length) return { ...d, why: t('未提供 IELTS/TOEFL 成绩', 'No IELTS/TOEFL score provided') };
+  if (!Object.keys(user).length) return { ...d, status: 'not_provided', why: t('未提供 IELTS/TOEFL 成绩', 'No IELTS/TOEFL score provided') };
   const hits = [];
   Object.keys(user).forEach(ex => {
     const R = req.exams[ex];
@@ -25179,46 +25190,64 @@ function mDimLang(p, form) {
     const raw = U >= R ? Math.min(100, 80 + 20 * (U - R) / D) : Math.max(0, 80 * U / R);
     hits.push({ ex, U, R, score: mClamp(mRound1(raw), 0, 100), met: U >= R });
   });
-  if (!hits.length) return { ...d, why: t('项目未列你所提交的考试类型，无法直接比较', 'The exam you provided is not listed by this program') };
+  if (!hits.length) return { ...d, status: 'incomparable', why: t('项目未列你所提交的考试类型，无法直接比较', 'The exam you provided is not listed by this program') };
   hits.sort((a, b) => b.score - a.score);
   const best = hits[0];
-  return { ...d, valid: true, score: best.score, why: t(best.ex + ' ' + best.U + ' vs 项目要求 ' + best.R + ' → ' + best.score + ' 分', best.ex + ' ' + best.U + ' vs required ' + best.R + ' → ' + best.score) };
+  return {
+    ...d, status: 'scored', valid: true, score: best.score, subRequired: !!req.subRequired,
+    why: t(best.ex + ' ' + best.U + ' vs 项目要求 ' + best.R + ' → ' + best.score + ' 分' + (req.subRequired ? '（项目另有单项要求，画像未采集单项分）' : ''), best.ex + ' ' + best.U + ' vs required ' + best.R + ' → ' + best.score)
+  };
+}
+/* 专业相关性：矩阵给基础分，项目学术背景文本给补充证据（不编造要求） */
+function mMajorEvidence(p, groups) {
+  const text = String(p.academicBackground || '').toLowerCase();
+  if (!text) return null;
+  let ev = null;
+  if (/不限专业|任何专业|不限本科专业|no specific major/i.test(text)) ev = 65;
+  groups.forEach(g => {
+    const def = MAJOR_GROUPS.find(x => x.id === g);
+    if (def && def.kw.some(k => text.includes(String(k).toLowerCase()))) ev = Math.max(ev == null ? 0 : ev, 85);
+  });
+  return ev;
 }
 function mDimMajor(p, form) {
   const d = mDimBase('major', null);
   const field = String(p.field || '');
   const row = FIELD_MAJOR_SCORE[field];
-  if (!isFilled(form.major)) return { ...d, why: t('未提供本科专业', 'Undergraduate major not provided') };
-  if (!row) return { ...d, why: t('项目未标注专业方向，无法判断专业相关性', 'Program field not labelled — major relevance unknown') };
+  if (!isFilled(form.major)) return { ...d, status: 'not_provided', why: t('未提供本科专业', 'Undergraduate major not provided') };
+  if (!row) return { ...d, status: 'not_disclosed', why: t('项目未标注专业方向，无法判断专业相关性', 'Program field not labelled — major relevance unknown') };
   const groups = mDetectMajorGroups(form.major);
-  if (!groups.length) return { ...d, why: t('未能识别本科专业类别（' + form.major + '）', 'Could not classify major (' + form.major + ')') };
-  let best = 0, gid = '';
-  groups.forEach(g => { const v = row[g] == null ? 40 : row[g]; if (v > best) { best = v; gid = g; } });
-  const label = best >= 100 ? t('高度相关', 'Highly relevant') : best >= 85 ? t('较为相关', 'Relevant') : best >= 65 ? t('部分相关', 'Partly relevant') : t('相关性较低', 'Low relevance');
-  return { ...d, valid: true, score: best, why: t('本科专业「' + form.major + '」→ 项目方向「' + field + '」' + label + '（' + best + ' 分）', 'Major "' + form.major + '" → field "' + field + '": ' + label + ' (' + best + ')') };
+  if (!groups.length) return { ...d, status: 'incomparable', why: t('未能识别本科专业类别（' + form.major + '）', 'Could not classify major (' + form.major + ')') };
+  let best = 0;
+  groups.forEach(g => { const v = row[g] == null ? 40 : row[g]; if (v > best) best = v; });
+  const ev = mMajorEvidence(p, groups);
+  const finalScore = ev == null ? best : Math.max(best, ev);
+  const label = finalScore >= 100 ? t('高度相关', 'Highly relevant') : finalScore >= 85 ? t('较为相关', 'Relevant') : finalScore >= 65 ? t('部分相关', 'Partly relevant') : t('相关性较低', 'Low relevance');
+  const evNote = ev != null && ev > best ? t('；项目学术背景明确提及该专业方向', '; the program explicitly mentions this discipline') : '';
+  return { ...d, status: 'scored', valid: true, score: finalScore, why: t('本科专业「' + form.major + '」→ 项目方向「' + field + '」' + label + '（' + finalScore + ' 分）' + evNote, 'Major "' + form.major + '" → field "' + field + '": ' + label + ' (' + finalScore + ')') };
 }
 function mDimGre(p, form) {
   const req = mParseGreReq(p);
   const d = mDimBase('gre', req);
-  if (!req.text) return { ...d, why: t('项目未填写 GRE/GMAT 要求', 'No GRE/GMAT policy recorded') };
-  if (req.status === 'NOT_REQUIRED') return { ...d, why: t('项目不要求 GRE/GMAT，该维度不参与评分', 'GRE/GMAT not required — dimension not scored') };
-  if (req.status === 'OPTIONAL' && req.GRE == null && req.GMAT == null) return { ...d, why: t('项目为选交且未公布参考分，该维度不参与评分', 'Optional with no reference score — dimension not scored') };
-  if (req.status === 'UNKNOWN' || req.status === 'CONDITIONAL') return { ...d, why: t('GRE/GMAT 要求不明确，无法评分', 'GRE/GMAT policy unclear — cannot score') };
+  if (!req.text) return { ...d, status: 'not_disclosed', why: t('项目未填写 GRE/GMAT 要求', 'No GRE/GMAT policy recorded') };
+  if (req.status === 'NOT_REQUIRED') return { ...d, status: 'not_required', why: t('项目不要求 GRE/GMAT，该维度不参与评分', 'GRE/GMAT not required — dimension not scored') };
+  if (req.status === 'OPTIONAL' && req.GRE == null && req.GMAT == null) return { ...d, status: 'not_required', why: t('项目为选交且未公布参考分，该维度不参与评分', 'Optional with no reference score — dimension not scored') };
+  if (req.status === 'UNKNOWN' || req.status === 'CONDITIONAL') return { ...d, status: 'not_disclosed', why: t('GRE/GMAT 要求不明确（视项目/有条件），无法评分', 'GRE/GMAT policy unclear — cannot score') };
   const g = fnum(form.gre);
-  if (!isFilled(form.gre) || g == null) return { ...d, why: t('未提供 GRE/GMAT 成绩', 'No GRE/GMAT score provided') };
+  if (!isFilled(form.gre) || g == null) return { ...d, status: 'not_provided', why: t('未提供 GRE/GMAT 成绩', 'No GRE/GMAT score provided') };
   let exam = null;
   if (g >= 260 && g <= 340) exam = 'GRE';
   else if (g >= 400 && g <= 800) exam = 'GMAT';
-  if (!exam) return { ...d, why: t('成绩 ' + g + ' 不在 GRE（260–340）或 GMAT（400–800）量表', 'Score ' + g + ' is outside GRE (260–340) / GMAT (400–800)') };
+  if (!exam) return { ...d, status: 'incomparable', why: t('成绩 ' + g + ' 不在 GRE（260–340）或 GMAT（400–800）量表', 'Score ' + g + ' is outside GRE (260–340) / GMAT (400–800)') };
   const R = req[exam];
   if (R == null) {
     const other = exam === 'GRE' ? 'GMAT' : 'GRE';
-    return { ...d, why: t('项目未公布可比较的 ' + exam + ' 参考分' + (req[other] != null ? '（仅公布 ' + other + ' ' + req[other] + '）' : ''), 'No comparable ' + exam + ' reference score published') };
+    return { ...d, status: 'not_disclosed', why: t('项目未公布可比较的 ' + exam + ' 参考分' + (req[other] != null ? '（仅公布 ' + other + ' ' + req[other] + '）' : ''), 'No comparable ' + exam + ' reference score published') };
   }
   const D = MATCH_CFG.GRE_D[exam] || 5;
   const raw = g >= R ? Math.min(100, 80 + 20 * (g - R) / D) : Math.max(0, 80 * g / R);
   const score = mClamp(mRound1(raw), 0, 100);
-  return { ...d, valid: true, score, why: t(exam + ' ' + g + ' vs 项目参考 ' + R + ' → ' + score + ' 分', exam + ' ' + g + ' vs reference ' + R + ' → ' + score) };
+  return { ...d, status: 'scored', valid: true, score, why: t(exam + ' ' + g + ' vs 项目参考 ' + R + ' → ' + score + ' 分', exam + ' ' + g + ' vs reference ' + R + ' → ' + score) };
 }
 function mExpMonths(period) {
   const s = String(period || '');
@@ -25264,14 +25293,14 @@ function mDimExp(p, form, exps) {
   ['research', 'intern', 'competition'].forEach(k => ((exps && exps[k]) || []).forEach(x => items.push({ ...x, kind: k })));
   const known = isFilled(form.research) || isFilled(form.intern) || isFilled(form.competition);
   if (!items.length) {
-    if (!known) return { ...d, why: t('画像未填写科研/实习/竞赛经历，无法评价', 'No research/internship records in the profile') };
-    return { ...d, valid: true, score: 0, why: t('暂无实践经历记录，该维度得 0 分（不代表不符合申请条件）', 'No experience recorded — 0 for this dimension (not an eligibility issue)') };
+    if (!known) return { ...d, status: 'not_provided', why: t('画像未填写科研/实习/竞赛经历，无法评价', 'No research/internship records in the profile') };
+    return { ...d, status: 'scored', valid: true, score: 0, why: t('暂无实践经历记录，该维度得 0 分（不代表不符合申请条件）', 'No experience recorded — 0 for this dimension (not an eligibility issue)') };
   }
   const field = String(p.field || '');
   const scored = items.map(x => mScoreExpItem(x, field)).sort((a, b) => b.score - a.score).slice(0, MATCH_CFG.EXP_TOPN);
   const avg = mRound1(scored.reduce((s, x) => s + x.score, 0) / scored.length);
   const top = scored[0];
-  return { ...d, valid: true, score: avg, items: scored, why: t('取最高的 ' + scored.length + ' 段经历加权平均 → ' + avg + ' 分（最高：' + top.title + '，相关度 ' + top.rel + ' / 深度 ' + top.depth + ' / 时长 ' + (top.months == null ? '未知' : top.months + ' 个月') + '）', 'Top ' + scored.length + ' experiences weighted → ' + avg) };
+  return { ...d, status: 'scored', valid: true, score: avg, items: scored, why: t('取最高的 ' + scored.length + ' 段经历加权平均 → ' + avg + ' 分（最高：' + top.title + '，相关度 ' + top.rel + ' / 深度 ' + top.depth + ' / 时长 ' + (top.months == null ? '未知' : top.months + ' 个月') + '）', 'Top ' + scored.length + ' experiences weighted → ' + avg) };
 }
 /* 第一层：硬性条件三态（PASS / FAIL / UNKNOWN；NA = 项目未设该必要条件） */
 function mHardChecks(p, form, dm) {
@@ -25302,7 +25331,10 @@ function mHardChecks(p, form, dm) {
     if (!proj.length) push('lang', 'UNKNOWN', t('项目语言门槛未结构化，需人工核对', 'Language threshold not structured'));
     else if (!Object.keys(user).length) push('lang', 'UNKNOWN', t('未提供语言成绩，暂不判定为不符合', 'No language score provided — not treated as failing'));
     else if (!proj.some(k => user[k] != null)) push('lang', 'UNKNOWN', t('项目未列你所提交的考试类型，需人工确认是否接受', 'Your exam type is not listed by the program'));
-    else if (proj.some(k => user[k] != null && user[k] >= lr.exams[k])) push('lang', 'PASS', t('语言成绩达到要求（' + proj.filter(k => user[k] != null && user[k] >= lr.exams[k]).map(k => k + ' ' + user[k] + ' ≥ ' + lr.exams[k]).join('；') + '）', 'Language requirement met'));
+    else if (proj.some(k => user[k] != null && user[k] >= lr.exams[k])) {
+      if (lr.subRequired) push('lang', 'UNKNOWN', t('总分已达到要求，但项目另有单项要求，画像未采集单项分，需人工核对', 'Total score meets the requirement, but sub-scores are required and not captured — manual check needed'));
+      else push('lang', 'PASS', t('语言成绩达到要求（' + proj.filter(k => user[k] != null && user[k] >= lr.exams[k]).map(k => k + ' ' + user[k] + ' ≥ ' + lr.exams[k]).join('；') + '）', 'Language requirement met'));
+    }
     else push('lang', 'FAIL', t('已提交的语言成绩未达最低要求（' + proj.filter(k => user[k] != null).map(k => k + ' ' + user[k] + ' < ' + lr.exams[k]).join('；') + '）', 'Provided language score below minimum'));
   }
   /* 专业背景 */
@@ -25337,11 +25369,23 @@ function mHardChecks(p, form, dm) {
   }
   return out;
 }
-function mClassifyTier(p, hard, coverage, score) {
-  if (isDomesticExam(p)) return 'domestic';
-  if (hard.some(h => h.state === 'FAIL')) return 'unfit';
-  if (hard.some(h => h.state === 'UNKNOWN')) return 'verify';
-  if (coverage < MATCH_CFG.MIN_COVERAGE || score == null) return 'verify';
+/* 资格状态：与匹配程度解耦。UNKNOWN 不阻断初步匹配，但必须标注资格待确认 */
+function mQualState(p, hard) {
+  if (isDomesticExam(p)) return 'DOMESTIC';
+  if (hard.some(h => h.state === 'FAIL')) return 'FAIL';
+  if (hard.some(h => h.state === 'UNKNOWN')) return 'UNVERIFIED';
+  return 'PASS';
+}
+function mConfidence(coverage) {
+  if (coverage >= MATCH_CFG.GOOD_COVERAGE) return 'high';
+  if (coverage >= MATCH_CFG.MIN_COVERAGE) return 'medium';
+  return 'low';
+}
+/* 匹配程度只看得分与明确 FAIL；Coverage 单独作为可信度，不再把项目踢出匹配 */
+function mClassifyTier(p, qual, score) {
+  if (qual === 'DOMESTIC') return 'domestic';
+  if (qual === 'FAIL') return 'unfit';
+  if (score == null) return 'verify';
   if (score >= MATCH_CFG.SAFE_THRESHOLD) return 'safe';
   if (score >= MATCH_CFG.MATCH_THRESHOLD) return 'match';
   return 'reach';
@@ -25357,24 +25401,32 @@ function scoreProgram(p, form, exps) {
   };
   const dims = ['gpa', 'lang', 'major', 'gre', 'exp'].map(k => dm[k]);
   let wsum = 0, ssum = 0;
-  dims.forEach(d => { if (d.valid && d.score != null) { wsum += d.weight; ssum += d.weight * d.score; } });
+  const statusCounts = { scored: 0, not_required: 0, not_disclosed: 0, not_provided: 0, incomparable: 0, domestic: 0 };
+  dims.forEach(d => {
+    statusCounts[d.status] = (statusCounts[d.status] || 0) + 1;
+    if (d.valid && d.score != null) { wsum += d.weight; ssum += d.weight * d.score; }
+  });
   const coverage = Math.round(wsum * 100) / 100;
   const score = wsum > 0 ? mRound1(ssum / wsum) : null;
   const pct = score == null ? null : Math.round(score);
   const hard = mHardChecks(p, form, dm);
-  const tier = mClassifyTier(p, hard, wsum, pct);
+  const qual = mQualState(p, hard);
+  const confidence = mConfidence(wsum);
+  const tier = mClassifyTier(p, qual, pct);
   let tierWhy = '';
   if (tier === 'domestic') tierWhy = t('国内统考项目，按国家线 / 院校复试线判断', 'Domestic exam route');
-  else if (hard.some(h => h.state === 'FAIL')) tierWhy = t('存在未满足的硬性条件', 'A hard requirement is not met');
-  else if (hard.some(h => h.state === 'UNKNOWN')) tierWhy = t('存在待核实条件', 'A hard requirement is unverified');
-  else if (wsum < MATCH_CFG.MIN_COVERAGE) tierWhy = t('评分依据不足（覆盖 ' + Math.round(wsum * 100) + '%）', 'Insufficient scoring basis (' + Math.round(wsum * 100) + '%)');
+  else if (qual === 'FAIL') tierWhy = t('存在明确不符合的硬性条件，不参与正常推荐', 'A hard requirement is clearly unmet');
+  else if (pct == null) tierWhy = t('没有可用于评分的维度', 'No scorable dimension');
+  else if (qual === 'UNVERIFIED') tierWhy = t('初步匹配：硬性条件尚未全部确认', 'Preliminary match: eligibility not fully confirmed');
+  else if (wsum < MATCH_CFG.MIN_COVERAGE) tierWhy = t('评分依据仅覆盖 ' + Math.round(wsum * 100) + '%，可信度低', 'Low confidence: only ' + Math.round(wsum * 100) + '% basis coverage');
   else tierWhy = t('硬性条件均满足，按综合适配度分层', 'All hard requirements met');
   const strengths = dims.filter(d => d.valid && d.score >= 80).sort((a, b) => b.score - a.score);
   const gaps = dims.filter(d => d.valid && d.score < 65).sort((a, b) => a.score - b.score);
   const missingDims = dims.filter(d => !d.valid);
   return {
-    score, pct: pct, coverage, coveragePct: Math.round(wsum * 100),
-    tier, tierWhy, dims, hard, strengths, gaps, missingDims
+    score, pct, coverage, coveragePct: Math.round(wsum * 100),
+    tier, tierWhy, qual, confidence, preliminary: qual === 'UNVERIFIED',
+    statusCounts, dims, hard, strengths, gaps, missingDims
   };
 }
 /* ==== MATCH-ENGINE-END ==== */
@@ -25413,6 +25465,43 @@ const pctText = (m, p) => isDomesticExam(p) ? t('需达线', 'Score-line based')
   : (m && m.pct != null
     ? (m.coverage < MATCH_CFG.MIN_COVERAGE ? t('参考 ' + m.pct + ' 分', 'Ref. ' + m.pct) : m.pct + t(' 分', ' pts'))
     : t('暂无法计算', 'N/A'));
+/* 匹配程度、资格状态、信息可信度拆成三个独立维度展示 */
+const QUAL_LABEL = {
+  PASS: ['资格已确认', 'Eligibility confirmed'],
+  UNVERIFIED: ['资格待确认', 'Eligibility unverified'],
+  FAIL: ['资格不符', 'Not eligible'],
+  DOMESTIC: ['需达线', 'Score-line based']
+};
+const CONF_LABEL = {
+  high: ['高可信度', 'High confidence'],
+  medium: ['中可信度', 'Medium confidence'],
+  low: ['低可信度', 'Low confidence']
+};
+const qualText = m => { const x = QUAL_LABEL[m.qual] || QUAL_LABEL.UNVERIFIED; return state.lang === 'zh' ? x[0] : x[1]; };
+const confText = m => {
+  const x = CONF_LABEL[m.confidence] || CONF_LABEL.low;
+  return (state.lang === 'zh' ? x[0] : x[1]) + ' · ' + t('覆盖', 'coverage') + ' ' + m.coveragePct + '%';
+};
+const dimStatusText = d => { const x = MATCH_DIM_STATUS[d.status] || MATCH_DIM_STATUS.not_provided; return state.lang === 'zh' ? x[0] : x[1]; };
+function qualPill(m) {
+  const map = {
+    PASS: ['green', t('资格已确认', 'Eligibility confirmed')],
+    UNVERIFIED: ['amber', t('资格待确认', 'Eligibility unverified')],
+    FAIL: ['red', t('资格不符', 'Not eligible')],
+    DOMESTIC: ['blue', t('需达线', 'Score-line based')]
+  };
+  const [k, l] = map[m.qual] || map.UNVERIFIED;
+  return pill(k, l);
+}
+function confPill(m) {
+  const map = {
+    high: ['green', t('高可信度', 'High confidence')],
+    medium: ['amber', t('中可信度', 'Medium confidence')],
+    low: ['slate', t('低可信度', 'Low confidence')]
+  };
+  const [k, l] = map[m.confidence] || map.low;
+  return pill(k, l);
+}
 
 /* ---- 核验状态：Verified / Pending / Outdated 三态 ---- */
 function verifyBadge(v, lastVerified) {
@@ -25437,8 +25526,9 @@ function reasonText(p) {
   if (isDomesticExam(p)) return t('国内统考项目：符合基本报考资格，需达到国家线 / 院校复试线。', 'Domestic exam route: eligible to apply; subject to national / institutional score lines.');
   if (m.pct == null) return t('可评价维度不足，暂时无法给出综合适配度。', 'Not enough scorable dimensions to produce a composite score.');
   const parts = [];
-  parts.push(t('综合适配度 ' + m.pct + ' 分（评分依据覆盖 ' + m.coveragePct + '%），分层：' + tierText(m.tier),
-    'Composite score ' + m.pct + ' (basis coverage ' + m.coveragePct + '%), tier: ' + tierText(m.tier)));
+  parts.push(t('综合适配度 ' + m.pct + ' 分（' + confText(m) + '），匹配程度：' + tierText(m.tier) + '，' + qualText(m),
+    'Composite score ' + m.pct + ' (' + confText(m) + '), tier: ' + tierText(m.tier) + ', ' + qualText(m)));
+  if (m.qual === 'UNVERIFIED') parts.push(t('注意：仍有必要申请条件待核实，申请资格尚未确认。', 'Note: some necessary conditions remain unverified; eligibility is not confirmed.'));
   if (m.strengths.length) parts.push(t('优势：', 'Strengths: ') + m.strengths.slice(0, 2).map(dimLine).join(t('；', '; ')));
   if (m.gaps.length) parts.push(t('短板：', 'Gaps: ') + m.gaps.map(dimLine).join(t('；', '; ')));
   const fails = m.hard.filter(h => h.state === 'FAIL');
@@ -25456,6 +25546,7 @@ function reasonShort(p) {
   if (fail) return t('未满足：' + fail.why, 'Unmet: ' + fail.why);
   const valid = m.dims.filter(d => d.valid).sort((a, b) => b.score - a.score);
   const bits = [];
+  if (m.qual === 'UNVERIFIED') bits.push(t('资格待确认', 'Eligibility unverified'));
   if (valid.length) bits.push(t(MATCH_DIM_LABEL[valid[0].key][0], MATCH_DIM_LABEL[valid[0].key][1]) + ' ' + Math.round(valid[0].score) + t(' 分', ' pts'));
   const low = valid.length ? valid[valid.length - 1] : null;
   if (low && low.score < 65) bits.push(t('短板：', 'Gap: ') + t(MATCH_DIM_LABEL[low.key][0], MATCH_DIM_LABEL[low.key][1]) + ' ' + Math.round(low.score) + t(' 分', ' pts'));
@@ -25467,12 +25558,11 @@ function reasonShort(p) {
 function matchSummary(m, p) {
   if (isDomesticExam(p)) return t('国内统考项目：符合基本报考资格，需达到国家线 / 院校复试线。', 'Domestic exam route: eligible to apply; subject to national / institutional score lines.');
   if (m.pct == null) return t('可评价维度不足，暂无法计算综合适配度（评分依据覆盖 ' + m.coveragePct + '%）', 'Not enough scorable dimensions (' + m.coveragePct + '% basis coverage)');
-  let s = t('综合适配度 ' + m.pct + ' 分 · ' + tierText(m.tier) + ' · 评分依据覆盖 ' + m.coveragePct + '%',
-    'Composite ' + m.pct + ' · ' + tierText(m.tier) + ' · basis coverage ' + m.coveragePct + '%');
+  let s = t('综合适配度 ' + m.pct + ' 分 · ' + tierText(m.tier) + ' · ' + qualText(m) + ' · ' + confText(m),
+    'Composite ' + m.pct + ' · ' + tierText(m.tier) + ' · ' + qualText(m) + ' · ' + confText(m));
   const fail = m.hard.find(h => h.state === 'FAIL');
   if (fail) s += t(' · 未满足：' + fail.why, ' · Unmet: ' + fail.why);
-  if (m.coveragePct < MATCH_CFG.MIN_COVERAGE * 100) s += t(' · 信息不足，仅供参考', ' · Sparse data — reference only');
-  else if (m.coveragePct < MATCH_CFG.GOOD_COVERAGE * 100) s += t(' · 信息不完整', ' · Incomplete data');
+  if (m.qual === 'UNVERIFIED') s += t(' · 申请资格尚未确认', ' · Eligibility not yet confirmed');
   return s;
 }
 
@@ -25678,7 +25768,7 @@ function sidebar() {
   <aside class="sidebar">
     <div class="brand">
       <span class="brand-mark">${icon('compass', 30)}</span>
-      <div style="min-width:0"><div class="brand-name">AI Academic Planner</div><div class="brand-sub">Your future, mapped.<span class="brand-ver">v2.4</span></div></div>
+      <div style="min-width:0"><div class="brand-name">AI Academic Planner</div><div class="brand-sub">Your future, mapped.<span class="brand-ver">v2.5</span></div></div>
     </div>
     <nav class="nav">
       <div class="nav-caption">${t('工作台 WORKSPACE', 'WORKSPACE')}</div>
@@ -25807,7 +25897,7 @@ function buildAiContext() {
   focus.slice(0, 3).forEach(p => {
     const m = matchOf(p);
     L.push('· ' + p.schoolZh + ' ' + p.program + '（' + p.region + '，核验：' + p.verification + (p.lastVerified ? '，最后核验 ' + p.lastVerified : '') + '）');
-    L.push('  综合适配度：' + (m.pct == null ? '暂无法计算' : m.pct + ' 分') + '（分层：' + tierText(m.tier) + '；评分依据覆盖 ' + m.coveragePct + '%）');
+    L.push('  综合适配度：' + (m.pct == null ? '暂无法计算' : m.pct + ' 分') + '（匹配程度：' + tierText(m.tier) + '；' + qualText(m) + '；' + confText(m) + '）');
     L.push('    维度：' + m.dims.map(d => t(MATCH_DIM_LABEL[d.key][0], MATCH_DIM_LABEL[d.key][1]) + (d.valid ? ' ' + Math.round(d.score) + ' 分' : ' 不参与评分')).join('；'));
     L.push('    硬性条件：' + m.hard.map(h => t(MATCH_DIM_LABEL[h.key] ? MATCH_DIM_LABEL[h.key][0] : h.label, h.label) + '=' + h.state).join('；'));
     m.conds.forEach(cd => L.push('    - ' + cd.zh + ' → ' + ({ met: '满足', unmet: '未满足', unknown: '待补充', na: '不适用' }[cd.res.st]) + '：' + cd.res.why));
@@ -25956,13 +26046,13 @@ function pageDashboard() {
     target: String(f.targetRegion || f.region || '').trim() || nv
   };
   /* 推荐从当前画像的五维加权结果产生：分层优先 → 综合得分降序 → 覆盖率 → 核验状态 */
-  const results = DB.programs.slice().sort(matchCompare).slice(0, 3).map(p => ({ p, m: matchOf(p) }));
+  const results = DB.programs.filter(p => !isDomesticExam(p)).slice().sort(matchCompare).slice(0, 3).map(p => ({ p, m: matchOf(p) }));
   const rec = results.map(({ p, m }) => `<div class="rec-item" role="button" tabindex="0" data-act="detail" data-id="${p.id}" aria-label="${esc(pname(p))} ${esc(p.program)}">
       ${logo(p.logo, p.mark)}
       <div class="rec-main"><div class="rec-name">${pname(p)}</div><div class="rec-prog">${p.program}</div>
-        <div class="rec-meta"><span>${t('综合适配度', 'Composite fit')}: ${pctText(m, p)}</span><span>${isDomesticExam(p) ? t('需达线', 'score-line based') : t('五维加权', 'weighted') + ' · ' + t('覆盖', 'coverage') + ' ' + m.coveragePct + '%'}</span><span>Deadline: ${p.deadline || t('待核验', 'Pending')}</span></div>
+        <div class="rec-meta"><span>${t('综合适配度', 'Composite fit')}: ${pctText(m, p)}</span><span>${confText(m)}</span><span>Deadline: ${p.deadline || t('待核验', 'Pending')}</span></div>
         <div class="rec-reason">${matchSummary(m, p)}</div></div>
-      ${matchPill(matchKind(m, p))}
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${matchPill(matchKind(m, p))}${qualPill(m)}</div>
     </div>`).join('');
   const up = todoList();
   const actionItem = a => {
@@ -26869,9 +26959,9 @@ function exportReport() {
   const m = matchOf(p), c = completion();
   const rs = gapRows();
   const html = `<h2>目标项目</h2><p><b>${esc(p.schoolZh)} · ${esc(p.program)}</b>（${esc(p.countryZh || p.country || '')} · 核验：${verifyText(p.verification)}${p.lastVerified ? '，最后核验 ' + esc(p.lastVerified) : ''}）</p>
-    <p>${isDomesticExam(p) ? t('国内统考项目：符合基本报考资格，需达到国家线 / 院校复试线；五维加权评分不适用。', 'Domestic exam route: eligible to apply; subject to national / institutional score lines. Weighted scoring does not apply.') : t('综合适配度：') + '<b>' + pctText(m, p) + '</b>' + t('（分层：' + tierText(m.tier) + '；评分依据覆盖 ' + m.coveragePct + '%）', ' (tier: ' + tierText(m.tier) + '; basis coverage ' + m.coveragePct + '%)')}</p>
+    <p>${isDomesticExam(p) ? t('国内统考项目：符合基本报考资格，需达到国家线 / 院校复试线；五维加权评分不适用。', 'Domestic exam route: eligible to apply; subject to national / institutional score lines. Weighted scoring does not apply.') : t('综合适配度：') + '<b>' + pctText(m, p) + '</b>' + t('（' + tierText(m.tier) + '；' + qualText(m) + '；' + confText(m) + '）', ' (' + tierText(m.tier) + '; ' + qualText(m) + '; ' + confText(m) + ')')}</p>
     <h2>五维适配度</h2><table><thead><tr><th>维度</th><th>权重</th><th>得分</th><th>依据</th></tr></thead><tbody>
-    ${m.dims.map(d => `<tr><td>${esc(t(MATCH_DIM_LABEL[d.key][0], MATCH_DIM_LABEL[d.key][1]))}</td><td>${Math.round(d.weight * 100)}%</td><td>${d.valid ? Math.round(d.score) : '不参与评分'}</td><td>${esc(d.why)}</td></tr>`).join('')}</tbody></table>
+    ${m.dims.map(d => `<tr><td>${esc(t(MATCH_DIM_LABEL[d.key][0], MATCH_DIM_LABEL[d.key][1]))}</td><td>${Math.round(d.weight * 100)}%</td><td>${d.valid ? Math.round(d.score) : esc(dimStatusText(d))}</td><td>${esc(d.why)}</td></tr>`).join('')}</tbody></table>
     <h2>硬性条件检查</h2><table><thead><tr><th>条件</th><th>状态</th><th>说明</th></tr></thead><tbody>
     ${m.hard.map(h => `<tr><td>${esc(h.label)}</td><td>${h.state === 'PASS' ? '满足' : h.state === 'FAIL' ? '未满足' : h.state === 'UNKNOWN' ? '待核实' : '不适用'}</td><td>${esc(h.why)}</td></tr>`).join('')}</tbody></table>
     ${experiencePanel(p).replaceAll('<details>','<details open>')}
@@ -27530,7 +27620,7 @@ function programCard(p) {
       <button class="heart ${fav ? 'on' : ''}" data-act="fav" data-id="${p.id}" aria-label="favorite">${icon('heart', 18)}</button></div>
     <div class="pc-program">${p.program}</div>
     <div class="pc-tags"><span class="pill plain tiny">${t('2027 Fall', '2027 Fall')}</span>${(p.degreeZh || p.degreeEn) ? `<span class="pill plain tiny">${t(p.degreeZh, p.degreeEn)}</span>` : `<span class="pill plain tiny">${t('学位待核验', 'Degree pending')}</span>`}${p.duration ? `<span class="pill plain tiny">${p.duration}</span>` : `<span class="pill plain tiny">${t('学制待核验', 'Duration pending')}</span>`}</div>
-    <div class="pc-status">${matchPill(matchKind(m, p))}<span class="label meta-split"><span>${pctText(m, p)}</span>${isDomesticExam(p) ? `<span>${t('需达到国家线 / 院校线', 'Subject to national / institutional score lines')}</span>` : `<span>${t('五维加权', 'weighted')}</span><span>${t('覆盖', 'coverage')} ${m.coveragePct}%</span>`}</span>${verifyBadge(p.verification, p.lastVerified)}</div>
+    <div class="pc-status" style="flex-wrap:wrap">${matchPill(matchKind(m, p))}${isDomesticExam(p) ? '' : qualPill(m)}<span class="label meta-split"><span>${pctText(m, p)}</span><span>${isDomesticExam(p) ? t('按国家线 / 院校线判断', 'Score-line based') : confText(m)}</span></span>${verifyBadge(p.verification, p.lastVerified)}</div>
     <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:var(--fs-3);color:var(--muted)">
       <span>${t('学费', 'Tuition')}: ${p.tuition || t('待核验', 'Pending')}</span><span>${t('截止', 'Deadline')}: ${p.deadline || t('待核验', 'Pending')}</span></div>
     <label class="compare-check"><input type="checkbox" class="cb" data-act="compare-toggle" data-id="${p.id}" ${cmp ? 'checked' : ''}> ${cmp ? t('已加入对比', 'Added to Compare') : t('加入对比', 'Add to Compare')}</label>
@@ -27540,20 +27630,34 @@ function programCard(p) {
 }
 const TIER_ORDER = { safe: 0, match: 1, reach: 2, verify: 3, domestic: 4, unfit: 5 };
 const VERIFY_ORDER = { Verified: 0, Outdated: 1, Pending: 2 };
-/* 排序：稳妥 → 匹配 → 冲刺 → 待核实 → 暂不符合 → 国内统考；同层按得分、覆盖率、核验状态 */
+const QUAL_ORDER = { PASS: 0, UNVERIFIED: 1, FAIL: 2, DOMESTIC: 3 };
+const CONF_ORDER = { high: 0, medium: 1, low: 2 };
+/* 排序：资格已确认 → 资格待确认 → 资格不符 → 国内统考（独立分类）
+   同资格内：稳妥 → 匹配 → 冲刺；同程度内可信度高者优先；最后按得分 */
 function matchCompare(a, b) {
   const ma = matchOf(a), mb = matchOf(b);
+  const qa = QUAL_ORDER[ma.qual] == null ? 1 : QUAL_ORDER[ma.qual];
+  const qb = QUAL_ORDER[mb.qual] == null ? 1 : QUAL_ORDER[mb.qual];
+  if (qa !== qb) return qa - qb;
+  if (qa === QUAL_ORDER.DOMESTIC) {
+    return (mb.score == null ? -1 : mb.score) - (ma.score == null ? -1 : ma.score);
+  }
   const ta = TIER_ORDER[ma.tier] == null ? 3 : TIER_ORDER[ma.tier];
   const tb = TIER_ORDER[mb.tier] == null ? 3 : TIER_ORDER[mb.tier];
   if (ta !== tb) return ta - tb;
+  const ca = CONF_ORDER[ma.confidence] == null ? 2 : CONF_ORDER[ma.confidence];
+  const cb = CONF_ORDER[mb.confidence] == null ? 2 : CONF_ORDER[mb.confidence];
+  if (ca !== cb) return ca - cb;
   const sa = ma.score == null ? -1 : ma.score, sb = mb.score == null ? -1 : mb.score;
   if (sb !== sa) return sb - sa;
-  if (ma.coverage !== mb.coverage) return mb.coverage - ma.coverage;
   const va = VERIFY_ORDER[a.verification] == null ? 2 : VERIFY_ORDER[a.verification];
   const vb = VERIFY_ORDER[b.verification] == null ? 2 : VERIFY_ORDER[b.verification];
   return va - vb;
 }
 function pageMatch() {
+  const sortedPrograms = DB.programs.slice().sort(matchCompare);
+  const normalPrograms = sortedPrograms.filter(x => !isDomesticExam(x));
+  const domesticPrograms = sortedPrograms.filter(x => isDomesticExam(x));
   const dd = k => {
     const multi = ALL_MULTI.includes(k);
     const cnt = multi ? (state.filters[k] || []).length : (state.filters[k] ? 1 : 0);
@@ -27586,7 +27690,8 @@ function pageMatch() {
     ${state.moreFilters ? moreFiltersHtml() : ''}
     ${filterTags()}
   </div>
-  <div class="program-grid" id="programGrid">${DB.programs.slice().sort(matchCompare).map(programCard).join('')}</div>
+  <div class="program-grid" id="programGrid">${normalPrograms.map(programCard).join('')}</div>
+  ${domesticPrograms.length ? `<div class="analysis-h" style="margin:26px 0 6px">${t('国内统考项目 Domestic Exam Programs', 'Domestic Exam Programs')} <span class="label">${t('独立分类，不参与普通申请排序', 'separate track')}</span></div><div class="program-grid" id="programGridDomestic">${domesticPrograms.map(programCard).join('')}</div>` : ''}
   <div id="emptyFilter" style="display:none;padding:40px 20px;text-align:center;color:#64748B;border:1px dashed #CBD5E1;border-radius:12px;margin-top:16px">
     ${icon('search', 20)}<div style="margin-top:10px">${t('当前筛选条件下没有项目。点击「清空筛选」查看全部项目。', 'No programs match the current filters. Click "Clear all" to see every program.')}</div></div>`;
 }
@@ -27656,13 +27761,20 @@ function pageDetail() {
     </div>
     <div class="detail-right">
       <section class="card"><h2 class="card-title">${t('匹配分析 Match Analysis', 'Match Analysis')}</h2>
-        <div class="ring-wrap">${matchPill(matchKind(m, p))}${ring(m.pct == null ? '—' : m.pct + '分')}</div>
-        <div style="font-size:var(--fs-3);color:var(--muted);margin-top:6px">${isDomesticExam(p) ? t('国内统考项目不适用五维加权评分；请以国家线 / 院校复试线为准。', 'Five-dimension scoring does not apply to domestic exam programs; follow national / institutional score lines.') : t('综合适配度 = 五维加权得分（权重 30/20/20/15/15），缺失维度按有效权重归一化；当前评分依据覆盖 ' + m.coveragePct + '%', 'Composite = weighted five-dimension score (30/20/20/15/15), re-normalised over available dimensions; basis coverage ' + m.coveragePct + '%')}</div>
+        <div class="ring-wrap">${ring(m.pct == null ? '—' : m.pct + '分')}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">${matchPill(matchKind(m, p))}${qualPill(m)}${confPill(m)}</div>
+        <div style="font-size:var(--fs-3);color:var(--muted);margin-top:8px;line-height:1.7">
+          <div><b>${t('匹配程度', 'Match tier')}：</b>${tierText(m.tier)} · ${esc(m.tierWhy)}</div>
+          <div><b>${t('信息可信度', 'Confidence')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : confText(m)}</div>
+          <div><b>${t('资格状态', 'Eligibility')}：</b>${qualText(m)}</div>
+          ${isDomesticExam(p) ? '' : `<div>${t('综合适配度 = 五维加权得分（权重 30/20/20/15/15），仅对有效维度归一化。', 'Composite = weighted five-dimension score (30/20/20/15/15), normalised over available dimensions only.')}</div>`}
+        </div>
         <div class="red-note">* ${t('反映背景与项目要求的相对适配程度，不代表录取概率', 'Reflects relative alignment with requirements — not admission probability')}</div>
+        ${m.qual === 'UNVERIFIED' ? `<div class="red-note">${icon('alert', 12)} ${t('仍有必要申请条件待核实，申请资格尚未确认。', 'Some necessary conditions remain unverified; eligibility is not confirmed.')}</div>` : ''}
         ${isDomesticExam(p) ? '' : `
         <div class="analysis-h">${t('五维适配度 Five-dimension Fit', 'Five-dimension Fit')} <span class="label">${t('覆盖', 'coverage')} ${m.coveragePct}%</span></div>
         <ul class="fit-list">
-          ${m.dims.map(d => `<li>${!d.valid ? icon('info', 13) : d.score >= 80 ? icon('check', 13) : d.score >= 65 ? icon('info', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.key][0], MATCH_DIM_LABEL[d.key][1]))}</b>${d.valid ? ' ' + Math.round(d.score) + t(' 分', ' pts') : t(' 不参与评分', ' not scored')} <span class="muted">（${t('权重', 'weight')} ${Math.round(d.weight * 100)}%）${esc(d.why)}</span></span></li>`).join('')}
+          ${m.dims.map(d => `<li>${!d.valid ? icon('info', 13) : d.score >= 80 ? icon('check', 13) : d.score >= 65 ? icon('info', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.key][0], MATCH_DIM_LABEL[d.key][1]))}</b>${d.valid ? ' ' + Math.round(d.score) + t(' 分', ' pts') : ''} <span class="muted">（${t('权重', 'weight')} ${Math.round(d.weight * 100)}% · ${esc(dimStatusText(d))}）${esc(d.why)}</span></span></li>`).join('')}
         </ul>
         <div class="analysis-h">${t('硬性条件检查 Hard Requirements', 'Hard Requirements')}</div>
         <ul class="fit-list">
@@ -27714,7 +27826,7 @@ function cmpCell(row, p) {
     case 'tuition': return has(p.tuition) ? esc(p.tuition) : nd();
     case 'match':
       return `<div>${matchPill(matchKind(m, p))}</div>
-        <div class="label" style="margin-top:4px">${isDomesticExam(p) ? t('需达到国家线 / 院校线', 'Subject to national / institutional score lines') : pctText(m, p) + ' · ' + t('五维加权', 'weighted') + ' · ' + t('覆盖', 'coverage') + ' ' + m.coveragePct + '%'}</div>
+        <div class="label" style="margin-top:4px">${isDomesticExam(p) ? t('需达到国家线 / 院校线', 'Subject to national / institutional score lines') : pctText(m, p) + ' · ' + qualText(m) + ' · ' + confText(m)}</div>
         ${m.unmetList.filter(c => c.min).length ? `<div class="label" style="margin-top:4px;color:var(--red)">${t('未满足最低要求：', 'Below minimum: ') + m.unmetList.filter(c => c.min).map(c => esc(c.zh)).join('；')}</div>` : ''}`;
     case 'gpa': return withText(p.gpaReq.display, p.gpaReq.official_text);
     case 'language': return withText(p.langReq.display, p.langReq.official_text);
