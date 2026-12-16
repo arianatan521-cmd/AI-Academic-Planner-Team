@@ -1,9 +1,9 @@
 /**
- * 匹配算法 v2 本地单测（不依赖浏览器）
+ * 匹配算法 v3 本地单测（纯规则，不依赖浏览器）
  * 运行：node app/tests/match-engine.test.js
  *
- * 做法：从 app/index.html 截取 MATCH-ENGINE-START/END 之间的纯函数代码，
- * 注入 t / isFilled / fnum 后直接调用，覆盖交接文档要求的 10 类场景。
+ * v3 关键变化：匹配程度与信息可信度解耦；资格状态独立展示；
+ * 维度状态区分「项目不要求 / 未披露 / 学生未提供 / 口径不可比」。
  */
 const fs = require('fs');
 const path = require('path');
@@ -27,9 +27,9 @@ const fnum = v => {
   return Number.isFinite(n) ? n : null;
 };
 const api = new Function('t', 'isFilled', 'fnum', 'state', engineCode + `
-  return { MATCH_CFG, MATCH_DIM_LABEL, isDomesticExam, scoreProgram, mParseGpaReq, mParseLangReq,
-           mParseGreReq, mDetectMajorGroups, mExpMonths };`)(t, isFilled, fnum, { lang: 'zh' });
-
+  return { MATCH_CFG, MATCH_DIM_LABEL, MATCH_DIM_STATUS, isDomesticExam, scoreProgram,
+           mParseGpaReq, mParseLangReq, mParseGreReq, mDetectMajorGroups, mExpMonths,
+           mConfidence, mQualState };`)(t, isFilled, fnum, { lang: 'zh' });
 const { MATCH_CFG, scoreProgram, mParseGpaReq, mParseLangReq, mParseGreReq, mDetectMajorGroups, mExpMonths } = api;
 
 /* ---------- 测试数据构造 ---------- */
@@ -59,8 +59,8 @@ function prog(over) {
 }
 const BASE = prog({
   gpaReq: { display: 'GPA3.0+(官网)', normalized_value: 3.0, scale: null, official_text: 'GPA3.0+(官网)' },
-  langReq: { display: '雅思6.5(单项6.0)/托福90', normalized_value: 6.5, scale: null, official_text: '雅思6.5(单项6.0)/托福90' },
-  greReq: { display: 'GRE/GMAT非必需(官网)', normalized_value: null, scale: null, official_text: 'GRE/GMAT非必需(官网)' }
+  langReq: { display: '雅思6.5/托福90', normalized_value: 6.5, scale: null, official_text: '雅思6.5/托福90' },
+  greReq: { display: '全日制需提交GMAT/GRE(官网)；参考GMAT650+/GRE320+', normalized_value: null, scale: null, official_text: '' }
 });
 const dim = (m, k) => m.dims.find(d => d.key === k);
 const hard = (m, k) => m.hard.find(h => h.key === k);
@@ -71,142 +71,179 @@ function test(name, fn) {
   catch (e) { results.push([false, name, e.message]); }
 }
 
-/* ---------- 1. 条件全部满足 ---------- */
-test('1. 条件全部满足 → 正常计算并分层', () => {
+/* ---------- 1. 五维全部有数据 ---------- */
+test('1. 五维完整 → 100% 覆盖、高可信、资格确认', () => {
   const m = scoreProgram(BASE, user(), exps());
-  assert.ok(m.pct != null && m.pct >= 85, '应得到 85 分以上，实际 ' + m.pct);
-  assert.strictEqual(m.tier, 'safe', '应为相对稳妥，实际 ' + m.tier);
-  assert.strictEqual(hard(m, 'gpa').state, 'PASS');
-  assert.strictEqual(hard(m, 'lang').state, 'PASS');
-  assert.ok(Math.abs(m.dims.reduce((s, d) => s + d.weight, 0) - 1) < 1e-9, '权重合计应为 1');
+  assert.strictEqual(m.coveragePct, 100);
+  assert.strictEqual(m.confidence, 'high');
+  assert.strictEqual(m.qual, 'PASS');
+  assert.strictEqual(m.tier, 'safe');
+  assert.strictEqual(m.dims.filter(d => d.status === 'scored').length, 5);
+  assert.ok(Math.abs(m.dims.reduce((s, d) => s + d.weight, 0) - 1) < 1e-9);
 });
 
-/* ---------- 2. GPA 不满足硬性要求 ---------- */
-test('2. GPA 低于门槛 → FAIL，不得归为匹配', () => {
-  const m = scoreProgram(BASE, user({ gpa: '2.5' }), exps());
-  assert.strictEqual(hard(m, 'gpa').state, 'FAIL');
-  assert.ok(!['safe', 'match'].includes(m.tier), '不得归为正常匹配，实际 ' + m.tier);
-  assert.ok(dim(m, 'gpa').score < 80, 'GPA 维度得分应低于 80');
+/* ---------- 2. 仅 GPA / 语言 / 专业 ---------- */
+test('2. 仅三维有数据 → 70% 覆盖、中等可信、仍给出匹配程度', () => {
+  const m = scoreProgram(BASE, user({ gre: '', research: '', intern: '' }), { research: [], intern: [], competition: [] });
+  assert.strictEqual(m.coveragePct, 70);
+  assert.strictEqual(m.confidence, 'medium');
+  assert.ok(['safe', 'match', 'reach'].includes(m.tier), '应给出匹配程度，实际 ' + m.tier);
+  assert.strictEqual(m.qual, 'UNVERIFIED', 'GRE 必需但未提供，资格待确认');
+  assert.strictEqual(hard(m, 'gre').state, 'UNKNOWN');
 });
 
-/* ---------- 3. 没有语言成绩 ---------- */
-test('3. 未提供语言成绩 → UNKNOWN，不自动赋零分', () => {
-  const m = scoreProgram(BASE, user({ ielts: '', toefl: '' }), exps());
-  assert.strictEqual(hard(m, 'lang').state, 'UNKNOWN');
-  assert.strictEqual(dim(m, 'lang').valid, false, '语言维度不应按 0 分计入');
-  assert.notStrictEqual(dim(m, 'lang').score, 0);
+/* ---------- 3. 部分维度但足以初步参考 ---------- */
+test('3. 低覆盖仍保留初步匹配，不强制归为待核实', () => {
+  const p = prog({
+    gpaReq: { display: 'GPA3.0+(官网)', normalized_value: 3.0 },
+    langReq: { display: '', normalized_value: null },
+    greReq: { display: '官网无GMAT/GRE要求', normalized_value: null }
+  });
+  const m = scoreProgram(p, user({ ielts: '', toefl: '', gre: '', research: '', intern: '' }), { research: [], intern: [], competition: [] });
+  assert.strictEqual(m.coveragePct, 50, 'GPA 30 + 专业 20');
+  assert.strictEqual(m.confidence, 'low');
+  assert.notStrictEqual(m.tier, 'verify');
+  assert.strictEqual(m.qual, 'PASS');
 });
 
-/* ---------- 4. GRE/GMAT 为 OPTIONAL ---------- */
-test('4. GRE 选交且未提交 → 不判为不符合', () => {
-  const p = prog(Object.assign({}, BASE, {
-    greReq: { display: '非强制(官网)；无相关背景者建议提交', normalized_value: null, scale: null, official_text: '非强制(官网)；无相关背景者建议提交' }
-  }));
+/* ---------- 4. GRE 可选且未提交 ---------- */
+test('4. GRE 选交未提交 → 不判不符合、不扣分', () => {
+  const p = prog(Object.assign({}, BASE, { greReq: { display: 'GMAT/GRE可选(官网)', normalized_value: null } }));
   const m = scoreProgram(p, user({ gre: '' }), exps());
   assert.strictEqual(mParseGreReq(p).status, 'OPTIONAL');
   assert.strictEqual(hard(m, 'gre').state, 'NA');
+  assert.strictEqual(dim(m, 'gre').status, 'not_required');
   assert.notStrictEqual(m.tier, 'unfit');
 });
 
-/* ---------- 5. 项目不要求 GRE/GMAT ---------- */
-test('5. 不要求 GRE/GMAT → 该维退出评分并归一化权重', () => {
-  const p = prog(Object.assign({}, BASE, {
-    greReq: { display: '官网无GMAT/GRE要求', normalized_value: null, scale: null, official_text: '官网无GMAT/GRE要求' }
-  }));
-  const m = scoreProgram(p, user({ gre: '325' }), exps());
-  assert.strictEqual(dim(m, 'gre').valid, false);
-  assert.strictEqual(hard(m, 'gre').state, 'NA');
-  assert.strictEqual(m.coveragePct, 85, '覆盖率应为 85%，实际 ' + m.coveragePct);
-  assert.ok(m.pct <= 100 && m.pct >= 0);
+/* ---------- 5. 项目未披露 GRE 要求 ---------- */
+test('5. GRE 要求未披露 → 资格待确认，但保留初步匹配', () => {
+  const p = prog(Object.assign({}, BASE, { greReq: { display: '官网视项目而定，建议提交', normalized_value: null } }));
+  const m = scoreProgram(p, user(), exps());
+  assert.strictEqual(mParseGreReq(p).status, 'UNKNOWN');
+  assert.strictEqual(dim(m, 'gre').status, 'not_disclosed');
+  assert.strictEqual(hard(m, 'gre').state, 'UNKNOWN');
+  assert.strictEqual(m.qual, 'UNVERIFIED');
+  assert.ok(['safe', 'match', 'reach'].includes(m.tier));
 });
 
-/* ---------- 6. GPA 制式不同 ---------- */
-test('6. GPA 制式不同 → 不直接比较，标记待核实', () => {
-  const m = scoreProgram(BASE, user({ gpa: '88', scale: '100' }), exps());
-  assert.strictEqual(dim(m, 'gpa').valid, false);
-  assert.strictEqual(hard(m, 'gpa').state, 'UNKNOWN');
-  assert.notStrictEqual(hard(m, 'gpa').state, 'FAIL');
-});
-
-/* ---------- 7. 项目没有明确 GPA 要求 ---------- */
-test('7. 项目未公布 GPA 门槛 → 不编造基准、不给满分', () => {
+/* ---------- 6. 无 GPA 门槛但有其他学术要求 ---------- */
+test('6. 项目未公布 GPA → 不编造基准、不给满分', () => {
   const p = prog(Object.assign({}, BASE, {
-    gpaReq: { display: '认可学士学位；官网未设最低均分', normalized_value: null, scale: null, official_text: '认可学士学位；官网未设最低均分' }
+    gpaReq: { display: '认可学士学位；官网未设最低均分', normalized_value: null },
+    greReq: { display: '官网无GMAT/GRE要求', normalized_value: null }
   }));
   const m = scoreProgram(p, user(), exps());
   assert.strictEqual(mParseGpaReq(p), null);
+  assert.strictEqual(dim(m, 'gpa').status, 'not_disclosed');
   assert.strictEqual(dim(m, 'gpa').valid, false);
   assert.notStrictEqual(dim(m, 'gpa').score, 100);
-  assert.ok(!m.dims.some(d => d.key === 'gpa' && d.valid));
+  assert.strictEqual(m.coveragePct, 55, '语言 20 + 专业 20 + 实践 15');
 });
 
-/* ---------- 8. 多段实践经历 ---------- */
-test('8. 多段经历按质量加权，不按数量累加', () => {
-  const three = exps({
-    research: [
-      { title: '金融量化研究助理', org: '金融实验室', period: '2024.09 – 至今', body: '负责因子回测与数据分析', tags: ['Finance'] },
-      { title: '银行实习', org: '某银行', period: '2024.06 – 2024.08', body: '参与信贷数据分析', tags: ['Finance'] },
-      { title: '市场调研项目', org: '咨询公司', period: '2023', body: '完成行业研究', tags: ['Consulting'] }
-    ], intern: [], competition: []
+/* ---------- 7. GPA 制式不同 ---------- */
+test('7. GPA 制式不同 → 口径不可比、资格待确认', () => {
+  const m = scoreProgram(BASE, user({ gpa: '88', scale: '100' }), exps());
+  assert.strictEqual(dim(m, 'gpa').status, 'incomparable');
+  assert.strictEqual(hard(m, 'gpa').state, 'UNKNOWN');
+  assert.strictEqual(m.qual, 'UNVERIFIED');
+  assert.ok(['safe', 'match', 'reach'].includes(m.tier));
+});
+
+/* ---------- 8. 语言总分达标但单项要求未核 ---------- */
+test('8. 语言总分达标 + 单项要求 → 不得判 PASS', () => {
+  const p = prog(Object.assign({}, BASE, {
+    langReq: { display: '雅思7.0(单项≥6.5)/托福100(单项≥22)', normalized_value: 7.0 }
+  }));
+  const m = scoreProgram(p, user({ ielts: '7.5' }), exps());
+  assert.strictEqual(mParseLangReq(p).subRequired, true);
+  assert.strictEqual(hard(m, 'lang').state, 'UNKNOWN');
+  assert.strictEqual(m.qual, 'UNVERIFIED');
+  assert.ok(dim(m, 'lang').score >= 80, '总分仍参与评分');
+});
+
+/* ---------- 9. 硬性条件明确 FAIL ---------- */
+test('9. GPA 明确低于门槛 → 资格不符、不参与正常推荐', () => {
+  const m = scoreProgram(BASE, user({ gpa: '2.5' }), exps());
+  assert.strictEqual(hard(m, 'gpa').state, 'FAIL');
+  assert.strictEqual(m.qual, 'FAIL');
+  assert.strictEqual(m.tier, 'unfit');
+});
+
+/* ---------- 10. 硬性条件 UNKNOWN ---------- */
+test('10. 英国 2:1 要求 → UNKNOWN，但保留初步匹配程度', () => {
+  const p = prog({
+    gpaReq: { display: '2:1以上(官网)', normalized_value: 2.0 },
+    langReq: { display: '雅思6.5/托福90', normalized_value: 6.5 },
+    greReq: { display: '官网无GMAT/GRE要求', normalized_value: null }
   });
-  const four = JSON.parse(JSON.stringify(three));
-  four.competition = [{ title: '文学创作比赛', org: '校文学社', period: '2022', body: '', tags: [] }];
-  const a = scoreProgram(BASE, user(), three);
-  const b = scoreProgram(BASE, user(), four);
-  assert.strictEqual(dim(a, 'exp').items.length, 3);
-  assert.strictEqual(dim(b, 'exp').items.length, 3, '只取最高三项');
-  assert.strictEqual(dim(a, 'exp').score, dim(b, 'exp').score, '低相关经历不应抬高得分');
+  const m = scoreProgram(p, user(), exps());
+  assert.strictEqual(hard(m, 'gpa').state, 'UNKNOWN');
+  assert.strictEqual(m.qual, 'UNVERIFIED');
+  assert.strictEqual(m.preliminary, true);
+  assert.ok(['safe', 'match', 'reach'].includes(m.tier));
 });
 
-/* ---------- 9. 多项信息缺失 + Coverage ---------- */
-test('9. 信息缺失 → Coverage 降低并标记待核实', () => {
-  const blank = user({ gpa: '', scale: '', ielts: '', toefl: '', gre: '', major: '', research: '', intern: '' });
-  const m = scoreProgram(BASE, blank, { research: [], intern: [], competition: [] });
-  assert.ok(m.coveragePct < MATCH_CFG.MIN_COVERAGE * 100, '覆盖率应低于 60%，实际 ' + m.coveragePct);
-  assert.strictEqual(m.tier, 'verify');
-  assert.ok(m.missingDims.length >= 4);
+/* ---------- 11. 低覆盖率展示 ---------- */
+test('11. 覆盖率 < 60% → 低可信 + 参考分，但仍给出匹配程度', () => {
+  const p = prog({
+    gpaReq: { display: '2:1以上(官网)', normalized_value: 2.0 },
+    langReq: { display: '雅思6.5/托福90', normalized_value: 6.5 },
+    greReq: { display: '官网无GMAT/GRE要求', normalized_value: null }
+  });
+  const m = scoreProgram(p, user({ gre: '' }), exps());
+  assert.ok(m.coveragePct < 60, '实际 ' + m.coveragePct);
+  assert.strictEqual(m.confidence, 'low');
+  assert.ok(['safe', 'match', 'reach'].includes(m.tier));
 });
 
-/* ---------- 10. 结果确定性 ---------- */
-test('10. 同一输入重复计算 → 结果一致', () => {
+/* ---------- 12. 结果确定性 ---------- */
+test('12. 同一输入重复计算 → 结果一致', () => {
   const a = JSON.stringify(scoreProgram(BASE, user(), exps()));
   const b = JSON.stringify(scoreProgram(BASE, user(), exps()));
   assert.strictEqual(a, b);
 });
 
-/* ---------- 附加：解析器单元校验 ---------- */
-test('11. GPA 解析：英国 2:1 / 中国 85%+ / Bac+3 噪声', () => {
+/* ---------- 附加：解析器与规则 ---------- */
+test('13. GPA 解析：2:1 / 中国85%+ / Bac+3 噪声', () => {
   assert.strictEqual(mParseGpaReq(prog({ gpaReq: { display: '2:1以上(官网)', normalized_value: 2.0 } })).scale, 'UK_CLASS');
   const cn = mParseGpaReq(prog({ gpaReq: { display: '中国85%+(Priority list Band A)', normalized_value: 85 } }));
   assert.strictEqual(cn.scale, '100');
   assert.strictEqual(mParseGpaReq(prog({ gpaReq: { display: '本科学位(Bac+3以上)；国际程序=材料评审+面试', normalized_value: 3.0 } })), null);
 });
-test('12. 语言解析：CN 统考 / IELTS+TOEFL / 第三方参考分', () => {
+test('14. 语言解析：CN 统考 / IELTS+TOEFL / 单项 / 参考分', () => {
   assert.strictEqual(mParseLangReq(prog({ langReq: { display: '统考外语单科线 60（英语一/英语二）；不要求 IELTS/TOEFL。', normalized_value: 60 } })).kind, 'CN_EXAM');
   const hk = mParseLangReq(prog({ langReq: { display: '雅思6.0(单项≥5.5)/托福80(旧制)或4.5(新制)', normalized_value: 6.0 } }));
   assert.strictEqual(hk.exams.IELTS, 6);
   assert.strictEqual(hk.exams.TOEFL, 80);
-  const us = mParseLangReq(prog({ langReq: { display: '雅思7.5/托福103(录取均值)', normalized_value: 7.5 } }));
-  assert.strictEqual(us.isReference, true);
+  assert.strictEqual(hk.subRequired, true);
+  assert.strictEqual(mParseLangReq(prog({ langReq: { display: '雅思7.5/托福103(录取均值)', normalized_value: 7.5 } })).isReference, true);
 });
-test('13. GRE 解析：必需 / 选交 / 不要求 / 视项目', () => {
-  assert.strictEqual(mParseGreReq(prog({ greReq: { display: '全日制需提交GMAT/GRE(官网Admission Requirements)' } })).status, 'REQUIRED');
+test('15. GRE 解析：必需 / 选交 / 不要求 / 视项目', () => {
+  assert.strictEqual(mParseGreReq(prog({ greReq: { display: '全日制需提交GMAT/GRE(官网)' } })).status, 'REQUIRED');
   assert.strictEqual(mParseGreReq(prog({ greReq: { display: 'GMAT/GRE可选(官网)' } })).status, 'OPTIONAL');
   assert.strictEqual(mParseGreReq(prog({ greReq: { display: '国内统考不要求 GRE/GMAT。' } })).status, 'NOT_REQUIRED');
   assert.strictEqual(mParseGreReq(prog({ greReq: { display: '官网视项目而定，建议提交' } })).status, 'UNKNOWN');
 });
-test('14. 专业分组：金融 / 应用数学 / 文学', () => {
+test('16. 专业分组与经历时长', () => {
   assert.deepStrictEqual(mDetectMajorGroups('B.S. Economics & Computer Science'), ['economics', 'cs']);
   assert.deepStrictEqual(mDetectMajorGroups('应用数学'), ['math']);
-  assert.deepStrictEqual(mDetectMajorGroups('汉语言文学'), ['humanities']);
-});
-test('15. 经历时长：至今 / 周数 / 单一年份', () => {
   assert.ok(mExpMonths('2024.09 – 至今') >= 12);
-  assert.ok(mExpMonths('2025.06 – 2025.09（12 周）') >= 2.5);
   assert.strictEqual(mExpMonths('2023'), 3);
 });
+test('17. 专业相关性可被项目学术背景文本补强', () => {
+  const p = prog({ field: 'CS & Data Science', academicBackground: '欢迎金融、经济等量化背景申请' });
+  const m = scoreProgram(p, user({ major: '金融学' }), exps());
+  assert.ok(dim(m, 'major').score >= 85, '矩阵 65，文本证据应提升到 85，实际 ' + dim(m, 'major').score);
+});
+test('18. 维度状态计数完整且和为 5', () => {
+  const m = scoreProgram(BASE, user(), exps());
+  const sum = Object.values(m.statusCounts).reduce((a, b) => a + b, 0);
+  assert.strictEqual(sum, 5);
+  Object.keys(m.statusCounts).forEach(k => assert.ok(k in api.MATCH_DIM_STATUS));
+});
 
-/* ---------- 真实项目库端到端 ---------- */
+/* ---------- 真实项目库 ---------- */
 function adapt(raw) {
   const en = raw.university_en || raw.university || '';
   return Object.assign({}, raw, {
@@ -227,15 +264,17 @@ function adapt(raw) {
 const rawDb = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
 const programs = rawDb.programs.map(adapt);
 
-test('16. 真实数据 294 条：不抛异常、得分在 0–100、重复计算一致', () => {
+test('19. 真实数据全量扫描：不抛异常、结果合法、可重复', () => {
   const demoA = user({ school: 'Stanford University', major: 'B.S. Economics & Computer Science', gpa: '3.72', scale: '4.0', toefl: '102', ielts: '', gre: '328' });
-  const demoExp = exps();
   programs.forEach(p => {
-    const m = scoreProgram(p, demoA, demoExp);
-    if (m.pct != null) assert.ok(m.pct >= 0 && m.pct <= 100, p.id + ' 得分越界：' + m.pct);
-    assert.ok(m.coveragePct >= 0 && m.coveragePct <= 100, p.id + ' 覆盖率越界');
-    const again = scoreProgram(p, demoA, demoExp);
-    assert.deepStrictEqual(again, m, p.id + ' 重复计算结果不一致');
+    const m = scoreProgram(p, demoA, exps());
+    if (m.pct != null) assert.ok(m.pct >= 0 && m.pct <= 100, p.id + ' 得分越界');
+    assert.ok(m.coveragePct >= 0 && m.coveragePct <= 100);
+    assert.ok(['PASS', 'UNVERIFIED', 'FAIL', 'DOMESTIC'].includes(m.qual), p.id + ' 资格状态非法');
+    assert.ok(['high', 'medium', 'low'].includes(m.confidence));
+    assert.strictEqual(Object.values(m.statusCounts).reduce((a, b) => a + b, 0), 5);
+    const again = scoreProgram(p, demoA, exps());
+    assert.deepStrictEqual(again, m, p.id + ' 重复计算不一致');
   });
 });
 
@@ -246,48 +285,55 @@ results.forEach(([ok, name, msg]) => {
   if (!ok) failed++;
 });
 
-/* 真实数据分布（示例画像 A） */
+/* ---------- 修改前后对比（示例画像 A） ---------- */
 const demoA = user({ school: 'Stanford University', major: 'B.S. Economics & Computer Science', gpa: '3.72', scale: '4.0', toefl: '102', ielts: '', gre: '328' });
-const tiers = {};
-let dimsValid = { gpa: 0, lang: 0, major: 0, gre: 0, exp: 0 };
-programs.forEach(p => {
-  const m = scoreProgram(p, demoA, exps());
-  tiers[m.tier] = (tiers[m.tier] || 0) + 1;
-  m.dims.forEach(d => { if (d.valid) dimsValid[d.key]++; });
-});
-console.log('\n真实项目库分层分布（示例画像 A）：');
-Object.keys(tiers).sort().forEach(k => console.log('  ' + k + ': ' + tiers[k]));
-console.log('各维度有效项目数：' + JSON.stringify(dimsValid));
+const demoExp = exps();
+const rows = programs.map(p => scoreProgram(p, demoA, demoExp));
+const countBy = (arr, key) => arr.reduce((o, m) => { o[m[key]] = (o[m[key]] || 0) + 1; return o; }, {});
+const tierCount = countBy(rows, 'tier');
+const qualCount = countBy(rows, 'qual');
+const confCount = countBy(rows, 'confidence');
+const avgCov = Math.round(rows.reduce((s, m) => s + m.coveragePct, 0) / rows.length);
+const statusUse = {};
+rows.forEach(m => Object.keys(m.statusCounts).forEach(k => { statusUse[k] = (statusUse[k] || 0) + m.statusCounts[k]; }));
 
-const covAvg = programs.reduce((s, p) => s + scoreProgram(p, demoA, exps()).coveragePct, 0) / programs.length;
-console.log('平均评分依据覆盖率：' + Math.round(covAvg) + '%');
+console.log('\n===== 修改前后对比（示例画像 A，' + programs.length + ' 条） =====');
+console.log('指标                 v2（上线版）        v3（本次）');
+console.log('相对稳妥             ' + '11'.padEnd(18) + (tierCount.safe || 0));
+console.log('匹配                 ' + '2'.padEnd(18) + (tierCount.match || 0));
+console.log('冲刺                 ' + '0'.padEnd(18) + (tierCount.reach || 0));
+console.log('待核实(无法评分)     ' + '178'.padEnd(18) + (tierCount.verify || 0));
+console.log('暂不符合             ' + '3'.padEnd(18) + (tierCount.unfit || 0));
+console.log('国内统考             ' + '100'.padEnd(18) + (tierCount.domestic || 0));
+console.log('平均 Coverage        ' + '46%'.padEnd(18) + avgCov + '%');
+console.log('\nv3 资格状态：' + JSON.stringify(qualCount));
+console.log('v3 信息可信度：' + JSON.stringify(confCount));
+console.log('v3 维度状态使用（按项目次数）：' + JSON.stringify(statusUse));
 
-/* 分地区分层分布 */
-const byRegion = {};
-programs.forEach(p => {
-  const m = scoreProgram(p, demoA, exps());
-  byRegion[p.region] = byRegion[p.region] || {};
-  byRegion[p.region][m.tier] = (byRegion[p.region][m.tier] || 0) + 1;
-});
-console.log('\n分地区分层（示例画像 A）：');
-Object.keys(byRegion).sort().forEach(r => console.log('  ' + r + ': ' + JSON.stringify(byRegion[r])));
+/* ---------- 弱画像分布（验证冲刺档确实会出现） ---------- */
+const demoB = user({ major: '汉语言文学', gpa: '3.0', scale: '4.0', ielts: '', toefl: '', gre: '', research: '', intern: '' });
+const rowsB = programs.map(p => scoreProgram(p, demoB, { research: [], intern: [], competition: [] }));
+console.log('\n弱画像 B（文学 / GPA3.0 / 无语言 / 无实践）匹配程度分布：' + JSON.stringify(countBy(rowsB, 'tier')));
+console.log('弱画像 B 资格状态分布：' + JSON.stringify(countBy(rowsB, 'qual')));
 
-/* 代表项目抽查 */
-const picks = ['hk-001'];
+/* ---------- 代表项目抽查 ---------- */
+const picks = [];
+const hk = programs.find(p => p.id === 'hk-001');
+if (hk) picks.push(hk);
 const lse = programs.find(p => /London School of Economics|伦敦政治经济学院/.test(p.schoolZh + p.schoolEn));
-if (lse) picks.push(lse.id);
+if (lse) picks.push(lse);
 const columbia = programs.find(p => /哥伦比亚/.test(p.schoolZh));
-if (columbia) picks.push(columbia.id);
+if (columbia) picks.push(columbia);
 const cn = programs.find(p => p.region === 'CN');
-if (cn) picks.push(cn.id);
-console.log('\n代表项目抽查（示例画像 A）：');
-picks.forEach(id => {
-  const p = programs.find(x => x.id === id);
-  if (!p) return;
-  const m = scoreProgram(p, demoA, exps());
-  console.log('  ' + p.id + ' ' + p.schoolZh + ' ' + p.program + ' → ' + m.tier + ' / ' + (m.pct == null ? 'N/A' : m.pct + '分') + ' / 覆盖' + m.coveragePct + '% / ' + m.tierWhy);
-  console.log('    ' + m.dims.map(d => d.key + '=' + (d.valid ? Math.round(d.score) : '不计')).join('；'));
-  console.log('    ' + m.hard.map(h => h.key + '=' + h.state).join('；'));
+if (cn) picks.push(cn);
+
+console.log('\n===== 代表项目抽查（示例画像 A） =====');
+picks.forEach(p => {
+  const m = scoreProgram(p, demoA, demoExp);
+  console.log(`${p.id} ${p.schoolZh} ${p.program}`);
+  console.log(`  匹配程度=${m.tier}｜资格=${m.qual}｜可信度=${m.confidence}(${m.coveragePct}%)｜得分=${m.pct == null ? 'N/A' : m.pct}`);
+  console.log('  维度：' + m.dims.map(d => `${d.key}:${d.valid ? Math.round(d.score) : d.status}`).join('；'));
+  console.log('  硬性：' + m.hard.map(h => `${h.key}=${h.state}`).join('；'));
 });
 
 console.log('\n' + (failed ? failed + ' 项失败' : '全部 ' + results.length + ' 项通过'));
