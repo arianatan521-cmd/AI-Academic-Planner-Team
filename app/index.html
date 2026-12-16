@@ -842,6 +842,7 @@ body.dark-sidebar :focus-visible{outline-color:#9dc6f8}
 .form-actions [data-act="rd-clear"]{margin-right:auto;color:#984535}
 /* ---- v4.0 推荐决策面板 ---- */
 .v4-panel{margin-top:18px}
+.v5-axis{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:8px 10px;background:#fafbfc;border:1px dashed var(--line);border-radius:8px}
 .v4-cat{margin-top:14px}
 .v4-cat-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .v4-rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
@@ -25045,6 +25046,19 @@ const MATCH_CFG = {
     POOL_PREVIEW: 12,
     /* 正式推荐中同一院校最多入选数（选校组合多样性；0 = 关闭） */
     MAX_PER_SCHOOL: 2
+  },
+  /* ===== v5.0 第二轴：项目严格度（要求分位）与象限 ===== */
+  V5: {
+    /* 计算要求分位所需的最小样本组（少于该值不参与严格度） */
+    MIN_GROUP_N: 8,
+    /* 排序时先把 D 分桶（0.25σ 一档），同桶内优先更严格的项目 */
+    D_BUCKET: 0.25,
+    STRICT_EPS: 0.02,
+    /* 严格度分位切点：低 / 中 / 高 */
+    CUT_LOW: 0.33,
+    CUT_HIGH: 0.67,
+    /* 匹配名额中，优先给“优选象限（有优势且高严格度）”的比例 */
+    MATCH_VALUE_SHARE: 0.5
   }
 };
 const MATCH_DIM_LABEL = {
@@ -25910,6 +25924,239 @@ function mV4Recommend(programs, form, exps, opts) {
     }
   };
 }
+/* ==================================================================
+ * v5.0 第二轴：项目严格度（Program Strictness）
+ * 只对“项目要求”做分位，不引入学生侧分位边际：
+ * strict_i = Σ α_j · P_lib,同一体系(r_ij) / Σ α_j
+ * P_lib 为该项目要求在同学制/同考试项目库中的中位秩分位（0~1）
+ * 严格度只描述“这个项目有多挑”，不描述学生优势；与 D 组成二维判断
+ * ================================================================== */
+function mRound3(n) { return Math.round(n * 1000) / 1000; }
+function mPctRank(sorted, v) {
+  if (!sorted || !sorted.length) return null;
+  let lo = 0, hi = sorted.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (sorted[mid] < v) lo = mid + 1; else hi = mid; }
+  let hi2 = lo;
+  while (hi2 < sorted.length && sorted[hi2] === v) hi2++;
+  return ((lo + hi2) / 2) / sorted.length;
+}
+function mV5StrictBuckets(programs) {
+  const keys = ['gpa:4.0', 'gpa:5.0', 'gpa:100', 'lang:IELTS', 'lang:TOEFL', 'lang:PTE', 'gre:GRE', 'gre:GMAT'];
+  const buckets = {};
+  keys.forEach(k => { buckets[k] = []; });
+  (programs || []).forEach(p => {
+    if (isDomesticExam(p)) return;
+    const g = mV4Ref(p, 'gpa');
+    if (g && buckets['gpa:' + g.system]) buckets['gpa:' + g.system].push(g.value);
+    const l = mV4Ref(p, 'lang');
+    if (l && l.exams) Object.keys(l.exams).forEach(ex => { if (buckets['lang:' + ex]) buckets['lang:' + ex].push(l.exams[ex]); });
+    const r = mV4Ref(p, 'gre');
+    if (r) {
+      if (r.GRE != null) buckets['gre:GRE'].push(r.GRE);
+      if (r.GMAT != null) buckets['gre:GMAT'].push(r.GMAT);
+    }
+  });
+  Object.keys(buckets).forEach(k => buckets[k].sort((a, b) => a - b));
+  return buckets;
+}
+/* 返回严格度、参与维度与分位明细；无可用要求 → null（不记 0） */
+function mV5Strictness(p, buckets) {
+  const cfg = MATCH_CFG.V5;
+  const parts = [];
+  const g = mV4Ref(p, 'gpa');
+  if (g) {
+    const b = buckets['gpa:' + g.system] || [];
+    if (b.length >= cfg.MIN_GROUP_N) {
+      const pr = mPctRank(b, g.value);
+      if (pr != null) parts.push({ dim: 'gpa', key: 'gpa:' + g.system, value: g.value, pct: mRound3(pr), n: b.length, detail: g.system });
+    }
+  }
+  const l = mV4Ref(p, 'lang');
+  if (l && l.exams) {
+    const subs = [];
+    Object.keys(l.exams).forEach(ex => {
+      const b = buckets['lang:' + ex] || [];
+      if (b.length < cfg.MIN_GROUP_N) return;
+      const pr = mPctRank(b, l.exams[ex]);
+      if (pr != null) subs.push({ ex, value: l.exams[ex], pct: pr, n: b.length });
+    });
+    if (subs.length) {
+      const pct = subs.reduce((a, x) => a + x.pct, 0) / subs.length;
+      parts.push({
+        dim: 'lang', key: 'lang', value: subs.map(x => x.ex + ' ' + x.value).join(' / '),
+        pct: mRound3(pct), n: Math.max.apply(null, subs.map(x => x.n)),
+        detail: subs.map(x => x.ex + ' n=' + x.n).join('、')
+      });
+    }
+  }
+  const r = mV4Ref(p, 'gre');
+  if (r) {
+    let best = null;
+    ['GRE', 'GMAT'].forEach(ex => {
+      if (r[ex] == null) return;
+      const b = buckets['gre:' + ex] || [];
+      if (b.length < cfg.MIN_GROUP_N) return;
+      const pr = mPctRank(b, r[ex]);
+      if (pr != null && (!best || pr > best.pct)) best = { ex, value: r[ex], pct: pr, n: b.length };
+    });
+    if (best) parts.push({ dim: 'gre', key: 'gre:' + best.ex, value: best.ex + ' ' + best.value, pct: mRound3(best.pct), n: best.n, detail: best.ex });
+  }
+  if (!parts.length) return { strict: null, parts: [], n: 0, coverage: 0 };
+  let ws = 0, sum = 0;
+  parts.forEach(x => { const w = MATCH_CFG.W[x.dim]; ws += w; sum += w * x.pct; });
+  return { strict: mRound3(sum / ws), parts, n: parts.length, coverage: Math.round(ws * 100) / 100 };
+}
+/* 严格度分位切点：由当前可计算项目的数据决定，不写死“高/低” */
+function mV5Cuts(rows) {
+  const vals = rows.map(r => r.v5 && r.v5.strict).filter(v => v != null).sort((a, b) => a - b);
+  if (!vals.length) return { low: 0.33, high: 0.67, n: 0, median: null };
+  const q = f => vals[Math.min(vals.length - 1, Math.max(0, Math.round(f * (vals.length - 1))))];
+  return { low: mRound3(q(MATCH_CFG.V5.CUT_LOW)), high: mRound3(q(MATCH_CFG.V5.CUT_HIGH)), median: mRound3(q(0.5)), n: vals.length };
+}
+function mV5Level(strict, cuts) {
+  if (strict == null) return 'unknown';
+  if (strict >= cuts.high) return 'high';
+  if (strict >= cuts.low) return 'mid';
+  return 'low';
+}
+/* 二维象限：优势（D）× 严格度
+   - 优选：有优势且项目严格度高（值得优先考虑）
+   - 稳妥：优势明显但项目严格度不高（保底性质）
+   - 匹配：有优势、严格度一般
+   - 冲刺：相对劣势
+   只用于解释与展示，不改变 A/B/C/X 与名额规则 */
+function mV5Quadrant(D, strict, cuts) {
+  if (D == null || strict == null) return 'unknown';
+  if (D < 0) return 'reach';
+  if (strict >= cuts.high) return 'value';
+  return D >= MATCH_CFG.V4.D_SAFE ? 'safe' : 'match';
+}/* 排序：适配 → 资格 → D 分桶 → 同桶内严格度 → D 精确 → Coverage → S */
+function mV5Compare(a, b) {
+  const fa = V4_FIT_ORDER[a.m.level] == null ? 1 : V4_FIT_ORDER[a.m.level];
+  const fb = V4_FIT_ORDER[b.m.level] == null ? 1 : V4_FIT_ORDER[b.m.level];
+  if (fa !== fb) return fa - fb;
+  const qa = V4_QUAL_ORDER[a.m.qual] == null ? 1 : V4_QUAL_ORDER[a.m.qual];
+  const qb = V4_QUAL_ORDER[b.m.qual] == null ? 1 : V4_QUAL_ORDER[b.m.qual];
+  if (qa !== qb) return qa - qb;
+  const da = a.v4.D, db = b.v4.D;
+  if (da != null && db == null) return -1;
+  if (da == null && db != null) return 1;
+  if (da != null && db != null) {
+    const ba = Math.round(da / MATCH_CFG.V5.D_BUCKET);
+    const bb = Math.round(db / MATCH_CFG.V5.D_BUCKET);
+    if (ba !== bb) return bb - ba;
+    const sa = a.v5 && a.v5.strict, sb = b.v5 && b.v5.strict;
+    if (sa != null && sb != null && Math.abs(sa - sb) > MATCH_CFG.V5.STRICT_EPS) return sb - sa;
+    if (Math.abs(da - db) > 1e-9) return db - da;
+  }
+  if (a.m.coverage !== b.m.coverage) return b.m.coverage - a.m.coverage;
+  const xa = a.m.score == null ? -1 : a.m.score, xb = b.m.score == null ? -1 : b.m.score;
+  return xb - xa;
+}
+function mV5Recommend(programs, form, exps, opts) {
+  const o = opts || {};
+  const base = MATCH_CFG.V4;
+  const cfg = Object.assign({}, base, o, { QUOTA: Object.assign({}, base.QUOTA, o.QUOTA || {}) });
+  const scales = o.scales || mV4BuildScales(programs);
+  const buckets = o.buckets || mV5StrictBuckets(programs);
+  const all = (programs || []).map(p => {
+    const m = scoreProgram(p, form, exps);
+    const v4 = mV4D(p, form, scales);
+    const v5 = mV5Strictness(p, buckets);
+    return { p, m, v4, v5, dominated: false, by: null, v4tier: null, reason: '', quadrant: 'unknown', strictLevel: 'unknown' };
+  });
+  const eligible = all.filter(r => ['A', 'B'].includes(r.m.level));
+  const cuts = mV5Cuts(eligible);
+  eligible.forEach(r => {
+    r.strictLevel = mV5Level(r.v5.strict, cuts);
+    r.quadrant = mV5Quadrant(r.v4.D, r.v5.strict, cuts);
+  });
+  const sorted = eligible.slice().sort(mV5Compare);
+  mV4Pareto(sorted);
+  const isSafe = r => r.m.level === 'A' && r.m.qual === 'PASS' && r.v4.D != null &&
+    r.v4.D >= cfg.D_SAFE && r.m.coverage >= cfg.SAFE_MIN_COVERAGE && r.v4.n >= cfg.SAFE_MIN_DIMS;
+  const isMatch = r => !isSafe(r) && (
+    (r.m.level === 'A' && r.v4.D != null && r.v4.D >= cfg.D_MATCH_LOW) ||
+    (r.m.level === 'B' && r.v4.D != null && r.v4.D >= 0));
+  const safeCand = sorted.filter(isSafe);
+  const matchCand = sorted.filter(isMatch);
+  const reachCand = sorted.filter(r => !isSafe(r) && !isMatch(r));
+  const schoolCount = {};
+  const maxPerSchool = cfg.MAX_PER_SCHOOL || 0;
+  const take = (arr, n) => {
+    const out = [];
+    for (let i = 0; i < arr.length && out.length < Math.max(0, n); i++) {
+      const r = arr[i];
+      if (r.v4.D == null) continue;
+      const key = r.p.schoolZh || r.p.schoolEn || r.p.id;
+      if (maxPerSchool > 0 && (schoolCount[key] || 0) >= maxPerSchool) continue;
+      schoolCount[key] = (schoolCount[key] || 0) + 1;
+      out.push(r);
+    }
+    return out;
+  };
+  const rec = {
+    safe: take(safeCand, cfg.QUOTA.safe),
+    match: [],
+    reach: take(reachCand, cfg.QUOTA.reach)
+  };
+  /* 匹配名额按二维象限拆分：先给“优选（有优势且项目严格度高）”，其余留给一般匹配 */
+  const valueQuota = Math.min(cfg.QUOTA.match, Math.round(cfg.QUOTA.match * MATCH_CFG.V5.MATCH_VALUE_SHARE));
+  const valueCand = matchCand.filter(r => r.quadrant === 'value');
+  const otherCand = matchCand.filter(r => r.quadrant !== 'value');
+  const valuePicked = take(valueCand, valueQuota);
+  rec.match = valuePicked.concat(take(otherCand, cfg.QUOTA.match - valuePicked.length));
+  const recIds = new Set();
+  Object.keys(rec).forEach(k => rec[k].forEach(r => { r.v4tier = k; recIds.add(r.p.id); }));
+  const pool = sorted.filter(r => !recIds.has(r.p.id));
+  const schoolKey = r => r.p.schoolZh || r.p.schoolEn || r.p.id;
+  const catOfRow = {};
+  safeCand.forEach(r => { catOfRow[r.p.id] = 'safe'; });
+  matchCand.forEach(r => { catOfRow[r.p.id] = 'match'; });
+  reachCand.forEach(r => { catOfRow[r.p.id] = 'reach'; });
+  const finalSchool = {};
+  Object.keys(rec).forEach(k => rec[k].forEach(r => { const s = schoolKey(r); finalSchool[s] = (finalSchool[s] || 0) + 1; }));
+  const catOf = r => {
+    if (r.v4.D == null) return t('项目未公布与学生口径一致的可比较要求，无法归入冲刺/匹配/保底', 'No comparable requirement in the same scale — cannot assign a tier');
+    const cat = catOfRow[r.p.id];
+    const label = cat === 'safe' ? t('保底', 'safe') : cat === 'match' ? t('匹配', 'match') : t('冲刺', 'reach');
+    const capBlocked = maxPerSchool > 0 && (finalSchool[schoolKey(r)] || 0) >= maxPerSchool;
+    let why = capBlocked
+      ? t('同一院校在正式推荐中已达 ' + maxPerSchool + ' 个上限', 'School already has ' + maxPerSchool + ' recommended programs')
+      : t(label + '名额已满（候选顺位靠后）', 'The ' + label + ' slots were filled by higher-ranked candidates');
+    if (r.v4.n < cfg.SAFE_MIN_DIMS) why += t('；D 仅由 ' + r.v4.n + ' 个维度支撑，谨慎参考', '; D rests on only ' + r.v4.n + ' dimension(s)');
+    return why;
+  };
+  pool.forEach(r => { r.reason = catOf(r); });
+  const countLevel = lv => all.filter(r => r.m.level === lv).length;
+  const avg = (arr, f) => arr.length ? Math.round(arr.reduce((s, r) => s + f(r), 0) / arr.length * 100) / 100 : 0;
+  const dimsHist = {};
+  all.forEach(r => { dimsHist[r.v4.n] = (dimsHist[r.v4.n] || 0) + 1; });
+  const quad = { value: 0, safe: 0, match: 0, reach: 0, unknown: 0 };
+  eligible.forEach(r => { quad[r.quadrant] = (quad[r.quadrant] || 0) + 1; });
+  const quadRec = { value: 0, safe: 0, match: 0, reach: 0, unknown: 0 };
+  Object.keys(rec).forEach(k => rec[k].forEach(r => { quadRec[r.quadrant] = (quadRec[r.quadrant] || 0) + 1; }));
+  return {
+    all, sorted, rec, pool, scales, buckets, cuts,
+    stats: {
+      total: all.length,
+      level: { A: countLevel('A'), B: countLevel('B'), C: countLevel('C'), X: countLevel('X'), DOM: countLevel('DOM') },
+      recCount: recIds.size,
+      poolCount: pool.length,
+      dominated: all.filter(r => r.dominated).length,
+      dominatedIds: all.filter(r => r.dominated).map(r => r.p.id),
+      dimsHist,
+      basisHist: all.reduce((o2, r) => { o2[r.v4.basis] = (o2[r.v4.basis] || 0) + 1; return o2; }, {}),
+      avgCoverage: { safe: avg(rec.safe, r => r.m.coverage), match: avg(rec.match, r => r.m.coverage), reach: avg(rec.reach, r => r.m.coverage), pool: avg(pool, r => r.m.coverage) },
+      avgStrict: { safe: avg(rec.safe, r => r.v5.strict == null ? 0 : r.v5.strict), match: avg(rec.match, r => r.v5.strict == null ? 0 : r.v5.strict), reach: avg(rec.reach, r => r.v5.strict == null ? 0 : r.v5.strict), pool: avg(pool, r => r.v5.strict == null ? 0 : r.v5.strict) },
+      strictLevel: eligible.reduce((o2, r) => { o2[r.strictLevel] = (o2[r.strictLevel] || 0) + 1; return o2; }, {}),
+      quadrants: quad,
+      quadrantsInRec: quadRec,
+      qualInRec: Object.keys(rec).reduce((o2, k) => { const c = {}; rec[k].forEach(r => { c[r.m.qual] = (c[r.m.qual] || 0) + 1; }); o2[k] = c; return o2; }, {}),
+      failInRec: Object.keys(rec).reduce((s, k) => s + rec[k].filter(r => r.m.qual === 'FAIL' || r.m.level === 'C' || r.m.level === 'X').length, 0)
+    }
+  };
+}
 /* ==== MATCH-ENGINE-END ==== */
 
 /* 项目匹配计算：兼容旧调用（conds / met / checked 等字段保留） */
@@ -26038,19 +26285,33 @@ const V4_SIGMA_SRC = {
 };
 const v4SigmaSrcText = s => { const x = V4_SIGMA_SRC[s] || ['备用尺度', 'fallback']; return state.lang === 'zh' ? x[0] : x[1]; };
 let _v4Cache = null;
-function v4Result() {
+function v5Result() {
   const key = JSON.stringify(state.form) + '|' + JSON.stringify(state.experiences || {}) + '|' + DB.programs.length + '|' + (DB.source || '');
   if (_v4Cache && _v4Cache.key === key) return _v4Cache.val;
-  const val = mV4Recommend(DB.programs, state.form, state.experiences || {});
+  const val = mV5Recommend(DB.programs, state.form, state.experiences || {});
   _v4Cache = { key, val };
   return val;
 }
+const V5_STRICT_LABEL = { high: ['高严格度', 'High selectivity'], mid: ['中严格度', 'Medium selectivity'], low: ['低严格度', 'Low selectivity'], unknown: ['严格度未知', 'Unknown'] };
+const v5StrictText = (v5, level) => {
+  if (!v5 || v5.strict == null) return t('不可算', 'N/A');
+  return v5.strict.toFixed(2) + ' · ' + t(V5_STRICT_LABEL[level][0], V5_STRICT_LABEL[level][1]);
+};
+const V5_QUAD = {
+  value: ['高价值', 'High value', 'green'],
+  safe: ['稳妥', 'Solid', 'blue'],
+  match: ['匹配', 'Match', 'violet'],
+  reach: ['冲刺', 'Reach', 'amber'],
+  unknown: ['待判定', 'Undetermined', 'slate']
+};
+const v5QuadText = q => { const x = V5_QUAD[q] || V5_QUAD.unknown; return state.lang === 'zh' ? x[0] : x[1]; };
 function v4ReasonText(r, cat) {
   const m = r.m, v4 = r.v4;
   const pts = [];
   pts.push(fitText(m));
   pts.push(m.qual === 'PASS' ? t('必要条件已核实通过', 'Necessary conditions verified') : t('部分必要条件未核实', 'Some conditions unverified'));
   if (v4.D != null) pts.push(t('D=' + dText(v4) + '（' + v4BasisText(v4.basis) + '，' + v4.n + ' 维可比）', 'D=' + dText(v4) + ' (' + v4BasisText(v4.basis) + ', ' + v4.n + ' dims)'));
+  if (r.v5 && r.v5.strict != null) pts.push(t('项目严格度 ' + v5StrictText(r.v5, r.strictLevel), 'Program selectivity ' + v5StrictText(r.v5, r.strictLevel)));
   pts.push(t('Coverage ' + m.coveragePct + '%', 'Coverage ' + m.coveragePct + '%'));
   if (cat === 'safe') {
     pts.push(t('信息与条件足以支撑保底', 'Enough verified information for a safe pick'));
@@ -26065,11 +26326,12 @@ function v4RecCard(r, cat) {
   return `<article class="v4-rec">
     <div class="v4-rec-top">
       <div style="min-width:0"><div class="v4-rec-name">${esc(pname(p))}</div><div class="v4-rec-prog">${esc(p.program)}</div></div>
-      <div class="v4-rec-tags">${pill(V4_CAT[cat][2], v4CatText(cat))}${fitPill(m)}</div>
+      <div class="v4-rec-tags">${pill(V4_CAT[cat][2], v4CatText(cat))}${fitPill(m)}${r.quadrant && r.quadrant !== 'unknown' ? pill(V5_QUAD[r.quadrant][2], v5QuadText(r.quadrant)) : ''}</div>
     </div>
     <div class="v4-rec-metrics">
       <span><b>D</b> ${dText(v4)}</span>
       <span><b>S</b> ${m.pct == null ? '—' : m.pct}</span>
+      <span><b>${t('严格度', 'Selectivity')}</b> ${v5StrictText(r.v5, r.strictLevel)}</span>
       <span><b>Coverage</b> ${m.coveragePct}%</span>
       <span><b>${t('可比维度', 'Dims')}</b> ${v4.n}</span>
     </div>
@@ -26084,13 +26346,13 @@ function v4PoolRow(r) {
   const p = r.p, m = r.m, v4 = r.v4;
   return `<div class="v4-pool-row">
     <div class="v4-pool-main"><b>${esc(pname(p))}</b><span>${esc(p.program)}</span></div>
-    <div class="v4-pool-metrics">${fitPill(m)}<span>S ${m.pct == null ? '—' : m.pct}</span><span>D ${dText(v4)}</span><span>${m.coveragePct}%</span><span>${v4.n}${t(' 维', ' dims')}</span></div>
+    <div class="v4-pool-metrics">${fitPill(m)}<span>S ${m.pct == null ? '—' : m.pct}</span><span>D ${dText(v4)}</span><span>${t('严格度', 'Sel.')} ${r.v5 && r.v5.strict != null ? r.v5.strict.toFixed(2) : '—'}</span><span>${m.coveragePct}%</span><span>${v4.n}${t(' 维', ' dims')}</span></div>
     <div class="v4-pool-why">${esc(r.reason)}${r.dominated ? ' · ' + t('同等级内存在更优项目（帕累托支配）', 'dominated at the same fit level') : ''}</div>
     <div class="v4-pool-act"><button class="link-btn" data-act="detail" data-id="${esc(p.id)}">${t('详情', 'Details')}</button><button class="link-btn" data-act="rec-add" data-id="${esc(p.id)}">${t('加入推荐', 'Add')}</button></div>
   </div>`;
 }
 function v4Panel() {
-  const R = v4Result();
+  const R = v5Result();
   const manual = [...(state.recManual || [])].map(id => R.sorted.find(r => r.p.id === id)).filter(Boolean);
   const catBlock = k => {
     const arr = R.rec[k];
@@ -26112,6 +26374,14 @@ function v4Panel() {
         <p class="card-sub">${t('由适配等级、必要条件核实、相对要求优势 D、Coverage 与五维得分共同决定；名额未填满代表数据不足以支撑该类别，不强行凑数。',
           'Determined by fit tier, verified conditions, relative advantage D, coverage and the five-dimension score. Unfilled slots mean the data does not support that category.')}</p></div>
       <div style="text-align:right"><div class="value big-num">${st.recCount} / ${MATCH_CFG.V4.MAX_REC}</div><div class="label">${t('正式推荐 / 上限', 'recommended / cap')}</div></div>
+    </div>
+    <div class="v5-axis">
+      <span class="label">${t('二维判断', 'Two-axis')}：D ${t('相对优势', 'advantage')} × ${t('项目严格度', 'selectivity')}</span>
+      ${pill('green', v5QuadText('value') + ' ' + st.quadrantsInRec.value)}
+      ${pill('blue', v5QuadText('safe') + ' ' + st.quadrantsInRec.safe)}
+      ${pill('violet', v5QuadText('match') + ' ' + st.quadrantsInRec.match)}
+      ${pill('amber', v5QuadText('reach') + ' ' + st.quadrantsInRec.reach)}
+      <span class="label">${t('严格度切点 P33=' + R.cuts.low.toFixed(2) + ' / P67=' + R.cuts.high.toFixed(2), 'cuts P33=' + R.cuts.low.toFixed(2) + ' / P67=' + R.cuts.high.toFixed(2))}</span>
     </div>
     ${catBlock('reach')}${catBlock('match')}${catBlock('safe')}${manualBlock}
     ${st.recCount === 0 ? `<div class="inline-note">${t('当前画像没有满足正式推荐条件的项目，可在下方候选池手动加入。', 'No program meets the recommendation criteria yet — add from the candidate pool below.')}</div>` : ''}
@@ -26388,7 +26658,7 @@ function sidebar() {
   <aside class="sidebar">
     <div class="brand">
       <span class="brand-mark">${icon('compass', 30)}</span>
-      <div style="min-width:0"><div class="brand-name">AI Academic Planner</div><div class="brand-sub">Your future, mapped.<span class="brand-ver">v4.0</span></div></div>
+      <div style="min-width:0"><div class="brand-name">AI Academic Planner</div><div class="brand-sub">Your future, mapped.<span class="brand-ver">v5.0</span></div></div>
     </div>
     <nav class="nav">
       <div class="nav-caption">${t('工作台 WORKSPACE', 'WORKSPACE')}</div>
@@ -26668,7 +26938,7 @@ function pageDashboard() {
     target: String(f.targetRegion || f.region || '').trim() || nv
   };
   /* 推荐从 v4 决策层产生：正式推荐（含名额与相对优势）优先，其次候选池 */
-  const R4 = v4Result();
+  const R4 = v5Result();
   const results = [...R4.rec.safe, ...R4.rec.match, ...R4.rec.reach].slice(0, 3).map(r => ({ p: r.p, m: r.m, v4: r.v4 }));
   const rec = results.map(({ p, m, v4 }) => `<div class="rec-item" role="button" tabindex="0" data-act="detail" data-id="${p.id}" aria-label="${esc(pname(p))} ${esc(p.program)}">
       ${logo(p.logo, p.mark)}
@@ -28338,8 +28608,11 @@ function pageDetail() {
       <div style="margin-top:12px">${t('项目库为空或该项目已被移除。', 'The library is empty or this program was removed.')}</div>
       <button class="btn primary" style="margin-top:14px" data-act="data-panel-open">${t('打开数据管理', 'Open Data Management')}</button></div>`;
   const m = matchOf(p);
-  const v4R = v4Result();
+  const v4R = v5Result();
   const v4info = mV4D(p, state.form, v4R.scales);
+  const v5row = v4R.all.find(r => r.p.id === p.id);
+  const v5info = v5row ? v5row.v5 : mV5Strictness(p, v4R.buckets);
+  const v5level = mV5Level(v5info.strict, v4R.cuts);
   const recHit = ['safe', 'match', 'reach'].find(k => v4R.rec[k].some(r => r.p.id === p.id)) || null;
   const poolHit = v4R.pool.find(r => r.p.id === p.id) || null;
   const has = v => v != null && String(v).trim() !== '';
@@ -28395,6 +28668,10 @@ function pageDetail() {
           <div><b>${t('第三层 · 相对要求优势', 'Layer 3 · Relative advantage')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : (v4info.D == null
             ? t('暂不可算 — 项目未公布与学生口径一致的可比较要求', 'N/A — no comparable requirement in the same scale')
             : 'D = ' + dText(v4info) + ' · ' + v4BasisText(v4info.basis) + ' · ' + v4info.n + t(' 个维度可比', ' comparable dims'))}</div>
+          <div><b>${t('第二轴 · 项目严格度', 'Second axis · Program selectivity')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : (v5info.strict == null
+            ? t('暂不可算 — 同道项目要求样本不足或未公布', 'N/A — no comparable requirement group')
+            : v5StrictText(v5info, v5level) + '（' + v5info.n + t(' 个维度，P33=' + v4R.cuts.low.toFixed(2) + ' / P67=' + v4R.cuts.high.toFixed(2) + '）', v5info.n + ' dims; P33=' + v4R.cuts.low.toFixed(2) + ' / P67=' + v4R.cuts.high.toFixed(2)))}
+            ${v5row && v5row.quadrant !== 'unknown' ? ' · ' + t('二维象限：', 'Quadrant: ') + v5QuadText(v5row.quadrant) : ''}</div>
           <div><b>${t('推荐决策', 'Decision')}：</b>${recHit ? t('正式推荐（' + v4CatText(recHit) + '）', 'Recommended (' + v4CatText(recHit) + ')') : (state.recManual && state.recManual.has(p.id) ? t('手动加入推荐', 'Manually added') : (poolHit ? t('候选池：', 'Candidate pool: ') + poolHit.reason : t('不进入推荐（' + fitText(m) + '）', 'Not recommended (' + fitText(m) + ')')))}</div>
           ${['A', 'B'].includes(m.level) && !recHit ? `<button class="btn sm" style="margin-top:8px" data-act="rec-add" data-id="${p.id}">${t('加入推荐列表', 'Add to recommendation')}</button>` : ''}
           <div><b>${t('信息可信度', 'Confidence')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : confText(m)}</div>
@@ -28417,6 +28694,11 @@ function pageDetail() {
         ${v4info.dims.length ? `<ul class="fit-list">
           ${v4info.dims.map(d => `<li>${d.z >= 0 ? icon('check', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.dim][0], MATCH_DIM_LABEL[d.dim][1]))}</b> — <b>${d.z > 0 ? '+' : ''}${d.z}σ</b> · ${t('你的', 'yours')} ${d.x} vs ${t('项目', 'program')} ${d.r}（${d.unit}） · <span class="muted">σ=${d.sigma}（${v4SigmaSrcText(d.scaleSource)}，n=${d.n}）· ${v4BasisText(d.type === 'reference' ? 'reference' : d.type)}${d.subRequired ? ' · ' + t('含单项要求，未自动核对', 'band requirement not auto-checked') : ''}</span></span></li>`).join('')}
         </ul>` : `<div class="inline-note">${t('项目没有公布口径一致的 GPA / 语言 / GRE 数值要求，无法计算相对优势；缺失维度不计 0 分，也不做未经官方认可的换算。', 'No comparable numeric requirement in the same scale — relative advantage cannot be computed. Missing dimensions are not treated as zero and are not converted.')}</div>`}
+        <div class="analysis-h">${t('项目严格度来源', 'Selectivity basis')} <span class="label">${v5info.strict == null ? t('不可算', 'N/A') : v5info.strict.toFixed(2)}</span></div>
+        ${v5info.parts.length ? `<ul class="fit-list">
+          ${v5info.parts.map(x => `<li>${icon('info', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[x.dim][0], MATCH_DIM_LABEL[x.dim][1]))}</b> — ${esc(String(x.value))} · ${t('同体系要求分位', 'requirement percentile')} <b>${x.pct.toFixed(3)}</b> · <span class="muted">n=${x.n}（${esc(x.detail)}）</span></span></li>`).join('')}
+        </ul><div class="inline-note">${t('严格度只描述项目要求在同侪中的相对高低，不代表录取率，也不表示学生优势。', 'Selectivity only describes how demanding the published requirements are, not the admit rate or the student’s advantage.')}</div>`
+          : `<div class="inline-note">${t('同道项目要求样本不足（少于 8 个）或未公布数值要求，严格度不计算。', 'Not enough comparable requirements (fewer than 8) — selectivity is not computed.')}</div>`}
         <div class="analysis-h">${t('硬性条件检查 Hard Requirements', 'Hard Requirements')}</div>
         <ul class="fit-list">
           ${m.hard.map(h => `<li>${h.state === 'PASS' ? icon('check', 13) : h.state === 'FAIL' ? icon('alert', 13) : h.state === 'UNKNOWN' ? icon('info', 13) : icon('check', 13)} <span>${esc(h.label)} — <b>${h.state === 'PASS' ? t('满足', 'Met') : h.state === 'FAIL' ? t('未满足', 'Unmet') : h.state === 'UNKNOWN' ? t('待核实', 'Unverified') : t('不适用', 'N/A')}</b> · <span class="muted">${esc(h.why)}</span></span></li>`).join('')}
