@@ -26325,10 +26325,14 @@ const V4_SIGMA_SRC = {
 };
 const v4SigmaSrcText = s => { const x = V4_SIGMA_SRC[s] || ['备用尺度', 'fallback']; return state.lang === 'zh' ? x[0] : x[1]; };
 let _v4Cache = null;
-function v5Result() {
-  const key = JSON.stringify(state.form) + '|' + JSON.stringify(state.experiences || {}) + '|' + DB.programs.length + '|' + (DB.source || '');
+function v5Result(pool) {
+  /* 传入 pool 时按当前筛选范围计算推荐；不传时保持全库口径（详情页、仪表盘仍看全库） */
+  const scoped = Array.isArray(pool);
+  const src = scoped ? pool : DB.programs;
+  const key = JSON.stringify(state.form) + '|' + JSON.stringify(state.experiences || {}) + '|' + src.length + '|' + (DB.source || '')
+    + '|' + (scoped ? JSON.stringify(state.filters || {}) : 'all');
   if (_v4Cache && _v4Cache.key === key) return _v4Cache.val;
-  const val = mV5Recommend(DB.programs, state.form, state.experiences || {});
+  const val = mV5Recommend(src, state.form, state.experiences || {});
   _v4Cache = { key, val };
   return val;
 }
@@ -26397,7 +26401,7 @@ function v4PoolRow(r) {
   </div>`;
 }
 function v4Panel() {
-  const R = v5Result();
+  const R = v5Result(matchVisiblePool());
   const manual = [...(state.recManual || [])].map(id => R.sorted.find(r => r.p.id === id)).filter(Boolean);
   const catBlock = k => {
     const arr = R.rec[k];
@@ -26429,7 +26433,7 @@ function v4Panel() {
       <span class="label" title="${t('P33 / P67：所有可比项目申请要求的分位数，用于把项目门槛划分为低 / 中 / 高三档。', 'P33 / P67: percentiles of comparable program requirements, used to split selectivity into low / mid / high tiers.')}">${t('门槛分级线', 'Selectivity cutoffs')} ${R.cuts.low.toFixed(2)} / ${R.cuts.high.toFixed(2)}</span>
     </div>
     ${catBlock('reach')}${catBlock('match')}${catBlock('safe')}${manualBlock}
-    ${st.recCount === 0 ? `<div class="inline-note">${t('当前画像没有满足正式推荐条件的项目，可在下方候选池手动加入。', 'No program meets the recommendation criteria yet — add from the candidate pool below.')}</div>` : ''}
+    ${st.recCount === 0 ? `<div class="inline-note">${t('当前筛选范围内没有满足正式推荐条件的项目，可在下方候选池手动加入，或清空筛选查看全部项目。', 'No program in the current filter range meets the recommendation criteria — add from the candidate pool below, or clear filters to see all programs.')}</div>` : ''}
     <div class="v4-pool-head">
       <div><b>${t('候选池', 'Candidate pool')}</b> <span class="label">${st.poolCount} ${t('个项目 · 已符合 A/B 适配但未进入正式推荐', 'A/B-fit programs not in the recommendation list')}</span></div>
       ${R.pool.length > MATCH_CFG.V4.POOL_PREVIEW ? `<button class="link-btn" data-act="pool-toggle">${state.poolOpen ? t('收起', 'Collapse') : t('展开全部', 'Show all')}</button>` : ''}
@@ -26580,12 +26584,12 @@ function regionFromText(str) {
   }
   return out;
 }
-/* 把画像中的目标学位 / 目标地区同步为列表筛选的默认值。只覆盖 degree 与 region 两个维度，
-   其余（field/school/gpa/lang/gre 等）始终由用户手动控制，不在画像同步范围内。 */
+/* 把画像中的目标学位 / 目标地区 / 目标领域同步为列表筛选的默认值；手动改过筛选后不再覆盖。 */
 function syncFiltersFromProfile() {
   const deg = state.form.degreeTarget;
   state.filters.degree = deg ? (deg === 'Master or PhD' ? ['Master', 'PhD'] : [deg]) : [];
   state.filters.region = [...(state.form.targetRegions || [])];
+  state.filters.field = [...(state.form.fields || [])];
 }
 
 let TASKS = [
@@ -28609,6 +28613,11 @@ function programVisible(p, opts = {}) {
   }
   return true;
 }
+/* 匹配页当前筛选范围：地区/学位/专业领域/GPA/语言/GRE 等筛选都参与推荐计算；
+   搜索框只影响列表高亮，不裁剪推荐池。 */
+function matchVisiblePool() {
+  return DB.programs.filter(p => programVisible(p, { noSearch: true }));
+}
 
 function programCard(p) {
   const fav = state.fav.has(p.id), cmp = state.compare.has(p.id);
@@ -28651,7 +28660,8 @@ function matchCompare(a, b) {
   return va - vb;
 }
 function pageMatch() {
-  const sortedPrograms = DB.programs.slice().sort(matchCompare);
+  const pool = matchVisiblePool();
+  const sortedPrograms = pool.slice().sort(matchCompare);
   const fitBuckets = ['A', 'B', 'C', 'X'].map(lv => ({ lv, items: sortedPrograms.filter(x => matchOf(x).level === lv) }));
   const domesticPrograms = sortedPrograms.filter(x => isDomesticExam(x));
   const dd = k => {
@@ -28681,16 +28691,16 @@ function pageMatch() {
       ${dd('gpa')}${dd('lang')}${dd('gre')}
       <button class="chip" data-act="clear-filters">${icon('refresh', 13)} ${t('清空筛选', 'Clear all')}</button>
       <button class="chip ${state.moreFilters ? 'blue-active' : ''}" data-act="more-filters">${icon('sliders', 13)} ${t('更多筛选', 'More Filters')}</button>
-      <span class="muted" style="font-size:var(--fs-3);margin-left:auto">${t('已展示', 'Showing')} <b id="visibleCount">${DB.programs.length}</b> / ${DB.programs.length} ${t('个项目 · 按综合适配度排序', 'programs · sorted by composite fit')}</span>
+      <span class="muted" style="font-size:var(--fs-3);margin-left:auto">${t('已展示', 'Showing')} <b id="visibleCount">${pool.length}</b> / ${DB.programs.length} ${t('个项目 · 按综合适配度排序', 'programs · sorted by composite fit')}</span>
     </div>
     ${state.moreFilters ? moreFiltersHtml() : ''}
     ${filterTags()}
   </div>
   ${v4Panel()}
-  <div class="analysis-h" style="margin:30px 0 6px">${t('全部项目 · 按适配等级分组', 'All programs · grouped by fit tier')} <span class="label">${DB.programs.length} ${t('个项目 · 含 C 类与暂不符合（单独展示）', 'programs · including tier C and ineligible')}</span></div>
+  <div class="analysis-h" style="margin:30px 0 6px">${t('筛选结果 · 按适配等级分组', 'Filtered results · grouped by fit tier')} <span class="label">${pool.length} / ${DB.programs.length} ${t('个项目 · 含 C 类与暂不符合（单独展示）', 'programs · including tier C and ineligible')}</span></div>
   ${fitBuckets.map(({ lv, items }) => items.length ? `<div class="analysis-h" style="margin:26px 0 6px">${lv === 'A' ? t('A 类 · 明确适配', 'Tier A · Clear fit') : lv === 'B' ? t('B 类 · 有条件适配', 'Tier B · Conditional fit') : lv === 'C' ? t('C 类 · 适配性较弱', 'Tier C · Weak fit') : t('明确不符合必要申请条件', 'Not eligible')} <span class="label">${items.length} ${t('个项目', 'programs')}${lv === 'C' ? ' · ' + t('不进入正常推荐', 'not recommended') : ''}</span></div><div class="program-grid" id="programGrid${lv}">${items.map(programCard).join('')}</div>` : '').join('')}
   ${domesticPrograms.length ? `<div class="analysis-h" style="margin:26px 0 6px">${t('国内统考项目 Domestic Exam Programs', 'Domestic Exam Programs')} <span class="label">${domesticPrograms.length} ${t('个项目 · 独立分类，不参与普通申请排序', 'programs · separate track')}</span></div><div class="program-grid" id="programGridDomestic">${domesticPrograms.map(programCard).join('')}</div>` : ''}
-  <div id="emptyFilter" style="display:none;padding:40px 20px;text-align:center;color:#64748B;border:1px dashed #CBD5E1;border-radius:12px;margin-top:16px">
+  <div id="emptyFilter" style="${pool.length ? 'display:none;' : ''}padding:40px 20px;text-align:center;color:#64748B;border:1px dashed #CBD5E1;border-radius:12px;margin-top:16px">
     ${icon('search', 20)}<div style="margin-top:10px">${t('当前筛选条件下没有项目。点击「清空筛选」查看全部项目。', 'No programs match the current filters. Click "Clear all" to see every program.')}</div></div>`;
 }
 
@@ -29660,7 +29670,13 @@ function renderAdvisor() {
 }
 function applySearch() {
   const cards = [...document.querySelectorAll('.program-card:not(.resource-card)')];
-  if (!cards.length) return;
+  const cnt = document.getElementById('visibleCount');
+  const empty = document.getElementById('emptyFilter');
+  if (!cards.length) {
+    if (cnt) cnt.textContent = '0';
+    if (empty) empty.style.display = 'block';
+    return;
+  }
   let n = 0;
   cards.forEach(c => {
     const p = prog(c.dataset.id);
@@ -29668,9 +29684,7 @@ function applySearch() {
     c.classList.toggle('hidden', !show);
     if (show) n++;
   });
-  const cnt = document.getElementById('visibleCount');
   if (cnt) cnt.textContent = n;
-  const empty = document.getElementById('emptyFilter');
   if (empty) empty.style.display = n === 0 ? 'block' : 'none';
 }
 function goEditProfile() {
