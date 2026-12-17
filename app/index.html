@@ -23804,6 +23804,8 @@ const state = {
   search: '',
   /* 列表筛选：与画像目标领域完全独立，只影响显示结果与数量 */
   filters: { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' },
+  /* 是否在「匹配项目」之后手动调整过筛选；true 时导航进匹配页不再用画像覆盖用户筛选 */
+  filtersManual: false,
   fav: new Set(),
   compare: new Set(),
   recManual: new Set(),
@@ -24477,7 +24479,7 @@ function saveState() {
       profiles: Object.assign({}, profileStore, { [state.demo]: draft?.before || snapshotProfile() }),
       fav: [...state.fav], compare: [...state.compare],
       recManual: [...(state.recManual || [])],
-      filters: state.filters, search: state.search,
+      filters: state.filters, filtersManual: !!state.filtersManual, search: state.search,
       resCategory: state.resCategory, resFilters: state.resFilters,
       taskFilter: state.taskFilter, planStage: state.planStage,
       taskDone: TASKS.filter(x => x.done).map(x => x.id),
@@ -24517,6 +24519,7 @@ function loadState() {
   state.compare = new Set(d.compare || []);
   state.recManual = new Set(d.recManual || []);
   if (d.filters) state.filters = Object.assign({ region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }, d.filters);
+  state.filtersManual = typeof d.filtersManual === 'boolean' ? d.filtersManual : true;
   state.search = d.search || '';
   if (d.resCategory) state.resCategory = d.resCategory;
   if (d.resFilters) state.resFilters = Object.assign({ region: '', undergrad: '', lang: '', showClosed: false }, d.resFilters);
@@ -26499,6 +26502,40 @@ const FIELD_OPTIONS = [
 const FIELD_WORDS = {"Economics & Finance": ["economics", "finance", "经济与金融"], "Business & Management": ["business", "management", "商科与管理"], "CS & Data Science": ["data", "science", "计算机与数据科学"], "Engineering": ["engineering", "工程与应用科学"], "Mathematics & Statistics": ["mathematics", "statistics", "数学与统计"], "Social Sciences": ["sciences", "social", "社会科学"], "Humanities & Arts": ["arts", "humanities", "人文与艺术"]};
 const REGION_OPTIONS = [['UK', '英国 UK'], ['US', '美国 US'], ['SG', '新加坡 SG'], ['HK', '中国香港 HK'], ['CN', '中国内地 CN'], ['EU', '欧洲 EU'], ['CA', '加拿大 CA'], ['AU', '澳大利亚 AU'], ['KR', '韩国 KR'], ['MO', '中国澳门 MO']];
 
+/* 目标地区自由文本 → 地区码数组。中文/英文完整词按包含匹配，两字母地区码按独立 token（\bUK\b）匹配，
+   避免 'us' 这类短串误命中 campus/focus 等英文词；未识别或留空返回空数组（= 不限制地区）。 */
+const REGION_ALIASES = [
+  ['UK', ['英国', '大不列颠', 'united kingdom', 'u.k.']],
+  ['US', ['美国', '美利坚', 'united states', 'america', 'usa', 'u.s.']],
+  ['SG', ['新加坡', 'singapore']],
+  ['HK', ['香港', 'hong kong']],
+  ['CN', ['中国', '内地', 'china', 'mainland china']],
+  ['EU', ['欧洲', 'europe']],
+  ['CA', ['加拿大', 'canada']],
+  ['AU', ['澳大利亚', '澳洲', 'australia']],
+  ['KR', ['韩国', 'korea']],
+  ['MO', ['澳门', 'macau', 'macao']]
+];
+function regionFromText(str) {
+  const raw = String(str || '').trim();
+  if (!raw) return [];
+  const lower = raw.toLowerCase();
+  const out = [];
+  for (const [code, aliases] of REGION_ALIASES) {
+    let hit = aliases.some(a => lower.includes(a));
+    if (!hit) hit = new RegExp('\\b' + code.toLowerCase() + '\\b', 'i').test(raw);
+    if (hit) out.push(code);
+  }
+  return out;
+}
+/* 把画像中的目标学位 / 目标地区同步为列表筛选的默认值。只覆盖 degree 与 region 两个维度，
+   其余（field/school/gpa/lang/gre 等）始终由用户手动控制，不在画像同步范围内。 */
+function syncFiltersFromProfile() {
+  const deg = state.form.degreeTarget;
+  state.filters.degree = deg ? (deg === 'Master or PhD' ? ['Master', 'PhD'] : [deg]) : [];
+  state.filters.region = regionFromText(state.form.targetRegion);
+}
+
 let TASKS = [
   { id: 1, demo: 'A', done: true, cat: 'gpa', zh: '维持核心专业课 GPA（目标 3.85+）', en: 'Maintain GPA > 3.85 (Midterm review & coursework check)',
     whyZh: '维持学校 CS 硕士/博士核心课程门槛', whyEn: 'Required for CS Honors Thesis & Top-10 MS/PhD applications',
@@ -27750,7 +27787,7 @@ function exportBackup() {
     lang: state.lang, demo: state.demo,
     profiles: Object.assign({}, profileStore, { [state.demo]: draft?.before || snapshotProfile() }),
     fav: [...state.fav], compare: [...state.compare],
-    filters: state.filters, search: state.search,
+    filters: state.filters, filtersManual: !!state.filtersManual, search: state.search,
     taskFilter: state.taskFilter, planStage: state.planStage,
     taskDone: TASKS.filter(x => x.done).map(x => x.id),
     tasks: TASKS.map(x => Object.assign({}, x)),
@@ -27775,6 +27812,7 @@ async function importBackup(file) {
   applyProfile(profileStore[state.demo]);
   state.fav = new Set(d.fav || []); state.compare = new Set(d.compare || []);
   if (d.filters) state.filters = Object.assign({ region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }, d.filters);
+  state.filtersManual = typeof d.filtersManual === 'boolean' ? d.filtersManual : true;
   state.search = d.search || ''; state.taskFilter = d.taskFilter || 'all'; state.planStage = d.planStage || 'now';
   state.dbCleared = !!d.dbCleared;
   if (Array.isArray(d.tasks)) {
@@ -29606,7 +29644,9 @@ document.addEventListener('click', e => {
     toast(t('请先保存画像或撤销本次导入','Save or undo your draft first'));return;
   }
   switch (a) {
-    case 'nav': state.page = id; state.navOpen = false; state.openDropdown = null; state.resDetail = null; setHash(id); render(); break;
+    case 'nav':
+      if (id === 'match' && !state.filtersManual) syncFiltersFromProfile();
+      state.page = id; state.navOpen = false; state.openDropdown = null; state.resDetail = null; setHash(id); render(); break;
     case 'nav-toggle': state.navOpen = !state.navOpen; render(true); break;
     case 'nav-close': state.navOpen = false; render(true); break;
     case 'lang': state.lang = id; render(true); toast(t('已切换为中文界面', 'Switched to English')); break;
@@ -29960,14 +30000,10 @@ case 'ai-save': {
       applyErrors(errs);
       if (errs.length) { locateError(errs[0]); state.locateIdx = 0; toast(t(`请先修正必填信息（${errs.length} 处），已定位第一处`, `Fix ${errs.length} required item(s) first — jumped to the first issue`)); break; }
       if(!saveProfile())break;
-      const deg = state.form.degreeTarget;
-      state.filters.degree = deg === 'Master or PhD' ? ['Master', 'PhD'] : [deg || 'Master'];
-      const regionStr = String(state.form.targetRegion || state.form.region || '');
-      const regionMap = [['英', 'UK'], ['uk', 'UK'], ['美', 'US'], ['united states', 'US'], ['us', 'US'], ['新加坡', 'SG'], ['singapore', 'SG'], ['sg', 'SG'], ['香港', 'HK'], ['hong kong', 'HK'], ['hk', 'HK']];
-      const hit = regionMap.find(([k]) => regionStr.toLowerCase().includes(k));
-      if (hit) state.filters.region = [hit[1]];
+      syncFiltersFromProfile();
+      state.filtersManual = false;
       state.page = 'match'; setHash('match'); render();
-      toast(t('画像已保存，已按目标学位、领域与地区筛选项目', 'Profile saved — programs filtered by your degree, fields and region'));
+      toast(t('画像已保存，已按目标学位与地区筛选项目', 'Profile saved — programs filtered by your degree and region'));
       break;
     }
     case 'locate-next': {
@@ -30009,9 +30045,9 @@ case 'ai-save': {
       const k = el.dataset.key, v = el.dataset.val;
       if (ALL_MULTI.includes(k)) state.filters[k] = (state.filters[k] || []).filter(x => x !== v);
       else if (state.filters[k] === v) state.filters[k] = '';
-      saveState(); render(true); break;
+      state.filtersManual = true; saveState(); render(true); break;
     }
-    case 'clear-filters': state.filters = { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }; state.search = ''; state.openDropdown = null; saveState(); render(true); toast(t('筛选条件已清空', 'All filters cleared')); break;
+    case 'clear-filters': state.filters = { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }; state.filtersManual = true; state.search = ''; state.openDropdown = null; saveState(); render(true); toast(t('筛选条件已清空', 'All filters cleared')); break;
     case 'fav': state.fav.has(id) ? state.fav.delete(id) : state.fav.add(id); saveState(); render(true); toast(state.fav.has(id) ? t('已收藏', 'Saved') : t('已取消收藏', 'Removed')); break;
     case 'rec-add': state.recManual.add(id); saveState(); render(true); toast(t('已加入推荐列表（手动）', 'Added to the recommendation list')); break;
     case 'rec-remove': state.recManual.delete(id); saveState(); render(true); toast(t('已移出推荐列表', 'Removed from the recommendation list')); break;
@@ -30048,6 +30084,7 @@ case 'ai-save': {
       state.resDetail = null;
       state.page = 'match';
       state.filters = { region: [], degree: [], field: [], school: [id], deadline: [], verify: [], gpa: '', lang: '', gre: '' };
+      state.filtersManual = true;
       state.search = '';
       state.openDropdown = null;
       setHash('match');
@@ -30091,7 +30128,7 @@ else if (el.dataset.act === 'filter-opt') {
     } else {
       state.filters[key] = el.checked ? val : '';
     }
-    saveState(); render(true);
+    state.filtersManual = true; saveState(); render(true);
   } else if (el.dataset.resFilter) {
     state.resFilters[el.dataset.resFilter] = el.value;
     saveState(); render(true);
