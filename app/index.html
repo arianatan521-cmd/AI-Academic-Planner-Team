@@ -23834,6 +23834,7 @@ const state = {
   form: {
     name:'',email:'',phone:'',school: '', college: '', major: '', minor:'', cet4:'', cet6:'', gmat:'', competition:'', level: '', year: '', enroll: '', grad: '', region: '',
     gpa: '', scale: '', rank: '', ielts: '', toefl: '', gre: '',
+    ieltsStatus: '', toeflStatus: '', greStatus: '', gmatStatus: '',
     degreeTarget: '', entryYear: '', interests: [], fields: [], targetRegions: [],
     quant: '', research: '', intern: ''
   },
@@ -24134,7 +24135,7 @@ function plainEntry(body,id=crypto.randomUUID?.()||'entry-'+Date.now()+'-'+Math.
 const profileTabs={
   basic:['name','email','phone','school','college','major','minor','level','year','enroll','grad','region'],
   academic:['gpa','scale','rank','quant'], research:['research'],internship:['intern'],competitions:['competition'],
-  tests:['ielts','toefl','gre','gmat','cet4','cet6'],
+  tests:['ielts','toefl','gre','gmat','cet4','cet6','ieltsStatus','toeflStatus','greStatus','gmatStatus'],
   goals:['interests','fields','degreeTarget','entryYear','targetRegions']
 };
 let customYear=false;
@@ -24957,16 +24958,21 @@ function evaluateCond(c, f) {
     const badT = hasT && (tf == null || tf < 0 || tf > 120);
     if (badI) { hasI = false; i = null; }
     if (badT) { hasT = false; tf = null; }
-    if (!hasI && !hasT) return { st: 'unknown', why: t(badI || badT
-      ? '成绩数值不在对应量表（IELTS 0–9 / TOEFL 0–120），保留待核'
-      : '未提供任何语言成绩，暂无法核对',
-      badI || badT ? 'Score outside its scale (IELTS 0–9 / TOEFL 0–120) — held pending'
-      : 'No language score provided') };
-    if ((hasI && i != null && i >= c.ielts) || (hasT && tf != null && tf >= c.toefl))
-      return { st: 'met', why: hasI && i >= c.ielts ? t('IELTS ' + i + ' ≥ ' + c.ielts, 'IELTS ' + i + ' ≥ ' + c.ielts) : t('TOEFL ' + tf + ' ≥ ' + c.toefl, 'TOEFL ' + tf + ' ≥ ' + c.toefl) };
-    if (hasI && i != null && i < c.ielts && !hasT) return { st: 'unmet', why: t('IELTS ' + i + ' < ' + c.ielts + '（TOEFL 未提供）', 'IELTS ' + i + ' < ' + c.ielts + ' (no TOEFL)') };
-    if (hasT && tf != null && tf < c.toefl && !hasI) return { st: 'unmet', why: t('TOEFL ' + tf + ' < ' + c.toefl + '（IELTS 未提供）', 'TOEFL ' + tf + ' < ' + c.toefl + ' (no IELTS)') };
-    return { st: 'unmet', why: t('已有成绩均未达标（IELTS ' + (hasI ? i : '—') + ' / TOEFL ' + (hasT ? tf : '—') + '）', 'Provided scores below threshold') };
+    const offI = hasI && mExamStatus(f, 'ielts') !== 'expected';
+    const offT = hasT && mExamStatus(f, 'toefl') !== 'expected';
+    if (!offI && !offT) {
+      if (!hasI && !hasT) return { st: 'unknown', why: t(badI || badT
+        ? '成绩数值不在对应量表（IELTS 0–9 / TOEFL 0–120），保留待核'
+        : '未提供任何语言成绩，暂无法核对',
+        badI || badT ? 'Score outside its scale (IELTS 0–9 / TOEFL 0–120) — held pending'
+        : 'No language score provided') };
+      return { st: 'unknown', why: t('预期语言成绩，尚未取得正式成绩，暂无法确认是否满足', 'Expected language score — pending official result') };
+    }
+    if ((offI && i != null && i >= c.ielts) || (offT && tf != null && tf >= c.toefl))
+      return { st: 'met', why: offI && i >= c.ielts ? t('IELTS ' + i + ' ≥ ' + c.ielts, 'IELTS ' + i + ' ≥ ' + c.ielts) : t('TOEFL ' + tf + ' ≥ ' + c.toefl, 'TOEFL ' + tf + ' ≥ ' + c.toefl) };
+    if (offI && i != null && i < c.ielts && !offT) return { st: 'unmet', why: t('IELTS ' + i + ' < ' + c.ielts + '（TOEFL 未提供）', 'IELTS ' + i + ' < ' + c.ielts + ' (no TOEFL)') };
+    if (offT && tf != null && tf < c.toefl && !offI) return { st: 'unmet', why: t('TOEFL ' + tf + ' < ' + c.toefl + '（IELTS 未提供）', 'TOEFL ' + tf + ' < ' + c.toefl + ' (no IELTS)') };
+    return { st: 'unmet', why: t('已有成绩均未达标（IELTS ' + (offI ? i : '—') + ' / TOEFL ' + (offT ? tf : '—') + '）', 'Provided scores below threshold') };
   }
   if (c.type === 'major') {
     if (!isFilled(f.major)) return { st: 'unknown', why: t('未提供本科专业，暂无法核对', 'Major not provided') };
@@ -24983,6 +24989,7 @@ function evaluateCond(c, f) {
   }
   if (c.type === 'gre') {
     if (!isFilled(f.gre)) return { st: 'unknown', why: t('未提供 GRE 成绩，暂无法核对', 'GRE not provided') };
+    if (mExamStatus(f, 'gre') === 'expected') return { st: 'unknown', why: t('预期 GRE 成绩，尚未取得正式成绩，暂无法确认是否满足', 'Expected GRE — pending official result') };
     const g = fnum(f.gre);
     if (g == null) return { st: 'unknown', why: t('GRE 值非数字', 'GRE not numeric') };
     if (g < 260 || g > 340) return { st: 'unknown', why: t('数值 ' + g + ' 不在 GRE 量表（260–340），疑似 GMAT 等其他量表，保留待核', 'Value ' + g + ' is outside the GRE scale (260–340), likely GMAT — held pending') };
@@ -25267,6 +25274,22 @@ function mDimGpa(p, form) {
   const score = mClamp(mRound1(raw), 0, 100);
   return { ...d, status: 'scored', valid: true, score, why: t('你的 GPA ' + U + '/' + req.scale + ' vs 项目门槛 ' + R + '/' + req.scale + ' → ' + score + ' 分', 'Your GPA ' + U + '/' + req.scale + ' vs threshold ' + R + '/' + req.scale + ' → ' + score) };
 }
+/* 考试成绩状态：expected = 预期成绩（仅参与竞争力评估，不构成正式资格）；其余（含旧数据无状态字段）按正式成绩处理 */
+function mExamStatus(form, key) {
+  return String(form[String(key).toLowerCase() + 'Status'] || '').trim() === 'expected' ? 'expected' : 'official';
+}
+/* 用户 GRE/GMAT：优先读 gre 字段（按量表自动识别 GRE 260–340 / GMAT 400–800），否则读 gmat 字段（固定 GMAT） */
+function mUserGre(form) {
+  const g = fnum(form.gre);
+  if (isFilled(form.gre) && g != null) {
+    if (g >= 260 && g <= 340) return { v: g, exam: 'GRE', status: mExamStatus(form, 'gre') };
+    if (g >= 400 && g <= 800) return { v: g, exam: 'GMAT', status: mExamStatus(form, 'gre') };
+    return { v: g, exam: null, status: mExamStatus(form, 'gre') };
+  }
+  const gm = fnum(form.gmat);
+  if (isFilled(form.gmat) && gm != null && gm >= 200 && gm <= 805) return { v: gm, exam: 'GMAT', status: mExamStatus(form, 'gmat') };
+  return null;
+}
 function mUserLang(form) {
   const out = {};
   const i = fnum(form.ielts), tf = fnum(form.toefl);
@@ -25288,14 +25311,14 @@ function mDimLang(p, form) {
     if (R == null) return;
     const U = user[ex], D = MATCH_CFG.LANG_D[ex] || 1;
     const raw = U >= R ? Math.min(100, MATCH_CFG.SCORE_BASE + MATCH_CFG.SCORE_SPAN * (U - R) / D) : Math.max(0, MATCH_CFG.SCORE_BASE * U / R);
-    hits.push({ ex, U, R, score: mClamp(mRound1(raw), 0, 100), met: U >= R });
+    hits.push({ ex, U, R, score: mClamp(mRound1(raw), 0, 100), met: U >= R, expected: mExamStatus(form, ex) === 'expected' });
   });
   if (!hits.length) return { ...d, status: 'incomparable', why: t('项目未列你所提交的考试类型，无法直接比较', 'The exam you provided is not listed by this program') };
   hits.sort((a, b) => b.score - a.score);
   const best = hits[0];
   return {
-    ...d, status: 'scored', valid: true, score: best.score, subRequired: !!req.subRequired,
-    why: t(best.ex + ' ' + best.U + ' vs 项目要求 ' + best.R + ' → ' + best.score + ' 分' + (req.subRequired ? '（项目另有单项要求，画像未采集单项分）' : ''), best.ex + ' ' + best.U + ' vs required ' + best.R + ' → ' + best.score)
+    ...d, status: 'scored', valid: true, score: best.score, subRequired: !!req.subRequired, expected: best.expected,
+    why: t(best.ex + ' ' + best.U + ' vs 项目要求 ' + best.R + ' → ' + best.score + ' 分' + (best.expected ? '（预期成绩）' : '') + (req.subRequired ? '（项目另有单项要求，画像未采集单项分）' : ''), best.ex + ' ' + best.U + ' vs required ' + best.R + ' → ' + best.score + (best.expected ? ' (expected)' : ''))
   };
 }
 /* 专业相关性：矩阵给基础分，项目学术背景文本给补充证据（不编造要求） */
@@ -25333,21 +25356,19 @@ function mDimGre(p, form) {
   if (req.status === 'NOT_REQUIRED') return { ...d, status: 'not_required', why: t('项目不要求 GRE/GMAT，该维度不参与评分', 'GRE/GMAT not required — dimension not scored') };
   if (req.status === 'OPTIONAL' && req.GRE == null && req.GMAT == null) return { ...d, status: 'not_required', why: t('项目为选交且未公布参考分，该维度不参与评分', 'Optional with no reference score — dimension not scored') };
   if (req.status === 'UNKNOWN' || req.status === 'CONDITIONAL') return { ...d, status: 'not_disclosed', why: t('GRE/GMAT 要求不明确（视项目/有条件），无法评分', 'GRE/GMAT policy unclear — cannot score') };
-  const g = fnum(form.gre);
-  if (!isFilled(form.gre) || g == null) return { ...d, status: 'not_provided', why: t('未提供 GRE/GMAT 成绩', 'No GRE/GMAT score provided') };
-  let exam = null;
-  if (g >= 260 && g <= 340) exam = 'GRE';
-  else if (g >= 400 && g <= 800) exam = 'GMAT';
-  if (!exam) return { ...d, status: 'incomparable', why: t('成绩 ' + g + ' 不在 GRE（260–340）或 GMAT（400–800）量表', 'Score ' + g + ' is outside GRE (260–340) / GMAT (400–800)') };
-  const R = req[exam];
+  const u = mUserGre(form);
+  if (!u) return { ...d, status: 'not_provided', why: t('未提供 GRE/GMAT 成绩', 'No GRE/GMAT score provided') };
+  if (!u.exam) return { ...d, status: 'incomparable', why: t('成绩 ' + u.v + ' 不在 GRE（260–340）或 GMAT（400–800）量表', 'Score ' + u.v + ' is outside GRE (260–340) / GMAT (400–800)') };
+  const R = req[u.exam];
   if (R == null) {
-    const other = exam === 'GRE' ? 'GMAT' : 'GRE';
-    return { ...d, status: 'not_disclosed', why: t('项目未公布可比较的 ' + exam + ' 参考分' + (req[other] != null ? '（仅公布 ' + other + ' ' + req[other] + '）' : ''), 'No comparable ' + exam + ' reference score published') };
+    const other = u.exam === 'GRE' ? 'GMAT' : 'GRE';
+    return { ...d, status: 'not_disclosed', why: t('项目未公布可比较的 ' + u.exam + ' 参考分' + (req[other] != null ? '（仅公布 ' + other + ' ' + req[other] + '）' : ''), 'No comparable ' + u.exam + ' reference score published') };
   }
-  const D = MATCH_CFG.GRE_D[exam] || 5;
-  const raw = g >= R ? Math.min(100, MATCH_CFG.SCORE_BASE + MATCH_CFG.SCORE_SPAN * (g - R) / D) : Math.max(0, MATCH_CFG.SCORE_BASE * g / R);
+  const D = MATCH_CFG.GRE_D[u.exam] || 5;
+  const raw = u.v >= R ? Math.min(100, MATCH_CFG.SCORE_BASE + MATCH_CFG.SCORE_SPAN * (u.v - R) / D) : Math.max(0, MATCH_CFG.SCORE_BASE * u.v / R);
   const score = mClamp(mRound1(raw), 0, 100);
-  return { ...d, status: 'scored', valid: true, score, why: t(exam + ' ' + g + ' vs 项目参考 ' + R + ' → ' + score + ' 分', exam + ' ' + g + ' vs reference ' + R + ' → ' + score) };
+  const expected = u.status === 'expected';
+  return { ...d, status: 'scored', valid: true, score, expected, why: t(u.exam + ' ' + u.v + ' vs 项目参考 ' + R + ' → ' + score + ' 分' + (expected ? '（预期成绩）' : ''), u.exam + ' ' + u.v + ' vs reference ' + R + ' → ' + score + (expected ? ' (expected)' : '')) };
 }
 function mExpMonths(period) {
   const s = String(period || '');
@@ -25428,14 +25449,24 @@ function mHardChecks(p, form, dm) {
   else {
     const user = mUserLang(form);
     const proj = Object.keys(lr.exams);
+    const provided = proj.filter(k => user[k] != null);
     if (!proj.length) push('lang', 'UNKNOWN', t('项目语言门槛未结构化，需人工核对', 'Language threshold not structured'));
     else if (!Object.keys(user).length) push('lang', 'UNKNOWN', t('未提供语言成绩，暂不判定为不符合', 'No language score provided — not treated as failing'));
-    else if (!proj.some(k => user[k] != null)) push('lang', 'UNKNOWN', t('项目未列你所提交的考试类型，需人工确认是否接受', 'Your exam type is not listed by the program'));
-    else if (proj.some(k => user[k] != null && user[k] >= lr.exams[k])) {
-      if (lr.subRequired) push('lang', 'UNKNOWN', t('总分已达到要求，但项目另有单项要求，画像未采集单项分，需人工核对', 'Total score meets the requirement, but sub-scores are required and not captured — manual check needed'));
-      else push('lang', 'PASS', t('语言成绩达到要求（' + proj.filter(k => user[k] != null && user[k] >= lr.exams[k]).map(k => k + ' ' + user[k] + ' ≥ ' + lr.exams[k]).join('；') + '）', 'Language requirement met'));
+    else if (!provided.length) push('lang', 'UNKNOWN', t('项目未列你所提交的考试类型，需人工确认是否接受', 'Your exam type is not listed by the program'));
+    else {
+      const offMeet = provided.filter(k => user[k] >= lr.exams[k] && mExamStatus(form, k) !== 'expected');
+      const offBelow = provided.filter(k => user[k] < lr.exams[k] && mExamStatus(form, k) !== 'expected');
+      const expMeet = provided.filter(k => user[k] >= lr.exams[k] && mExamStatus(form, k) === 'expected');
+      const expBelow = provided.filter(k => user[k] < lr.exams[k] && mExamStatus(form, k) === 'expected');
+      const fmt = arr => arr.map(k => k + ' ' + user[k] + (mExamStatus(form, k) === 'expected' ? '（预期）' : '') + (user[k] >= lr.exams[k] ? ' ≥ ' : ' < ') + lr.exams[k]).join('；');
+      if (offMeet.length) {
+        if (lr.subRequired) push('lang', 'UNKNOWN', t('总分已达到要求，但项目另有单项要求，画像未采集单项分，需人工核对', 'Total score meets the requirement, but sub-scores are required and not captured — manual check needed'));
+        else push('lang', 'PASS', t('语言成绩达到要求（' + fmt(offMeet) + '）', 'Language requirement met'));
+      }
+      else if (offBelow.length) push('lang', 'FAIL', t('已提交的语言成绩未达最低要求（' + fmt(offBelow) + '）', 'Provided language score below minimum'));
+      else if (expMeet.length) push('lang', 'EXPECTED', t('预期成绩预计达到语言要求（' + fmt(expMeet) + '），尚未取得正式成绩，需后续核实', 'Expected score meets the requirement — pending official result'));
+      else push('lang', 'EXPECTED', t('预期成绩预计未达最低要求（' + fmt(expBelow) + '），存在差距，待正式成绩核实', 'Expected score below the minimum — a gap to close'));
     }
-    else push('lang', 'FAIL', t('已提交的语言成绩未达最低要求（' + proj.filter(k => user[k] != null).map(k => k + ' ' + user[k] + ' < ' + lr.exams[k]).join('；') + '）', 'Provided language score below minimum'));
   }
   /* 专业背景 */
   const mc = (p.conds || []).find(c => c.type === 'major');
@@ -25456,10 +25487,11 @@ function mHardChecks(p, form, dm) {
   if (!gre || !gre.text || gre.status === 'NOT_REQUIRED') push('gre', 'NA', t('项目不要求 GRE/GMAT', 'GRE/GMAT not required'));
   else if (gre.status === 'OPTIONAL') push('gre', 'NA', t('项目为选交，未提交不构成不符合', 'Optional — not submitting is acceptable'));
   else if (gre.status === 'REQUIRED') {
-    const g = fnum(form.gre);
-    if (g == null || !isFilled(form.gre)) push('gre', 'UNKNOWN', t('项目要求提交 GRE/GMAT，你尚未提供成绩', 'Required but no score provided'));
-    else if ((g >= 260 && g <= 340) || (g >= 400 && g <= 800)) push('gre', 'PASS', t('已提交 GRE/GMAT 成绩', 'A GRE/GMAT score is provided'));
-    else push('gre', 'UNKNOWN', t('成绩不在有效量表，需核对', 'Score outside the valid scale'));
+    const u = mUserGre(form);
+    if (!u) push('gre', 'UNKNOWN', t('项目要求提交 GRE/GMAT，你尚未提供成绩', 'Required but no score provided'));
+    else if (!u.exam) push('gre', 'UNKNOWN', t('成绩不在有效量表，需核对', 'Score outside the valid scale'));
+    else if (u.status === 'expected') push('gre', 'EXPECTED', t('预期 ' + u.exam + ' 成绩尚未取得正式成绩，需后续核实', 'Expected ' + u.exam + ' — pending official result'));
+    else push('gre', 'PASS', t('已提交 GRE/GMAT 成绩', 'A GRE/GMAT score is provided'));
   } else push('gre', 'UNKNOWN', t('项目 GRE/GMAT 要求不明确（视项目/待复核）', 'GRE/GMAT policy unclear'));
   /* 工作经验（仅当项目写明最低年限时） */
   const wtxt = [p.academicBackground, p.description].filter(Boolean).join(' ');
@@ -25529,11 +25561,11 @@ function mFitProgram(p, form, dims, hard, qual) {
   elements.push({ key: 'academic', state: acadState, why: acadWhy });
   if (quantProg && !quantOk) conflicts.push({ key: 'academic', why: acadWhy });
   /* 3 申请条件 */
-  const condState = qual === 'FAIL' ? 'fail' : hard.some(h => h.state === 'UNKNOWN') ? 'unknown' : 'fit';
+  const condState = qual === 'FAIL' ? 'fail' : hard.some(h => h.state === 'UNKNOWN' || h.state === 'EXPECTED') ? 'unknown' : 'fit';
   elements.push({
     key: 'conditions', state: condState,
     why: qual === 'FAIL' ? t('存在明确未满足的必要条件', 'A necessary condition is clearly unmet')
-      : hard.some(h => h.state === 'UNKNOWN') ? t('存在尚未核实的必要条件', 'A necessary condition is unverified')
+      : hard.some(h => h.state === 'UNKNOWN' || h.state === 'EXPECTED') ? t('存在尚未核实的必要条件', 'A necessary condition is unverified')
         : t('已知必要申请条件均满足', 'All known necessary conditions met')
   });
   /* 4 项目方向 */
@@ -25564,7 +25596,7 @@ function mFitProgram(p, form, dims, hard, qual) {
 function mQualState(p, hard) {
   if (isDomesticExam(p)) return 'DOMESTIC';
   if (hard.some(h => h.state === 'FAIL')) return 'FAIL';
-  if (hard.some(h => h.state === 'UNKNOWN')) return 'UNVERIFIED';
+  if (hard.some(h => h.state === 'UNKNOWN' || h.state === 'EXPECTED')) return 'UNVERIFIED';
   return 'PASS';
 }
 function mConfidence(coverage) {
@@ -26428,6 +26460,8 @@ function reasonText(p) {
   if (m.gaps.length) parts.push(t('短板：', 'Gaps: ') + m.gaps.map(dimLine).join(t('；', '; ')));
   const fails = m.hard.filter(h => h.state === 'FAIL');
   if (fails.length) parts.push(t('未满足硬性条件：', 'Hard requirements not met: ') + fails.map(h => h.why).join(t('；', '; ')));
+  const expects = m.hard.filter(h => h.state === 'EXPECTED');
+  if (expects.length) parts.push(t('预期成绩待核实：', 'Expected (pending): ') + expects.map(h => h.why).join(t('；', '; ')));
   const pends = m.hard.filter(h => h.state === 'UNKNOWN');
   if (pends.length) parts.push(t('待核实：', 'Unverified: ') + pends.map(h => h.why).join(t('；', '; ')));
   if (m.missingDims.length) parts.push(t('缺少评价依据：', 'Missing scoring basis: ') + m.missingDims.map(d => d.why).join(t('；', '; ')));
@@ -26439,6 +26473,8 @@ function reasonShort(p) {
   if (m.pct == null) return t('可评价维度不足，暂无法计算综合适配度', 'Not enough dimensions to score');
   const fail = m.hard.find(h => h.state === 'FAIL');
   if (fail) return t('未满足：' + fail.why, 'Unmet: ' + fail.why);
+  const expect = m.hard.find(h => h.state === 'EXPECTED');
+  if (expect) return t('预期成绩待核实：' + expect.why, 'Expected: ' + expect.why);
   const valid = m.dims.filter(d => d.valid).sort((a, b) => b.score - a.score);
   const bits = [];
   if (m.qual === 'UNVERIFIED') bits.push(t('资格待确认', 'Eligibility unverified'));
@@ -26809,9 +26845,10 @@ function buildAiContext() {
   L.push('学校：' + v(f.school) + '；专业：' + v(f.major) + '；年级：' + v(f.year));
   L.push('GPA：' + v(f.gpa) + ' / ' + v(f.scale) + '；专业排名：' + v(f.rank));
   L.push('定量课程门数：' + v(f.quant) + '；科研与项目总段数：' + v(f.research) + '；实习与实践总段数：' + v(f.intern));
-  L.push('辅修：'+v(f.minor)+'（仅明确允许辅修时参考）；四级：'+v(f.cet4)+'；六级：'+v(f.cet6)+'；GMAT：'+v(f.gmat)+'。四六级不得替代未认可的考试。经历中的技能不等于先修课。');
+  L.push('辅修：'+v(f.minor)+'（仅明确允许辅修时参考）；四级：'+v(f.cet4)+'；六级：'+v(f.cet6)+'。四六级不得替代未认可的考试。经历中的技能不等于先修课。');
   L.push('【经历摘录，仅作证据】',advisorEvidence());
-  L.push('IELTS：' + v(f.ielts) + '；TOEFL：' + v(f.toefl) + '；GRE：' + v(f.gre));
+  const examTxt = k => v(f[k]) + (f[k + 'Status'] === 'expected' ? '（预期，待正式成绩）' : '');
+  L.push('IELTS：' + examTxt('ielts') + '；TOEFL：' + examTxt('toefl') + '；GRE：' + examTxt('gre') + '；GMAT：' + examTxt('gmat'));
   L.push('目标学位：' + v(f.degreeTarget) + '；目标入学：' + v(f.entryYear) + '；目标地区：' + ((f.targetRegions || []).map(regionLabel).join('、') || '（未选）'));
   L.push('感兴趣领域：' + ((f.fields || []).join('、') || '（未选）') + '；研究兴趣：' + ((f.interests || []).join('、') || '（未选）'));
   L.push('核心课程：' + ((state.courses || []).map(x => x.name + ' ' + x.score).join('、') || '（未填）'));
@@ -27173,6 +27210,19 @@ function formField(label, key, opts = {}) {
     ${key==='year'?yearControl():['enroll','grad'].includes(key)?dateControl(key):opts.select ? `<select class="select" data-field="${key}"><option value="">—</option>${opts.select.map(o => `<option ${o === state.form[key] ? 'selected' : ''}>${o}</option>`).join('')}</select>` : fInput(key, state.form[key], opts)}
     ${draftNote(key)}${opts.help ? `<div class="inline-note">${opts.help}</div>` : ''}</div>`;
 }
+/* 考试成绩录入：分数 + 正式/预期状态（各考试互相独立，未填成绩不强制选状态；留空=正式成绩） */
+function scoreField(label, key, ph = '') {
+  const st = state.form[key + 'Status'] || '';
+  return `<div class="form-field"><label>${label}</label>
+    <div style="display:flex;gap:6px;align-items:center">
+      ${fInput(key, state.form[key], { ph })}
+      <select class="select" data-score-status="${key}" style="width:auto" aria-label="${t('成绩类型','Score type')}">
+        <option value="" ${st !== 'expected' ? 'selected' : ''}>${t('正式成绩','Official')}</option>
+        <option value="expected" ${st === 'expected' ? 'selected' : ''}>${t('预期成绩','Expected')}</option>
+      </select>
+    </div>
+    ${st === 'expected' ? `<div class="inline-note">${t('预期成绩仅用于竞争力评估，不视为正式申请资格。', 'Expected scores inform competitiveness only, not official eligibility.')}</div>` : ''}</div>`;
+}
 /* ---- 经历三栏：可增删改，数据进画像 ---- */
 function expListHtml(kind) {
   const list = state.experiences[kind] || [];
@@ -27268,11 +27318,11 @@ function pageProfile() {
         <button class="btn primary" data-act="match-go">${icon('target', 14)} ${t('匹配项目', 'Match Programs')}</button></div></section>`;
   } else if (state.tab === 'tests') {
     form = `<section class="card" style="margin-top:20px"><h2 class="card-title">${t('标化成绩 Test Scores', 'Test Scores')}</h2>
-      <p class="card-sub">${t('选填 · 四六级仅供明确认可该考试的项目核对', 'Optional · check CET acceptance per program')}</p>
+      <p class="card-sub">${t('选填 · 可标注正式 / 预期成绩；四六级仅供明确认可该考试的项目核对', 'Optional · mark each score official or expected; CET only for programs that accept it')}</p>
       <div class="form-grid">
-        ${formField('IELTS', 'ielts', { ph: t('尚未上传 / 待考', 'Not uploaded / Pending') })}
-        ${formField('TOEFL', 'toefl')}
-        ${formField('GRE', 'gre')}${formField('GMAT','gmat')}
+        ${scoreField('IELTS', 'ielts', t('尚未上传 / 待考', 'Not uploaded / Pending'))}
+        ${scoreField('TOEFL', 'toefl')}
+        ${scoreField('GRE', 'gre')}${scoreField('GMAT', 'gmat')}
         ${formField(t('英语四级','CET-4'),'cet4',{ph:'0–710'})}${formField(t('英语六级','CET-6'),'cet6',{ph:'0–710'})}
       </div>
       <div class="form-actions">${resumeButton('clear',t('清空当前栏目','Clear section'),'tab')}<button class="btn blue" data-act="save-continue">${t('保存并继续', 'Save & Continue')}</button>
@@ -28743,7 +28793,7 @@ function pageDetail() {
           : `<div class="inline-note">${t('同道项目要求样本不足（少于 8 个）或未公布数值要求，严格度不计算。', 'Not enough comparable requirements (fewer than 8) — selectivity is not computed.')}</div>`}
         <div class="analysis-h">${t('硬性条件检查 Hard Requirements', 'Hard Requirements')}</div>
         <ul class="fit-list">
-          ${m.hard.map(h => `<li>${h.state === 'PASS' ? icon('check', 13) : h.state === 'FAIL' ? icon('alert', 13) : h.state === 'UNKNOWN' ? icon('info', 13) : icon('check', 13)} <span>${esc(h.label)} — <b>${h.state === 'PASS' ? t('满足', 'Met') : h.state === 'FAIL' ? t('未满足', 'Unmet') : h.state === 'UNKNOWN' ? t('待核实', 'Unverified') : t('不适用', 'N/A')}</b> · <span class="muted">${esc(h.why)}</span></span></li>`).join('')}
+          ${m.hard.map(h => `<li>${h.state === 'PASS' ? icon('check', 13) : h.state === 'FAIL' ? icon('alert', 13) : h.state === 'EXPECTED' ? icon('info', 13) : h.state === 'UNKNOWN' ? icon('info', 13) : icon('check', 13)} <span>${esc(h.label)} — <b>${h.state === 'PASS' ? t('满足', 'Met') : h.state === 'FAIL' ? t('未满足', 'Unmet') : h.state === 'EXPECTED' ? t('预期（待核实）', 'Expected (pending)') : h.state === 'UNKNOWN' ? t('待核实', 'Unverified') : t('不适用', 'N/A')}</b> · <span class="muted">${esc(h.why)}</span></span></li>`).join('')}
         </ul>`}
         <div class="analysis-h">${t('项目原始条件 Condition Details', 'Condition Details')} <span class="label">${t('项目库', 'library')}</span></div>
         <ul class="fit-list">
@@ -29459,7 +29509,7 @@ function pageCompetitiveness() {
   const gpaV = isFilled(f.gpa) ? (f.gpa + '/' + (f.scale || '—')) : t('未提供', 'Not provided');
   const gpaSt = !isFilled(f.gpa) || String(f.scale) !== '4.0' ? 'evidence' : (fnum(f.gpa) >= 3.6 ? 'ok' : 'below');
   const quantV = isFilled(f.quant) ? (t('已确认 ', 'Confirmed ') + f.quant + t(' 门定量课程', ' quantitative course(s)')) : t('未确认（仅兴趣/简历关键词不计）', 'Not confirmed');
-  const langV = isFilled(f.ielts) ? ('IELTS ' + f.ielts) : isFilled(f.toefl) ? ('TOEFL ' + f.toefl) : t('未提供 / 待考', 'Not provided / Pending');
+  const langV = isFilled(f.ielts) ? ('IELTS ' + f.ielts + (f.ieltsStatus === 'expected' ? t('（预期）',' (expected)') : '')) : isFilled(f.toefl) ? ('TOEFL ' + f.toefl + (f.toeflStatus === 'expected' ? t('（预期）',' (expected)') : '')) : t('未提供 / 待考', 'Not provided / Pending');
   const langSt = (isFilled(f.ielts) ? fnum(f.ielts) >= 7.5 : false) || (isFilled(f.toefl) ? fnum(f.toefl) >= 100 : false) ? 'ok' : (isFilled(f.ielts) || isFilled(f.toefl)) ? 'below' : 'evidence';
   const researchNote=experienceSummary('research',targetP).note;
   const internV=experienceSummary('intern',targetP).note;
@@ -30141,6 +30191,9 @@ else if (el.dataset.act === 'filter-opt') {
     state.filtersManual = true; saveState(); render(true);
   } else if (el.dataset.resFilter) {
     state.resFilters[el.dataset.resFilter] = el.value;
+    saveState(); render(true);
+  } else if (el.dataset.scoreStatus) {
+    state.form[el.dataset.scoreStatus + 'Status'] = el.value;
     saveState(); render(true);
   } else if (el.dataset.field) {
     state.form[el.dataset.field] = el.value;
