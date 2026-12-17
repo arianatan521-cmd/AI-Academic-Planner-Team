@@ -835,6 +835,9 @@ body.dark-sidebar :focus-visible{outline-color:#9dc6f8}
 .profile-more>summary,.month-choice>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer}
 .profile-more>div,.month-menu{position:absolute;top:calc(100% + 5px);right:0;z-index:30;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 9px 28px #10264222}
 .profile-more>div{display:grid;gap:6px;min-width:186px}
+.match-layer{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.match-layer summary{cursor:pointer;font-weight:600;color:var(--navy);padding:4px 0;list-style-position:inside}
+.match-layer summary:hover{color:var(--color-primary,#3b82c4)}
 .month-menu{position:relative;top:5px;margin-bottom:8px}
 .months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
 .months button{padding:5px}
@@ -23804,6 +23807,8 @@ const state = {
   search: '',
   /* 列表筛选：与画像目标领域完全独立，只影响显示结果与数量 */
   filters: { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' },
+  /* 是否在「匹配项目」之后手动调整过筛选；true 时导航进匹配页不再用画像覆盖用户筛选 */
+  filtersManual: false,
   fav: new Set(),
   compare: new Set(),
   recManual: new Set(),
@@ -23832,7 +23837,8 @@ const state = {
   form: {
     name:'',email:'',phone:'',school: '', college: '', major: '', minor:'', cet4:'', cet6:'', gmat:'', competition:'', level: '', year: '', enroll: '', grad: '', region: '',
     gpa: '', scale: '', rank: '', ielts: '', toefl: '', gre: '',
-    degreeTarget: '', entryYear: '', interests: [], fields: [],
+    ieltsStatus: '', toeflStatus: '', greStatus: '', gmatStatus: '',
+    degreeTarget: '', entryYear: '', interests: [], fields: [], targetRegions: [],
     quant: '', research: '', intern: ''
   },
   /* 经历三栏：可增删改，参与保存 */
@@ -23859,13 +23865,13 @@ const FORM_PRESETS = {
        enroll: '2022-09', grad: '2026-05', region: 'United States',
        gpa: '3.72', scale: '4.0', rank: 'Top 15%',
        ielts: '', toefl: '102', gre: '328',
-       degreeTarget: 'Master', entryYear: '2027 Fall',
+       degreeTarget: 'Master', entryYear: '2027 Fall', targetRegions: ['US'],
        interests: ['Econometrics', 'Macroeconomics', 'Python'], fields: ['Economics & Finance'],
        quant: '4', research: '1', intern: '1' },
   B: { school: '华中师范大学', college: '', major: '应用数学', level: 'Bachelor', year: '大三',
        enroll: '2023-09', grad: '2027-06', region: 'China', gpa: '3.2', scale: '4.0', rank: '',
        ielts: '', toefl: '', gre: '315',
-       degreeTarget: 'Master', entryYear: '2027 Fall',
+       degreeTarget: 'Master', entryYear: '2027 Fall', targetRegions: ['CN', 'HK'],
        interests: ['数学建模', '图神经网络'], fields: ['Mathematics & Statistics'],
        quant: '3', research: '1', intern: '0' }
 };
@@ -24132,8 +24138,8 @@ function plainEntry(body,id=crypto.randomUUID?.()||'entry-'+Date.now()+'-'+Math.
 const profileTabs={
   basic:['name','email','phone','school','college','major','minor','level','year','enroll','grad','region'],
   academic:['gpa','scale','rank','quant'], research:['research'],internship:['intern'],competitions:['competition'],
-  tests:['ielts','toefl','gre','gmat','cet4','cet6'],
-  goals:['interests','fields','degreeTarget','entryYear','targetRegion']
+  tests:['ielts','toefl','gre','gmat','cet4','cet6','ieltsStatus','toeflStatus','greStatus','gmatStatus'],
+  goals:['interests','fields','degreeTarget','entryYear','targetRegions']
 };
 let customYear=false;
 function edited(k){
@@ -24429,6 +24435,8 @@ function applyProfile(snap) {
   state.form = snap.form;
   delete state.form.planned;
   delete state.imported.planned;
+  // 旧版 targetRegion（自由文本）→ targetRegions（地区码数组）迁移：targetRegions 优先，缺失时从 targetRegion 识别，不猜测。
+  if (!Array.isArray(state.form.targetRegions)) state.form.targetRegions = regionFromText(state.form.targetRegion);
   state.experiences = snap.experiences || emptyExp();
   // 修正旧版自动导入的其他实践，用户手动修改过的记录保持原样。
   const exp=state.experiences;
@@ -24477,7 +24485,7 @@ function saveState() {
       profiles: Object.assign({}, profileStore, { [state.demo]: draft?.before || snapshotProfile() }),
       fav: [...state.fav], compare: [...state.compare],
       recManual: [...(state.recManual || [])],
-      filters: state.filters, search: state.search,
+      filters: state.filters, filtersManual: !!state.filtersManual, search: state.search,
       resCategory: state.resCategory, resFilters: state.resFilters,
       taskFilter: state.taskFilter, planStage: state.planStage,
       taskDone: TASKS.filter(x => x.done).map(x => x.id),
@@ -24517,6 +24525,7 @@ function loadState() {
   state.compare = new Set(d.compare || []);
   state.recManual = new Set(d.recManual || []);
   if (d.filters) state.filters = Object.assign({ region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }, d.filters);
+  state.filtersManual = typeof d.filtersManual === 'boolean' ? d.filtersManual : true;
   state.search = d.search || '';
   if (d.resCategory) state.resCategory = d.resCategory;
   if (d.resFilters) state.resFilters = Object.assign({ region: '', undergrad: '', lang: '', showClosed: false }, d.resFilters);
@@ -24952,16 +24961,21 @@ function evaluateCond(c, f) {
     const badT = hasT && (tf == null || tf < 0 || tf > 120);
     if (badI) { hasI = false; i = null; }
     if (badT) { hasT = false; tf = null; }
-    if (!hasI && !hasT) return { st: 'unknown', why: t(badI || badT
-      ? '成绩数值不在对应量表（IELTS 0–9 / TOEFL 0–120），保留待核'
-      : '未提供任何语言成绩，暂无法核对',
-      badI || badT ? 'Score outside its scale (IELTS 0–9 / TOEFL 0–120) — held pending'
-      : 'No language score provided') };
-    if ((hasI && i != null && i >= c.ielts) || (hasT && tf != null && tf >= c.toefl))
-      return { st: 'met', why: hasI && i >= c.ielts ? t('IELTS ' + i + ' ≥ ' + c.ielts, 'IELTS ' + i + ' ≥ ' + c.ielts) : t('TOEFL ' + tf + ' ≥ ' + c.toefl, 'TOEFL ' + tf + ' ≥ ' + c.toefl) };
-    if (hasI && i != null && i < c.ielts && !hasT) return { st: 'unmet', why: t('IELTS ' + i + ' < ' + c.ielts + '（TOEFL 未提供）', 'IELTS ' + i + ' < ' + c.ielts + ' (no TOEFL)') };
-    if (hasT && tf != null && tf < c.toefl && !hasI) return { st: 'unmet', why: t('TOEFL ' + tf + ' < ' + c.toefl + '（IELTS 未提供）', 'TOEFL ' + tf + ' < ' + c.toefl + ' (no IELTS)') };
-    return { st: 'unmet', why: t('已有成绩均未达标（IELTS ' + (hasI ? i : '—') + ' / TOEFL ' + (hasT ? tf : '—') + '）', 'Provided scores below threshold') };
+    const offI = hasI && mExamStatus(f, 'ielts') !== 'expected';
+    const offT = hasT && mExamStatus(f, 'toefl') !== 'expected';
+    if (!offI && !offT) {
+      if (!hasI && !hasT) return { st: 'unknown', why: t(badI || badT
+        ? '成绩数值不在对应量表（IELTS 0–9 / TOEFL 0–120），保留待核'
+        : '未提供任何语言成绩，暂无法核对',
+        badI || badT ? 'Score outside its scale (IELTS 0–9 / TOEFL 0–120) — held pending'
+        : 'No language score provided') };
+      return { st: 'unknown', why: t('预期语言成绩，尚未取得正式成绩，暂无法确认是否满足', 'Expected language score — pending official result') };
+    }
+    if ((offI && i != null && i >= c.ielts) || (offT && tf != null && tf >= c.toefl))
+      return { st: 'met', why: offI && i >= c.ielts ? t('IELTS ' + i + ' ≥ ' + c.ielts, 'IELTS ' + i + ' ≥ ' + c.ielts) : t('TOEFL ' + tf + ' ≥ ' + c.toefl, 'TOEFL ' + tf + ' ≥ ' + c.toefl) };
+    if (offI && i != null && i < c.ielts && !offT) return { st: 'unmet', why: t('IELTS ' + i + ' < ' + c.ielts + '（TOEFL 未提供）', 'IELTS ' + i + ' < ' + c.ielts + ' (no TOEFL)') };
+    if (offT && tf != null && tf < c.toefl && !offI) return { st: 'unmet', why: t('TOEFL ' + tf + ' < ' + c.toefl + '（IELTS 未提供）', 'TOEFL ' + tf + ' < ' + c.toefl + ' (no IELTS)') };
+    return { st: 'unmet', why: t('已有成绩均未达标（IELTS ' + (offI ? i : '—') + ' / TOEFL ' + (offT ? tf : '—') + '）', 'Provided scores below threshold') };
   }
   if (c.type === 'major') {
     if (!isFilled(f.major)) return { st: 'unknown', why: t('未提供本科专业，暂无法核对', 'Major not provided') };
@@ -24978,6 +24992,7 @@ function evaluateCond(c, f) {
   }
   if (c.type === 'gre') {
     if (!isFilled(f.gre)) return { st: 'unknown', why: t('未提供 GRE 成绩，暂无法核对', 'GRE not provided') };
+    if (mExamStatus(f, 'gre') === 'expected') return { st: 'unknown', why: t('预期 GRE 成绩，尚未取得正式成绩，暂无法确认是否满足', 'Expected GRE — pending official result') };
     const g = fnum(f.gre);
     if (g == null) return { st: 'unknown', why: t('GRE 值非数字', 'GRE not numeric') };
     if (g < 260 || g > 340) return { st: 'unknown', why: t('数值 ' + g + ' 不在 GRE 量表（260–340），疑似 GMAT 等其他量表，保留待核', 'Value ' + g + ' is outside the GRE scale (260–340), likely GMAT — held pending') };
@@ -25262,6 +25277,22 @@ function mDimGpa(p, form) {
   const score = mClamp(mRound1(raw), 0, 100);
   return { ...d, status: 'scored', valid: true, score, why: t('你的 GPA ' + U + '/' + req.scale + ' vs 项目门槛 ' + R + '/' + req.scale + ' → ' + score + ' 分', 'Your GPA ' + U + '/' + req.scale + ' vs threshold ' + R + '/' + req.scale + ' → ' + score) };
 }
+/* 考试成绩状态：expected = 预期成绩（仅参与竞争力评估，不构成正式资格）；其余（含旧数据无状态字段）按正式成绩处理 */
+function mExamStatus(form, key) {
+  return String(form[String(key).toLowerCase() + 'Status'] || '').trim() === 'expected' ? 'expected' : 'official';
+}
+/* 用户 GRE/GMAT：优先读 gre 字段（按量表自动识别 GRE 260–340 / GMAT 400–800），否则读 gmat 字段（固定 GMAT） */
+function mUserGre(form) {
+  const g = fnum(form.gre);
+  if (isFilled(form.gre) && g != null) {
+    if (g >= 260 && g <= 340) return { v: g, exam: 'GRE', status: mExamStatus(form, 'gre') };
+    if (g >= 400 && g <= 800) return { v: g, exam: 'GMAT', status: mExamStatus(form, 'gre') };
+    return { v: g, exam: null, status: mExamStatus(form, 'gre') };
+  }
+  const gm = fnum(form.gmat);
+  if (isFilled(form.gmat) && gm != null && gm >= 200 && gm <= 805) return { v: gm, exam: 'GMAT', status: mExamStatus(form, 'gmat') };
+  return null;
+}
 function mUserLang(form) {
   const out = {};
   const i = fnum(form.ielts), tf = fnum(form.toefl);
@@ -25283,14 +25314,14 @@ function mDimLang(p, form) {
     if (R == null) return;
     const U = user[ex], D = MATCH_CFG.LANG_D[ex] || 1;
     const raw = U >= R ? Math.min(100, MATCH_CFG.SCORE_BASE + MATCH_CFG.SCORE_SPAN * (U - R) / D) : Math.max(0, MATCH_CFG.SCORE_BASE * U / R);
-    hits.push({ ex, U, R, score: mClamp(mRound1(raw), 0, 100), met: U >= R });
+    hits.push({ ex, U, R, score: mClamp(mRound1(raw), 0, 100), met: U >= R, expected: mExamStatus(form, ex) === 'expected' });
   });
   if (!hits.length) return { ...d, status: 'incomparable', why: t('项目未列你所提交的考试类型，无法直接比较', 'The exam you provided is not listed by this program') };
   hits.sort((a, b) => b.score - a.score);
   const best = hits[0];
   return {
-    ...d, status: 'scored', valid: true, score: best.score, subRequired: !!req.subRequired,
-    why: t(best.ex + ' ' + best.U + ' vs 项目要求 ' + best.R + ' → ' + best.score + ' 分' + (req.subRequired ? '（项目另有单项要求，画像未采集单项分）' : ''), best.ex + ' ' + best.U + ' vs required ' + best.R + ' → ' + best.score)
+    ...d, status: 'scored', valid: true, score: best.score, subRequired: !!req.subRequired, expected: best.expected,
+    why: t(best.ex + ' ' + best.U + ' vs 项目要求 ' + best.R + ' → ' + best.score + ' 分' + (best.expected ? '（预期成绩）' : '') + (req.subRequired ? '（项目另有单项要求，画像未采集单项分）' : ''), best.ex + ' ' + best.U + ' vs required ' + best.R + ' → ' + best.score + (best.expected ? ' (expected)' : ''))
   };
 }
 /* 专业相关性：矩阵给基础分，项目学术背景文本给补充证据（不编造要求） */
@@ -25328,21 +25359,19 @@ function mDimGre(p, form) {
   if (req.status === 'NOT_REQUIRED') return { ...d, status: 'not_required', why: t('项目不要求 GRE/GMAT，该维度不参与评分', 'GRE/GMAT not required — dimension not scored') };
   if (req.status === 'OPTIONAL' && req.GRE == null && req.GMAT == null) return { ...d, status: 'not_required', why: t('项目为选交且未公布参考分，该维度不参与评分', 'Optional with no reference score — dimension not scored') };
   if (req.status === 'UNKNOWN' || req.status === 'CONDITIONAL') return { ...d, status: 'not_disclosed', why: t('GRE/GMAT 要求不明确（视项目/有条件），无法评分', 'GRE/GMAT policy unclear — cannot score') };
-  const g = fnum(form.gre);
-  if (!isFilled(form.gre) || g == null) return { ...d, status: 'not_provided', why: t('未提供 GRE/GMAT 成绩', 'No GRE/GMAT score provided') };
-  let exam = null;
-  if (g >= 260 && g <= 340) exam = 'GRE';
-  else if (g >= 400 && g <= 800) exam = 'GMAT';
-  if (!exam) return { ...d, status: 'incomparable', why: t('成绩 ' + g + ' 不在 GRE（260–340）或 GMAT（400–800）量表', 'Score ' + g + ' is outside GRE (260–340) / GMAT (400–800)') };
-  const R = req[exam];
+  const u = mUserGre(form);
+  if (!u) return { ...d, status: 'not_provided', why: t('未提供 GRE/GMAT 成绩', 'No GRE/GMAT score provided') };
+  if (!u.exam) return { ...d, status: 'incomparable', why: t('成绩 ' + u.v + ' 不在 GRE（260–340）或 GMAT（400–800）量表', 'Score ' + u.v + ' is outside GRE (260–340) / GMAT (400–800)') };
+  const R = req[u.exam];
   if (R == null) {
-    const other = exam === 'GRE' ? 'GMAT' : 'GRE';
-    return { ...d, status: 'not_disclosed', why: t('项目未公布可比较的 ' + exam + ' 参考分' + (req[other] != null ? '（仅公布 ' + other + ' ' + req[other] + '）' : ''), 'No comparable ' + exam + ' reference score published') };
+    const other = u.exam === 'GRE' ? 'GMAT' : 'GRE';
+    return { ...d, status: 'not_disclosed', why: t('项目未公布可比较的 ' + u.exam + ' 参考分' + (req[other] != null ? '（仅公布 ' + other + ' ' + req[other] + '）' : ''), 'No comparable ' + u.exam + ' reference score published') };
   }
-  const D = MATCH_CFG.GRE_D[exam] || 5;
-  const raw = g >= R ? Math.min(100, MATCH_CFG.SCORE_BASE + MATCH_CFG.SCORE_SPAN * (g - R) / D) : Math.max(0, MATCH_CFG.SCORE_BASE * g / R);
+  const D = MATCH_CFG.GRE_D[u.exam] || 5;
+  const raw = u.v >= R ? Math.min(100, MATCH_CFG.SCORE_BASE + MATCH_CFG.SCORE_SPAN * (u.v - R) / D) : Math.max(0, MATCH_CFG.SCORE_BASE * u.v / R);
   const score = mClamp(mRound1(raw), 0, 100);
-  return { ...d, status: 'scored', valid: true, score, why: t(exam + ' ' + g + ' vs 项目参考 ' + R + ' → ' + score + ' 分', exam + ' ' + g + ' vs reference ' + R + ' → ' + score) };
+  const expected = u.status === 'expected';
+  return { ...d, status: 'scored', valid: true, score, expected, why: t(u.exam + ' ' + u.v + ' vs 项目参考 ' + R + ' → ' + score + ' 分' + (expected ? '（预期成绩）' : ''), u.exam + ' ' + u.v + ' vs reference ' + R + ' → ' + score + (expected ? ' (expected)' : '')) };
 }
 function mExpMonths(period) {
   const s = String(period || '');
@@ -25423,14 +25452,24 @@ function mHardChecks(p, form, dm) {
   else {
     const user = mUserLang(form);
     const proj = Object.keys(lr.exams);
+    const provided = proj.filter(k => user[k] != null);
     if (!proj.length) push('lang', 'UNKNOWN', t('项目语言门槛未结构化，需人工核对', 'Language threshold not structured'));
     else if (!Object.keys(user).length) push('lang', 'UNKNOWN', t('未提供语言成绩，暂不判定为不符合', 'No language score provided — not treated as failing'));
-    else if (!proj.some(k => user[k] != null)) push('lang', 'UNKNOWN', t('项目未列你所提交的考试类型，需人工确认是否接受', 'Your exam type is not listed by the program'));
-    else if (proj.some(k => user[k] != null && user[k] >= lr.exams[k])) {
-      if (lr.subRequired) push('lang', 'UNKNOWN', t('总分已达到要求，但项目另有单项要求，画像未采集单项分，需人工核对', 'Total score meets the requirement, but sub-scores are required and not captured — manual check needed'));
-      else push('lang', 'PASS', t('语言成绩达到要求（' + proj.filter(k => user[k] != null && user[k] >= lr.exams[k]).map(k => k + ' ' + user[k] + ' ≥ ' + lr.exams[k]).join('；') + '）', 'Language requirement met'));
+    else if (!provided.length) push('lang', 'UNKNOWN', t('项目未列你所提交的考试类型，需人工确认是否接受', 'Your exam type is not listed by the program'));
+    else {
+      const offMeet = provided.filter(k => user[k] >= lr.exams[k] && mExamStatus(form, k) !== 'expected');
+      const offBelow = provided.filter(k => user[k] < lr.exams[k] && mExamStatus(form, k) !== 'expected');
+      const expMeet = provided.filter(k => user[k] >= lr.exams[k] && mExamStatus(form, k) === 'expected');
+      const expBelow = provided.filter(k => user[k] < lr.exams[k] && mExamStatus(form, k) === 'expected');
+      const fmt = arr => arr.map(k => k + ' ' + user[k] + (mExamStatus(form, k) === 'expected' ? '（预期）' : '') + (user[k] >= lr.exams[k] ? ' ≥ ' : ' < ') + lr.exams[k]).join('；');
+      if (offMeet.length) {
+        if (lr.subRequired) push('lang', 'UNKNOWN', t('总分已达到要求，但项目另有单项要求，画像未采集单项分，需人工核对', 'Total score meets the requirement, but sub-scores are required and not captured — manual check needed'));
+        else push('lang', 'PASS', t('语言成绩达到要求（' + fmt(offMeet) + '）', 'Language requirement met'));
+      }
+      else if (offBelow.length) push('lang', 'FAIL', t('已提交的语言成绩未达最低要求（' + fmt(offBelow) + '）', 'Provided language score below minimum'));
+      else if (expMeet.length) push('lang', 'EXPECTED', t('预期成绩预计达到语言要求（' + fmt(expMeet) + '），尚未取得正式成绩，需后续核实', 'Expected score meets the requirement — pending official result'));
+      else push('lang', 'EXPECTED', t('预期成绩预计未达最低要求（' + fmt(expBelow) + '），存在差距，待正式成绩核实', 'Expected score below the minimum — a gap to close'));
     }
-    else push('lang', 'FAIL', t('已提交的语言成绩未达最低要求（' + proj.filter(k => user[k] != null).map(k => k + ' ' + user[k] + ' < ' + lr.exams[k]).join('；') + '）', 'Provided language score below minimum'));
   }
   /* 专业背景 */
   const mc = (p.conds || []).find(c => c.type === 'major');
@@ -25451,10 +25490,11 @@ function mHardChecks(p, form, dm) {
   if (!gre || !gre.text || gre.status === 'NOT_REQUIRED') push('gre', 'NA', t('项目不要求 GRE/GMAT', 'GRE/GMAT not required'));
   else if (gre.status === 'OPTIONAL') push('gre', 'NA', t('项目为选交，未提交不构成不符合', 'Optional — not submitting is acceptable'));
   else if (gre.status === 'REQUIRED') {
-    const g = fnum(form.gre);
-    if (g == null || !isFilled(form.gre)) push('gre', 'UNKNOWN', t('项目要求提交 GRE/GMAT，你尚未提供成绩', 'Required but no score provided'));
-    else if ((g >= 260 && g <= 340) || (g >= 400 && g <= 800)) push('gre', 'PASS', t('已提交 GRE/GMAT 成绩', 'A GRE/GMAT score is provided'));
-    else push('gre', 'UNKNOWN', t('成绩不在有效量表，需核对', 'Score outside the valid scale'));
+    const u = mUserGre(form);
+    if (!u) push('gre', 'UNKNOWN', t('项目要求提交 GRE/GMAT，你尚未提供成绩', 'Required but no score provided'));
+    else if (!u.exam) push('gre', 'UNKNOWN', t('成绩不在有效量表，需核对', 'Score outside the valid scale'));
+    else if (u.status === 'expected') push('gre', 'EXPECTED', t('预期 ' + u.exam + ' 成绩尚未取得正式成绩，需后续核实', 'Expected ' + u.exam + ' — pending official result'));
+    else push('gre', 'PASS', t('已提交 GRE/GMAT 成绩', 'A GRE/GMAT score is provided'));
   } else push('gre', 'UNKNOWN', t('项目 GRE/GMAT 要求不明确（视项目/待复核）', 'GRE/GMAT policy unclear'));
   /* 工作经验（仅当项目写明最低年限时） */
   const wtxt = [p.academicBackground, p.description].filter(Boolean).join(' ');
@@ -25524,11 +25564,11 @@ function mFitProgram(p, form, dims, hard, qual) {
   elements.push({ key: 'academic', state: acadState, why: acadWhy });
   if (quantProg && !quantOk) conflicts.push({ key: 'academic', why: acadWhy });
   /* 3 申请条件 */
-  const condState = qual === 'FAIL' ? 'fail' : hard.some(h => h.state === 'UNKNOWN') ? 'unknown' : 'fit';
+  const condState = qual === 'FAIL' ? 'fail' : hard.some(h => h.state === 'UNKNOWN' || h.state === 'EXPECTED') ? 'unknown' : 'fit';
   elements.push({
     key: 'conditions', state: condState,
     why: qual === 'FAIL' ? t('存在明确未满足的必要条件', 'A necessary condition is clearly unmet')
-      : hard.some(h => h.state === 'UNKNOWN') ? t('存在尚未核实的必要条件', 'A necessary condition is unverified')
+      : hard.some(h => h.state === 'UNKNOWN' || h.state === 'EXPECTED') ? t('存在尚未核实的必要条件', 'A necessary condition is unverified')
         : t('已知必要申请条件均满足', 'All known necessary conditions met')
   });
   /* 4 项目方向 */
@@ -25559,7 +25599,7 @@ function mFitProgram(p, form, dims, hard, qual) {
 function mQualState(p, hard) {
   if (isDomesticExam(p)) return 'DOMESTIC';
   if (hard.some(h => h.state === 'FAIL')) return 'FAIL';
-  if (hard.some(h => h.state === 'UNKNOWN')) return 'UNVERIFIED';
+  if (hard.some(h => h.state === 'UNKNOWN' || h.state === 'EXPECTED')) return 'UNVERIFIED';
   return 'PASS';
 }
 function mConfidence(coverage) {
@@ -26309,17 +26349,23 @@ function v4ReasonText(r, cat) {
   const m = r.m, v4 = r.v4;
   const pts = [];
   pts.push(fitText(m));
-  pts.push(m.qual === 'PASS' ? t('必要条件已核实通过', 'Necessary conditions verified') : t('部分必要条件未核实', 'Some conditions unverified'));
-  if (v4.D != null) pts.push(t('D=' + dText(v4) + '（' + v4BasisText(v4.basis) + '，' + v4.n + ' 维可比）', 'D=' + dText(v4) + ' (' + v4BasisText(v4.basis) + ', ' + v4.n + ' dims)'));
-  if (r.v5 && r.v5.strict != null) pts.push(t('项目严格度 ' + v5StrictText(r.v5, r.strictLevel), 'Program selectivity ' + v5StrictText(r.v5, r.strictLevel)));
-  pts.push(t('Coverage ' + m.coveragePct + '%', 'Coverage ' + m.coveragePct + '%'));
-  if (cat === 'safe') {
-    pts.push(t('信息与条件足以支撑保底', 'Enough verified information for a safe pick'));
-    if (v4.basis === 'minimum') pts.push(t('优势相对最低门槛计算，不代表录取概率', 'Advantage is measured against minimum requirements — not admission probability'));
+  if (m.qual === 'PASS') pts.push(t('必要条件已核实', 'conditions verified'));
+  else if (m.qual === 'UNVERIFIED') pts.push(t('部分条件待核实', 'some conditions unverified'));
+  if (v4.D != null) {
+    const adv = v4.D >= MATCH_CFG.V4.D_SAFE ? t('相对申请门槛有明显优势', 'a clear edge over the threshold')
+      : v4.D >= 0 ? t('相对申请门槛略有优势', 'a slight edge over the threshold')
+      : t('相对申请门槛存在差距', 'below the threshold');
+    pts.push(adv + '（' + dText(v4) + '）');
   }
-  if (cat === 'match' && v4.D != null && v4.D >= MATCH_CFG.V4.D_SAFE) pts.push(t('相对优势已超过保底线，但 Coverage 或可比较维度不足，暂不认定为保底', 'Advantage exceeds the safe line, but coverage/comparable dimensions are insufficient for a safe label'));
-  if (cat === 'reach') pts.push(t('存在相对劣势但仍值得尝试', 'Relative disadvantage, still worth trying'));
-  return pts.join(' · ');
+  if (r.v5 && r.v5.strict != null) {
+    pts.push(r.strictLevel === 'high' ? t('申请门槛偏高', 'high selectivity') : r.strictLevel === 'mid' ? t('申请门槛中等', 'medium selectivity') : t('申请门槛偏低', 'low selectivity'));
+  }
+  const lang = m.hard.find(h => h.key === 'lang');
+  if (lang && lang.state === 'EXPECTED') pts.push(t('语言为预期成绩', 'language score is expected'));
+  else if (lang && lang.state === 'UNKNOWN') pts.push(t('语言条件待核实', 'language requirement unverified'));
+  if (cat === 'safe') pts.push(t('条件充分，可作保底参考', 'solid enough to treat as a safe pick'));
+  if (cat === 'reach') pts.push(t('值得尝试，注意申请门槛', 'worth trying, mind the threshold'));
+  return pts.join(t('，', ', '));
 }
 function v4RecCard(r, cat) {
   const p = r.p, m = r.m, v4 = r.v4;
@@ -26329,11 +26375,10 @@ function v4RecCard(r, cat) {
       <div class="v4-rec-tags">${pill(V4_CAT[cat][2], v4CatText(cat))}${fitPill(m)}${r.quadrant && r.quadrant !== 'unknown' ? pill(V5_QUAD[r.quadrant][2], v5QuadText(r.quadrant)) : ''}</div>
     </div>
     <div class="v4-rec-metrics">
-      <span><b>D</b> ${dText(v4)}</span>
-      <span><b>S</b> ${m.pct == null ? '—' : m.pct}</span>
-      <span><b>${t('严格度', 'Selectivity')}</b> ${v5StrictText(r.v5, r.strictLevel)}</span>
-      <span><b>Coverage</b> ${m.coveragePct}%</span>
-      <span><b>${t('可比维度', 'Dims')}</b> ${v4.n}</span>
+      <span title="${t('相对优势：你相对项目最低申请门槛的领先程度（σ=标准差单位），基于 ' + v4.n + ' 个可比较维度，只反映相对位置，不代表录取概率。', 'Your advantage over the program minimum requirement (σ = standard-deviation units), based on ' + v4.n + ' comparable dimensions. Relative only — not admission probability.')}">${t('相对优势', 'Advantage')} <b>${dText(v4)}</b></span>
+      <span title="${t('综合竞争力：系统综合 GPA、语言、专业、GRE、经历等多个维度得到的参考分（0–100）。', 'Composite competitiveness: a weighted reference score (0–100) across GPA, language, major, GRE and experience.')}">${t('竞争力', 'Score')} <b>${m.pct == null ? '—' : m.pct}</b></span>
+      <span title="${t('申请门槛：该项目要求在同侪中的相对高低（低 / 中 / 高），只描述门槛，不代表录取率。', 'Program selectivity: how demanding its requirements are relative to peers (low / mid / high). Describes the threshold only — not the admit rate.')}">${t('申请门槛', 'Selectivity')} <b>${v5StrictText(r.v5, r.strictLevel)}</b></span>
+      <span title="${t('依据覆盖：参与评分的维度占比，覆盖越全，综合分越可靠。', 'Coverage: share of dimensions used in scoring; fuller coverage means a more reliable score.')}">${t('依据覆盖', 'Coverage')} <b>${m.coveragePct}%</b></span>
     </div>
     <div class="v4-rec-why">${esc(v4ReasonText(r, cat))}</div>
     <div class="v4-rec-foot">
@@ -26371,17 +26416,17 @@ function v4Panel() {
   return `<section class="card v4-panel">
     <div class="head-row" style="align-items:flex-start">
       <div><h2 class="card-title">${t('推荐决策层 · 正式推荐', 'Decision layer · Recommended')}</h2>
-        <p class="card-sub">${t('由适配等级、必要条件核实、相对要求优势 D、Coverage 与五维得分共同决定；名额未填满代表数据不足以支撑该类别，不强行凑数。',
-          'Determined by fit tier, verified conditions, relative advantage D, coverage and the five-dimension score. Unfilled slots mean the data does not support that category.')}</p></div>
+        <p class="card-sub">${t('综合你的适配等级、申请条件核实情况、相对优势与综合竞争力得出；名额未填满代表数据不足以支撑该类别，不强行凑数。',
+          'Determined by your fit tier, verified conditions, relative advantage and composite score. Unfilled slots mean the data does not support that category.')}</p></div>
       <div style="text-align:right"><div class="value big-num">${st.recCount} / ${MATCH_CFG.V4.MAX_REC}</div><div class="label">${t('正式推荐 / 上限', 'recommended / cap')}</div></div>
     </div>
     <div class="v5-axis">
-      <span class="label">${t('二维判断', 'Two-axis')}：D ${t('相对优势', 'advantage')} × ${t('项目严格度', 'selectivity')}</span>
+      <span class="label">${t('推荐维度', 'Decision axes')}：${t('你的相对优势', 'your advantage')} × ${t('项目申请门槛', 'program selectivity')}</span>
       ${pill('green', v5QuadText('value') + ' ' + st.quadrantsInRec.value)}
       ${pill('blue', v5QuadText('safe') + ' ' + st.quadrantsInRec.safe)}
       ${pill('violet', v5QuadText('match') + ' ' + st.quadrantsInRec.match)}
       ${pill('amber', v5QuadText('reach') + ' ' + st.quadrantsInRec.reach)}
-      <span class="label">${t('严格度切点 P33=' + R.cuts.low.toFixed(2) + ' / P67=' + R.cuts.high.toFixed(2), 'cuts P33=' + R.cuts.low.toFixed(2) + ' / P67=' + R.cuts.high.toFixed(2))}</span>
+      <span class="label" title="${t('P33 / P67：所有可比项目申请要求的分位数，用于把项目门槛划分为低 / 中 / 高三档。', 'P33 / P67: percentiles of comparable program requirements, used to split selectivity into low / mid / high tiers.')}">${t('门槛分级线', 'Selectivity cutoffs')} ${R.cuts.low.toFixed(2)} / ${R.cuts.high.toFixed(2)}</span>
     </div>
     ${catBlock('reach')}${catBlock('match')}${catBlock('safe')}${manualBlock}
     ${st.recCount === 0 ? `<div class="inline-note">${t('当前画像没有满足正式推荐条件的项目，可在下方候选池手动加入。', 'No program meets the recommendation criteria yet — add from the candidate pool below.')}</div>` : ''}
@@ -26423,6 +26468,8 @@ function reasonText(p) {
   if (m.gaps.length) parts.push(t('短板：', 'Gaps: ') + m.gaps.map(dimLine).join(t('；', '; ')));
   const fails = m.hard.filter(h => h.state === 'FAIL');
   if (fails.length) parts.push(t('未满足硬性条件：', 'Hard requirements not met: ') + fails.map(h => h.why).join(t('；', '; ')));
+  const expects = m.hard.filter(h => h.state === 'EXPECTED');
+  if (expects.length) parts.push(t('预期成绩待核实：', 'Expected (pending): ') + expects.map(h => h.why).join(t('；', '; ')));
   const pends = m.hard.filter(h => h.state === 'UNKNOWN');
   if (pends.length) parts.push(t('待核实：', 'Unverified: ') + pends.map(h => h.why).join(t('；', '; ')));
   if (m.missingDims.length) parts.push(t('缺少评价依据：', 'Missing scoring basis: ') + m.missingDims.map(d => d.why).join(t('；', '; ')));
@@ -26434,12 +26481,18 @@ function reasonShort(p) {
   if (m.pct == null) return t('可评价维度不足，暂无法计算综合适配度', 'Not enough dimensions to score');
   const fail = m.hard.find(h => h.state === 'FAIL');
   if (fail) return t('未满足：' + fail.why, 'Unmet: ' + fail.why);
+  const expect = m.hard.find(h => h.state === 'EXPECTED');
+  if (expect) return t('预期成绩待核实：' + expect.why, 'Expected: ' + expect.why);
   const valid = m.dims.filter(d => d.valid).sort((a, b) => b.score - a.score);
   const bits = [];
-  if (m.qual === 'UNVERIFIED') bits.push(t('资格待确认', 'Eligibility unverified'));
-  if (valid.length) bits.push(t(MATCH_DIM_LABEL[valid[0].key][0], MATCH_DIM_LABEL[valid[0].key][1]) + ' ' + Math.round(valid[0].score) + t(' 分', ' pts'));
-  const low = valid.length ? valid[valid.length - 1] : null;
-  if (low && low.score < 65) bits.push(t('短板：', 'Gap: ') + t(MATCH_DIM_LABEL[low.key][0], MATCH_DIM_LABEL[low.key][1]) + ' ' + Math.round(low.score) + t(' 分', ' pts'));
+  if (m.qual === 'UNVERIFIED') bits.push(t('部分条件待核实', 'Some conditions unverified'));
+  if (valid.length) {
+    const top = valid[0];
+    const lb = t(MATCH_DIM_LABEL[top.key][0], MATCH_DIM_LABEL[top.key][1]);
+    bits.push(lb + (top.score >= 85 ? t('较有优势', ' is a strength') : top.score >= 65 ? t('基本匹配', ' is adequate') : t('有待提升', ' needs improvement')));
+    const low = valid[valid.length - 1];
+    if (valid.length > 1 && low.score < 65 && top.score >= 65) bits.push(t(MATCH_DIM_LABEL[low.key][0], MATCH_DIM_LABEL[low.key][1]) + t('待加强', ' to improve'));
+  }
   const pend = m.hard.find(h => h.state === 'UNKNOWN');
   if (pend && !bits.length) bits.push(t('待核实：', 'Pending: ') + pend.why);
   return bits.join(t('；', '; ')) || t('五维评分已完成', 'Scored on five dimensions');
@@ -26448,11 +26501,13 @@ function reasonShort(p) {
 function matchSummary(m, p) {
   if (isDomesticExam(p)) return t('国内统考项目：符合基本报考资格，需达到国家线 / 院校复试线。', 'Domestic exam route: eligible to apply; subject to national / institutional score lines.');
   if (m.pct == null) return t('可评价维度不足，暂无法计算综合适配度（评分依据覆盖 ' + m.coveragePct + '%）', 'Not enough scorable dimensions (' + m.coveragePct + '% basis coverage)');
-  let s = t(fitText(m) + ' · 竞争力 ' + m.pct + ' 分 · ' + tierText(m.tier) + ' · ' + qualText(m) + ' · ' + confText(m),
-    fitText(m) + ' · competitiveness ' + m.pct + ' · ' + tierText(m.tier) + ' · ' + qualText(m) + ' · ' + confText(m));
+  let s = t(fitText(m) + ' · 综合竞争力 ' + m.pct + ' 分 · ' + tierText(m.tier) + ' · ' + qualText(m),
+    fitText(m) + ' · competitiveness ' + m.pct + ' · ' + tierText(m.tier) + ' · ' + qualText(m));
   const fail = m.hard.find(h => h.state === 'FAIL');
   if (fail) s += t(' · 未满足：' + fail.why, ' · Unmet: ' + fail.why);
-  if (m.qual === 'UNVERIFIED') s += t(' · 申请资格尚未确认', ' · Eligibility not yet confirmed');
+  const expect = m.hard.find(h => h.state === 'EXPECTED');
+  if (expect && !fail) s += t(' · 含预期成绩待核实', ' · expected score pending');
+  if (m.qual === 'UNVERIFIED') s += t(' · 部分申请条件待核实', ' · some conditions pending verification');
   return s;
 }
 
@@ -26498,6 +26553,40 @@ const FIELD_OPTIONS = [
 ];
 const FIELD_WORDS = {"Economics & Finance": ["economics", "finance", "经济与金融"], "Business & Management": ["business", "management", "商科与管理"], "CS & Data Science": ["data", "science", "计算机与数据科学"], "Engineering": ["engineering", "工程与应用科学"], "Mathematics & Statistics": ["mathematics", "statistics", "数学与统计"], "Social Sciences": ["sciences", "social", "社会科学"], "Humanities & Arts": ["arts", "humanities", "人文与艺术"]};
 const REGION_OPTIONS = [['UK', '英国 UK'], ['US', '美国 US'], ['SG', '新加坡 SG'], ['HK', '中国香港 HK'], ['CN', '中国内地 CN'], ['EU', '欧洲 EU'], ['CA', '加拿大 CA'], ['AU', '澳大利亚 AU'], ['KR', '韩国 KR'], ['MO', '中国澳门 MO']];
+
+/* 目标地区自由文本 → 地区码数组。中文/英文完整词按包含匹配，两字母地区码按独立 token（\bUK\b）匹配，
+   避免 'us' 这类短串误命中 campus/focus 等英文词；未识别或留空返回空数组（= 不限制地区）。 */
+const REGION_ALIASES = [
+  ['UK', ['英国', '大不列颠', 'united kingdom', 'u.k.']],
+  ['US', ['美国', '美利坚', 'united states', 'america', 'usa', 'u.s.']],
+  ['SG', ['新加坡', 'singapore']],
+  ['HK', ['香港', 'hong kong']],
+  ['CN', ['中国', '内地', 'china', 'mainland china']],
+  ['EU', ['欧洲', 'europe']],
+  ['CA', ['加拿大', 'canada']],
+  ['AU', ['澳大利亚', '澳洲', 'australia']],
+  ['KR', ['韩国', 'korea']],
+  ['MO', ['澳门', 'macau', 'macao']]
+];
+function regionFromText(str) {
+  const raw = String(str || '').trim();
+  if (!raw) return [];
+  const lower = raw.toLowerCase();
+  const out = [];
+  for (const [code, aliases] of REGION_ALIASES) {
+    let hit = aliases.some(a => lower.includes(a));
+    if (!hit) hit = new RegExp('\\b' + code.toLowerCase() + '\\b', 'i').test(raw);
+    if (hit) out.push(code);
+  }
+  return out;
+}
+/* 把画像中的目标学位 / 目标地区同步为列表筛选的默认值。只覆盖 degree 与 region 两个维度，
+   其余（field/school/gpa/lang/gre 等）始终由用户手动控制，不在画像同步范围内。 */
+function syncFiltersFromProfile() {
+  const deg = state.form.degreeTarget;
+  state.filters.degree = deg ? (deg === 'Master or PhD' ? ['Master', 'PhD'] : [deg]) : [];
+  state.filters.region = [...(state.form.targetRegions || [])];
+}
 
 let TASKS = [
   { id: 1, demo: 'A', done: true, cat: 'gpa', zh: '维持核心专业课 GPA（目标 3.85+）', en: 'Maintain GPA > 3.85 (Midterm review & coursework check)',
@@ -26770,10 +26859,11 @@ function buildAiContext() {
   L.push('学校：' + v(f.school) + '；专业：' + v(f.major) + '；年级：' + v(f.year));
   L.push('GPA：' + v(f.gpa) + ' / ' + v(f.scale) + '；专业排名：' + v(f.rank));
   L.push('定量课程门数：' + v(f.quant) + '；科研与项目总段数：' + v(f.research) + '；实习与实践总段数：' + v(f.intern));
-  L.push('辅修：'+v(f.minor)+'（仅明确允许辅修时参考）；四级：'+v(f.cet4)+'；六级：'+v(f.cet6)+'；GMAT：'+v(f.gmat)+'。四六级不得替代未认可的考试。经历中的技能不等于先修课。');
+  L.push('辅修：'+v(f.minor)+'（仅明确允许辅修时参考）；四级：'+v(f.cet4)+'；六级：'+v(f.cet6)+'。四六级不得替代未认可的考试。经历中的技能不等于先修课。');
   L.push('【经历摘录，仅作证据】',advisorEvidence());
-  L.push('IELTS：' + v(f.ielts) + '；TOEFL：' + v(f.toefl) + '；GRE：' + v(f.gre));
-  L.push('目标学位：' + v(f.degreeTarget) + '；目标入学：' + v(f.entryYear) + '；目标地区：' + v(f.targetRegion));
+  const examTxt = k => v(f[k]) + (f[k + 'Status'] === 'expected' ? '（预期，待正式成绩）' : '');
+  L.push('IELTS：' + examTxt('ielts') + '；TOEFL：' + examTxt('toefl') + '；GRE：' + examTxt('gre') + '；GMAT：' + examTxt('gmat'));
+  L.push('目标学位：' + v(f.degreeTarget) + '；目标入学：' + v(f.entryYear) + '；目标地区：' + ((f.targetRegions || []).map(regionLabel).join('、') || '（未选）'));
   L.push('感兴趣领域：' + ((f.fields || []).join('、') || '（未选）') + '；研究兴趣：' + ((f.interests || []).join('、') || '（未选）'));
   L.push('核心课程：' + ((state.courses || []).map(x => x.name + ' ' + x.score).join('、') || '（未填）'));
   L.push('完成度：' + c.pct + '%' + (c.missingReq.length ? '；缺必填：' + c.missingReq.map(i => i.zh).join('、') : '；必填已齐'));
@@ -26935,7 +27025,7 @@ function pageDashboard() {
     major: String(f.major || '').trim() || nv,
     year: String(f.year || '').trim() || nv,
     gpa: (String(f.gpa || '').trim() && String(f.scale || '').trim()) ? `${f.gpa} / ${f.scale}` : nv,
-    target: String(f.targetRegion || f.region || '').trim() || nv
+    target: (f.targetRegions && f.targetRegions.length) ? f.targetRegions.map(regionLabel).join(' / ') : nv
   };
   /* 推荐从 v4 决策层产生：正式推荐（含名额与相对优势）优先，其次候选池 */
   const R4 = v5Result();
@@ -26956,8 +27046,8 @@ function pageDashboard() {
   };
   return `
   <div class="greeting">
-    <div><h1>${greeting()}</h1><p>${t('Your academic journey starts here!', 'Your academic journey starts here!')}${isFilled(f.degreeTarget) || isFilled(f.targetRegion)
-      ? ' · ' + t('目标：', 'Target: ') + esc([f.degreeTarget, f.targetRegion].filter(isFilled).join(' · ')) : ''}</p></div>
+    <div><h1>${greeting()}</h1><p>${t('Your academic journey starts here!', 'Your academic journey starts here!')}${isFilled(f.degreeTarget) || (f.targetRegions || []).length
+      ? ' · ' + t('目标：', 'Target: ') + esc([f.degreeTarget, ((f.targetRegions || []).map(regionLabel).join(' / '))].filter(isFilled).join(' · ')) : ''}</p></div>
     <div class="tool-row"><button class="btn sm" data-act="verify-open">${icon('shield', 14)} ${t('数据核验状态', 'Verification status')}</button>
       <button class="btn sm" data-act="data-panel-open">${icon('layers', 14)} ${t('数据管理', 'Data')}</button></div>
   </div>
@@ -27134,6 +27224,19 @@ function formField(label, key, opts = {}) {
     ${key==='year'?yearControl():['enroll','grad'].includes(key)?dateControl(key):opts.select ? `<select class="select" data-field="${key}"><option value="">—</option>${opts.select.map(o => `<option ${o === state.form[key] ? 'selected' : ''}>${o}</option>`).join('')}</select>` : fInput(key, state.form[key], opts)}
     ${draftNote(key)}${opts.help ? `<div class="inline-note">${opts.help}</div>` : ''}</div>`;
 }
+/* 考试成绩录入：分数 + 正式/预期状态（各考试互相独立，未填成绩不强制选状态；留空=正式成绩） */
+function scoreField(label, key, ph = '') {
+  const st = state.form[key + 'Status'] || '';
+  return `<div class="form-field"><label>${label}</label>
+    <div style="display:flex;gap:6px;align-items:center">
+      ${fInput(key, state.form[key], { ph })}
+      <select class="select" data-score-status="${key}" style="width:auto" aria-label="${t('成绩类型','Score type')}">
+        <option value="" ${st !== 'expected' ? 'selected' : ''}>${t('正式成绩','Official')}</option>
+        <option value="expected" ${st === 'expected' ? 'selected' : ''}>${t('预期成绩','Expected')}</option>
+      </select>
+    </div>
+    ${st === 'expected' ? `<div class="inline-note">${t('预期成绩仅用于竞争力评估，不视为正式申请资格。', 'Expected scores inform competitiveness only, not official eligibility.')}</div>` : ''}</div>`;
+}
 /* ---- 经历三栏：可增删改，数据进画像 ---- */
 function expListHtml(kind) {
   const list = state.experiences[kind] || [];
@@ -27229,11 +27332,11 @@ function pageProfile() {
         <button class="btn primary" data-act="match-go">${icon('target', 14)} ${t('匹配项目', 'Match Programs')}</button></div></section>`;
   } else if (state.tab === 'tests') {
     form = `<section class="card" style="margin-top:20px"><h2 class="card-title">${t('标化成绩 Test Scores', 'Test Scores')}</h2>
-      <p class="card-sub">${t('选填 · 四六级仅供明确认可该考试的项目核对', 'Optional · check CET acceptance per program')}</p>
+      <p class="card-sub">${t('选填 · 可标注正式 / 预期成绩；四六级仅供明确认可该考试的项目核对', 'Optional · mark each score official or expected; CET only for programs that accept it')}</p>
       <div class="form-grid">
-        ${formField('IELTS', 'ielts', { ph: t('尚未上传 / 待考', 'Not uploaded / Pending') })}
-        ${formField('TOEFL', 'toefl')}
-        ${formField('GRE', 'gre')}${formField('GMAT','gmat')}
+        ${scoreField('IELTS', 'ielts', t('尚未上传 / 待考', 'Not uploaded / Pending'))}
+        ${scoreField('TOEFL', 'toefl')}
+        ${scoreField('GRE', 'gre')}${scoreField('GMAT', 'gmat')}
         ${formField(t('英语四级','CET-4'),'cet4',{ph:'0–710'})}${formField(t('英语六级','CET-6'),'cet6',{ph:'0–710'})}
       </div>
       <div class="form-actions">${resumeButton('clear',t('清空当前栏目','Clear section'),'tab')}<button class="btn blue" data-act="save-continue">${t('保存并继续', 'Save & Continue')}</button>
@@ -27245,7 +27348,9 @@ function pageProfile() {
         <div class="form-field"><label>${t('研究兴趣关键词', 'Research Interests')}</label>
           <div class="chip-count">${t('已选', 'Selected')} <b data-count="interests">${state.form.interests.length}</b> ${t('个研究方向', 'research interests')}</div>
           <div class="multi-pills">${['Econometrics', 'Macroeconomics', 'Python', 'Development', 'Finance'].map(x => `<button class="multi-pill ${state.form.interests.includes(x) ? 'on' : ''}" data-act="interest" data-id="${x}" aria-pressed="${state.form.interests.includes(x)}"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${x}</button>`).join('')}</div></div>
-        ${formField(t('目标国家 / 地区', 'Target Region'), 'targetRegion', { ph: t('英国 / 新加坡', 'UK / Singapore') })}
+        <div class="form-field" style="grid-column:1/-1"><label>${t('目标国家 / 地区', 'Target Region')}</label>
+          <div class="chip-count">${t('已选', 'Selected')} <b data-count="targetRegions">${(state.form.targetRegions || []).length}</b> ${t('个地区 · 可多选，留空为跨地区探索', 'regions · multi-select, blank = explore all')}</div>
+          <div class="multi-pills" data-regions-block>${REGION_OPTIONS.map(([k, l]) => `<button class="multi-pill ${(state.form.targetRegions || []).includes(k) ? 'on' : ''}" data-act="goal-region" data-id="${k}" aria-pressed="${(state.form.targetRegions || []).includes(k)}"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t(l.split(' ')[0], k)}</button>`).join('')}</div></div>
         ${formField(t('目标学位', 'Target Degree'), 'degreeTarget', { required: true, select: ['Master', 'PhD', 'Master or PhD'] })}
         ${formField(t('目标入学年份', 'Target Entry'), 'entryYear', { required: true, select: ['2027 Fall', '2028 Fall', '2027 Spring'] })}
         <div class="form-field" style="grid-column:1/-1"><label>${t('感兴趣专业领域', 'Fields of Interest')}<span class="req">*</span></label>
@@ -27750,7 +27855,7 @@ function exportBackup() {
     lang: state.lang, demo: state.demo,
     profiles: Object.assign({}, profileStore, { [state.demo]: draft?.before || snapshotProfile() }),
     fav: [...state.fav], compare: [...state.compare],
-    filters: state.filters, search: state.search,
+    filters: state.filters, filtersManual: !!state.filtersManual, search: state.search,
     taskFilter: state.taskFilter, planStage: state.planStage,
     taskDone: TASKS.filter(x => x.done).map(x => x.id),
     tasks: TASKS.map(x => Object.assign({}, x)),
@@ -27775,6 +27880,7 @@ async function importBackup(file) {
   applyProfile(profileStore[state.demo]);
   state.fav = new Set(d.fav || []); state.compare = new Set(d.compare || []);
   if (d.filters) state.filters = Object.assign({ region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }, d.filters);
+  state.filtersManual = typeof d.filtersManual === 'boolean' ? d.filtersManual : true;
   state.search = d.search || ''; state.taskFilter = d.taskFilter || 'all'; state.planStage = d.planStage || 'now';
   state.dbCleared = !!d.dbCleared;
   if (Array.isArray(d.tasks)) {
@@ -28514,7 +28620,7 @@ function programCard(p) {
       <button class="heart ${fav ? 'on' : ''}" data-act="fav" data-id="${p.id}" aria-label="favorite">${icon('heart', 18)}</button></div>
     <div class="pc-program">${p.program}</div>
     <div class="pc-tags"><span class="pill plain tiny">${t('2027 Fall', '2027 Fall')}</span>${(p.degreeZh || p.degreeEn) ? `<span class="pill plain tiny">${t(p.degreeZh, p.degreeEn)}</span>` : `<span class="pill plain tiny">${t('学位待核验', 'Degree pending')}</span>`}${p.duration ? `<span class="pill plain tiny">${p.duration}</span>` : `<span class="pill plain tiny">${t('学制待核验', 'Duration pending')}</span>`}</div>
-    <div class="pc-status" style="flex-wrap:wrap">${fitPill(m)}${['A', 'B'].includes(m.level) ? matchPill(matchKind(m, p)) : ''}${['A', 'B', 'X'].includes(m.level) ? qualPill(m) : ''}<span class="label meta-split"><span>${pctText(m, p)}</span><span>${isDomesticExam(p) ? t('按国家线 / 院校线判断', 'Score-line based') : confText(m)}</span></span>${verifyBadge(p.verification, p.lastVerified)}</div>
+    <div class="pc-status" style="flex-wrap:wrap;align-items:center">${fitPill(m)}${qualPill(m)}<span class="label meta-split"><span title="${t('综合竞争力参考分', 'Composite competitiveness score')}">${pctText(m, p)}</span><span title="${t('可信度：评分依据覆盖的维度越多越可靠', 'Confidence: more covered dimensions = more reliable')}">${isDomesticExam(p) ? t('按国家线 / 院校线判断', 'Score-line based') : confText(m)}</span></span>${verifyBadge(p.verification, p.lastVerified)}</div>
     <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:var(--fs-3);color:var(--muted)">
       <span>${t('学费', 'Tuition')}: ${p.tuition || t('待核验', 'Pending')}</span><span>${t('截止', 'Deadline')}: ${p.deadline || t('待核验', 'Pending')}</span></div>
     <label class="compare-check"><input type="checkbox" class="cb" data-act="compare-toggle" data-id="${p.id}" ${cmp ? 'checked' : ''}> ${cmp ? t('已加入对比', 'Added to Compare') : t('加入对比', 'Add to Compare')}</label>
@@ -28662,47 +28768,44 @@ function pageDetail() {
       <section class="card"><h2 class="card-title">${t('匹配分析 Match Analysis', 'Match Analysis')}</h2>
         <div class="ring-wrap">${ring(m.pct == null ? '—' : m.pct + '分')}</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">${fitPill(m)}${['A', 'B'].includes(m.level) ? matchPill(matchKind(m, p)) : ''}${['A', 'B', 'X'].includes(m.level) ? qualPill(m) : ''}${isDomesticExam(p) ? '' : confPill(m)}</div>
+        <div class="inline-note" style="margin-top:10px;line-height:1.7">${esc(matchSummary(m, p))}</div>
         <div style="font-size:var(--fs-3);color:var(--muted);margin-top:8px;line-height:1.7">
-          <div><b>${t('第一层 · 项目适配性', 'Layer 1 · Fitness')}：</b>${fitText(m)}${m.fit.conflicts.length ? ' · ' + esc(m.fit.conflicts[0].why) : ''}</div>
-          <div><b>${t('第二层 · 匹配程度', 'Layer 2 · Tier')}：</b>${tierText(m.tier)} · ${esc(m.tierWhy)}</div>
-          <div><b>${t('第三层 · 相对要求优势', 'Layer 3 · Relative advantage')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : (v4info.D == null
-            ? t('暂不可算 — 项目未公布与学生口径一致的可比较要求', 'N/A — no comparable requirement in the same scale')
-            : 'D = ' + dText(v4info) + ' · ' + v4BasisText(v4info.basis) + ' · ' + v4info.n + t(' 个维度可比', ' comparable dims'))}</div>
-          <div><b>${t('第二轴 · 项目严格度', 'Second axis · Program selectivity')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : (v5info.strict == null
-            ? t('暂不可算 — 同道项目要求样本不足或未公布', 'N/A — no comparable requirement group')
-            : v5StrictText(v5info, v5level) + '（' + v5info.n + t(' 个维度，P33=' + v4R.cuts.low.toFixed(2) + ' / P67=' + v4R.cuts.high.toFixed(2) + '）', v5info.n + ' dims; P33=' + v4R.cuts.low.toFixed(2) + ' / P67=' + v4R.cuts.high.toFixed(2)))}
-            ${v5row && v5row.quadrant !== 'unknown' ? ' · ' + t('二维象限：', 'Quadrant: ') + v5QuadText(v5row.quadrant) : ''}</div>
           <div><b>${t('推荐决策', 'Decision')}：</b>${recHit ? t('正式推荐（' + v4CatText(recHit) + '）', 'Recommended (' + v4CatText(recHit) + ')') : (state.recManual && state.recManual.has(p.id) ? t('手动加入推荐', 'Manually added') : (poolHit ? t('候选池：', 'Candidate pool: ') + poolHit.reason : t('不进入推荐（' + fitText(m) + '）', 'Not recommended (' + fitText(m) + ')')))}</div>
           ${['A', 'B'].includes(m.level) && !recHit ? `<button class="btn sm" style="margin-top:8px" data-act="rec-add" data-id="${p.id}">${t('加入推荐列表', 'Add to recommendation')}</button>` : ''}
-          <div><b>${t('信息可信度', 'Confidence')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : confText(m)}</div>
           <div><b>${t('资格状态', 'Eligibility')}：</b>${qualText(m)}</div>
           ${isDomesticExam(p) ? '' : `<div>${t('综合竞争力 = 五维加权得分（权重 30/20/20/15/15），仅对有效维度归一化，只在同一适配等级内排序。', 'Competitiveness = weighted five-dimension score (30/20/20/15/15), normalised over available dimensions; only used within the same fitness tier.')}</div>`}
         </div>
         <div class="red-note">* ${t('反映背景与项目要求的相对适配程度，不代表录取概率', 'Reflects relative alignment with requirements — not admission probability')}</div>
         ${m.qual === 'UNVERIFIED' ? `<div class="red-note">${icon('alert', 12)} ${t('仍有必要申请条件待核实，申请资格尚未确认。', 'Some necessary conditions remain unverified; eligibility is not confirmed.')}</div>` : ''}
         ${isDomesticExam(p) ? '' : `
-        <div class="analysis-h">${t('项目适配性判断 Fitness Elements', 'Fitness Elements')} <span class="label">${fitText(m)}</span></div>
-        <ul class="fit-list">
-          ${m.fit.elements.map(e => `<li>${e.state === 'fit' ? icon('check', 13) : e.state === 'fail' ? icon('alert', 13) : icon('info', 13)} <span><b>${esc(fitElementText(e.key))}</b> — <b>${esc(fitStateText(e.state))}</b>${e.score != null ? ' ' + Math.round(e.score) + t(' 分', ' pts') : ''} · <span class="muted">${esc(e.why)}</span></span></li>`).join('')}
-        </ul>
-        ${m.fit.conflicts.length ? `<div class="red-note">${m.fit.conflicts.map(c => esc(c.why)).join('；')}</div>` : ''}
-        <div class="analysis-h">${t('五维适配度 Five-dimension Fit', 'Five-dimension Fit')} <span class="label">${t('覆盖', 'coverage')} ${m.coveragePct}%</span></div>
-        <ul class="fit-list">
-          ${m.dims.map(d => `<li>${!d.valid ? icon('info', 13) : d.score >= 80 ? icon('check', 13) : d.score >= 65 ? icon('info', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.key][0], MATCH_DIM_LABEL[d.key][1]))}</b>${d.valid ? ' ' + Math.round(d.score) + t(' 分', ' pts') : ''} <span class="muted">（${t('权重', 'weight')} ${Math.round(d.weight * 100)}% · ${esc(dimStatusText(d))}）${esc(d.why)}</span></span></li>`).join('')}
-        </ul>
-        <div class="analysis-h">${t('相对要求差异（z 分数）', 'Relative requirement gap (z)')} <span class="label">D ${dText(v4info)}</span></div>
-        ${v4info.dims.length ? `<ul class="fit-list">
-          ${v4info.dims.map(d => `<li>${d.z >= 0 ? icon('check', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.dim][0], MATCH_DIM_LABEL[d.dim][1]))}</b> — <b>${d.z > 0 ? '+' : ''}${d.z}σ</b> · ${t('你的', 'yours')} ${d.x} vs ${t('项目', 'program')} ${d.r}（${d.unit}） · <span class="muted">σ=${d.sigma}（${v4SigmaSrcText(d.scaleSource)}，n=${d.n}）· ${v4BasisText(d.type === 'reference' ? 'reference' : d.type)}${d.subRequired ? ' · ' + t('含单项要求，未自动核对', 'band requirement not auto-checked') : ''}</span></span></li>`).join('')}
-        </ul>` : `<div class="inline-note">${t('项目没有公布口径一致的 GPA / 语言 / GRE 数值要求，无法计算相对优势；缺失维度不计 0 分，也不做未经官方认可的换算。', 'No comparable numeric requirement in the same scale — relative advantage cannot be computed. Missing dimensions are not treated as zero and are not converted.')}</div>`}
-        <div class="analysis-h">${t('项目严格度来源', 'Selectivity basis')} <span class="label">${v5info.strict == null ? t('不可算', 'N/A') : v5info.strict.toFixed(2)}</span></div>
-        ${v5info.parts.length ? `<ul class="fit-list">
-          ${v5info.parts.map(x => `<li>${icon('info', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[x.dim][0], MATCH_DIM_LABEL[x.dim][1]))}</b> — ${esc(String(x.value))} · ${t('同体系要求分位', 'requirement percentile')} <b>${x.pct.toFixed(3)}</b> · <span class="muted">n=${x.n}（${esc(x.detail)}）</span></span></li>`).join('')}
-        </ul><div class="inline-note">${t('严格度只描述项目要求在同侪中的相对高低，不代表录取率，也不表示学生优势。', 'Selectivity only describes how demanding the published requirements are, not the admit rate or the student’s advantage.')}</div>`
-          : `<div class="inline-note">${t('同道项目要求样本不足（少于 8 个）或未公布数值要求，严格度不计算。', 'Not enough comparable requirements (fewer than 8) — selectivity is not computed.')}</div>`}
-        <div class="analysis-h">${t('硬性条件检查 Hard Requirements', 'Hard Requirements')}</div>
-        <ul class="fit-list">
-          ${m.hard.map(h => `<li>${h.state === 'PASS' ? icon('check', 13) : h.state === 'FAIL' ? icon('alert', 13) : h.state === 'UNKNOWN' ? icon('info', 13) : icon('check', 13)} <span>${esc(h.label)} — <b>${h.state === 'PASS' ? t('满足', 'Met') : h.state === 'FAIL' ? t('未满足', 'Unmet') : h.state === 'UNKNOWN' ? t('待核实', 'Unverified') : t('不适用', 'N/A')}</b> · <span class="muted">${esc(h.why)}</span></span></li>`).join('')}
-        </ul>`}
+        <details class="match-layer" open>
+          <summary>${t('五维匹配分析', 'Five-dimension analysis')}</summary>
+          <div class="analysis-h">${t('项目适配性判断 Fitness Elements', 'Fitness Elements')} <span class="label">${fitText(m)}</span></div>
+          <ul class="fit-list">
+            ${m.fit.elements.map(e => `<li>${e.state === 'fit' ? icon('check', 13) : e.state === 'fail' ? icon('alert', 13) : icon('info', 13)} <span><b>${esc(fitElementText(e.key))}</b> — <b>${esc(fitStateText(e.state))}</b>${e.score != null ? ' ' + Math.round(e.score) + t(' 分', ' pts') : ''} · <span class="muted">${esc(e.why)}</span></span></li>`).join('')}
+          </ul>
+          ${m.fit.conflicts.length ? `<div class="red-note">${m.fit.conflicts.map(c => esc(c.why)).join('；')}</div>` : ''}
+          <div class="analysis-h">${t('五维适配度 Five-dimension Fit', 'Five-dimension Fit')} <span class="label">${t('覆盖', 'coverage')} ${m.coveragePct}%</span></div>
+          <ul class="fit-list">
+            ${m.dims.map(d => `<li>${!d.valid ? icon('info', 13) : d.score >= 80 ? icon('check', 13) : d.score >= 65 ? icon('info', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.key][0], MATCH_DIM_LABEL[d.key][1]))}</b>${d.valid ? ' ' + Math.round(d.score) + t(' 分', ' pts') : ''} <span class="muted">（${t('权重', 'weight')} ${Math.round(d.weight * 100)}% · ${esc(dimStatusText(d))}）${esc(d.why)}</span></span></li>`).join('')}
+          </ul>
+          <div class="analysis-h">${t('硬性条件检查 Hard Requirements', 'Hard Requirements')}</div>
+          <ul class="fit-list">
+            ${m.hard.map(h => `<li>${h.state === 'PASS' ? icon('check', 13) : h.state === 'FAIL' ? icon('alert', 13) : h.state === 'EXPECTED' ? icon('info', 13) : h.state === 'UNKNOWN' ? icon('info', 13) : icon('check', 13)} <span>${esc(h.label)} — <b>${h.state === 'PASS' ? t('满足', 'Met') : h.state === 'FAIL' ? t('未满足', 'Unmet') : h.state === 'EXPECTED' ? t('预期（待核实）', 'Expected (pending)') : h.state === 'UNKNOWN' ? t('待核实', 'Unverified') : t('不适用', 'N/A')}</b> · <span class="muted">${esc(h.why)}</span></span></li>`).join('')}
+          </ul>
+        </details>
+        <details class="match-layer">
+          <summary>${t('高级统计：相对优势与项目严格度', 'Advanced: relative advantage & selectivity')}</summary>
+          <div class="analysis-h">${t('相对要求差异（z 分数）', 'Relative requirement gap (z)')} <span class="label">D ${dText(v4info)}</span></div>
+          ${v4info.dims.length ? `<ul class="fit-list">
+            ${v4info.dims.map(d => `<li>${d.z >= 0 ? icon('check', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.dim][0], MATCH_DIM_LABEL[d.dim][1]))}</b> — <b>${d.z > 0 ? '+' : ''}${d.z}σ</b> · ${t('你的', 'yours')} ${d.x} vs ${t('项目', 'program')} ${d.r}（${d.unit}） · <span class="muted">σ=${d.sigma}（${v4SigmaSrcText(d.scaleSource)}，n=${d.n}）· ${v4BasisText(d.type === 'reference' ? 'reference' : d.type)}${d.subRequired ? ' · ' + t('含单项要求，未自动核对', 'band requirement not auto-checked') : ''}</span></span></li>`).join('')}
+          </ul>` : `<div class="inline-note">${t('项目没有公布口径一致的 GPA / 语言 / GRE 数值要求，无法计算相对优势；缺失维度不计 0 分，也不做未经官方认可的换算。', 'No comparable numeric requirement in the same scale — relative advantage cannot be computed. Missing dimensions are not treated as zero and are not converted.')}</div>`}
+          <div class="analysis-h">${t('项目严格度来源', 'Selectivity basis')} <span class="label">${v5info.strict == null ? t('不可算', 'N/A') : v5info.strict.toFixed(2)}</span></div>
+          ${v5info.parts.length ? `<ul class="fit-list">
+            ${v5info.parts.map(x => `<li>${icon('info', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[x.dim][0], MATCH_DIM_LABEL[x.dim][1]))}</b> — ${esc(String(x.value))} · ${t('同体系要求分位', 'requirement percentile')} <b>${x.pct.toFixed(3)}</b> · <span class="muted">n=${x.n}（${esc(x.detail)}）</span></span></li>`).join('')}
+          </ul><div class="inline-note">${t('严格度只描述项目要求在同侪中的相对高低，不代表录取率，也不表示学生优势。', 'Selectivity only describes how demanding the published requirements are, not the admit rate or the student’s advantage.')}</div>`
+            : `<div class="inline-note">${t('同道项目要求样本不足（少于 8 个）或未公布数值要求，严格度不计算。', 'Not enough comparable requirements (fewer than 8) — selectivity is not computed.')}</div>`}
+        </details>`}
         <div class="analysis-h">${t('项目原始条件 Condition Details', 'Condition Details')} <span class="label">${t('项目库', 'library')}</span></div>
         <ul class="fit-list">
           ${m.conds.length ? m.conds.map(c => `<li>${c.res.st === 'met' ? icon('check', 13) : c.res.st === 'unmet' ? icon('alert', 13) : icon('info', 13)} <span>${c.res.st === 'met' ? t('满足', 'Met') : c.res.st === 'unmet' ? t('未满足', 'Unmet') : t('待核对', 'Pending')} — ${esc(t(c.zh, c.en))}${c.min ? t('（最低要求）', ' (minimum)') : ''} · <span class="muted">${esc(c.res.why)}</span></span></li>`).join('')
@@ -29417,7 +29520,7 @@ function pageCompetitiveness() {
   const gpaV = isFilled(f.gpa) ? (f.gpa + '/' + (f.scale || '—')) : t('未提供', 'Not provided');
   const gpaSt = !isFilled(f.gpa) || String(f.scale) !== '4.0' ? 'evidence' : (fnum(f.gpa) >= 3.6 ? 'ok' : 'below');
   const quantV = isFilled(f.quant) ? (t('已确认 ', 'Confirmed ') + f.quant + t(' 门定量课程', ' quantitative course(s)')) : t('未确认（仅兴趣/简历关键词不计）', 'Not confirmed');
-  const langV = isFilled(f.ielts) ? ('IELTS ' + f.ielts) : isFilled(f.toefl) ? ('TOEFL ' + f.toefl) : t('未提供 / 待考', 'Not provided / Pending');
+  const langV = isFilled(f.ielts) ? ('IELTS ' + f.ielts + (f.ieltsStatus === 'expected' ? t('（预期）',' (expected)') : '')) : isFilled(f.toefl) ? ('TOEFL ' + f.toefl + (f.toeflStatus === 'expected' ? t('（预期）',' (expected)') : '')) : t('未提供 / 待考', 'Not provided / Pending');
   const langSt = (isFilled(f.ielts) ? fnum(f.ielts) >= 7.5 : false) || (isFilled(f.toefl) ? fnum(f.toefl) >= 100 : false) ? 'ok' : (isFilled(f.ielts) || isFilled(f.toefl)) ? 'below' : 'evidence';
   const researchNote=experienceSummary('research',targetP).note;
   const internV=experienceSummary('intern',targetP).note;
@@ -29606,7 +29709,9 @@ document.addEventListener('click', e => {
     toast(t('请先保存画像或撤销本次导入','Save or undo your draft first'));return;
   }
   switch (a) {
-    case 'nav': state.page = id; state.navOpen = false; state.openDropdown = null; state.resDetail = null; setHash(id); render(); break;
+    case 'nav':
+      if (id === 'match' && !state.filtersManual) syncFiltersFromProfile();
+      state.page = id; state.navOpen = false; state.openDropdown = null; state.resDetail = null; setHash(id); render(); break;
     case 'nav-toggle': state.navOpen = !state.navOpen; render(true); break;
     case 'nav-close': state.navOpen = false; render(true); break;
     case 'lang': state.lang = id; render(true); toast(t('已切换为中文界面', 'Switched to English')); break;
@@ -29960,14 +30065,10 @@ case 'ai-save': {
       applyErrors(errs);
       if (errs.length) { locateError(errs[0]); state.locateIdx = 0; toast(t(`请先修正必填信息（${errs.length} 处），已定位第一处`, `Fix ${errs.length} required item(s) first — jumped to the first issue`)); break; }
       if(!saveProfile())break;
-      const deg = state.form.degreeTarget;
-      state.filters.degree = deg === 'Master or PhD' ? ['Master', 'PhD'] : [deg || 'Master'];
-      const regionStr = String(state.form.targetRegion || state.form.region || '');
-      const regionMap = [['英', 'UK'], ['uk', 'UK'], ['美', 'US'], ['united states', 'US'], ['us', 'US'], ['新加坡', 'SG'], ['singapore', 'SG'], ['sg', 'SG'], ['香港', 'HK'], ['hong kong', 'HK'], ['hk', 'HK']];
-      const hit = regionMap.find(([k]) => regionStr.toLowerCase().includes(k));
-      if (hit) state.filters.region = [hit[1]];
+      syncFiltersFromProfile();
+      state.filtersManual = false;
       state.page = 'match'; setHash('match'); render();
-      toast(t('画像已保存，已按目标学位、领域与地区筛选项目', 'Profile saved — programs filtered by your degree, fields and region'));
+      toast(t('画像已保存，已按目标学位与地区筛选项目', 'Profile saved — programs filtered by your degree and region'));
       break;
     }
     case 'locate-next': {
@@ -29995,6 +30096,12 @@ case 'ai-save': {
       chipPop(`[data-act="goal-field"][data-id="${CSS.escape(id)}"]`, '[data-count="fields"]');
       break;
     }
+    case 'goal-region': {
+      const s = new Set(state.form.targetRegions || []);
+      s.has(id) ? s.delete(id) : s.add(id); state.form.targetRegions = [...s]; saveState(); render(true);
+      chipPop(`[data-act="goal-region"][data-id="${CSS.escape(id)}"]`, '[data-count="targetRegions"]');
+      break;
+    }
     case 'plan-stage': {
       if (state.planStage !== id) {
         state.planStage = id; state.taskFilter = 'all';
@@ -30009,9 +30116,9 @@ case 'ai-save': {
       const k = el.dataset.key, v = el.dataset.val;
       if (ALL_MULTI.includes(k)) state.filters[k] = (state.filters[k] || []).filter(x => x !== v);
       else if (state.filters[k] === v) state.filters[k] = '';
-      saveState(); render(true); break;
+      state.filtersManual = true; saveState(); render(true); break;
     }
-    case 'clear-filters': state.filters = { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }; state.search = ''; state.openDropdown = null; saveState(); render(true); toast(t('筛选条件已清空', 'All filters cleared')); break;
+    case 'clear-filters': state.filters = { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }; state.filtersManual = true; state.search = ''; state.openDropdown = null; saveState(); render(true); toast(t('筛选条件已清空', 'All filters cleared')); break;
     case 'fav': state.fav.has(id) ? state.fav.delete(id) : state.fav.add(id); saveState(); render(true); toast(state.fav.has(id) ? t('已收藏', 'Saved') : t('已取消收藏', 'Removed')); break;
     case 'rec-add': state.recManual.add(id); saveState(); render(true); toast(t('已加入推荐列表（手动）', 'Added to the recommendation list')); break;
     case 'rec-remove': state.recManual.delete(id); saveState(); render(true); toast(t('已移出推荐列表', 'Removed from the recommendation list')); break;
@@ -30048,6 +30155,7 @@ case 'ai-save': {
       state.resDetail = null;
       state.page = 'match';
       state.filters = { region: [], degree: [], field: [], school: [id], deadline: [], verify: [], gpa: '', lang: '', gre: '' };
+      state.filtersManual = true;
       state.search = '';
       state.openDropdown = null;
       setHash('match');
@@ -30091,9 +30199,12 @@ else if (el.dataset.act === 'filter-opt') {
     } else {
       state.filters[key] = el.checked ? val : '';
     }
-    saveState(); render(true);
+    state.filtersManual = true; saveState(); render(true);
   } else if (el.dataset.resFilter) {
     state.resFilters[el.dataset.resFilter] = el.value;
+    saveState(); render(true);
+  } else if (el.dataset.scoreStatus) {
+    state.form[el.dataset.scoreStatus + 'Status'] = el.value;
     saveState(); render(true);
   } else if (el.dataset.field) {
     state.form[el.dataset.field] = el.value;
