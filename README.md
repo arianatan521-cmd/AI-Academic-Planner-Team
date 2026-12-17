@@ -16,7 +16,7 @@
 **做什么：**
 1. 📚 **294 条硕士项目库** — 覆盖国内（大陆）100 + 境外（港澳及海外）194，共 150 条可计算的录取条件（GPA/语言/GRE/专业/量化），含来源、截止、核验状态
 2. 📚 **101 条拓展资源库** — 覆盖 31 科研项目、22 竞赛、37 实习、11 语言考试，每条含来源、截止、要求、匹配标签
-3. 🎯 **双层匹配引擎（v3.0）** — 第一层 A/B/C/X 适配性判断 + 第二层五维竞争力评分，适配优先排序
+3. 🎯 **匹配引擎 v5.0（三层 + 第二轴）** — 第一层 A/B/C/X 适配性 + 第二层五维竞争力 + 第三层推荐决策（标准化差异 D、名额分配、候选池）+ 第二轴项目严格度（二维象限），适配优先排序
 4. 📄 **简历/成绩单一键导入** — 浏览器内解析 PDF/DOCX/TXT 简历自动填充画像，解析成绩单自动提取课程
 5. 📅 **行动规划与竞争力分析** — 基于匹配结果生成任务清单，六维雷达对比差距并给背景提升建议
 
@@ -63,6 +63,10 @@ AI-Academic-Planner-Team/
 ├── CLAUDE.md                  # 面向 AI 助手的开发说明（架构、红线、改代码约束）
 ├── CONTRIBUTING.md            # 团队协作规范
 ├── CHANGELOG.md               # 版本演进记录
+├── MATCH-V4-DESIGN.md          # 匹配算法 v4.0 设计（第三层推荐决策）
+├── MATCH-V4-VALIDATION.md      # v4.0 回归与敏感性分析
+├── MATCH-V5-DESIGN.md          # 匹配算法 v5.0 设计（第二轴项目严格度）
+├── MATCH-V5-VALIDATION.md      # v5.0 回归与验证
 ├── DATA.md                    # 数据字段字典与质量核查文档
 ├── .gitignore                 # Git 忽略规则
 ├── .env.example               # 环境变量模板（已随 server.py 弃用，仅作历史参考）
@@ -73,7 +77,7 @@ AI-Academic-Planner-Team/
 │   ├── requirements.txt        # 历史遗留（server.py 的依赖，已弃用）
 │   ├── data/programs.json      # 294 条真实硕士项目（国内 100 + 境外 194）
 │   ├── data/resources_v2.json  # 101 条真实拓展资源
-│   ├── tests/match-engine.test.js  # 匹配算法 v3.0 单测（20 项，Node 运行）
+│   ├── tests/                  # 匹配算法单测：match-engine(v3.0 20项) / match-v4(15项) / match-v5(13项)，Node 运行
 │   ├── vendor/                 # 离线 JS 库（jszip / pdf.js）
 │   └── 使用说明.md             # 最终版用户手册（怎么用）
 │
@@ -90,7 +94,9 @@ AI-Academic-Planner-Team/
 | `app/index.html` | 主应用前端（单文件，无构建），内嵌 294+101 数据兜底副本，唯一入口 |
 | `app/data/programs.json` | 硕士项目库（294 条），在线模式下优先加载此文件 |
 | `app/data/resources_v2.json` | 拓展资源库（101 条） |
-| `app/tests/match-engine.test.js` | 匹配算法单测，运行 `node app/tests/match-engine.test.js` |
+| `app/tests/` | 匹配算法单测：`match-engine.test.js`(v3.0 20项) / `match-v4.test.js`(15项) / `match-v5.test.js`(13项) |
+| `MATCH-V4-DESIGN.md` / `MATCH-V5-DESIGN.md` | 匹配算法 v4.0 / v5.0 设计说明 |
+| `MATCH-V4-VALIDATION.md` / `MATCH-V5-VALIDATION.md` | v4.0 / v5.0 真实数据回归、敏感性与抽检 |
 | `DATA.md` | 完整字段字典、数据质量陷阱、D1–D17 规范化决策记录 |
 | `CLAUDE.md` | 面向 AI 助手的架构说明与改代码约束 |
 
@@ -146,10 +152,12 @@ AI 顾问支持 **10 个预设厂商**（均为 OpenAI 兼容格式），在 **�
 ### 开发：运行匹配算法单测
 
 ```bash
-node app/tests/match-engine.test.js
+node app/tests/match-engine.test.js   # v3.0 回归（20 项）
+node app/tests/match-v4.test.js       # v4.0 推荐决策层（15 项）
+node app/tests/match-v5.test.js       # v5.0 第二轴严格度（13 项）
 ```
 
-预期输出 20 项全部 PASS，并打印 v2/v2.5/v3.0 对比指标。
+三套单测全部 PASS。算法设计与验证详见 `MATCH-V4-DESIGN.md` / `MATCH-V4-VALIDATION.md` / `MATCH-V5-DESIGN.md` / `MATCH-V5-VALIDATION.md`。
 
 > 分步操作说明见 `app/使用说明.md`。
 
