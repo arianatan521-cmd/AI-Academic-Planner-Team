@@ -20,6 +20,8 @@ build/
 .env
 .env.local
 .env.*.local
+# AI 设置生成的本地配置（Base URL / 模型名，不含密钥）
+.ai-config.json
 
 # IDE / 编辑器
 .idea/
