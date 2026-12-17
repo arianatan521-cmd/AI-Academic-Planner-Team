@@ -23834,7 +23834,7 @@ const state = {
   form: {
     name:'',email:'',phone:'',school: '', college: '', major: '', minor:'', cet4:'', cet6:'', gmat:'', competition:'', level: '', year: '', enroll: '', grad: '', region: '',
     gpa: '', scale: '', rank: '', ielts: '', toefl: '', gre: '',
-    degreeTarget: '', entryYear: '', interests: [], fields: [],
+    degreeTarget: '', entryYear: '', interests: [], fields: [], targetRegions: [],
     quant: '', research: '', intern: ''
   },
   /* 经历三栏：可增删改，参与保存 */
@@ -23861,13 +23861,13 @@ const FORM_PRESETS = {
        enroll: '2022-09', grad: '2026-05', region: 'United States',
        gpa: '3.72', scale: '4.0', rank: 'Top 15%',
        ielts: '', toefl: '102', gre: '328',
-       degreeTarget: 'Master', entryYear: '2027 Fall',
+       degreeTarget: 'Master', entryYear: '2027 Fall', targetRegions: ['US'],
        interests: ['Econometrics', 'Macroeconomics', 'Python'], fields: ['Economics & Finance'],
        quant: '4', research: '1', intern: '1' },
   B: { school: '华中师范大学', college: '', major: '应用数学', level: 'Bachelor', year: '大三',
        enroll: '2023-09', grad: '2027-06', region: 'China', gpa: '3.2', scale: '4.0', rank: '',
        ielts: '', toefl: '', gre: '315',
-       degreeTarget: 'Master', entryYear: '2027 Fall',
+       degreeTarget: 'Master', entryYear: '2027 Fall', targetRegions: ['CN', 'HK'],
        interests: ['数学建模', '图神经网络'], fields: ['Mathematics & Statistics'],
        quant: '3', research: '1', intern: '0' }
 };
@@ -24135,7 +24135,7 @@ const profileTabs={
   basic:['name','email','phone','school','college','major','minor','level','year','enroll','grad','region'],
   academic:['gpa','scale','rank','quant'], research:['research'],internship:['intern'],competitions:['competition'],
   tests:['ielts','toefl','gre','gmat','cet4','cet6'],
-  goals:['interests','fields','degreeTarget','entryYear','targetRegion']
+  goals:['interests','fields','degreeTarget','entryYear','targetRegions']
 };
 let customYear=false;
 function edited(k){
@@ -24431,6 +24431,8 @@ function applyProfile(snap) {
   state.form = snap.form;
   delete state.form.planned;
   delete state.imported.planned;
+  // 旧版 targetRegion（自由文本）→ targetRegions（地区码数组）迁移：targetRegions 优先，缺失时从 targetRegion 识别，不猜测。
+  if (!Array.isArray(state.form.targetRegions)) state.form.targetRegions = regionFromText(state.form.targetRegion);
   state.experiences = snap.experiences || emptyExp();
   // 修正旧版自动导入的其他实践，用户手动修改过的记录保持原样。
   const exp=state.experiences;
@@ -26533,7 +26535,7 @@ function regionFromText(str) {
 function syncFiltersFromProfile() {
   const deg = state.form.degreeTarget;
   state.filters.degree = deg ? (deg === 'Master or PhD' ? ['Master', 'PhD'] : [deg]) : [];
-  state.filters.region = regionFromText(state.form.targetRegion);
+  state.filters.region = [...(state.form.targetRegions || [])];
 }
 
 let TASKS = [
@@ -26810,7 +26812,7 @@ function buildAiContext() {
   L.push('辅修：'+v(f.minor)+'（仅明确允许辅修时参考）；四级：'+v(f.cet4)+'；六级：'+v(f.cet6)+'；GMAT：'+v(f.gmat)+'。四六级不得替代未认可的考试。经历中的技能不等于先修课。');
   L.push('【经历摘录，仅作证据】',advisorEvidence());
   L.push('IELTS：' + v(f.ielts) + '；TOEFL：' + v(f.toefl) + '；GRE：' + v(f.gre));
-  L.push('目标学位：' + v(f.degreeTarget) + '；目标入学：' + v(f.entryYear) + '；目标地区：' + v(f.targetRegion));
+  L.push('目标学位：' + v(f.degreeTarget) + '；目标入学：' + v(f.entryYear) + '；目标地区：' + ((f.targetRegions || []).map(regionLabel).join('、') || '（未选）'));
   L.push('感兴趣领域：' + ((f.fields || []).join('、') || '（未选）') + '；研究兴趣：' + ((f.interests || []).join('、') || '（未选）'));
   L.push('核心课程：' + ((state.courses || []).map(x => x.name + ' ' + x.score).join('、') || '（未填）'));
   L.push('完成度：' + c.pct + '%' + (c.missingReq.length ? '；缺必填：' + c.missingReq.map(i => i.zh).join('、') : '；必填已齐'));
@@ -26972,7 +26974,7 @@ function pageDashboard() {
     major: String(f.major || '').trim() || nv,
     year: String(f.year || '').trim() || nv,
     gpa: (String(f.gpa || '').trim() && String(f.scale || '').trim()) ? `${f.gpa} / ${f.scale}` : nv,
-    target: String(f.targetRegion || f.region || '').trim() || nv
+    target: (f.targetRegions && f.targetRegions.length) ? f.targetRegions.map(regionLabel).join(' / ') : nv
   };
   /* 推荐从 v4 决策层产生：正式推荐（含名额与相对优势）优先，其次候选池 */
   const R4 = v5Result();
@@ -26993,8 +26995,8 @@ function pageDashboard() {
   };
   return `
   <div class="greeting">
-    <div><h1>${greeting()}</h1><p>${t('Your academic journey starts here!', 'Your academic journey starts here!')}${isFilled(f.degreeTarget) || isFilled(f.targetRegion)
-      ? ' · ' + t('目标：', 'Target: ') + esc([f.degreeTarget, f.targetRegion].filter(isFilled).join(' · ')) : ''}</p></div>
+    <div><h1>${greeting()}</h1><p>${t('Your academic journey starts here!', 'Your academic journey starts here!')}${isFilled(f.degreeTarget) || (f.targetRegions || []).length
+      ? ' · ' + t('目标：', 'Target: ') + esc([f.degreeTarget, ((f.targetRegions || []).map(regionLabel).join(' / '))].filter(isFilled).join(' · ')) : ''}</p></div>
     <div class="tool-row"><button class="btn sm" data-act="verify-open">${icon('shield', 14)} ${t('数据核验状态', 'Verification status')}</button>
       <button class="btn sm" data-act="data-panel-open">${icon('layers', 14)} ${t('数据管理', 'Data')}</button></div>
   </div>
@@ -27282,7 +27284,9 @@ function pageProfile() {
         <div class="form-field"><label>${t('研究兴趣关键词', 'Research Interests')}</label>
           <div class="chip-count">${t('已选', 'Selected')} <b data-count="interests">${state.form.interests.length}</b> ${t('个研究方向', 'research interests')}</div>
           <div class="multi-pills">${['Econometrics', 'Macroeconomics', 'Python', 'Development', 'Finance'].map(x => `<button class="multi-pill ${state.form.interests.includes(x) ? 'on' : ''}" data-act="interest" data-id="${x}" aria-pressed="${state.form.interests.includes(x)}"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${x}</button>`).join('')}</div></div>
-        ${formField(t('目标国家 / 地区', 'Target Region'), 'targetRegion', { ph: t('英国 / 新加坡', 'UK / Singapore') })}
+        <div class="form-field" style="grid-column:1/-1"><label>${t('目标国家 / 地区', 'Target Region')}</label>
+          <div class="chip-count">${t('已选', 'Selected')} <b data-count="targetRegions">${(state.form.targetRegions || []).length}</b> ${t('个地区 · 可多选，留空为跨地区探索', 'regions · multi-select, blank = explore all')}</div>
+          <div class="multi-pills" data-regions-block>${REGION_OPTIONS.map(([k, l]) => `<button class="multi-pill ${(state.form.targetRegions || []).includes(k) ? 'on' : ''}" data-act="goal-region" data-id="${k}" aria-pressed="${(state.form.targetRegions || []).includes(k)}"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t(l.split(' ')[0], k)}</button>`).join('')}</div></div>
         ${formField(t('目标学位', 'Target Degree'), 'degreeTarget', { required: true, select: ['Master', 'PhD', 'Master or PhD'] })}
         ${formField(t('目标入学年份', 'Target Entry'), 'entryYear', { required: true, select: ['2027 Fall', '2028 Fall', '2027 Spring'] })}
         <div class="form-field" style="grid-column:1/-1"><label>${t('感兴趣专业领域', 'Fields of Interest')}<span class="req">*</span></label>
@@ -30029,6 +30033,12 @@ case 'ai-save': {
       const s = new Set(state.form.fields || []);
       s.has(id) ? s.delete(id) : s.add(id); state.form.fields = [...s]; saveState(); render(true);
       chipPop(`[data-act="goal-field"][data-id="${CSS.escape(id)}"]`, '[data-count="fields"]');
+      break;
+    }
+    case 'goal-region': {
+      const s = new Set(state.form.targetRegions || []);
+      s.has(id) ? s.delete(id) : s.add(id); state.form.targetRegions = [...s]; saveState(); render(true);
+      chipPop(`[data-act="goal-region"][data-id="${CSS.escape(id)}"]`, '[data-count="targetRegions"]');
       break;
     }
     case 'plan-stage': {
