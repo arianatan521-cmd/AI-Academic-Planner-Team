@@ -24467,6 +24467,10 @@ function switchDemo(id) {
   applyProfile(profileStore[id]);
   state.upload = null;
   state.profileError = false; state.errKeys = [];
+  /* 切换画像后筛选回到新画像的默认值；画像没有的信息按“全部”处理 */
+  state.filters = { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' };
+  state.filtersManual = false; state.search = ''; state.openDropdown = null;
+  syncFiltersFromProfile();
   _mCache.clear();
   _v4Cache = null;
 }
@@ -24525,8 +24529,10 @@ function loadState() {
   state.compare = new Set(d.compare || []);
   state.recManual = new Set(d.recManual || []);
   if (d.filters) state.filters = Object.assign({ region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }, d.filters);
-  state.filtersManual = typeof d.filtersManual === 'boolean' ? d.filtersManual : true;
+  state.filtersManual = typeof d.filtersManual === 'boolean' ? d.filtersManual : false;
   state.search = d.search || '';
+  /* 未手动调整过筛选时，用画像目标学位/地区/领域作为默认筛选；缺项保持“全部” */
+  if (!state.filtersManual) syncFiltersFromProfile();
   if (d.resCategory) state.resCategory = d.resCategory;
   if (d.resFilters) state.resFilters = Object.assign({ region: '', undergrad: '', lang: '', showClosed: false }, d.resFilters);
   state.taskFilter = d.taskFilter || 'all';
@@ -26590,6 +26596,9 @@ function syncFiltersFromProfile() {
   state.filters.degree = deg ? (deg === 'Master or PhD' ? ['Master', 'PhD'] : [deg]) : [];
   state.filters.region = [...(state.form.targetRegions || [])];
   state.filters.field = [...(state.form.fields || [])];
+  /* 画像不提供的筛选项一律回到“全部”，不沿用上一个画像或上一次会话的手动值 */
+  state.filters.school = []; state.filters.deadline = []; state.filters.verify = [];
+  state.filters.gpa = ''; state.filters.lang = ''; state.filters.gre = '';
 }
 
 let TASKS = [
@@ -27884,8 +27893,9 @@ async function importBackup(file) {
   applyProfile(profileStore[state.demo]);
   state.fav = new Set(d.fav || []); state.compare = new Set(d.compare || []);
   if (d.filters) state.filters = Object.assign({ region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }, d.filters);
-  state.filtersManual = typeof d.filtersManual === 'boolean' ? d.filtersManual : true;
+  state.filtersManual = typeof d.filtersManual === 'boolean' ? d.filtersManual : false;
   state.search = d.search || ''; state.taskFilter = d.taskFilter || 'all'; state.planStage = d.planStage || 'now';
+  if (!state.filtersManual) syncFiltersFromProfile();
   state.dbCleared = !!d.dbCleared;
   if (Array.isArray(d.tasks)) {
     TASKS = d.tasks.map(x => Object.assign({}, x));
@@ -28535,7 +28545,9 @@ function dropdown(key) {
     return `<label class="dd-opt"><input type="checkbox" class="dd-box" data-act="filter-opt" data-key="${key}" data-val="${esc(String(val))}" ${on ? 'checked' : ''}><span>${esc(String(label))}</span><span class="count">${countFor(key, val)}</span></label>`;
   }).join('');
   const empty = opts.length ? '' : `<div class="dd-opt" style="color:var(--muted);cursor:default">${t('项目库中没有这一项的数据', 'No data in the library for this filter')}</div>`;
-  return `<div class="dropdown ${key === 'field' ? 'right' : ''}"><div class="dd-title">${title}</div>${rows}${empty}
+  /* 未选择任何值时等于“全部”，给出显式入口，避免看起来像“什么都没选” */
+  const allRow = multi ? `<label class="dd-opt"><input type="checkbox" class="dd-box" data-act="filter-all" data-key="${key}" ${(state.filters[key] || []).length ? '' : 'checked'}><span>${t('全部（不限）', 'All (no limit)')}</span></label><div class="divider" style="margin:6px 0"></div>` : '';
+  return `<div class="dropdown ${key === 'field' ? 'right' : ''}"><div class="dd-title">${title}</div>${allRow}${rows}${empty}
     <div class="divider" style="margin:8px 0"></div><button class="btn sm" style="width:100%" data-act="close-dd">${t('完成', 'Done')}</button></div>`;
 }
 /* 已选筛选标签条：随时可删 */
@@ -28671,7 +28683,8 @@ function pageMatch() {
       region: t('地区 Region', 'Region'), degree: t('学位 Degree', 'Degree'), field: t('专业领域 Field', 'Field'),
       gpa: t('GPA 要求', 'GPA'), lang: t('语言要求', 'Language'), gre: 'GRE / GMAT'
     }[k];
-    return `<div class="dropdown-wrap"><button class="chip dd ${state.openDropdown === k ? 'open' : ''} ${cnt ? 'has-val' : ''}" data-act="dd" data-id="${k}" aria-expanded="${state.openDropdown === k}">${base}${cnt ? ` <span class="count-badge">${cnt}</span>` : ''}</button>${dropdown(k)}</div>`;
+    const allOn = multi && !cnt;
+    return `<div class="dropdown-wrap"><button class="chip dd ${state.openDropdown === k ? 'open' : ''} ${cnt ? 'has-val' : ''}" data-act="dd" data-id="${k}" aria-expanded="${state.openDropdown === k}">${base}${cnt ? ` <span class="count-badge">${cnt}</span>` : (allOn ? ` <span class="label" style="font-size:10px;opacity:.65">${t('全部', 'All')}</span>` : '')}</button>${dropdown(k)}</div>`;
   };
   return `<div class="head-row">
     <div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h1 class="page-title">${t('项目匹配 Program Match', 'Program Match')}</h1>
@@ -30130,6 +30143,11 @@ case 'ai-save': {
       const k = el.dataset.key, v = el.dataset.val;
       if (ALL_MULTI.includes(k)) state.filters[k] = (state.filters[k] || []).filter(x => x !== v);
       else if (state.filters[k] === v) state.filters[k] = '';
+      state.filtersManual = true; saveState(); render(true); break;
+    }
+    case 'filter-all': {
+      const k = el.dataset.key;
+      if (ALL_MULTI.includes(k)) state.filters[k] = [];
       state.filtersManual = true; saveState(); render(true); break;
     }
     case 'clear-filters': state.filters = { region: [], degree: [], field: [], school: [], deadline: [], verify: [], gpa: '', lang: '', gre: '' }; state.filtersManual = true; state.search = ''; state.openDropdown = null; saveState(); render(true); toast(t('筛选条件已清空', 'All filters cleared')); break;
