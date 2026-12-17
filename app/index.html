@@ -835,6 +835,9 @@ body.dark-sidebar :focus-visible{outline-color:#9dc6f8}
 .profile-more>summary,.month-choice>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer}
 .profile-more>div,.month-menu{position:absolute;top:calc(100% + 5px);right:0;z-index:30;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 9px 28px #10264222}
 .profile-more>div{display:grid;gap:6px;min-width:186px}
+.match-layer{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.match-layer summary{cursor:pointer;font-weight:600;color:var(--navy);padding:4px 0;list-style-position:inside}
+.match-layer summary:hover{color:var(--color-primary,#3b82c4)}
 .month-menu{position:relative;top:5px;margin-bottom:8px}
 .months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
 .months button{padding:5px}
@@ -26346,17 +26349,23 @@ function v4ReasonText(r, cat) {
   const m = r.m, v4 = r.v4;
   const pts = [];
   pts.push(fitText(m));
-  pts.push(m.qual === 'PASS' ? t('必要条件已核实通过', 'Necessary conditions verified') : t('部分必要条件未核实', 'Some conditions unverified'));
-  if (v4.D != null) pts.push(t('D=' + dText(v4) + '（' + v4BasisText(v4.basis) + '，' + v4.n + ' 维可比）', 'D=' + dText(v4) + ' (' + v4BasisText(v4.basis) + ', ' + v4.n + ' dims)'));
-  if (r.v5 && r.v5.strict != null) pts.push(t('项目严格度 ' + v5StrictText(r.v5, r.strictLevel), 'Program selectivity ' + v5StrictText(r.v5, r.strictLevel)));
-  pts.push(t('Coverage ' + m.coveragePct + '%', 'Coverage ' + m.coveragePct + '%'));
-  if (cat === 'safe') {
-    pts.push(t('信息与条件足以支撑保底', 'Enough verified information for a safe pick'));
-    if (v4.basis === 'minimum') pts.push(t('优势相对最低门槛计算，不代表录取概率', 'Advantage is measured against minimum requirements — not admission probability'));
+  if (m.qual === 'PASS') pts.push(t('必要条件已核实', 'conditions verified'));
+  else if (m.qual === 'UNVERIFIED') pts.push(t('部分条件待核实', 'some conditions unverified'));
+  if (v4.D != null) {
+    const adv = v4.D >= MATCH_CFG.V4.D_SAFE ? t('相对申请门槛有明显优势', 'a clear edge over the threshold')
+      : v4.D >= 0 ? t('相对申请门槛略有优势', 'a slight edge over the threshold')
+      : t('相对申请门槛存在差距', 'below the threshold');
+    pts.push(adv + '（' + dText(v4) + '）');
   }
-  if (cat === 'match' && v4.D != null && v4.D >= MATCH_CFG.V4.D_SAFE) pts.push(t('相对优势已超过保底线，但 Coverage 或可比较维度不足，暂不认定为保底', 'Advantage exceeds the safe line, but coverage/comparable dimensions are insufficient for a safe label'));
-  if (cat === 'reach') pts.push(t('存在相对劣势但仍值得尝试', 'Relative disadvantage, still worth trying'));
-  return pts.join(' · ');
+  if (r.v5 && r.v5.strict != null) {
+    pts.push(r.strictLevel === 'high' ? t('申请门槛偏高', 'high selectivity') : r.strictLevel === 'mid' ? t('申请门槛中等', 'medium selectivity') : t('申请门槛偏低', 'low selectivity'));
+  }
+  const lang = m.hard.find(h => h.key === 'lang');
+  if (lang && lang.state === 'EXPECTED') pts.push(t('语言为预期成绩', 'language score is expected'));
+  else if (lang && lang.state === 'UNKNOWN') pts.push(t('语言条件待核实', 'language requirement unverified'));
+  if (cat === 'safe') pts.push(t('条件充分，可作保底参考', 'solid enough to treat as a safe pick'));
+  if (cat === 'reach') pts.push(t('值得尝试，注意申请门槛', 'worth trying, mind the threshold'));
+  return pts.join(t('，', ', '));
 }
 function v4RecCard(r, cat) {
   const p = r.p, m = r.m, v4 = r.v4;
@@ -26366,11 +26375,10 @@ function v4RecCard(r, cat) {
       <div class="v4-rec-tags">${pill(V4_CAT[cat][2], v4CatText(cat))}${fitPill(m)}${r.quadrant && r.quadrant !== 'unknown' ? pill(V5_QUAD[r.quadrant][2], v5QuadText(r.quadrant)) : ''}</div>
     </div>
     <div class="v4-rec-metrics">
-      <span><b>D</b> ${dText(v4)}</span>
-      <span><b>S</b> ${m.pct == null ? '—' : m.pct}</span>
-      <span><b>${t('严格度', 'Selectivity')}</b> ${v5StrictText(r.v5, r.strictLevel)}</span>
-      <span><b>Coverage</b> ${m.coveragePct}%</span>
-      <span><b>${t('可比维度', 'Dims')}</b> ${v4.n}</span>
+      <span title="${t('相对优势：你相对项目最低申请门槛的领先程度（σ=标准差单位），基于 ' + v4.n + ' 个可比较维度，只反映相对位置，不代表录取概率。', 'Your advantage over the program minimum requirement (σ = standard-deviation units), based on ' + v4.n + ' comparable dimensions. Relative only — not admission probability.')}">${t('相对优势', 'Advantage')} <b>${dText(v4)}</b></span>
+      <span title="${t('综合竞争力：系统综合 GPA、语言、专业、GRE、经历等多个维度得到的参考分（0–100）。', 'Composite competitiveness: a weighted reference score (0–100) across GPA, language, major, GRE and experience.')}">${t('竞争力', 'Score')} <b>${m.pct == null ? '—' : m.pct}</b></span>
+      <span title="${t('申请门槛：该项目要求在同侪中的相对高低（低 / 中 / 高），只描述门槛，不代表录取率。', 'Program selectivity: how demanding its requirements are relative to peers (low / mid / high). Describes the threshold only — not the admit rate.')}">${t('申请门槛', 'Selectivity')} <b>${v5StrictText(r.v5, r.strictLevel)}</b></span>
+      <span title="${t('依据覆盖：参与评分的维度占比，覆盖越全，综合分越可靠。', 'Coverage: share of dimensions used in scoring; fuller coverage means a more reliable score.')}">${t('依据覆盖', 'Coverage')} <b>${m.coveragePct}%</b></span>
     </div>
     <div class="v4-rec-why">${esc(v4ReasonText(r, cat))}</div>
     <div class="v4-rec-foot">
@@ -26408,17 +26416,17 @@ function v4Panel() {
   return `<section class="card v4-panel">
     <div class="head-row" style="align-items:flex-start">
       <div><h2 class="card-title">${t('推荐决策层 · 正式推荐', 'Decision layer · Recommended')}</h2>
-        <p class="card-sub">${t('由适配等级、必要条件核实、相对要求优势 D、Coverage 与五维得分共同决定；名额未填满代表数据不足以支撑该类别，不强行凑数。',
-          'Determined by fit tier, verified conditions, relative advantage D, coverage and the five-dimension score. Unfilled slots mean the data does not support that category.')}</p></div>
+        <p class="card-sub">${t('综合你的适配等级、申请条件核实情况、相对优势与综合竞争力得出；名额未填满代表数据不足以支撑该类别，不强行凑数。',
+          'Determined by your fit tier, verified conditions, relative advantage and composite score. Unfilled slots mean the data does not support that category.')}</p></div>
       <div style="text-align:right"><div class="value big-num">${st.recCount} / ${MATCH_CFG.V4.MAX_REC}</div><div class="label">${t('正式推荐 / 上限', 'recommended / cap')}</div></div>
     </div>
     <div class="v5-axis">
-      <span class="label">${t('二维判断', 'Two-axis')}：D ${t('相对优势', 'advantage')} × ${t('项目严格度', 'selectivity')}</span>
+      <span class="label">${t('推荐维度', 'Decision axes')}：${t('你的相对优势', 'your advantage')} × ${t('项目申请门槛', 'program selectivity')}</span>
       ${pill('green', v5QuadText('value') + ' ' + st.quadrantsInRec.value)}
       ${pill('blue', v5QuadText('safe') + ' ' + st.quadrantsInRec.safe)}
       ${pill('violet', v5QuadText('match') + ' ' + st.quadrantsInRec.match)}
       ${pill('amber', v5QuadText('reach') + ' ' + st.quadrantsInRec.reach)}
-      <span class="label">${t('严格度切点 P33=' + R.cuts.low.toFixed(2) + ' / P67=' + R.cuts.high.toFixed(2), 'cuts P33=' + R.cuts.low.toFixed(2) + ' / P67=' + R.cuts.high.toFixed(2))}</span>
+      <span class="label" title="${t('P33 / P67：所有可比项目申请要求的分位数，用于把项目门槛划分为低 / 中 / 高三档。', 'P33 / P67: percentiles of comparable program requirements, used to split selectivity into low / mid / high tiers.')}">${t('门槛分级线', 'Selectivity cutoffs')} ${R.cuts.low.toFixed(2)} / ${R.cuts.high.toFixed(2)}</span>
     </div>
     ${catBlock('reach')}${catBlock('match')}${catBlock('safe')}${manualBlock}
     ${st.recCount === 0 ? `<div class="inline-note">${t('当前画像没有满足正式推荐条件的项目，可在下方候选池手动加入。', 'No program meets the recommendation criteria yet — add from the candidate pool below.')}</div>` : ''}
@@ -26477,10 +26485,14 @@ function reasonShort(p) {
   if (expect) return t('预期成绩待核实：' + expect.why, 'Expected: ' + expect.why);
   const valid = m.dims.filter(d => d.valid).sort((a, b) => b.score - a.score);
   const bits = [];
-  if (m.qual === 'UNVERIFIED') bits.push(t('资格待确认', 'Eligibility unverified'));
-  if (valid.length) bits.push(t(MATCH_DIM_LABEL[valid[0].key][0], MATCH_DIM_LABEL[valid[0].key][1]) + ' ' + Math.round(valid[0].score) + t(' 分', ' pts'));
-  const low = valid.length ? valid[valid.length - 1] : null;
-  if (low && low.score < 65) bits.push(t('短板：', 'Gap: ') + t(MATCH_DIM_LABEL[low.key][0], MATCH_DIM_LABEL[low.key][1]) + ' ' + Math.round(low.score) + t(' 分', ' pts'));
+  if (m.qual === 'UNVERIFIED') bits.push(t('部分条件待核实', 'Some conditions unverified'));
+  if (valid.length) {
+    const top = valid[0];
+    const lb = t(MATCH_DIM_LABEL[top.key][0], MATCH_DIM_LABEL[top.key][1]);
+    bits.push(lb + (top.score >= 85 ? t('较有优势', ' is a strength') : top.score >= 65 ? t('基本匹配', ' is adequate') : t('有待提升', ' needs improvement')));
+    const low = valid[valid.length - 1];
+    if (valid.length > 1 && low.score < 65 && top.score >= 65) bits.push(t(MATCH_DIM_LABEL[low.key][0], MATCH_DIM_LABEL[low.key][1]) + t('待加强', ' to improve'));
+  }
   const pend = m.hard.find(h => h.state === 'UNKNOWN');
   if (pend && !bits.length) bits.push(t('待核实：', 'Pending: ') + pend.why);
   return bits.join(t('；', '; ')) || t('五维评分已完成', 'Scored on five dimensions');
@@ -26489,11 +26501,13 @@ function reasonShort(p) {
 function matchSummary(m, p) {
   if (isDomesticExam(p)) return t('国内统考项目：符合基本报考资格，需达到国家线 / 院校复试线。', 'Domestic exam route: eligible to apply; subject to national / institutional score lines.');
   if (m.pct == null) return t('可评价维度不足，暂无法计算综合适配度（评分依据覆盖 ' + m.coveragePct + '%）', 'Not enough scorable dimensions (' + m.coveragePct + '% basis coverage)');
-  let s = t(fitText(m) + ' · 竞争力 ' + m.pct + ' 分 · ' + tierText(m.tier) + ' · ' + qualText(m) + ' · ' + confText(m),
-    fitText(m) + ' · competitiveness ' + m.pct + ' · ' + tierText(m.tier) + ' · ' + qualText(m) + ' · ' + confText(m));
+  let s = t(fitText(m) + ' · 综合竞争力 ' + m.pct + ' 分 · ' + tierText(m.tier) + ' · ' + qualText(m),
+    fitText(m) + ' · competitiveness ' + m.pct + ' · ' + tierText(m.tier) + ' · ' + qualText(m));
   const fail = m.hard.find(h => h.state === 'FAIL');
   if (fail) s += t(' · 未满足：' + fail.why, ' · Unmet: ' + fail.why);
-  if (m.qual === 'UNVERIFIED') s += t(' · 申请资格尚未确认', ' · Eligibility not yet confirmed');
+  const expect = m.hard.find(h => h.state === 'EXPECTED');
+  if (expect && !fail) s += t(' · 含预期成绩待核实', ' · expected score pending');
+  if (m.qual === 'UNVERIFIED') s += t(' · 部分申请条件待核实', ' · some conditions pending verification');
   return s;
 }
 
@@ -28606,7 +28620,7 @@ function programCard(p) {
       <button class="heart ${fav ? 'on' : ''}" data-act="fav" data-id="${p.id}" aria-label="favorite">${icon('heart', 18)}</button></div>
     <div class="pc-program">${p.program}</div>
     <div class="pc-tags"><span class="pill plain tiny">${t('2027 Fall', '2027 Fall')}</span>${(p.degreeZh || p.degreeEn) ? `<span class="pill plain tiny">${t(p.degreeZh, p.degreeEn)}</span>` : `<span class="pill plain tiny">${t('学位待核验', 'Degree pending')}</span>`}${p.duration ? `<span class="pill plain tiny">${p.duration}</span>` : `<span class="pill plain tiny">${t('学制待核验', 'Duration pending')}</span>`}</div>
-    <div class="pc-status" style="flex-wrap:wrap">${fitPill(m)}${['A', 'B'].includes(m.level) ? matchPill(matchKind(m, p)) : ''}${['A', 'B', 'X'].includes(m.level) ? qualPill(m) : ''}<span class="label meta-split"><span>${pctText(m, p)}</span><span>${isDomesticExam(p) ? t('按国家线 / 院校线判断', 'Score-line based') : confText(m)}</span></span>${verifyBadge(p.verification, p.lastVerified)}</div>
+    <div class="pc-status" style="flex-wrap:wrap;align-items:center">${fitPill(m)}${qualPill(m)}<span class="label meta-split"><span title="${t('综合竞争力参考分', 'Composite competitiveness score')}">${pctText(m, p)}</span><span title="${t('可信度：评分依据覆盖的维度越多越可靠', 'Confidence: more covered dimensions = more reliable')}">${isDomesticExam(p) ? t('按国家线 / 院校线判断', 'Score-line based') : confText(m)}</span></span>${verifyBadge(p.verification, p.lastVerified)}</div>
     <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:var(--fs-3);color:var(--muted)">
       <span>${t('学费', 'Tuition')}: ${p.tuition || t('待核验', 'Pending')}</span><span>${t('截止', 'Deadline')}: ${p.deadline || t('待核验', 'Pending')}</span></div>
     <label class="compare-check"><input type="checkbox" class="cb" data-act="compare-toggle" data-id="${p.id}" ${cmp ? 'checked' : ''}> ${cmp ? t('已加入对比', 'Added to Compare') : t('加入对比', 'Add to Compare')}</label>
@@ -28754,47 +28768,44 @@ function pageDetail() {
       <section class="card"><h2 class="card-title">${t('匹配分析 Match Analysis', 'Match Analysis')}</h2>
         <div class="ring-wrap">${ring(m.pct == null ? '—' : m.pct + '分')}</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">${fitPill(m)}${['A', 'B'].includes(m.level) ? matchPill(matchKind(m, p)) : ''}${['A', 'B', 'X'].includes(m.level) ? qualPill(m) : ''}${isDomesticExam(p) ? '' : confPill(m)}</div>
+        <div class="inline-note" style="margin-top:10px;line-height:1.7">${esc(matchSummary(m, p))}</div>
         <div style="font-size:var(--fs-3);color:var(--muted);margin-top:8px;line-height:1.7">
-          <div><b>${t('第一层 · 项目适配性', 'Layer 1 · Fitness')}：</b>${fitText(m)}${m.fit.conflicts.length ? ' · ' + esc(m.fit.conflicts[0].why) : ''}</div>
-          <div><b>${t('第二层 · 匹配程度', 'Layer 2 · Tier')}：</b>${tierText(m.tier)} · ${esc(m.tierWhy)}</div>
-          <div><b>${t('第三层 · 相对要求优势', 'Layer 3 · Relative advantage')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : (v4info.D == null
-            ? t('暂不可算 — 项目未公布与学生口径一致的可比较要求', 'N/A — no comparable requirement in the same scale')
-            : 'D = ' + dText(v4info) + ' · ' + v4BasisText(v4info.basis) + ' · ' + v4info.n + t(' 个维度可比', ' comparable dims'))}</div>
-          <div><b>${t('第二轴 · 项目严格度', 'Second axis · Program selectivity')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : (v5info.strict == null
-            ? t('暂不可算 — 同道项目要求样本不足或未公布', 'N/A — no comparable requirement group')
-            : v5StrictText(v5info, v5level) + '（' + v5info.n + t(' 个维度，P33=' + v4R.cuts.low.toFixed(2) + ' / P67=' + v4R.cuts.high.toFixed(2) + '）', v5info.n + ' dims; P33=' + v4R.cuts.low.toFixed(2) + ' / P67=' + v4R.cuts.high.toFixed(2)))}
-            ${v5row && v5row.quadrant !== 'unknown' ? ' · ' + t('二维象限：', 'Quadrant: ') + v5QuadText(v5row.quadrant) : ''}</div>
           <div><b>${t('推荐决策', 'Decision')}：</b>${recHit ? t('正式推荐（' + v4CatText(recHit) + '）', 'Recommended (' + v4CatText(recHit) + ')') : (state.recManual && state.recManual.has(p.id) ? t('手动加入推荐', 'Manually added') : (poolHit ? t('候选池：', 'Candidate pool: ') + poolHit.reason : t('不进入推荐（' + fitText(m) + '）', 'Not recommended (' + fitText(m) + ')')))}</div>
           ${['A', 'B'].includes(m.level) && !recHit ? `<button class="btn sm" style="margin-top:8px" data-act="rec-add" data-id="${p.id}">${t('加入推荐列表', 'Add to recommendation')}</button>` : ''}
-          <div><b>${t('信息可信度', 'Confidence')}：</b>${isDomesticExam(p) ? t('不适用（国内统考）', 'N/A (domestic route)') : confText(m)}</div>
           <div><b>${t('资格状态', 'Eligibility')}：</b>${qualText(m)}</div>
           ${isDomesticExam(p) ? '' : `<div>${t('综合竞争力 = 五维加权得分（权重 30/20/20/15/15），仅对有效维度归一化，只在同一适配等级内排序。', 'Competitiveness = weighted five-dimension score (30/20/20/15/15), normalised over available dimensions; only used within the same fitness tier.')}</div>`}
         </div>
         <div class="red-note">* ${t('反映背景与项目要求的相对适配程度，不代表录取概率', 'Reflects relative alignment with requirements — not admission probability')}</div>
         ${m.qual === 'UNVERIFIED' ? `<div class="red-note">${icon('alert', 12)} ${t('仍有必要申请条件待核实，申请资格尚未确认。', 'Some necessary conditions remain unverified; eligibility is not confirmed.')}</div>` : ''}
         ${isDomesticExam(p) ? '' : `
-        <div class="analysis-h">${t('项目适配性判断 Fitness Elements', 'Fitness Elements')} <span class="label">${fitText(m)}</span></div>
-        <ul class="fit-list">
-          ${m.fit.elements.map(e => `<li>${e.state === 'fit' ? icon('check', 13) : e.state === 'fail' ? icon('alert', 13) : icon('info', 13)} <span><b>${esc(fitElementText(e.key))}</b> — <b>${esc(fitStateText(e.state))}</b>${e.score != null ? ' ' + Math.round(e.score) + t(' 分', ' pts') : ''} · <span class="muted">${esc(e.why)}</span></span></li>`).join('')}
-        </ul>
-        ${m.fit.conflicts.length ? `<div class="red-note">${m.fit.conflicts.map(c => esc(c.why)).join('；')}</div>` : ''}
-        <div class="analysis-h">${t('五维适配度 Five-dimension Fit', 'Five-dimension Fit')} <span class="label">${t('覆盖', 'coverage')} ${m.coveragePct}%</span></div>
-        <ul class="fit-list">
-          ${m.dims.map(d => `<li>${!d.valid ? icon('info', 13) : d.score >= 80 ? icon('check', 13) : d.score >= 65 ? icon('info', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.key][0], MATCH_DIM_LABEL[d.key][1]))}</b>${d.valid ? ' ' + Math.round(d.score) + t(' 分', ' pts') : ''} <span class="muted">（${t('权重', 'weight')} ${Math.round(d.weight * 100)}% · ${esc(dimStatusText(d))}）${esc(d.why)}</span></span></li>`).join('')}
-        </ul>
-        <div class="analysis-h">${t('相对要求差异（z 分数）', 'Relative requirement gap (z)')} <span class="label">D ${dText(v4info)}</span></div>
-        ${v4info.dims.length ? `<ul class="fit-list">
-          ${v4info.dims.map(d => `<li>${d.z >= 0 ? icon('check', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.dim][0], MATCH_DIM_LABEL[d.dim][1]))}</b> — <b>${d.z > 0 ? '+' : ''}${d.z}σ</b> · ${t('你的', 'yours')} ${d.x} vs ${t('项目', 'program')} ${d.r}（${d.unit}） · <span class="muted">σ=${d.sigma}（${v4SigmaSrcText(d.scaleSource)}，n=${d.n}）· ${v4BasisText(d.type === 'reference' ? 'reference' : d.type)}${d.subRequired ? ' · ' + t('含单项要求，未自动核对', 'band requirement not auto-checked') : ''}</span></span></li>`).join('')}
-        </ul>` : `<div class="inline-note">${t('项目没有公布口径一致的 GPA / 语言 / GRE 数值要求，无法计算相对优势；缺失维度不计 0 分，也不做未经官方认可的换算。', 'No comparable numeric requirement in the same scale — relative advantage cannot be computed. Missing dimensions are not treated as zero and are not converted.')}</div>`}
-        <div class="analysis-h">${t('项目严格度来源', 'Selectivity basis')} <span class="label">${v5info.strict == null ? t('不可算', 'N/A') : v5info.strict.toFixed(2)}</span></div>
-        ${v5info.parts.length ? `<ul class="fit-list">
-          ${v5info.parts.map(x => `<li>${icon('info', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[x.dim][0], MATCH_DIM_LABEL[x.dim][1]))}</b> — ${esc(String(x.value))} · ${t('同体系要求分位', 'requirement percentile')} <b>${x.pct.toFixed(3)}</b> · <span class="muted">n=${x.n}（${esc(x.detail)}）</span></span></li>`).join('')}
-        </ul><div class="inline-note">${t('严格度只描述项目要求在同侪中的相对高低，不代表录取率，也不表示学生优势。', 'Selectivity only describes how demanding the published requirements are, not the admit rate or the student’s advantage.')}</div>`
-          : `<div class="inline-note">${t('同道项目要求样本不足（少于 8 个）或未公布数值要求，严格度不计算。', 'Not enough comparable requirements (fewer than 8) — selectivity is not computed.')}</div>`}
-        <div class="analysis-h">${t('硬性条件检查 Hard Requirements', 'Hard Requirements')}</div>
-        <ul class="fit-list">
-          ${m.hard.map(h => `<li>${h.state === 'PASS' ? icon('check', 13) : h.state === 'FAIL' ? icon('alert', 13) : h.state === 'EXPECTED' ? icon('info', 13) : h.state === 'UNKNOWN' ? icon('info', 13) : icon('check', 13)} <span>${esc(h.label)} — <b>${h.state === 'PASS' ? t('满足', 'Met') : h.state === 'FAIL' ? t('未满足', 'Unmet') : h.state === 'EXPECTED' ? t('预期（待核实）', 'Expected (pending)') : h.state === 'UNKNOWN' ? t('待核实', 'Unverified') : t('不适用', 'N/A')}</b> · <span class="muted">${esc(h.why)}</span></span></li>`).join('')}
-        </ul>`}
+        <details class="match-layer" open>
+          <summary>${t('五维匹配分析', 'Five-dimension analysis')}</summary>
+          <div class="analysis-h">${t('项目适配性判断 Fitness Elements', 'Fitness Elements')} <span class="label">${fitText(m)}</span></div>
+          <ul class="fit-list">
+            ${m.fit.elements.map(e => `<li>${e.state === 'fit' ? icon('check', 13) : e.state === 'fail' ? icon('alert', 13) : icon('info', 13)} <span><b>${esc(fitElementText(e.key))}</b> — <b>${esc(fitStateText(e.state))}</b>${e.score != null ? ' ' + Math.round(e.score) + t(' 分', ' pts') : ''} · <span class="muted">${esc(e.why)}</span></span></li>`).join('')}
+          </ul>
+          ${m.fit.conflicts.length ? `<div class="red-note">${m.fit.conflicts.map(c => esc(c.why)).join('；')}</div>` : ''}
+          <div class="analysis-h">${t('五维适配度 Five-dimension Fit', 'Five-dimension Fit')} <span class="label">${t('覆盖', 'coverage')} ${m.coveragePct}%</span></div>
+          <ul class="fit-list">
+            ${m.dims.map(d => `<li>${!d.valid ? icon('info', 13) : d.score >= 80 ? icon('check', 13) : d.score >= 65 ? icon('info', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.key][0], MATCH_DIM_LABEL[d.key][1]))}</b>${d.valid ? ' ' + Math.round(d.score) + t(' 分', ' pts') : ''} <span class="muted">（${t('权重', 'weight')} ${Math.round(d.weight * 100)}% · ${esc(dimStatusText(d))}）${esc(d.why)}</span></span></li>`).join('')}
+          </ul>
+          <div class="analysis-h">${t('硬性条件检查 Hard Requirements', 'Hard Requirements')}</div>
+          <ul class="fit-list">
+            ${m.hard.map(h => `<li>${h.state === 'PASS' ? icon('check', 13) : h.state === 'FAIL' ? icon('alert', 13) : h.state === 'EXPECTED' ? icon('info', 13) : h.state === 'UNKNOWN' ? icon('info', 13) : icon('check', 13)} <span>${esc(h.label)} — <b>${h.state === 'PASS' ? t('满足', 'Met') : h.state === 'FAIL' ? t('未满足', 'Unmet') : h.state === 'EXPECTED' ? t('预期（待核实）', 'Expected (pending)') : h.state === 'UNKNOWN' ? t('待核实', 'Unverified') : t('不适用', 'N/A')}</b> · <span class="muted">${esc(h.why)}</span></span></li>`).join('')}
+          </ul>
+        </details>
+        <details class="match-layer">
+          <summary>${t('高级统计：相对优势与项目严格度', 'Advanced: relative advantage & selectivity')}</summary>
+          <div class="analysis-h">${t('相对要求差异（z 分数）', 'Relative requirement gap (z)')} <span class="label">D ${dText(v4info)}</span></div>
+          ${v4info.dims.length ? `<ul class="fit-list">
+            ${v4info.dims.map(d => `<li>${d.z >= 0 ? icon('check', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[d.dim][0], MATCH_DIM_LABEL[d.dim][1]))}</b> — <b>${d.z > 0 ? '+' : ''}${d.z}σ</b> · ${t('你的', 'yours')} ${d.x} vs ${t('项目', 'program')} ${d.r}（${d.unit}） · <span class="muted">σ=${d.sigma}（${v4SigmaSrcText(d.scaleSource)}，n=${d.n}）· ${v4BasisText(d.type === 'reference' ? 'reference' : d.type)}${d.subRequired ? ' · ' + t('含单项要求，未自动核对', 'band requirement not auto-checked') : ''}</span></span></li>`).join('')}
+          </ul>` : `<div class="inline-note">${t('项目没有公布口径一致的 GPA / 语言 / GRE 数值要求，无法计算相对优势；缺失维度不计 0 分，也不做未经官方认可的换算。', 'No comparable numeric requirement in the same scale — relative advantage cannot be computed. Missing dimensions are not treated as zero and are not converted.')}</div>`}
+          <div class="analysis-h">${t('项目严格度来源', 'Selectivity basis')} <span class="label">${v5info.strict == null ? t('不可算', 'N/A') : v5info.strict.toFixed(2)}</span></div>
+          ${v5info.parts.length ? `<ul class="fit-list">
+            ${v5info.parts.map(x => `<li>${icon('info', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[x.dim][0], MATCH_DIM_LABEL[x.dim][1]))}</b> — ${esc(String(x.value))} · ${t('同体系要求分位', 'requirement percentile')} <b>${x.pct.toFixed(3)}</b> · <span class="muted">n=${x.n}（${esc(x.detail)}）</span></span></li>`).join('')}
+          </ul><div class="inline-note">${t('严格度只描述项目要求在同侪中的相对高低，不代表录取率，也不表示学生优势。', 'Selectivity only describes how demanding the published requirements are, not the admit rate or the student’s advantage.')}</div>`
+            : `<div class="inline-note">${t('同道项目要求样本不足（少于 8 个）或未公布数值要求，严格度不计算。', 'Not enough comparable requirements (fewer than 8) — selectivity is not computed.')}</div>`}
+        </details>`}
         <div class="analysis-h">${t('项目原始条件 Condition Details', 'Condition Details')} <span class="label">${t('项目库', 'library')}</span></div>
         <ul class="fit-list">
           ${m.conds.length ? m.conds.map(c => `<li>${c.res.st === 'met' ? icon('check', 13) : c.res.st === 'unmet' ? icon('alert', 13) : icon('info', 13)} <span>${c.res.st === 'met' ? t('满足', 'Met') : c.res.st === 'unmet' ? t('未满足', 'Unmet') : t('待核对', 'Pending')} — ${esc(t(c.zh, c.en))}${c.min ? t('（最低要求）', ' (minimum)') : ''} · <span class="muted">${esc(c.res.why)}</span></span></li>`).join('')
