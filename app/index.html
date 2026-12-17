@@ -26225,6 +26225,33 @@ function matchOf(p) {
   if (_mCache.size > 60) _mCache.delete(_mCache.keys().next().value);
   return m;
 }
+/* 展示层：当前画像在全部可评分项目中的相对位置（仅用于界面，不参与匹配/推荐） */
+let _relCache = null;
+function relativeScore(p) {
+  const m = matchOf(p);
+  if (!m || m.score == null) return null;
+  const key = JSON.stringify(state.form) + '|' + JSON.stringify(state.experiences || {}) + '|' + DB.programs.length + '|' + (DB.source || '');
+  if (!_relCache || _relCache.key !== key) {
+    const vals = [];
+    DB.programs.forEach(x => {
+      if (isDomesticExam(x)) return;
+      const mx = matchOf(x);
+      if (mx && mx.score != null) vals.push(mx.score);
+    });
+    vals.sort((a, b) => a - b);
+    _relCache = { key, vals, n: vals.length };
+  }
+  const { vals, n } = _relCache;
+  if (!n) return null;
+  let below = 0, equal = 0;
+  for (let i = 0; i < vals.length; i++) {
+    if (vals[i] < m.score) below++;
+    else if (vals[i] === m.score) equal++;
+    else break;
+  }
+  const pct = Math.round((below + equal / 2) / n * 100);
+  return { pct, n, raw: m.pct };
+}
 const TIER_LABEL = {
   safe: ['相对稳妥', 'Safe'],
   match: ['匹配项目', 'Match'],
@@ -28737,6 +28764,7 @@ function pageDetail() {
       <div style="margin-top:12px">${t('项目库为空或该项目已被移除。', 'The library is empty or this program was removed.')}</div>
       <button class="btn primary" style="margin-top:14px" data-act="data-panel-open">${t('打开数据管理', 'Open Data Management')}</button></div>`;
   const m = matchOf(p);
+  const rel = relativeScore(p);
   const v4R = v5Result();
   const v4info = mV4D(p, state.form, v4R.scales);
   const v5row = v4R.all.find(r => r.p.id === p.id);
@@ -28789,7 +28817,7 @@ function pageDetail() {
     </div>
     <div class="detail-right">
       <section class="card"><h2 class="card-title">${t('匹配分析 Match Analysis', 'Match Analysis')}</h2>
-        <div class="ring-wrap">${ring(m.pct == null ? '—' : m.pct + '分')}</div>
+        <div class="ring-wrap" style="justify-content:center;gap:14px">${ring(m.pct == null ? '—' : m.pct + '分')}${rel ? `<span class="pill slate" title="${t('仅展示：当前画像在 ' + rel.n + ' 个可评分项目中的相对位置，不参与匹配与推荐', 'Display only: relative position among ' + rel.n + ' scorable programs; not used in matching or recommendation')}">${t('分位', 'Pctl')} ${rel.pct}</span>` : ''}</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">${fitPill(m)}${['A', 'B'].includes(m.level) ? matchPill(matchKind(m, p)) : ''}${['A', 'B', 'X'].includes(m.level) ? qualPill(m) : ''}${isDomesticExam(p) ? '' : confPill(m)}</div>
         <div class="inline-note" style="margin-top:10px;line-height:1.7">${esc(matchSummary(m, p))}</div>
         <div style="font-size:var(--fs-3);color:var(--muted);margin-top:8px;line-height:1.7">
