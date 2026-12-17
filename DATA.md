@@ -6,6 +6,8 @@
 > 核查方式：逐文件读取 JSON / CSV / Schema / Provenance / 变更日志；只读，未修改任何原始数据。  
 > 标记约定：**[实测]** = 直接从文件读取或统计得到；**[推断]** = 基于字段值按规则推导；**[待确认]** = 现有数据无法确认，需人工决策或外部核验。
 
+> **本仓库路径对照（2026-12-16 更新）**：本文档的字段字典（§4）、数据质量陷阱（§5）、人工决策记录（§8 D1–D17）与验证声明（§10）仍是权威，继续适用。但 §1/§2 中提到的 `AI_Academic_Planner_Final_Submission`、`history-resources/final_master`、`AI_Academic_Planner_Final_Accepted`、`data/master` 等路径是**核查时的飞书导出工作目录，不在本仓库内**。本仓库实际数据位于 `data/<分类>/数据/`（业务数据，v4.2.0-submission-v2）与 `data/<分类>/数据来源/`（溯源与快照）。下文 `version_basis` 即 v4.1.0-submission，规范化产出即 v4.2.0-submission-v2。
+
 > **2026-12-05 已拍板（摘要）**：D1 数据集定位为科研/竞赛/实习/语言考试的拓展性数据库；D2 正式提交版为 `AI_Academic_Planner_Final_Submission`（4 个独立子包，v4.1.0-submission），`history-resources/final_master` 为完整母版；`AI_Academic_Planner_Final_Accepted`、`data/master` 等为过程文件。Accepted 与 Submission 仅 `LANG-004` 的 `fee`/`fee_currency`/`verification_notes` 不同。完整决策见 §8。
 
 ---
@@ -45,6 +47,7 @@
 
 | 角色 | 路径 | 说明 |
 |---|---|---|
+| **本仓库实际数据（v4.2.0-submission-v2）** | `data/<科研\|竞赛\|实习\|语言考试>/数据/` | 业务数据：`all_resources.json`/`all_resources.csv`、分类 JSON、`schema.json`、`manifest.json`；`数据来源/` 为 `provenance.json` 与快照。上表其余为核查时的外部工作目录，不在本仓库内 |
 | **正式提交版（D2）** | `...\AI_Academic_Planner_Final_Submission\` | v4.1.0-submission；4 个独立子包：科研 31、竞赛 22、实习 37、语言考试 11；每包可单独上传 |
 | **完整母版** | `...\history-resources\final_master\` | v4.1.0-submission；101 条全量；与 Submission 四包并集逐条相同 [实测] |
 | 本次核查对象 / 过程文件 | `...\history-resources\AI_Academic_Planner_Final_Accepted\` | v4.0.0-accepted；与 Submission 仅 `LANG-004` 的 3 个字段不同 [实测] |
