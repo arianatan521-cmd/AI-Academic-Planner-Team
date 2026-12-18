@@ -28496,12 +28496,70 @@ function ensurePdfJs() {
 /* pdf.js 的 getTextContent() 只给文本片段、不给换行。
  * 旧实现直接 items.join(' ') 会把整页压成一行、并在汉字/数字间插空格，
  * 导致「学校」识别不到、GPA/IELTS 等正则失配。这里按 Y 坐标重建行。 */
+/* 第二层兜底：某些浏览器/策略下连 blob: 形式的 Worker 也会被拒（file:// 偶发）。
+   做法：把内嵌 worker 源码当普通脚本在主线程执行，pdf.js 的 fake worker 会读取
+   globalThis.pdfjsWorker 走主线程；它内部仍会对 workerSrc 做一次 import()，
+   所以再给一个能正常求值的空模块地址，并让 new Worker() 抛错一次把流程逼到 fake worker。 */
+let _mainThreadPdfWorker = false;
+function installMainThreadPdfWorker(lib) {
+  if (_mainThreadPdfWorker) return true;
+  try {
+    if (!(globalThis.pdfjsWorker && globalThis.pdfjsWorker.WorkerMessageHandler)) {
+      const node = document.getElementById('pdfWorkerSource');
+      const src = node ? node.textContent : '';
+      if (!src || src.length < 1000) return false;
+      const s = document.createElement('script');
+      s.textContent = src;
+      s.setAttribute('data-pdf-main-thread', '1');
+      document.head.appendChild(s);
+    }
+    if (!(globalThis.pdfjsWorker && globalThis.pdfjsWorker.WorkerMessageHandler)) return false;
+    try {
+      if (lib && lib.GlobalWorkerOptions) {
+        lib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob(['export const __pdfStub = 1;'], { type: 'text/javascript' }));
+      }
+    } catch (e) { /* 无 blob 支持时保留原 workerSrc */ }
+    _mainThreadPdfWorker = true;
+    return true;
+  } catch (e) { return false; }
+}
+/* 主线程模式：临时让 Worker 构造抛错，把 pdf.js 逼到 fake worker，解析结束再还原 */
+function getPdfDocumentMainThread(lib, data) {
+  const Native = window.Worker;
+  window.Worker = function () { throw new Error('pdf-main-thread'); };
+  let p;
+  try {
+    p = lib.getDocument({ data, isEvalSupported: false }).promise;
+  } catch (e) {
+    window.Worker = Native;
+    throw e;
+  }
+  return Promise.resolve(p).finally(() => { window.Worker = Native; });
+}
+/* 先用 Worker（快），失败或超时且能装上主线程兜底时重试一次；已装过就直接走主线程。
+   Worker 起不来时 getDocument 的 promise 可能既不 resolve 也不 reject（一直挂在加载上），
+   所以这里必须带超时，不能只靠 catch。 */
+function withPdfTimeout(p, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('PDF_WORKER_TIMEOUT')), ms);
+    p.then(v => { clearTimeout(timer); resolve(v); }, e => { clearTimeout(timer); reject(e); });
+  });
+}
+async function openPdfDocument(lib, data, allowRetry) {
+  if (_mainThreadPdfWorker) return getPdfDocumentMainThread(lib, data);
+  try {
+    return await withPdfTimeout(lib.getDocument({ data, isEvalSupported: false }).promise, 8000);
+  } catch (e) {
+    if (!allowRetry || !installMainThreadPdfWorker(lib)) throw e;
+    return getPdfDocumentMainThread(lib, data);
+  }
+}
 async function pdfToText(file) {
   const lib = await ensurePdfJs();
   const data = new Uint8Array(await file.arrayBuffer());
-  const task = lib.getDocument({ data, isEvalSupported: false });
+  let doc = null;
   try {
-    const doc = await task.promise;
+    doc = await openPdfDocument(lib, data, true);
     const pages = [];
     for (let i = 1; i <= doc.numPages; i++) {
       const page = await doc.getPage(i);
@@ -28516,7 +28574,7 @@ async function pdfToText(file) {
     if (e.name === 'PasswordException') throw new Error(t('PDF 受密码保护，请使用已解锁副本。', 'Use an unlocked PDF.'));
     if (e.message === 'NO_TEXT') throw new Error(t('PDF 没有可提取的文字。扫描件请先做文字识别（OCR），或上传 DOCX / TXT。', 'No readable text. Run OCR on scans or upload DOCX / TXT.'));
     throw new Error(t('无法读取 PDF。请检查文件是否损坏，或从 Word 重新导出含文字的 PDF。', 'Cannot read PDF. Check the file or export a text PDF from Word.'));
-  } finally { await task.destroy(); }
+  } finally { if (doc) { try { await doc.destroy(); } catch (e) { /* 已销毁 */ } } }
 }
 
 function pdfItemsToLines(items) {
