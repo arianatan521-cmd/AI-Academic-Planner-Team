@@ -23839,6 +23839,8 @@ const state = {
     gpa: '', scale: '', rank: '', ielts: '', toefl: '', gre: '',
     ieltsStatus: '', toeflStatus: '', greStatus: '', gmatStatus: '',
     degreeTarget: '', entryYear: '', interests: [], fields: [], targetRegions: [],
+    /* 升学意向（选填）：未填写时由经历自动总结，见 intentProfile() */
+    intentFields: [], industries: [], intentNote: '',
     quant: '', research: '', intern: ''
   },
   /* 经历三栏：可增删改，参与保存 */
@@ -24000,7 +24002,7 @@ function sectionOf(line){
 }
 const concrete=/开发|完成|构建|设计|发表|搭建|调研|访谈|撰写|分析|建立|组织|实现|交付|built|developed|analy[sz]ed|designed|conducted/i;
 const outputPattern=/调研报告|研究报告|分析报告|论文初稿|发表论文|工作论文|模型|数据库|网站|应用程序|系统开发|回测|代码|原型|交付|成果|报告|数据集|数据看板|数据平台|prototype|model|dataset|report|dashboard|working paper/i;
-const jobPattern=/实习生|岗位实习|实习助理|实习研究员|\bintern(?:ship)?\b|summer analyst/i;
+const jobPattern=/实习生|岗位实习|实习助理|实习研究员|分析师实习|投行实习|审计实习|研究实习|咨询实习|暑期实习|日常实习|\bintern(?:ship)?\b|summer analyst/i;
 const raPattern=/研究助理|科研助理|助研|research assistant|\bRA\b/i;
 const researchPattern=/第一作者|第二作者|共同作者|学术研究|研究课题|论文研究|科研课题|first author|research fellow|working paper/i;
 const fieldPattern=/下乡|社会调研|农村调研|社会实践|实地调研|fieldwork|field survey/i;
@@ -24087,7 +24089,16 @@ function resumeBlocks(text){
     const titleBefore=role&&lines.length>=2&&(!academicRoleLine.test(lines.at(-1)))&&lines.at(-1).length<55&&!/[。；]$/.test(lines.at(-1))&&!/^[▪•]/.test(lines.at(-1));
     const dated=/^20\d{2}\s*[.年/-]\s*\d{1,2}/.test(l)&&lines.some(x=>/^20\d{2}\s*[.年/-]/.test(x)||/[。；]$/.test(x));
     const starts=/^(?:项目|研究|实习)[一二三四五\d]+[：:、]/.test(l)||(!heading&&/^(?:独立开发|社会调研)|^.{2,40}(?:实习生|农村调研)$/.test(l)&&lines.some(x=>concrete.test(x)));
-    if(lines.length&&!/[—–~～-]$/.test(lines.at(-1))&&(dated||starts||titleBefore||(heading==='competition'&&/大赛|等奖/.test(l)))){
+    /* 简历常见写法：一段经历写成一行「单位 岗位 2023.07-2023.09」，没有栏目标题。
+       当前行自带完整时间段、且已累积段落里也出现过时间段 → 视为新经历起点，避免整篇合并成一条。
+       只认「行尾时间段」或「含单位/岗位词」的行，且不认项目符号开头的描述句，防止把正文要点误切。 */
+    const rangeIn=/(?:19|20)\d{2}\s*[.年\/-]\s*\d{1,2}月?\s*[-–—~至]+\s*(?:(?:19|20)\d{2}\s*[.年\/-]\s*\d{1,2}月?|至今|现在|今|present)/i;
+    const rangeEnd=/(?:19|20)\d{2}\s*[.年\/-]\s*\d{1,2}月?\s*[-–—~至]+\s*(?:(?:19|20)\d{2}\s*[.年\/-]\s*\d{1,2}月?|至今|现在|今|present)\s*$/i;
+    const orgHead=/公司|集团|银行|证券|基金|投行|事务所|咨询|研究院|研究所|实验室|大学|学院|中心|委员会|协会|intern|assistant|analyst|实习生|研究员|工程师|助理/i;
+    const bulletStart=/^[▪•●◆·*\-]/.test(raw);
+    const newEntry=lines.length&&!bulletStart&&rangeIn.test(l)&&lines.some(x=>rangeIn.test(x))&&(rangeEnd.test(l)||l.length<=44)&&!/[、，,]$/.test(lines.at(-1));
+    const orgSplit=lines.length>=3&&!bulletStart&&orgHead.test(l)&&l.length<=48&&/[。；]$/.test(lines.at(-1))&&/^(?:[一-鿿A-Za-z]{2,24})(?:公司|集团|银行|证券|基金|事务所|研究院|研究所|实验室|大学|学院|中心)/.test(l);
+    if(lines.length&&!/[—–~～-]$/.test(lines.at(-1))&&(newEntry||orgSplit||dated||starts||titleBefore||(heading==='competition'&&/大赛|等奖/.test(l)))){
       const title=titleBefore?lines.pop():null;flush();if(title)lines.push(title);
     }
     lines.push(l);
@@ -26409,7 +26420,7 @@ function v4RecCard(r, cat) {
   return `<article class="v4-rec">
     <div class="v4-rec-top">
       <div style="min-width:0"><div class="v4-rec-name">${esc(pname(p))}</div><div class="v4-rec-prog">${esc(p.program)}</div></div>
-      <div class="v4-rec-tags">${pill(V4_CAT[cat][2], v4CatText(cat))}${fitPill(m)}${r.quadrant && r.quadrant !== 'unknown' ? pill(V5_QUAD[r.quadrant][2], v5QuadText(r.quadrant)) : ''}</div>
+      <div class="v4-rec-tags">${pill(V4_CAT[cat][2], v4CatText(cat))}${fitPill(m)}${r.quadrant && r.quadrant !== 'unknown' ? pill(V5_QUAD[r.quadrant][2], v5QuadText(r.quadrant)) : ''}${intentPill(intentScore(p))}</div>
     </div>
     <div class="v4-rec-metrics">
       <span title="${t('相对优势：你相对项目最低申请门槛的领先程度（σ=标准差单位），基于 ' + v4.n + ' 个可比较维度，只反映相对位置，不代表录取概率。', 'Your advantage over the program minimum requirement (σ = standard-deviation units), based on ' + v4.n + ' comparable dimensions. Relative only — not admission probability.')}">${t('相对优势', 'Advantage')} <b>${dText(v4)}</b></span>
@@ -26418,8 +26429,11 @@ function v4RecCard(r, cat) {
       <span title="${t('依据覆盖：参与评分的维度占比，覆盖越全，综合分越可靠。', 'Coverage: share of dimensions used in scoring; fuller coverage means a more reliable score.')}">${t('依据覆盖', 'Coverage')} <b>${m.coveragePct}%</b></span>
     </div>
     <div class="v4-rec-why">${esc(v4ReasonText(r, cat))}</div>
+    ${descExcerpt(p, 66) ? `<div style="margin-top:8px;font-size:var(--fs-3);color:#4c5560;line-height:1.6">${esc(descExcerpt(p, 66))}</div>` : ''}
+    ${quickFacts(p)}
     <div class="v4-rec-foot">
       <button class="link-btn" data-act="detail" data-id="${esc(p.id)}">${t('查看详情', 'Details')}</button>
+      ${p.officialUrl ? `<a class="link-btn" href="${esc(p.officialUrl)}" target="_blank" rel="noopener">${t('官方招生页', 'Official page')}</a>` : ''}
       ${cat === 'manual' ? `<button class="link-btn" data-act="rec-remove" data-id="${esc(p.id)}">${t('移出推荐', 'Remove')}</button>` : `<button class="link-btn" data-act="rec-add" data-id="${esc(p.id)}">${t('加入推荐', 'Add to list')}</button>`}
     </div>
   </article>`;
@@ -26433,8 +26447,81 @@ function v4PoolRow(r) {
     <div class="v4-pool-act"><button class="link-btn" data-act="detail" data-id="${esc(p.id)}">${t('详情', 'Details')}</button><button class="link-btn" data-act="rec-add" data-id="${esc(p.id)}">${t('加入推荐', 'Add')}</button></div>
   </div>`;
 }
+/* 国内统考项目：独立参考区，优先展示且不占正式推荐名额。
+   统一口径：不走海外 GPA / 语言门槛评分，按国家线 / 院校复试线准备。 */
+function domesticRanked(limit) {
+  const list = matchVisiblePool().filter(p => isDomesticExam(p));
+  const sorted = list.slice().sort((a, b) => {
+    const ma = matchOf(a), mb = matchOf(b);
+    const sa = ma.pct == null ? -1 : ma.pct, sb = mb.pct == null ? -1 : mb.pct;
+    if (sb !== sa) return sb - sa;
+    if (mb.coveragePct !== ma.coveragePct) return mb.coveragePct - ma.coveragePct;
+    return String(a.schoolZh || a.university || '').localeCompare(String(b.schoolZh || b.university || ''));
+  });
+  return limit ? sorted.slice(0, limit) : sorted;
+}
+function domesticRecCard(p) {
+  const m = matchOf(p);
+  const url = p.officialUrl || '';
+  return `<article class="v4-rec">
+    <div class="v4-rec-top">
+      <div style="min-width:0"><div class="v4-rec-name">${esc(pname(p))}</div><div class="v4-rec-prog">${esc(p.program)}</div></div>
+      <div class="v4-rec-tags">${pill('slate', t('国内统考', 'Domestic exam'))}${fitPill(m)}</div>
+    </div>
+    <div class="v4-rec-metrics">
+      <span>${t('地区', 'Region')} <b>${esc(p.countryZh || p.country || 'CN')}</b></span>
+      <span>${t('学位', 'Degree')} <b>${esc(p.degreeZh || p.degree || t('待核验', 'Pending'))}</b></span>
+      <span>${t('截止', 'Deadline')} <b>${esc(p.deadline || t('待核验', 'Pending'))}</b></span>
+    </div>
+    <div class="v4-rec-why">${esc(t('统考路径：按国家线 / 院校复试线准备，不参与海外 GPA / 语言门槛评分，也不占正式推荐名额。', 'Exam route: prepare against national / institutional score lines; not scored on overseas GPA or language thresholds, and outside the recommendation quota.'))}</div>
+    <div class="v4-rec-foot"><button class="link-btn" data-act="detail" data-id="${esc(p.id)}">${t('查看详情', 'Details')}</button>
+      ${url ? `<a class="link-btn" href="${esc(url)}" target="_blank" rel="noopener">${t('官方招生页', 'Official page')}</a>` : ''}</div>
+  </article>`;
+}
+function intentRefBlock(R, poolIn) {
+  const ip = intentProfile();
+  if (ip.source === 'none') return '';
+  const recIds = new Set();
+  Object.keys(R.rec).forEach(k => R.rec[k].forEach(r => recIds.add(r.p.id)));
+  const rows = poolIn
+    .map(p => ({ p, m: matchOf(p), s: intentScore(p, ip) }))
+    .filter(x => x.s && x.s.I != null && !recIds.has(x.p.id))
+    .sort((a, b) => b.s.I - a.s.I || b.m.coveragePct - a.m.coveragePct);
+  if (!rows.length) return '';
+  const shown = state.intentOpen ? rows : rows.slice(0, 6);
+  const card = ({ p, m, s }) => {
+    const gaps = (m.unmetList || []).filter(c => c.min).slice(0, 3).map(c => t(c.zh, c.en));
+    const pend = (m.unknownList || []).slice(0, 2).map(c => t(c.zh, c.en));
+    const reasons = s.dims.map(d => d.why).join(t('；', '; '));
+    const tone = s.I >= 80 ? 'green' : s.I >= 50 ? 'blue' : 'slate';
+    const url = p.officialUrl || '';
+    return `<article class="v4-rec">
+      <div class="v4-rec-top">
+        <div style="min-width:0"><div class="v4-rec-name">${esc(pname(p))}</div><div class="v4-rec-prog">${esc(p.program)}</div></div>
+        <div class="v4-rec-tags">${pill(tone, t('意向 ', 'Intent ') + s.I)}${fitPill(m)}${['C', 'X'].includes(m.level) ? pill('amber', t('当前不适配', 'Not a fit now')) : ''}</div>
+      </div>
+      <div class="v4-rec-metrics">
+        <span>${t('地区', 'Region')} <b>${esc(p.countryZh || p.country || '—')}</b></span>
+        <span>${t('学位', 'Degree')} <b>${esc(p.degreeZh || p.degree || t('待核验', 'Pending'))}</b></span>
+        <span>${t('截止', 'Deadline')} <b>${esc(p.deadline || t('待核验', 'Pending'))}</b></span>
+      </div>
+      <div class="v4-rec-why">${esc(reasons)}${gaps.length ? '<br>' + esc(t('需要提升：', 'To improve: ') + gaps.join(t('、', '; '))) : ''}${pend.length ? '<br>' + esc(t('待核实：', 'To verify: ') + pend.join(t('、', '; '))) : ''}</div>
+      <div class="v4-rec-foot"><button class="link-btn" data-act="detail" data-id="${esc(p.id)}">${t('查看详情', 'Details')}</button>
+        ${url ? `<a class="link-btn" href="${esc(url)}" target="_blank" rel="noopener">${t('官方招生页', 'Official page')}</a>` : ''}</div>
+    </article>`;
+  };
+  return `<div class="v4-cat">
+    <div class="v4-cat-head">${pill('violet', t('意向相关性 · 参考', 'Intent relevance · reference'))}
+      <span class="label">${rows.length} ${t('个项目 · 未进入正式推荐，仅供参考', 'programs · outside the recommendation list, for reference only')}</span></div>
+    <div class="inline-note" style="margin:0 0 10px">${t('意向来源：', 'Intent source: ')}${intentSourceText(ip)}。
+      ${t('该分数只衡量你填写的意向与项目标签的吻合程度，不参与适配等级、五维竞争力、分档与名额计算。', 'This score only measures how well the program tags match your stated intent. It never affects fit tier, the five-dimension score, category or quota.')}</div>
+    <div class="v4-rec-grid">${shown.map(card).join('')}</div>
+    ${rows.length > 6 ? `<button class="link-btn" data-act="intent-toggle" style="margin-top:10px">${state.intentOpen ? t('收起', 'Collapse') : t('展开全部 ' + rows.length + ' 个', 'Show all ' + rows.length)}</button>` : ''}
+  </div>`;
+}
 function v4Panel() {
-  const R = v5Result(matchVisiblePool());
+  const poolIn = matchVisiblePool();
+  const R = v5Result(poolIn);
   const manual = [...(state.recManual || [])].map(id => R.sorted.find(r => r.p.id === id)).filter(Boolean);
   const catBlock = k => {
     const arr = R.rec[k];
@@ -26449,6 +26536,11 @@ function v4Panel() {
       <div class="v4-rec-grid">${manual.map(r => v4RecCard(r, 'manual')).join('')}</div>
     </div>` : '';
   const poolList = state.poolOpen ? R.pool : R.pool.slice(0, MATCH_CFG.V4.POOL_PREVIEW);
+  const dom = domesticRanked(6);
+  const domBlock = dom.length ? `<div class="v4-cat">
+      <div class="v4-cat-head">${pill('slate', t('国内统考项目 · 优先展示', 'Domestic exam · shown first'))}<span class="label">${dom.length} ${t('个项目 · 独立分类，不占正式名额', 'programs · separate track, outside quota')}</span></div>
+      <div class="v4-rec-grid">${dom.map(domesticRecCard).join('')}</div>
+    </div>` : '';
   const st = R.stats;
   return `<section class="card v4-panel">
     <div class="head-row" style="align-items:flex-start">
@@ -26465,7 +26557,8 @@ function v4Panel() {
       ${pill('amber', v5QuadText('reach') + ' ' + st.quadrantsInRec.reach)}
       <span class="label" title="${t('P33 / P67：所有可比项目申请要求的分位数，用于把项目门槛划分为低 / 中 / 高三档。', 'P33 / P67: percentiles of comparable program requirements, used to split selectivity into low / mid / high tiers.')}">${t('门槛分级线', 'Selectivity cutoffs')} ${R.cuts.low.toFixed(2)} / ${R.cuts.high.toFixed(2)}</span>
     </div>
-    ${catBlock('reach')}${catBlock('match')}${catBlock('safe')}${manualBlock}
+    ${domBlock}${catBlock('reach')}${catBlock('match')}${catBlock('safe')}${manualBlock}
+    ${intentRefBlock(R, poolIn)}
     ${st.recCount === 0 ? `<div class="inline-note">${t('当前筛选范围内没有满足正式推荐条件的项目，可在下方候选池手动加入，或清空筛选查看全部项目。', 'No program in the current filter range meets the recommendation criteria — add from the candidate pool below, or clear filters to see all programs.')}</div>` : ''}
     <div class="v4-pool-head">
       <div><b>${t('候选池', 'Candidate pool')}</b> <span class="label">${st.poolCount} ${t('个项目 · 已符合 A/B 适配但未进入正式推荐', 'A/B-fit programs not in the recommendation list')}</span></div>
@@ -26589,6 +26682,121 @@ const FIELD_OPTIONS = [
   ['Humanities & Arts', '人文与艺术 Humanities & Arts']
 ];
 const FIELD_WORDS = {"Economics & Finance": ["economics", "finance", "经济与金融"], "Business & Management": ["business", "management", "商科与管理"], "CS & Data Science": ["data", "science", "计算机与数据科学"], "Engineering": ["engineering", "工程与应用科学"], "Mathematics & Statistics": ["mathematics", "statistics", "数学与统计"], "Social Sciences": ["sciences", "social", "社会科学"], "Humanities & Arts": ["arts", "humanities", "人文与艺术"]};
+
+/* ------------------------------------------------------------------ *
+ * 意向相关性（独立辅助维度）
+ * 契约：只做展示与参考，不并入第二层五维竞争力，不改变第一层适配/资格判断，
+ *       不参与冲击/匹配/保底分档与 5/8/5 名额，不覆盖 PASS / 待核实 / FAIL。
+ * 口径：① 用户填了意向就以用户为准；② 未填写时从经历按关键词总结，只取出现过的方向；
+ *       ③ 项目侧标签由项目库既有字段规则生成，不改原始数据；④ 任一侧缺信息则该维度不计分。
+ * ------------------------------------------------------------------ */
+const INDUSTRY_OPTIONS = [
+  ['invest', '投融资 / 投行 / 资管', 'Investment banking / Asset management'],
+  ['consulting', '咨询', 'Consulting'],
+  ['tech', '互联网 / 科技', 'Internet / Tech'],
+  ['data', '数据分析 / 商业分析', 'Data / Business analytics'],
+  ['research', '学术研究', 'Academic research'],
+  ['banking', '银行 / 信贷', 'Banking / Credit'],
+  ['accounting', '会计 / 审计', 'Accounting / Audit'],
+  ['marketing', '市场营销 / 品牌', 'Marketing / Brand'],
+  ['public', '公共部门 / 国际组织', 'Public sector / International organisations'],
+  ['engineering', '工程 / 制造', 'Engineering / Manufacturing']
+];
+const INDUSTRY_PATTERNS = {
+  invest: /投行|投资银行|投融资|股权投资|私募|创投|资管|资产管理|证券|基金|卖方|买方|并购|\bIBD\b|\bPE\b|\bVC\b|investment bank|asset management|private equity|venture capital|equity research|portfolio|asset pricing|m&a/i,
+  consulting: /咨询|管理咨询|战略咨询|consulting|strategy consult/i,
+  tech: /互联网|科技|软件|人工智能|算法|编程|开发|产品经理|internet|software|\bAI\b|algorithm|developer|product manager/i,
+  data: /数据分析|商业分析|数据科学|量化|统计建模|机器学习|data analy|business analy|data science|quantitative|machine learning|analytics|data mining/i,
+  research: /科研|学术|论文|第一作者|研究助理|助研|课题|实验室|research assistant|academic|working paper|thesis|publication/i,
+  banking: /银行|信贷|风控|\bbank\b|credit|risk management/i,
+  accounting: /会计|审计|财报|财务报告|accounting|audit|financial reporting/i,
+  marketing: /市场|营销|品牌|增长|marketing|brand|growth/i,
+  public: /公共政策|公共部门|政府|国际组织|非营利|public policy|government|international organization|non-?profit|ngo/i,
+  engineering: /工程|制造|机械|电子|自动化|engineering|manufactur|mechanical|electronic/i
+};
+const INTENT_W = { fields: 0.6, industries: 0.4 };
+function intentHasUserInput() {
+  const f = state.form || {};
+  return (f.intentFields || []).length > 0 || (f.industries || []).length > 0 || String(f.intentNote || '').trim() !== '';
+}
+function intentFromExperiences() {
+  const counts = {};
+  const lists = ['research', 'intern', 'competition'].flatMap(k => (state.experiences && state.experiences[k]) || []);
+  lists.forEach(x => {
+    const body = [x.title, x.org, x.period, x.body].filter(Boolean).join(' ');
+    if (!body.trim()) return;
+    INDUSTRY_OPTIONS.forEach(([code]) => {
+      const re = INDUSTRY_PATTERNS[code];
+      if (re && re.test(body)) counts[code] = (counts[code] || 0) + 1;
+    });
+  });
+  return Object.entries(counts).sort((a, b) => b[1] - a[1]);
+}
+function intentProfile() {
+  const f = state.form || {};
+  const note = String(f.intentNote || '').trim();
+  const fields = (f.intentFields || []).slice();
+  const industries = (f.industries || []).slice();
+  if (fields.length || industries.length || note) {
+    return { fields, industries, note, source: 'user', evidence: null };
+  }
+  const inferred = intentFromExperiences();
+  return {
+    fields: [], industries: inferred.slice(0, 3).map(([c]) => c), note: '',
+    source: inferred.length ? 'inferred' : 'none', evidence: inferred
+  };
+}
+function intentProjectTags(p) {
+  const text = [p.program, p.description, p.academicBackground, p.field].filter(Boolean).join(' ');
+  const industries = INDUSTRY_OPTIONS.map(([c]) => c).filter(c => INDUSTRY_PATTERNS[c] && INDUSTRY_PATTERNS[c].test(text));
+  return { industries, fields: p.field ? [p.field] : [] };
+}
+function industryLabel(code) {
+  const m = INDUSTRY_OPTIONS.find(o => o[0] === code);
+  return m ? t(m[1], m[2]) : code;
+}
+function intentScore(p, ipOverride) {
+  const ip = ipOverride || intentProfile();
+  if (ip.source === 'none') return null;
+  const tg = intentProjectTags(p);
+  const dims = []; let sum = 0, ws = 0, missing = 0;
+  if (ip.fields.length) {
+    if (!tg.fields.length) missing++;
+    else {
+      const hit = ip.fields.filter(f => tg.fields.includes(f));
+      const m = hit.length ? 1 : 0;
+      dims.push({ key: 'fields', w: INTENT_W.fields, m, why: hit.length
+        ? t('意向专业方向与项目方向一致', 'Program field matches your stated direction')
+        : t('项目方向与你填写的意向方向不同', 'Program field differs from your stated direction') });
+      sum += INTENT_W.fields * m; ws += INTENT_W.fields;
+    }
+  }
+  if (ip.industries.length) {
+    if (!tg.industries.length) missing++;
+    else {
+      const hits = ip.industries.filter(c => tg.industries.includes(c));
+      const ratio = hits.length / ip.industries.length;
+      const m = ratio >= 0.67 ? 1 : ratio > 0 ? 0.5 : 0;
+      dims.push({ key: 'industries', w: INTENT_W.industries, m, hits, ratio, why: hits.length
+        ? t('行业方向重合：', 'Shared direction: ') + hits.map(industryLabel).join(t('、', '; '))
+        : t('行业方向暂无重合', 'No shared industry direction') });
+      sum += INTENT_W.industries * m; ws += INTENT_W.industries;
+    }
+  }
+  if (!ws) return { I: null, dims: [], n: 0, source: ip.source, ip, tg, missing: true };
+  return { I: Math.round(sum / ws * 100), dims, n: dims.length, source: ip.source, ip, tg, missing: false };
+}
+function intentPill(sc) {
+  if (!sc || sc.I == null) return '';
+  const tone = sc.I >= 80 ? 'green' : sc.I >= 50 ? 'blue' : 'slate';
+  return pill(tone, t('意向 ', 'Intent ') + sc.I);
+}
+function intentSourceText(ip) {
+  if (!ip) return '';
+  if (ip.source === 'user') return t('来自你填写的升学意向', 'from your stated intent');
+  if (ip.source === 'inferred') return t('由经历自动总结', 'summarised from your experiences');
+  return t('暂无意向信息', 'no intent information yet');
+}
 const REGION_OPTIONS = [['UK', '英国 UK'], ['US', '美国 US'], ['SG', '新加坡 SG'], ['HK', '中国香港 HK'], ['CN', '中国内地 CN'], ['EU', '欧洲 EU'], ['CA', '加拿大 CA'], ['AU', '澳大利亚 AU'], ['KR', '韩国 KR'], ['MO', '中国澳门 MO']];
 
 /* 目标地区自由文本 → 地区码数组。中文/英文完整词按包含匹配，两字母地区码按独立 token（\bUK\b）匹配，
@@ -26598,7 +26806,7 @@ const REGION_ALIASES = [
   ['US', ['美国', '美利坚', 'united states', 'america', 'usa', 'u.s.']],
   ['SG', ['新加坡', 'singapore']],
   ['HK', ['香港', 'hong kong']],
-  ['CN', ['中国', '内地', 'china', 'mainland china']],
+  ['CN', ['中国', '国内', '内地', '国内高校', 'china', 'mainland china', 'prc']],
   ['EU', ['欧洲', 'europe']],
   ['CA', ['加拿大', 'canada']],
   ['AU', ['澳大利亚', '澳洲', 'australia']],
@@ -26824,6 +27032,7 @@ function topbar() {
       ${state.page === 'resources'
         ? `<span class="pill outline tiny meta-split" title="${esc(t('资源库来源', 'Resource source'))}"><span>${icon('layers', 12)} ${DB.resources.length} ${t('条资源', 'resources')}</span><span>data/resources_v2.json</span></span>`
         : `<span class="pill outline tiny meta-split" title="${esc(t('项目库来源', 'Library source'))}"><span>${icon('layers', 12)} ${DB.programs.length} ${t('个项目', 'programs')}</span><span>${esc(dbSourceLabel())}</span></span>`}
+      <button class="btn sm" data-act="advisor-open" title="${esc(t('打开 AI 升学顾问面板', 'Open the AI advisor panel'))}">${icon('sparkle', 14)} ${t('AI 顾问', 'AI Advisor')}</button>
       <button class="icon-btn" data-act="notify" aria-label="notifications" title="${esc(t('通知铃暂未接入', 'Notifications not connected'))}">${icon('bell', 18)}</button>
       <span class="mini-avatar" style="display:grid;place-items:center;font-size:var(--fs-2);font-weight:700;color:#37547c">${t('李', 'AC')}</span>
     </div>
@@ -27041,11 +27250,44 @@ function advisor() {
 /* ------------------------------------------------------------------ *
  * 3. Page 1 — Dashboard
  * ------------------------------------------------------------------ */
+/* ---- 首次使用引导：一次性提示卡，关闭后不再出现（状态存浏览器本地） ---- */
+const GUIDE_KEY = 'aap_onboarding_v1';
+function guideDismissed() { try { return localStorage.getItem(GUIDE_KEY) === '1'; } catch (e) { return false; } }
+function guideCard() {
+  if (guideDismissed()) return '';
+  const step = (n, zh, en, descZh, descEn, act, actId) => `<div style="display:flex;gap:10px;align-items:flex-start;min-width:210px;flex:1">
+      <span style="flex:none;width:24px;height:24px;border-radius:50%;background:#3D7A5A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">${n}</span>
+      <div style="min-width:0"><b style="font-size:14px">${t(zh, en)}</b>
+        <div style="color:var(--muted);font-size:var(--fs-3);line-height:1.65;margin-top:3px">${t(descZh, descEn)}</div>
+        <button class="link-btn" style="margin-top:6px" data-act="${act}" data-id="${actId}">${t('去这里', 'Open')} →</button></div>
+    </div>`;
+  return `<section class="card" id="onboardingCard" style="margin-bottom:18px">
+    <div class="head-row" style="align-items:center">
+      <div><h2 class="card-title">${t('三步开始使用', 'Start in three steps')}</h2>
+        <p class="card-sub" style="margin:2px 0 0">${t('第一次使用按这个顺序走即可；左侧导航随时可以回到任意一页。', 'Follow this order on your first visit; the left navigation always takes you back to any page.')}</p></div>
+      <button class="btn sm" data-act="guide-close">${t('我知道了', 'Got it')}</button>
+    </div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:14px">
+      ${step(1, '填写学业画像', 'Fill your profile',
+        '「我的画像」共 7 栏：基本信息 → 学业成绩 → 科研与项目 → 实习与实践 → 竞赛与获奖 → 标化成绩 → 兴趣与目标。标 * 的必填项填完就能匹配；其余选填只影响精度。',
+        'My Profile has 7 sections. Complete the required (*) fields first — optional ones only improve accuracy.',
+        'nav', 'profile')}
+      ${step(2, '点「匹配项目」', 'Match programs',
+        '保存画像后点「匹配项目」，系统按目标学位与地区筛选，先给适配等级（A/B/C/暂不符合），再给正式推荐与候选池。国内统考项目单独展示且排在最前。',
+        'Save your profile, then match. You get a fit tier first, then the recommendation list and candidate pool. Domestic exam programs are listed first in their own track.',
+        'nav', 'match')}
+      ${step(3, '看竞争力与差距', 'Check gaps',
+        '「竞争力分析」看五维强弱，「重点提升方向」列出待补条件；想做意向对比，可在画像里填写「升学意向」，推荐页会多出一条参考区。',
+        'Competitiveness shows your five dimensions; Key Areas lists what to improve. Fill in Study Intent to unlock the reference panel on the match page.',
+        'nav', 'competitiveness')}
+    </div></section>`;
+}
 function pageDashboard() {
   const f = state.form;
   const blank = !isFilled(f.school) && !isFilled(f.major) && !isFilled(f.gpa);
   if (blank) return `
     <div class="greeting"><div><h1>${greeting()}</h1><p>${t('Your academic journey starts here!', 'Your academic journey starts here!')}</p></div></div>
+    ${guideCard()}
     <div class="card empty">
       <div>${icon('compass', 34)}<h2 class="serif" style="margin:14px 0 6px;color:var(--navy)">${t('先建立学业画像，再开始匹配', 'Build your profile to get started')}</h2>
       <p style="margin:0 0 20px">${t('当前画像是空白的。你可以上传简历自动填写，也可以手动填写；也可以先加载一份示例画像熟悉流程。', 'Your profile is blank. Upload a resume, fill it in manually, or load a sample profile to explore.')}</p>
@@ -27077,6 +27319,20 @@ function pageDashboard() {
         <div class="rec-reason">${matchSummary(m, p)}</div></div>
       <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${fitPill(m)}${matchPill(matchKind(m, p))}</div>
     </div>`).join('');
+  /* 国内统考项目优先展示：与海外推荐并列时固定排在最前，不占正式推荐名额 */
+  const domHome = domesticRanked(2);
+  const domRec = domHome.length ? `<div class="label" style="padding:2px 2px 4px">${t('国内统考 · 优先展示（不占推荐名额）', 'Domestic exam · shown first (outside quota)')}</div>`
+    + domHome.map(p => {
+      const m = matchOf(p);
+      return `<div class="rec-item" role="button" tabindex="0" data-act="detail" data-id="${p.id}" aria-label="${esc(pname(p))} ${esc(p.program)}">
+      ${logo(p.logo, p.mark)}
+      <div class="rec-main"><div class="rec-name">${pname(p)}</div><div class="rec-prog">${p.program}</div>
+        <div class="rec-meta"><span>${t('国内统考', 'Domestic exam')}</span><span>${fitText(m)}</span><span>${t('竞争力', 'Competitiveness')}: ${pctText(m, p)}</span><span>Deadline: ${p.deadline || t('待核验', 'Pending')}</span></div>
+        <div class="rec-reason">${t('统考路径：按国家线 / 院校复试线准备，不走海外 GPA / 语言门槛评分。', 'Exam route: prepare against national / institutional score lines; no overseas GPA or language thresholds.')}</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${fitPill(m)}${pill('slate', t('统考', 'Exam'))}</div>
+    </div>`;
+    }).join('') : '';
+  const recAll = domRec + rec;
   const up = todoList();
   const actionItem = a => {
     const step = t(a.stepZh, a.stepEn) || '—', due = t(a.date, a.dateEn) || '—';
@@ -27091,6 +27347,7 @@ function pageDashboard() {
     <div class="tool-row"><button class="btn sm" data-act="verify-open">${icon('shield', 14)} ${t('数据核验状态', 'Verification status')}</button>
       <button class="btn sm" data-act="data-panel-open">${icon('layers', 14)} ${t('数据管理', 'Data')}</button></div>
   </div>
+  ${guideCard()}
   <div class="bento">
     <section class="card snap-card" role="button" tabindex="0" data-act="edit-profile" aria-label="${t('学业快照，点击编辑画像', 'Academic Snapshot, activate to edit profile')}">
       <div class="head-row" style="align-items:center"><h2 class="card-title">${t('学业快照 Academic Snapshot', 'Academic Snapshot')}</h2>
@@ -27115,7 +27372,7 @@ function pageDashboard() {
     </section>
     <section class="card">
       <h2 class="card-title">${t('推荐项目 Recommended Programs', 'Recommended Programs')}</h2>
-      <div class="rec-list">${rec || `<div style="padding:26px 16px;text-align:center;color:var(--muted)">${icon('layers', 22)}
+      <div class="rec-list">${recAll || `<div style="padding:26px 16px;text-align:center;color:var(--muted)">${icon('layers', 22)}
         <div style="margin-top:8px">${DB.programs.length ? t('项目库为空，请先导入数据。', 'Library is empty — import data first.') : t('项目库为空，请先导入数据。', 'Library is empty — import data first.')}</div>
         <button class="btn sm primary" style="margin-top:10px" data-act="data-panel-open">${t('打开数据管理', 'Open Data Management')}</button></div>`}</div>
     </section>
@@ -27300,6 +27557,31 @@ function courseListHtml() {
       <button class="fsel-x" data-act="course-edit" data-id="${c.id}" aria-label="${t('编辑', 'Edit')}">${icon('edit', 11)}</button>
       <button class="fsel-x" data-act="course-del" data-id="${c.id}" aria-label="${t('删除', 'Delete')}">×</button></span>`).join('')}</div>`;
 }
+/* ---- 升学意向（选填）：留空则由经历自动总结，见 intentProfile() ---- */
+function intentFormHtml() {
+  const f = state.form || {};
+  const ip = intentProfile();
+  const chips = (list, codeKey, label, sub) => `<div class="form-field" style="grid-column:1/-1"><label>${label}</label>
+    <div class="chip-count">${t('已选', 'Selected')} <b data-count="${codeKey}">${(f[codeKey] || []).length}</b> ${sub}</div>
+    <div class="multi-pills" data-${codeKey}-block>${list.map(it => {
+      const k = it[0];
+      const text = it.length >= 3 ? t(it[1], it[2]) : String(it[1]).split(' ')[0];
+      return `<button class="multi-pill ${(f[codeKey] || []).includes(k) ? 'on' : ''}" data-act="intent-opt" data-key="${codeKey}" data-id="${k}" aria-pressed="${(f[codeKey] || []).includes(k)}"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${esc(text)}</button>`;
+    }).join('')}</div></div>`;
+  return `<div class="analysis-h" style="grid-column:1/-1;margin:6px 0 2px">${t('升学意向（选填）', 'Study Intent (optional)')}
+      <span class="label">${t('不填不影响适配判断，仅在推荐页作为独立参考', 'Optional — never affects fitness or quota')}</span></div>
+    ${chips(FIELD_OPTIONS, 'intentFields', t('意向专业方向', 'Intended field'), t('个方向 · 留空则按经历自动总结', 'directions · leave blank to infer from experiences'))}
+    ${chips(INDUSTRY_OPTIONS, 'industries', t('意向行业 / 职业方向', 'Intended industry / career'), t('个方向 · 可多选', 'directions · multi-select'))}
+    <div class="form-field" style="grid-column:1/-1"><label>${t('其他意向补充', 'Additional intent notes')}</label>
+      <textarea class="input" data-field="intentNote" rows="2" placeholder="${esc(t('例如：想走二级市场投研，偏好量化方向', 'e.g. equity research with a quantitative focus'))}">${esc(f.intentNote || '')}</textarea></div>
+    <div class="form-field" style="grid-column:1/-1"><div class="inline-note">
+      ${icon('info', 13)} ${ip.source === 'none'
+        ? t('尚未填写意向，也没有可总结的经历。补充意向或经历后，推荐页会多出一条「意向参考」。', 'No intent yet and no summarisable experience. Add either to unlock the intent reference panel.')
+        : ip.source === 'inferred'
+          ? t('当前意向由经历自动总结：', 'Intent inferred from your experiences: ') + ip.industries.map(industryLabel).join(t('、', '; ')) + t('。填写上方任一意向即会改用你填写的内容。', '. Fill any intent field above to override it.')
+          : t('当前使用你填写的升学意向：', 'Using your stated intent: ') + [...(f.intentFields || []), ...(f.industries || []).map(industryLabel)].join(t('、', '; '))}
+    </div></div>`;
+}
 function pageProfile() {
   const tabBar = `<div class="tabs">${TABS.map(([id, z, e]) => `<button class="tab ${state.tab === id ? 'active' : ''}" data-act="tab" data-id="${id}">${t(z, e)}</button>`).join('')}</div>`;
   const errCount = state.profileError ? collectErrors().length : 0;
@@ -27397,6 +27679,7 @@ function pageProfile() {
           <div class="chip-count">${t('已选', 'Selected')} <b data-count="fields">${(state.form.fields || []).length}</b> ${t('个领域 · 至少选择 1 项', 'fields · select at least one')}</div>
           <div class="multi-pills" data-fields-block>${FIELD_OPTIONS.map(([k, l]) => `<button class="multi-pill ${(state.form.fields || []).includes(k) ? 'on' : ''}" data-act="goal-field" data-id="${k}" aria-pressed="${(state.form.fields || []).includes(k)}"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t(l.split(' ')[0], k)}</button>`).join('')}</div>
           ${state.errKeys && state.errKeys.includes('fields') ? `<div class="err-msg">${icon('alert', 12)} ${t('「感兴趣专业领域」至少选择 1 项', 'Select at least one field of interest')}</div>` : ''}</div>
+        ${intentFormHtml()}
       </div>
       <div class="form-actions">${resumeButton('clear',t('清空当前栏目','Clear section'),'tab')}<button class="btn blue" data-act="save-continue">${t('保存并继续', 'Save & Continue')}</button>
         <button class="btn primary" data-act="match-go">${icon('target', 14)} ${t('匹配项目', 'Match Programs')}</button></div></section>`;
@@ -28658,6 +28941,22 @@ function matchVisiblePool() {
   return DB.programs.filter(p => programVisible(p, { noSearch: true }));
 }
 
+function descExcerpt(p, n = 70) {
+  const d = String(p.description || '').replace(/\s+/g, ' ').trim();
+  return d.length > n ? d.slice(0, n) + '…' : d;
+}
+/* 卡片级关键差异：地区 / 学位 / 学制 / GPA / 语言，全部取自项目库字段，缺失不推测 */
+function quickFacts(p) {
+  const items = [
+    [t('地区', 'Region'), p.countryZh || p.country || p.region],
+    [t('学位', 'Degree'), p.degreeZh || p.degree],
+    [t('学制', 'Duration'), p.duration],
+    ['GPA', p.gpaReq && p.gpaReq.display],
+    [t('语言', 'Language'), p.langReq && p.langReq.display]
+  ].filter(([, v]) => v != null && String(v).trim() !== '');
+  if (!items.length) return '';
+  return `<div style="display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:10px;font-size:var(--fs-3);color:var(--muted)">${items.map(([k, v]) => `<span><b style="color:#4c5560">${esc(k)}</b> ${esc(String(v).replace(/\s+/g, ' ').slice(0, 42))}</span>`).join('')}</div>`;
+}
 function programCard(p) {
   const fav = state.fav.has(p.id), cmp = state.compare.has(p.id);
   const m = matchOf(p);
@@ -28669,11 +28968,13 @@ function programCard(p) {
     <div class="pc-program">${p.program}</div>
     <div class="pc-tags"><span class="pill plain tiny">${t('2027 Fall', '2027 Fall')}</span>${(p.degreeZh || p.degreeEn) ? `<span class="pill plain tiny">${t(p.degreeZh, p.degreeEn)}</span>` : `<span class="pill plain tiny">${t('学位待核验', 'Degree pending')}</span>`}${p.duration ? `<span class="pill plain tiny">${p.duration}</span>` : `<span class="pill plain tiny">${t('学制待核验', 'Duration pending')}</span>`}</div>
     <div class="pc-status" style="flex-wrap:wrap;align-items:center">${fitPill(m)}${qualPill(m)}<span class="label meta-split"><span title="${t('综合竞争力参考分', 'Composite competitiveness score')}">${pctText(m, p)}</span><span title="${t('可信度：评分依据覆盖的维度越多越可靠', 'Confidence: more covered dimensions = more reliable')}">${isDomesticExam(p) ? t('按国家线 / 院校线判断', 'Score-line based') : confText(m)}</span></span>${verifyBadge(p.verification, p.lastVerified)}</div>
+    ${descExcerpt(p, 72) ? `<div style="margin-top:10px;font-size:var(--fs-3);color:#4c5560;line-height:1.65">${esc(descExcerpt(p, 72))}</div>` : ''}
+    ${quickFacts(p)}
     <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:var(--fs-3);color:var(--muted)">
       <span>${t('学费', 'Tuition')}: ${p.tuition || t('待核验', 'Pending')}</span><span>${t('截止', 'Deadline')}: ${p.deadline || t('待核验', 'Pending')}</span></div>
     <label class="compare-check"><input type="checkbox" class="cb" data-act="compare-toggle" data-id="${p.id}" ${cmp ? 'checked' : ''}> ${cmp ? t('已加入对比', 'Added to Compare') : t('加入对比', 'Add to Compare')}</label>
     <div class="pc-reason"><b>${t('匹配理由：', 'Match reason: ')}</b>${esc(reasonShort(p))}</div>
-    <div class="pc-foot"><button class="link-btn" data-act="exp-target" data-id="${esc(p.id)}">${t('分析经历','Experience fit')}</button><button class="link-btn" data-act="detail"  data-id="${p.id}">${t('查看详情', 'View Details')} ${icon('arrowR', 14)}</button></div>
+    <div class="pc-foot"><button class="link-btn" data-act="exp-target" data-id="${esc(p.id)}">${t('分析经历','Experience fit')}</button>${p.officialUrl ? `<a class="link-btn" href="${esc(p.officialUrl)}" target="_blank" rel="noopener">${t('官方招生页', 'Official page')}</a>` : ''}<button class="link-btn" data-act="detail"  data-id="${p.id}">${t('查看详情', 'View Details')} ${icon('arrowR', 14)}</button></div>
   </article>`;
 }
 const TIER_ORDER = { safe: 0, match: 1, reach: 2, verify: 3, domestic: 4, unfit: 5 };
@@ -28737,9 +29038,9 @@ function pageMatch() {
     ${filterTags()}
   </div>
   ${v4Panel()}
+  ${domesticPrograms.length ? `<div class="analysis-h" style="margin:26px 0 6px">${t('国内统考项目 Domestic Exam Programs', 'Domestic Exam Programs')} <span class="label">${domesticPrograms.length} ${t('个项目 · 优先展示，独立分类，不参与普通申请排序', 'programs · shown first, separate track')}</span></div><div class="program-grid" id="programGridDomestic">${domesticPrograms.map(programCard).join('')}</div>` : ''}
   <div class="analysis-h" style="margin:30px 0 6px">${t('筛选结果 · 按适配等级分组', 'Filtered results · grouped by fit tier')} <span class="label">${pool.length} / ${DB.programs.length} ${t('个项目 · 含 C 类与暂不符合（单独展示）', 'programs · including tier C and ineligible')}</span></div>
   ${fitBuckets.map(({ lv, items }) => items.length ? `<div class="analysis-h" style="margin:26px 0 6px">${lv === 'A' ? t('A 类 · 明确适配', 'Tier A · Clear fit') : lv === 'B' ? t('B 类 · 有条件适配', 'Tier B · Conditional fit') : lv === 'C' ? t('C 类 · 适配性较弱', 'Tier C · Weak fit') : t('明确不符合必要申请条件', 'Not eligible')} <span class="label">${items.length} ${t('个项目', 'programs')}${lv === 'C' ? ' · ' + t('不进入正常推荐', 'not recommended') : ''}</span></div><div class="program-grid" id="programGrid${lv}">${items.map(programCard).join('')}</div>` : '').join('')}
-  ${domesticPrograms.length ? `<div class="analysis-h" style="margin:26px 0 6px">${t('国内统考项目 Domestic Exam Programs', 'Domestic Exam Programs')} <span class="label">${domesticPrograms.length} ${t('个项目 · 独立分类，不参与普通申请排序', 'programs · separate track')}</span></div><div class="program-grid" id="programGridDomestic">${domesticPrograms.map(programCard).join('')}</div>` : ''}
   <div id="emptyFilter" style="${pool.length ? 'display:none;' : ''}padding:40px 20px;text-align:center;color:#64748B;border:1px dashed #CBD5E1;border-radius:12px;margin-top:16px">
     ${icon('search', 20)}<div style="margin-top:10px">${t('当前筛选条件下没有项目。点击「清空筛选」查看全部项目。', 'No programs match the current filters. Click "Clear all" to see every program.')}</div></div>`;
 }
@@ -28818,7 +29119,7 @@ function pageDetail() {
     <div class="detail-right">
       <section class="card"><h2 class="card-title">${t('匹配分析 Match Analysis', 'Match Analysis')}</h2>
         <div class="ring-wrap" style="justify-content:center;gap:14px">${ring(m.pct == null ? '—' : m.pct + '分')}${rel ? `<span class="pill slate" title="${t('仅展示：当前画像在 ' + rel.n + ' 个可评分项目中的相对位置，不参与匹配与推荐', 'Display only: relative position among ' + rel.n + ' scorable programs; not used in matching or recommendation')}">${t('分位', 'Pctl')} ${rel.pct}</span>` : ''}</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">${fitPill(m)}${['A', 'B'].includes(m.level) ? matchPill(matchKind(m, p)) : ''}${['A', 'B', 'X'].includes(m.level) ? qualPill(m) : ''}${isDomesticExam(p) ? '' : confPill(m)}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">${fitPill(m)}${['A', 'B'].includes(m.level) ? matchPill(matchKind(m, p)) : ''}${['A', 'B', 'X'].includes(m.level) ? qualPill(m) : ''}${isDomesticExam(p) ? '' : confPill(m)}${intentPill(intentScore(p))}</div>
         <div class="inline-note" style="margin-top:10px;line-height:1.7">${esc(matchSummary(m, p))}</div>
         <div style="font-size:var(--fs-3);color:var(--muted);margin-top:8px;line-height:1.7">
           <div><b>${t('推荐决策', 'Decision')}：</b>${recHit ? t('正式推荐（' + v4CatText(recHit) + '）', 'Recommended (' + v4CatText(recHit) + ')') : (state.recManual && state.recManual.has(p.id) ? t('手动加入推荐', 'Manually added') : (poolHit ? t('候选池：', 'Candidate pool: ') + poolHit.reason : t('不进入推荐（' + fitText(m) + '）', 'Not recommended (' + fitText(m) + ')')))}</div>
@@ -28909,6 +29210,16 @@ function cmpCell(row, p) {
     case 'language': return withText(p.langReq.display, p.langReq.official_text);
     case 'gre': return withText(p.greReq.display, p.greReq.official_text);
     case 'prereq': return has(p.prerequisites) ? esc(p.prerequisites) : nd();
+    case 'description': {
+      const d = String(p.description || '').replace(/\s+/g, ' ').trim();
+      return d ? `<span style="line-height:1.65">${esc(d)}</span>` : nd();
+    }
+    case 'intent': {
+      const s = intentScore(p);
+      if (!s || s.I == null) return pill('slate tiny', t('信息不足', 'Not enough info'));
+      const tone = s.I >= 80 ? 'green' : s.I >= 50 ? 'blue' : 'slate';
+      return `${pill(tone, t('意向 ', 'Intent ') + s.I)}<div class="label" style="margin-top:4px">${esc(s.dims.map(d => d.why).join(t('；', '; ')))}</div>`;
+    }
     case 'deadline': return has(p.deadline) ? esc(p.deadline) : nd();
     case 'verify': return verifyBadge(p.verification, p.lastVerified);
     case 'link':
@@ -29291,7 +29602,17 @@ function resourceScore(r, p, need) {
   return s;
 }
 
-function resourceSuggestions(p, m, limit = 4) {
+/* 资源推荐：每个缺口类别取前 3，总上限 6。
+   地区均衡：与画像目标地区（含国内所在地区）相关的资源在同等相关度下优先，
+   避免国内资源被海外资源挤掉；排序加成只用于资源排序，不改动资源评分口径。 */
+function resourceRegionRelevant(r) {
+  const targets = new Set([...(state.form.targetRegions || [])]);
+  const home = regionFromText(state.form.region);
+  home.forEach(c => targets.add(c));
+  if (!targets.size) return false;
+  return (r.region_codes || []).some(c => targets.has(c));
+}
+function resourceSuggestions(p, m, limit = 6) {
   if (!p || !DB.resources.length) return [];
   const needs = resourceNeeds(p, m);
   if (!needs.length) return [];
@@ -29302,9 +29623,9 @@ function resourceSuggestions(p, m, limit = 4) {
       pool=pool.filter(r=>resourceFit(r,p).overlap.length||(!topicsOf([r.name,r.field,r.major_requirement,r.description].join(' ')).length&&r.availability==='可直接推荐'));
     }
     if (isUndergrad) pool = pool.filter(r => r.undergrad_ok !== false);
-    const ranked = pool.map(r => ({ r, score: resourceScore(r, p, need) }))
-      .sort((a, b) => b.score - a.score || String(a.r.name).localeCompare(String(b.r.name)));
-    return ranked.slice(0, 2).map(item => ({ r: item.r, score: item.score, need, uni: p.schoolZh, fit:resourceFit(item.r,p) }));
+    const ranked = pool.map(r => ({ r, score: resourceScore(r, p, need), rel: resourceRegionRelevant(r) }))
+      .sort((a, b) => (b.score * (b.rel ? 1.08 : 1)) - (a.score * (a.rel ? 1.08 : 1)) || String(a.r.name).localeCompare(String(b.r.name)));
+    return ranked.slice(0, 3).map(item => ({ r: item.r, score: item.score, need, uni: p.schoolZh, fit:resourceFit(item.r,p) }));
   });
   const chosen = [], rest = [], seen = new Set();
   for (const arr of byNeed) {
@@ -29423,11 +29744,13 @@ function pageCompare() {
   const cols = list.slice(0, 4);
   const rows = [
     ['match', t('匹配状态（五维加权）', 'Match status (weighted)')],
+    ['description', t('项目简介', 'Program overview')],
     ['country', t('国家与地区', 'Country & Region')], ['degree', t('学位与方向', 'Degree & Field')],
     ['duration', t('学制', 'Duration')], ['tuition', t('学费', 'Tuition')],
     ['gpa', t('GPA 要求', 'GPA Requirement')], ['language', t('语言要求', 'Language Requirement')],
     ['gre', t('GRE / GMAT 政策', 'GRE / GMAT Policy')], ['prereq', t('先修课程', 'Prerequisites')],
     ['deadline', t('申请截止日期', 'Application Deadline')], ['verify', t('核验状态', 'Verification Status')],
+    ['intent', t('意向相关性（仅参考）', 'Intent relevance (reference)')],
     ['link', t('官方招生链接', 'Official Admissions Link')]
   ];
   const regionShort = p => p.countryZh || p.country || p.region || '';
@@ -29768,6 +30091,7 @@ document.addEventListener('click', e => {
       if (id === 'match' && !state.filtersManual) syncFiltersFromProfile();
       state.page = id; state.navOpen = false; state.openDropdown = null; state.resDetail = null; setHash(id); render(); break;
     case 'nav-toggle': state.navOpen = !state.navOpen; render(true); break;
+    case 'guide-close': try { localStorage.setItem(GUIDE_KEY, '1'); } catch (e) { /* 隐私模式 */ } render(true); break;
     case 'nav-close': state.navOpen = false; render(true); break;
     case 'lang': state.lang = id; render(true); toast(t('已切换为中文界面', 'Switched to English')); break;
     case 'user-menu': state.userMenu = !state.userMenu; render(true); break;
@@ -30151,6 +30475,15 @@ case 'ai-save': {
       chipPop(`[data-act="goal-field"][data-id="${CSS.escape(id)}"]`, '[data-count="fields"]');
       break;
     }
+    case 'intent-opt': {
+      const key = el.dataset.key;
+      if (!Array.isArray(state.form[key])) state.form[key] = [];
+      const s = new Set(state.form[key]);
+      s.has(id) ? s.delete(id) : s.add(id); state.form[key] = [...s];
+      saveState(); render(true);
+      chipPop(`[data-act="intent-opt"][data-key="${CSS.escape(key)}"][data-id="${CSS.escape(id)}"]`, `[data-count="${key}"]`);
+      break;
+    }
     case 'goal-region': {
       const s = new Set(state.form.targetRegions || []);
       s.has(id) ? s.delete(id) : s.add(id); state.form.targetRegions = [...s]; saveState(); render(true);
@@ -30183,6 +30516,7 @@ case 'ai-save': {
     case 'rec-add': state.recManual.add(id); saveState(); render(true); toast(t('已加入推荐列表（手动）', 'Added to the recommendation list')); break;
     case 'rec-remove': state.recManual.delete(id); saveState(); render(true); toast(t('已移出推荐列表', 'Removed from the recommendation list')); break;
     case 'pool-toggle': state.poolOpen = !state.poolOpen; render(true); break;
+    case 'intent-toggle': state.intentOpen = !state.intentOpen; render(true); break;
     case 'fav-panel': state.favPanelOpen = !state.favPanelOpen; render(true); break;
     case 'compare-toggle': {
       if (!state.compare.has(id) && state.compare.size >= 4) {
