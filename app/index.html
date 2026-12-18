@@ -27383,11 +27383,8 @@ function advisor() {
 /* ------------------------------------------------------------------ *
  * 3. Page 1 — Dashboard
  * ------------------------------------------------------------------ */
-/* ---- 首次使用引导：一次性提示卡，关闭后不再出现（状态存浏览器本地） ---- */
-const GUIDE_KEY = 'aap_onboarding_v1';
-function guideDismissed() { try { return localStorage.getItem(GUIDE_KEY) === '1'; } catch (e) { return false; } }
+/* ---- 首页使用导览：固定展示，不可关闭/跳过（属于首页内容的一部分） ---- */
 function guideCard() {
-  if (guideDismissed()) return '';
   const step = (n, zh, en, descZh, descEn, act, actId) => `<div style="display:flex;gap:10px;align-items:flex-start;min-width:210px;flex:1">
       <span style="flex:none;width:24px;height:24px;border-radius:50%;background:#3D7A5A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">${n}</span>
       <div style="min-width:0"><b style="font-size:14px">${t(zh, en)}</b>
@@ -27397,8 +27394,7 @@ function guideCard() {
   return `<section class="card" id="onboardingCard" style="margin-bottom:18px">
     <div class="head-row" style="align-items:center">
       <div><h2 class="card-title">${t('三步开始使用', 'Start in three steps')}</h2>
-        <p class="card-sub" style="margin:2px 0 0">${t('第一次使用按这个顺序走即可；左侧导航随时可以回到任意一页。', 'Follow this order on your first visit; the left navigation always takes you back to any page.')}</p></div>
-      <button class="btn sm" data-act="guide-close">${t('我知道了', 'Got it')}</button>
+        <p class="card-sub" style="margin:2px 0 0">${t('按这个顺序走即可；左侧导航随时可以回到任意一页。', 'Follow this order; the left navigation always takes you back to any page.')}</p></div>
     </div>
     <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:14px">
       ${step(1, '填写学业画像', 'Fill your profile',
@@ -27407,7 +27403,7 @@ function guideCard() {
         'nav', 'profile')}
       ${step(2, '点「匹配项目」', 'Match programs',
         '保存画像后点「匹配项目」，系统按目标学位与地区筛选，先给适配等级（A/B/C/暂不符合），再给正式推荐与候选池。国内统考项目按预估分归类：填了四科预估分就与国外项目同池竞争名额，没填则按默认分数单独成块展示、不占名额。',
-        'Save your profile, then match. You get a fit tier first, then the recommendation list and candidate pool. Domestic exam programs are listed first in their own track.',
+        'Save your profile, then match. You get a fit tier first, then the recommendation list and candidate pool. Domestic exam programs are grouped by your four exam estimates: with all four filled they share the quota; otherwise they are shown in a separate default-score block outside the quota.',
         'nav', 'match')}
       ${step(3, '看竞争力与差距', 'Check gaps',
         '「竞争力分析」看五维强弱，「重点提升方向」列出待补条件；想做意向对比，可在画像里填写「升学意向」，推荐页会多出一条参考区。',
@@ -30327,7 +30323,6 @@ document.addEventListener('click', e => {
       if (id === 'match' && !state.filtersManual) syncFiltersFromProfile();
       state.page = id; state.navOpen = false; state.openDropdown = null; state.resDetail = null; setHash(id); render(); break;
     case 'nav-toggle': state.navOpen = !state.navOpen; render(true); break;
-    case 'guide-close': try { localStorage.setItem(GUIDE_KEY, '1'); } catch (e) { /* 隐私模式 */ } render(true); break;
     case 'nav-close': state.navOpen = false; render(true); break;
     case 'lang': state.lang = id; render(true); toast(t('已切换为中文界面', 'Switched to English')); break;
     case 'user-menu': state.userMenu = !state.userMenu; render(true); break;
