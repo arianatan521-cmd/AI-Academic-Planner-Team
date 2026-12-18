@@ -26108,7 +26108,10 @@ function mV5Compare(a, b) {
   }
   if (a.m.coverage !== b.m.coverage) return b.m.coverage - a.m.coverage;
   const xa = a.m.score == null ? -1 : a.m.score, xb = b.m.score == null ? -1 : b.m.score;
-  return xb - xa;
+  if (xb !== xa) return xb - xa;
+  /* 同档同分：国内统考项目优先（仅在前面所有维度都相等时生效，不影响分数判定） */
+  const domA = a.m.level === 'DOM' ? 0 : 1, domB = b.m.level === 'DOM' ? 0 : 1;
+  return domA - domB;
 }
 function mV5Recommend(programs, form, exps, opts) {
   const o = opts || {};
@@ -26122,7 +26125,15 @@ function mV5Recommend(programs, form, exps, opts) {
     const v5 = mV5Strictness(p, buckets);
     return { p, m, v4, v5, dominated: false, by: null, v4tier: null, reason: '', quadrant: 'unknown', strictLevel: 'unknown' };
   });
-  const eligible = all.filter(r => ['A', 'B'].includes(r.m.level));
+  /* 国内统考项目与海外项目同档混排、共享 5/8/5 名额。
+     国内项目没有可比的 GPA / 语言门槛，D 恒为 null，因此改用五维竞争力 S + Coverage + 有效维度数定档；
+     这只是把国内项目纳入同一套名额池，不改变海外项目的 D 判定规则。 */
+  const isDomRow = r => r.m.level === 'DOM';
+  const domDims = r => (r.m.dims || []).filter(d => d.valid).length;
+  const isDomSafe = r => isDomRow(r) && r.m.pct != null && r.m.pct >= MATCH_CFG.SAFE_THRESHOLD &&
+    r.m.coverage >= cfg.SAFE_MIN_COVERAGE && domDims(r) >= cfg.SAFE_MIN_DIMS;
+  const isDomMatch = r => isDomRow(r) && !isDomSafe(r) && r.m.pct != null && r.m.pct >= MATCH_CFG.MATCH_THRESHOLD;
+  const eligible = all.filter(r => ['A', 'B'].includes(r.m.level) || isDomRow(r));
   const cuts = mV5Cuts(eligible);
   eligible.forEach(r => {
     r.strictLevel = mV5Level(r.v5.strict, cuts);
@@ -26130,11 +26141,11 @@ function mV5Recommend(programs, form, exps, opts) {
   });
   const sorted = eligible.slice().sort(mV5Compare);
   mV4Pareto(sorted);
-  const isSafe = r => r.m.level === 'A' && r.m.qual === 'PASS' && r.v4.D != null &&
-    r.v4.D >= cfg.D_SAFE && r.m.coverage >= cfg.SAFE_MIN_COVERAGE && r.v4.n >= cfg.SAFE_MIN_DIMS;
+  const isSafe = r => (r.m.level === 'A' && r.m.qual === 'PASS' && r.v4.D != null &&
+    r.v4.D >= cfg.D_SAFE && r.m.coverage >= cfg.SAFE_MIN_COVERAGE && r.v4.n >= cfg.SAFE_MIN_DIMS) || isDomSafe(r);
   const isMatch = r => !isSafe(r) && (
     (r.m.level === 'A' && r.v4.D != null && r.v4.D >= cfg.D_MATCH_LOW) ||
-    (r.m.level === 'B' && r.v4.D != null && r.v4.D >= 0));
+    (r.m.level === 'B' && r.v4.D != null && r.v4.D >= 0) || isDomMatch(r));
   const safeCand = sorted.filter(isSafe);
   const matchCand = sorted.filter(isMatch);
   const reachCand = sorted.filter(r => !isSafe(r) && !isMatch(r));
@@ -26144,7 +26155,8 @@ function mV5Recommend(programs, form, exps, opts) {
     const out = [];
     for (let i = 0; i < arr.length && out.length < Math.max(0, n); i++) {
       const r = arr[i];
-      if (r.v4.D == null) continue;
+      /* 国内统考没有 D，但必须有可评分的背景分才允许入档，避免无依据项目凑数 */
+      if (r.v4.D == null && !(isDomRow(r) && r.m.pct != null)) continue;
       const key = r.p.schoolZh || r.p.schoolEn || r.p.id;
       if (maxPerSchool > 0 && (schoolCount[key] || 0) >= maxPerSchool) continue;
       schoolCount[key] = (schoolCount[key] || 0) + 1;
@@ -26397,6 +26409,14 @@ function v4ReasonText(r, cat) {
   const m = r.m, v4 = r.v4;
   const pts = [];
   pts.push(fitText(m));
+  if (m.level === 'DOM') {
+    /* 国内统考：不与海外项目共用 GPA / 语言门槛，也没有相对优势分 */
+    pts.push(t('国内统考路径，按国家线 / 院校复试线准备', 'domestic exam route, national / institutional score lines'));
+    if (m.pct != null) pts.push(t('背景竞争力 ', 'profile score ') + m.pct + t(' 分（覆盖 ', ' (coverage ') + m.coveragePct + '%）');
+    if (cat === 'safe') pts.push(t('背景匹配度高，可作保底参考', 'strong profile match, usable as a safe option'));
+    if (cat === 'reach') pts.push(t('背景与项目要求仍有差距，需按考试科目补齐', 'profile still short of the requirement — fill the exam subjects'));
+    return pts.join(t('，', ', '));
+  }
   if (m.qual === 'PASS') pts.push(t('必要条件已核实', 'conditions verified'));
   else if (m.qual === 'UNVERIFIED') pts.push(t('部分条件待核实', 'some conditions unverified'));
   if (v4.D != null) {
@@ -26417,15 +26437,16 @@ function v4ReasonText(r, cat) {
 }
 function v4RecCard(r, cat) {
   const p = r.p, m = r.m, v4 = r.v4;
+  const dom = m.level === 'DOM';
   return `<article class="v4-rec">
     <div class="v4-rec-top">
       <div style="min-width:0"><div class="v4-rec-name">${esc(pname(p))}</div><div class="v4-rec-prog">${esc(p.program)}</div></div>
       <div class="v4-rec-tags">${pill(V4_CAT[cat][2], v4CatText(cat))}${fitPill(m)}${r.quadrant && r.quadrant !== 'unknown' ? pill(V5_QUAD[r.quadrant][2], v5QuadText(r.quadrant)) : ''}${intentPill(intentScore(p))}</div>
     </div>
     <div class="v4-rec-metrics">
-      <span title="${t('相对优势：你相对项目最低申请门槛的领先程度（σ=标准差单位），基于 ' + v4.n + ' 个可比较维度，只反映相对位置，不代表录取概率。', 'Your advantage over the program minimum requirement (σ = standard-deviation units), based on ' + v4.n + ' comparable dimensions. Relative only — not admission probability.')}">${t('相对优势', 'Advantage')} <b>${dText(v4)}</b></span>
+      <span title="${dom ? t('国内统考项目不做海外门槛评分，因此没有相对优势分；同档内按背景竞争力排序。', 'Domestic exam programs are not scored against overseas thresholds, so no advantage value exists.') : t('相对优势：你相对项目最低申请门槛的领先程度（σ=标准差单位），基于 ' + v4.n + ' 个可比较维度，只反映相对位置，不代表录取概率。', 'Your advantage over the program minimum requirement (σ = standard-deviation units), based on ' + v4.n + ' comparable dimensions. Relative only — not admission probability.')}">${dom ? t('统考路径', 'Exam route') : t('相对优势', 'Advantage')} <b>${dom ? t('无门槛分', 'n/a') : dText(v4)}</b></span>
       <span title="${t('综合竞争力：系统综合 GPA、语言、专业、GRE、经历等多个维度得到的参考分（0–100）。', 'Composite competitiveness: a weighted reference score (0–100) across GPA, language, major, GRE and experience.')}">${t('竞争力', 'Score')} <b>${m.pct == null ? '—' : m.pct}</b></span>
-      <span title="${t('申请门槛：该项目要求在同侪中的相对高低（低 / 中 / 高），只描述门槛，不代表录取率。', 'Program selectivity: how demanding its requirements are relative to peers (low / mid / high). Describes the threshold only — not the admit rate.')}">${t('申请门槛', 'Selectivity')} <b>${v5StrictText(r.v5, r.strictLevel)}</b></span>
+      <span title="${dom ? t('国内统考项目的申请门槛由统考科目与国家线决定，不与海外项目同尺度比较。', 'Domestic selectivity comes from exam subjects and national score lines — not comparable with overseas programs.') : t('申请门槛：该项目要求在同侪中的相对高低（低 / 中 / 高），只描述门槛，不代表录取率。', 'Program selectivity: how demanding its requirements are relative to peers (low / mid / high). Describes the threshold only — not the admit rate.')}">${t('申请门槛', 'Selectivity')} <b>${dom ? t('按统考线', 'score line') : v5StrictText(r.v5, r.strictLevel)}</b></span>
       <span title="${t('依据覆盖：参与评分的维度占比，覆盖越全，综合分越可靠。', 'Coverage: share of dimensions used in scoring; fuller coverage means a more reliable score.')}">${t('依据覆盖', 'Coverage')} <b>${m.coveragePct}%</b></span>
     </div>
     <div class="v4-rec-why">${esc(v4ReasonText(r, cat))}</div>
@@ -26447,37 +26468,8 @@ function v4PoolRow(r) {
     <div class="v4-pool-act"><button class="link-btn" data-act="detail" data-id="${esc(p.id)}">${t('详情', 'Details')}</button><button class="link-btn" data-act="rec-add" data-id="${esc(p.id)}">${t('加入推荐', 'Add')}</button></div>
   </div>`;
 }
-/* 国内统考项目：独立参考区，优先展示且不占正式推荐名额。
-   统一口径：不走海外 GPA / 语言门槛评分，按国家线 / 院校复试线准备。 */
-function domesticRanked(limit) {
-  const list = matchVisiblePool().filter(p => isDomesticExam(p));
-  const sorted = list.slice().sort((a, b) => {
-    const ma = matchOf(a), mb = matchOf(b);
-    const sa = ma.pct == null ? -1 : ma.pct, sb = mb.pct == null ? -1 : mb.pct;
-    if (sb !== sa) return sb - sa;
-    if (mb.coveragePct !== ma.coveragePct) return mb.coveragePct - ma.coveragePct;
-    return String(a.schoolZh || a.university || '').localeCompare(String(b.schoolZh || b.university || ''));
-  });
-  return limit ? sorted.slice(0, limit) : sorted;
-}
-function domesticRecCard(p) {
-  const m = matchOf(p);
-  const url = p.officialUrl || '';
-  return `<article class="v4-rec">
-    <div class="v4-rec-top">
-      <div style="min-width:0"><div class="v4-rec-name">${esc(pname(p))}</div><div class="v4-rec-prog">${esc(p.program)}</div></div>
-      <div class="v4-rec-tags">${pill('slate', t('国内统考', 'Domestic exam'))}${fitPill(m)}</div>
-    </div>
-    <div class="v4-rec-metrics">
-      <span>${t('地区', 'Region')} <b>${esc(p.countryZh || p.country || 'CN')}</b></span>
-      <span>${t('学位', 'Degree')} <b>${esc(p.degreeZh || p.degree || t('待核验', 'Pending'))}</b></span>
-      <span>${t('截止', 'Deadline')} <b>${esc(p.deadline || t('待核验', 'Pending'))}</b></span>
-    </div>
-    <div class="v4-rec-why">${esc(t('统考路径：按国家线 / 院校复试线准备，不参与海外 GPA / 语言门槛评分，也不占正式推荐名额。', 'Exam route: prepare against national / institutional score lines; not scored on overseas GPA or language thresholds, and outside the recommendation quota.'))}</div>
-    <div class="v4-rec-foot"><button class="link-btn" data-act="detail" data-id="${esc(p.id)}">${t('查看详情', 'Details')}</button>
-      ${url ? `<a class="link-btn" href="${esc(url)}" target="_blank" rel="noopener">${t('官方招生页', 'Official page')}</a>` : ''}</div>
-  </article>`;
-}
+/* 国内统考项目已与海外项目同档混排（见 mV5Recommend 的 isDomSafe / isDomMatch），
+   这里只保留「官网/详情」复用的小工具，不再单独成区。 */
 function intentRefBlock(R, poolIn) {
   const ip = intentProfile();
   if (ip.source === 'none') return '';
@@ -26536,11 +26528,6 @@ function v4Panel() {
       <div class="v4-rec-grid">${manual.map(r => v4RecCard(r, 'manual')).join('')}</div>
     </div>` : '';
   const poolList = state.poolOpen ? R.pool : R.pool.slice(0, MATCH_CFG.V4.POOL_PREVIEW);
-  const dom = domesticRanked(6);
-  const domBlock = dom.length ? `<div class="v4-cat">
-      <div class="v4-cat-head">${pill('slate', t('国内统考项目 · 优先展示', 'Domestic exam · shown first'))}<span class="label">${dom.length} ${t('个项目 · 独立分类，不占正式名额', 'programs · separate track, outside quota')}</span></div>
-      <div class="v4-rec-grid">${dom.map(domesticRecCard).join('')}</div>
-    </div>` : '';
   const st = R.stats;
   return `<section class="card v4-panel">
     <div class="head-row" style="align-items:flex-start">
@@ -26557,7 +26544,7 @@ function v4Panel() {
       ${pill('amber', v5QuadText('reach') + ' ' + st.quadrantsInRec.reach)}
       <span class="label" title="${t('P33 / P67：所有可比项目申请要求的分位数，用于把项目门槛划分为低 / 中 / 高三档。', 'P33 / P67: percentiles of comparable program requirements, used to split selectivity into low / mid / high tiers.')}">${t('门槛分级线', 'Selectivity cutoffs')} ${R.cuts.low.toFixed(2)} / ${R.cuts.high.toFixed(2)}</span>
     </div>
-    ${domBlock}${catBlock('reach')}${catBlock('match')}${catBlock('safe')}${manualBlock}
+    ${catBlock('reach')}${catBlock('match')}${catBlock('safe')}${manualBlock}
     ${intentRefBlock(R, poolIn)}
     ${st.recCount === 0 ? `<div class="inline-note">${t('当前筛选范围内没有满足正式推荐条件的项目，可在下方候选池手动加入，或清空筛选查看全部项目。', 'No program in the current filter range meets the recommendation criteria — add from the candidate pool below, or clear filters to see all programs.')}</div>` : ''}
     <div class="v4-pool-head">
@@ -27319,20 +27306,8 @@ function pageDashboard() {
         <div class="rec-reason">${matchSummary(m, p)}</div></div>
       <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${fitPill(m)}${matchPill(matchKind(m, p))}</div>
     </div>`).join('');
-  /* 国内统考项目优先展示：与海外推荐并列时固定排在最前，不占正式推荐名额 */
-  const domHome = domesticRanked(2);
-  const domRec = domHome.length ? `<div class="label" style="padding:2px 2px 4px">${t('国内统考 · 优先展示（不占推荐名额）', 'Domestic exam · shown first (outside quota)')}</div>`
-    + domHome.map(p => {
-      const m = matchOf(p);
-      return `<div class="rec-item" role="button" tabindex="0" data-act="detail" data-id="${p.id}" aria-label="${esc(pname(p))} ${esc(p.program)}">
-      ${logo(p.logo, p.mark)}
-      <div class="rec-main"><div class="rec-name">${pname(p)}</div><div class="rec-prog">${p.program}</div>
-        <div class="rec-meta"><span>${t('国内统考', 'Domestic exam')}</span><span>${fitText(m)}</span><span>${t('竞争力', 'Competitiveness')}: ${pctText(m, p)}</span><span>Deadline: ${p.deadline || t('待核验', 'Pending')}</span></div>
-        <div class="rec-reason">${t('统考路径：按国家线 / 院校复试线准备，不走海外 GPA / 语言门槛评分。', 'Exam route: prepare against national / institutional score lines; no overseas GPA or language thresholds.')}</div></div>
-      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${fitPill(m)}${pill('slate', t('统考', 'Exam'))}</div>
-    </div>`;
-    }).join('') : '';
-  const recAll = domRec + rec;
+  /* 国内统考项目已与海外项目同档混排（同分国内优先），首页直接复用同一份推荐结果 */
+  const recAll = rec;
   const up = todoList();
   const actionItem = a => {
     const step = t(a.stepZh, a.stepEn) || '—', due = t(a.date, a.dateEn) || '—';
@@ -29119,7 +29094,7 @@ function pageMatch() {
     ${filterTags()}
   </div>
   ${v4Panel()}
-  ${domesticPrograms.length ? `<div class="analysis-h" style="margin:26px 0 6px">${t('国内统考项目 Domestic Exam Programs', 'Domestic Exam Programs')} <span class="label">${domesticPrograms.length} ${t('个项目 · 优先展示，独立分类，不参与普通申请排序', 'programs · shown first, separate track')}</span></div><div class="program-grid" id="programGridDomestic">${domesticPrograms.map(programCard).join('')}</div>` : ''}
+  ${domesticPrograms.length ? `<div class="analysis-h" style="margin:26px 0 6px">${t('国内统考项目 Domestic Exam Programs', 'Domestic Exam Programs')} <span class="label">${domesticPrograms.length} ${t('个项目 · 统考路径，不适用海外门槛评分；已参与正式推荐', 'programs · exam route, no overseas threshold scoring; included in recommendations')}</span></div><div class="program-grid" id="programGridDomestic">${domesticPrograms.map(programCard).join('')}</div>` : ''}
   <div class="analysis-h" style="margin:30px 0 6px">${t('筛选结果 · 按适配等级分组', 'Filtered results · grouped by fit tier')} <span class="label">${pool.length} / ${DB.programs.length} ${t('个项目 · 含 C 类与暂不符合（单独展示）', 'programs · including tier C and ineligible')}</span></div>
   ${fitBuckets.map(({ lv, items }) => items.length ? `<div class="analysis-h" style="margin:26px 0 6px">${lv === 'A' ? t('A 类 · 明确适配', 'Tier A · Clear fit') : lv === 'B' ? t('B 类 · 有条件适配', 'Tier B · Conditional fit') : lv === 'C' ? t('C 类 · 适配性较弱', 'Tier C · Weak fit') : t('明确不符合必要申请条件', 'Not eligible')} <span class="label">${items.length} ${t('个项目', 'programs')}${lv === 'C' ? ' · ' + t('不进入正常推荐', 'not recommended') : ''}</span></div><div class="program-grid" id="programGrid${lv}">${items.map(programCard).join('')}</div>` : '').join('')}
   <div id="emptyFilter" style="${pool.length ? 'display:none;' : ''}padding:40px 20px;text-align:center;color:#64748B;border:1px dashed #CBD5E1;border-radius:12px;margin-top:16px">
