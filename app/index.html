@@ -848,6 +848,9 @@ body.dark-sidebar :focus-visible{outline-color:#9dc6f8}
 .v5-axis{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:8px 10px;background:#fafbfc;border:1px dashed var(--line);border-radius:8px}
 .v4-cat{margin-top:14px}
 .v4-cat-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+/* 国内统考「按默认分数」子块：与同档的国外项目同一档位内并列，但明确不占名额 */
+.v4-dom-block{margin-top:10px;padding:10px 12px;background:#fbfbfa;border:1px dashed #dcdad3;border-radius:10px}
+.v4-dom-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .v4-rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
 .v4-rec{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
 .v4-rec-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -23830,6 +23833,9 @@ const state = {
   importPreview: null,
   expModal: null,
   courseModal: null,
+  /* 未填考研预估分时点「匹配项目」的提示弹窗；本次会话内确认后不再重复弹出 */
+  domWarnOpen: false,
+  domDefaultAck: false,
   aiBusy: false,
   aiError: null,
   /* AI 配置：密钥只存服务端，前端只保存 baseUrl / model 与状态 */
@@ -23838,6 +23844,8 @@ const state = {
     name:'',email:'',phone:'',school: '', college: '', major: '', minor:'', cet4:'', cet6:'', gmat:'', competition:'', level: '', year: '', enroll: '', grad: '', region: '',
     gpa: '', scale: '', rank: '', ielts: '', toefl: '', gre: '',
     ieltsStatus: '', toeflStatus: '', greStatus: '', gmatStatus: '',
+    /* 国内考研四科预估分（政治 100 / 外语 100 / 业务课一 150 / 业务课二 150），四项全填才参与名额竞争 */
+    examPolitics: '', examEnglish: '', examPro1: '', examPro2: '',
     degreeTarget: '', entryYear: '', interests: [], fields: [], targetRegions: [],
     /* 升学意向（选填）：未填写时由经历自动总结，见 intentProfile() */
     intentFields: [], industries: [], intentNote: '',
@@ -23896,7 +23904,7 @@ const profileStore = {};
 // A resume stays in memory until the profile is saved.
 let draft = null;
 const sections = {research:'research',intern:'internship',competition:'competitions'};
-const resumeTab = k => sections[k] || (['gpa','scale','rank'].includes(k)?'academic':/^(cet4|cet6|ielts|toefl|gmat|gre)$/.test(k)?'tests':'basic');
+const resumeTab = k => sections[k] || (['gpa','scale','rank'].includes(k)?'academic':/^(cet4|cet6|ielts|toefl|gmat|gre)$/.test(k)?'tests':/^exam/.test(k)?'tests':'basic');
 const resumeButton = (act,label,id='') => `<button type="button" class="btn sm" data-act="rd-${act}" data-id="${esc(id)}">${label}</button>`;
 function resumeFields(raw) {
   const text = nfkcText(raw).replace(/([一-鿿]) +(?=[一-鿿])/g,'$1');
@@ -24149,7 +24157,7 @@ function plainEntry(body,id=crypto.randomUUID?.()||'entry-'+Date.now()+'-'+Math.
 const profileTabs={
   basic:['name','email','phone','school','college','major','minor','level','year','enroll','grad','region'],
   academic:['gpa','scale','rank','quant'], research:['research'],internship:['intern'],competitions:['competition'],
-  tests:['ielts','toefl','gre','gmat','cet4','cet6','ieltsStatus','toeflStatus','greStatus','gmatStatus'],
+  tests:['ielts','toefl','gre','gmat','cet4','cet6','ieltsStatus','toeflStatus','greStatus','gmatStatus','examPolitics','examEnglish','examPro1','examPro2'],
   goals:['interests','fields','degreeTarget','entryYear','targetRegions']
 };
 let customYear=false;
@@ -24371,6 +24379,14 @@ function saveProfile(){
   const d=draft;draft=null;
   if(!saveState()){draft=d;toast(t('保存失败，请检查浏览器存储空间','Storage unavailable'));return false}
   state.upload=null;return true;
+}
+/* 保存画像 → 按目标学位/地区同步筛选 → 进入匹配页（国内预估分弹窗确认后也走这里） */
+function goMatch(){
+  if(!saveProfile())return;
+  syncFiltersFromProfile();
+  state.filtersManual=false;
+  state.page='match';setHash('match');render();
+  toast(t('画像已保存，已按目标学位与地区筛选项目','Profile saved — programs filtered by your degree and region'));
 }
 function draftAction(a,id){
   const [k,index]=id.split(':'),i=+index,list=state.experiences[k];
@@ -25090,7 +25106,30 @@ const MATCH_CFG = {
     CUT_LOW: 0.33,
     CUT_HIGH: 0.67,
     /* 匹配名额中，优先给“优选象限（有优势且高严格度）”的比例 */
-    MATCH_VALUE_SHARE: 0.5
+    MATCH_VALUE_SHARE: 0.5,
+    /* ===== 国内统考：四科预估分与院校复试线的比较口径 =====
+       国内项目没有海外式 GPA / 语言门槛，只能用「预估总分 ÷ 复试线」这一无量纲比值判断。 */
+    DOM: {
+      /* 统考四科（合计 500）：用户填了全部四项才算“已填” */
+      SUBJECTS: [
+        { key: 'examPolitics', full: 100 },
+        { key: 'examEnglish', full: 100 },
+        { key: 'examPro1', full: 150 },
+        { key: 'examPro2', full: 150 }
+      ],
+      TOTAL_FULL: 500,
+      /* 未填时的默认总分：全库可解析复试线的均值（250–450 区间 91 条，均值 353.8） */
+      AVG_LINE: 354,
+      SD_LINE: 33,
+      /* 达线比阈值：≥1.10 保底，≥1.00 匹配，其余冲刺 */
+      MATCH_MIN: 1.00,
+      SAFE_MIN: 1.10,
+      /* 国内排序分：预估分达线程度 70% + 背景竞争力 30% */
+      EXAM_W: 0.7,
+      BG_W: 0.3,
+      /* 未填预估分时，每档最多展示几个国内项目（其余进候选池） */
+      DEFAULT_SHOW: 5
+    }
   }
 };
 const MATCH_DIM_LABEL = {
@@ -25267,6 +25306,41 @@ function mParseGreReq(p) {
 /* 国内统考项目：没有海外式 GPA/英语条件，按国家线/院校复试线判断 */
 function isDomesticExam(p) {
   return !!p && p.region === 'CN' && !(p.conds || []).some(c => c.type === 'gpa' || c.type === 'english');
+}
+/* ===== 国内统考：四科预估分与院校复试线 =====
+   用户填了四科预估分 → 用「预估总分 ÷ 复试线」的达线比定档，并与海外项目共享 5/8/5 名额；
+   没填 → 用全库复试线均值作默认总分，只做归类展示（单独成块），不占用名额。 */
+function domExamFilled(form) {
+  let sum = 0;
+  const ok = MATCH_CFG.V5.DOM.SUBJECTS.every(s => {
+    const n = fnum(form && form[s.key]);
+    if (n == null || n < 0) return false;
+    sum += n;
+    return true;
+  });
+  return ok && sum > 0;
+}
+/* 从项目描述中解析「复试线 xxx」；低于 250 的是 300 分制（管理类联考），需按比例归一 */
+function domLineOf(p) {
+  const m = /复试线\s*(\d{3})/.exec(String((p && p.description) || ''));
+  return m ? parseInt(m[1], 10) : null;
+}
+function domExam(p, form, sScore) {
+  const D = MATCH_CFG.V5.DOM;
+  const vals = D.SUBJECTS.map(s => {
+    const n = fnum(form && form[s.key]);
+    return n == null ? null : Math.min(s.full, Math.max(0, n));
+  });
+  const filled = vals.every(v => v != null) && vals.some(v => v > 0);
+  const total = filled ? vals.reduce((a, b) => a + b, 0) : D.AVG_LINE;
+  const line = domLineOf(p);
+  const full = line != null && line < 250 ? 300 : D.TOTAL_FULL;
+  /* ratio 无量纲：(你的总分 / 满分500) ÷ (复试线 / 该项目满分制) */
+  const ratio = line != null && line > 0 ? mRound3((total / D.TOTAL_FULL) / (line / full)) : null;
+  const tier = ratio == null ? null : ratio >= D.SAFE_MIN ? 'safe' : ratio >= D.MATCH_MIN ? 'match' : 'reach';
+  const s = sScore == null ? 0 : sScore;
+  const score = ratio == null ? null : Math.round(100 * (D.EXAM_W * Math.min(ratio, 1.3) / 1.3 + D.BG_W * s / 100));
+  return { filled, vals, total, line, full, ratio, tier, score };
 }
 /* 维度状态：区分「项目不要求 / 项目未披露 / 学生未提供 / 口径不可比」 */
 const MATCH_DIM_STATUS = {
@@ -25949,7 +26023,17 @@ function mV4Recommend(programs, form, exps, opts) {
   const finalSchool = {};
   Object.keys(rec).forEach(k => rec[k].forEach(r => { const s = schoolKey(r); finalSchool[s] = (finalSchool[s] || 0) + 1; }));
   const catOf = r => {
-    if (r.v4.D == null) return t('项目未公布与学生口径一致的可比较要求，无法归入冲刺/匹配/保底', 'No comparable requirement in the same scale — cannot assign a tier');
+    if (r.v4.D == null) {
+      /* 国内统考（仅 v5 行带 dom）：说明应归档位与未入选原因 */
+      if (r.m.level === 'DOM' && r.dom && r.dom.tier) {
+        const dl = r.dom.tier === 'safe' ? t('保底', 'safe') : r.dom.tier === 'match' ? t('匹配', 'match') : t('冲刺', 'reach');
+        return t('国内统考：预估总分 ' + r.dom.total + ' vs 复试线 ' + r.dom.line + '（达线 ' + r.dom.ratio.toFixed(2) + '×），应归' + dl +
+          '，但该档名额已满或同档顺位靠后',
+          'Domestic exam: estimated ' + r.dom.total + ' vs score line ' + r.dom.line + ' (' + r.dom.ratio.toFixed(2) + '×) — ' + dl +
+          ' slots were filled by higher-ranked candidates');
+      }
+      return t('项目未公布与学生口径一致的可比较要求，无法归入冲刺/匹配/保底', 'No comparable requirement in the same scale — cannot assign a tier');
+    }
     const cat = catOfRow[r.p.id];
     const label = cat === 'safe' ? t('保底', 'safe') : cat === 'match' ? t('匹配', 'match') : t('冲刺', 'reach');
     const capBlocked = maxPerSchool > 0 && (finalSchool[schoolKey(r)] || 0) >= maxPerSchool;
@@ -25959,7 +26043,7 @@ function mV4Recommend(programs, form, exps, opts) {
     if (r.v4.n < cfg.SAFE_MIN_DIMS) why += t('；D 仅由 ' + r.v4.n + ' 个维度支撑，谨慎参考', '; D rests on only ' + r.v4.n + ' dimension(s)');
     return why;
   };
-  pool.forEach(r => { r.reason = catOf(r); });
+  pool.forEach(r => { if (!r.reason) r.reason = catOf(r); });
   const countLevel = (lv) => all.filter(r => r.m.level === lv).length;
   const avgCov = arr => arr.length ? Math.round(arr.reduce((s, r) => s + r.m.coverage, 0) / arr.length * 100) : 0;
   const dimsHist = {};
@@ -26098,6 +26182,11 @@ function mV5Compare(a, b) {
   const da = a.v4.D, db = b.v4.D;
   if (da != null && db == null) return -1;
   if (da == null && db != null) return 1;
+  /* 国内统考没有相对优势 D，同档内按「预估分达线程度 + 背景分」排序 */
+  if (da == null && db == null) {
+    const ka = a.dom && a.dom.score, kb = b.dom && b.dom.score;
+    if (ka != null && kb != null && ka !== kb) return kb - ka;
+  }
   if (da != null && db != null) {
     const ba = Math.round(da / MATCH_CFG.V5.D_BUCKET);
     const bb = Math.round(db / MATCH_CFG.V5.D_BUCKET);
@@ -26123,17 +26212,18 @@ function mV5Recommend(programs, form, exps, opts) {
     const m = scoreProgram(p, form, exps);
     const v4 = mV4D(p, form, scales);
     const v5 = mV5Strictness(p, buckets);
-    return { p, m, v4, v5, dominated: false, by: null, v4tier: null, reason: '', quadrant: 'unknown', strictLevel: 'unknown' };
+    const dom = isDomesticExam(p) ? domExam(p, form, m.pct) : null;
+    return { p, m, v4, v5, dom, dominated: false, by: null, v4tier: null, reason: '', quadrant: 'unknown', strictLevel: 'unknown' };
   });
-  /* 国内统考项目与海外项目同档混排、共享 5/8/5 名额。
-     国内项目没有可比的 GPA / 语言门槛，D 恒为 null，因此改用五维竞争力 S + Coverage + 有效维度数定档；
-     这只是把国内项目纳入同一套名额池，不改变海外项目的 D 判定规则。 */
+  /* 国内统考项目：填了四科预估分 → 按达线比定档并进入 5/8/5 名额池（同档混排、同分优先）；
+     没填 → 用复试线均值估算，仍按档归类，但单独成块展示（domDefault），不占用名额。 */
   const isDomRow = r => r.m.level === 'DOM';
-  const domDims = r => (r.m.dims || []).filter(d => d.valid).length;
-  const isDomSafe = r => isDomRow(r) && r.m.pct != null && r.m.pct >= MATCH_CFG.SAFE_THRESHOLD &&
-    r.m.coverage >= cfg.SAFE_MIN_COVERAGE && domDims(r) >= cfg.SAFE_MIN_DIMS;
-  const isDomMatch = r => isDomRow(r) && !isDomSafe(r) && r.m.pct != null && r.m.pct >= MATCH_CFG.MATCH_THRESHOLD;
-  const eligible = all.filter(r => ['A', 'B'].includes(r.m.level) || isDomRow(r));
+  const isDomScored = r => isDomRow(r) && r.dom && r.dom.tier != null && r.m.pct != null;
+  const domFilled = r => isDomScored(r) && r.dom.filled;
+  const isDomSafe = r => domFilled(r) && r.dom.tier === 'safe';
+  const isDomMatch = r => domFilled(r) && r.dom.tier === 'match';
+  const domDefaultRows = all.filter(r => isDomScored(r) && !r.dom.filled);
+  const eligible = all.filter(r => ['A', 'B'].includes(r.m.level) || domFilled(r));
   const cuts = mV5Cuts(eligible);
   eligible.forEach(r => {
     r.strictLevel = mV5Level(r.v5.strict, cuts);
@@ -26155,8 +26245,8 @@ function mV5Recommend(programs, form, exps, opts) {
     const out = [];
     for (let i = 0; i < arr.length && out.length < Math.max(0, n); i++) {
       const r = arr[i];
-      /* 国内统考没有 D，但必须有可评分的背景分才允许入档，避免无依据项目凑数 */
-      if (r.v4.D == null && !(isDomRow(r) && r.m.pct != null)) continue;
+      /* 国内统考没有 D，必须有可评分背景分且已填预估分才允许占用名额 */
+      if (r.v4.D == null && !domFilled(r)) continue;
       const key = r.p.schoolZh || r.p.schoolEn || r.p.id;
       if (maxPerSchool > 0 && (schoolCount[key] || 0) >= maxPerSchool) continue;
       schoolCount[key] = (schoolCount[key] || 0) + 1;
@@ -26177,7 +26267,18 @@ function mV5Recommend(programs, form, exps, opts) {
   rec.match = valuePicked.concat(take(otherCand, cfg.QUOTA.match - valuePicked.length));
   const recIds = new Set();
   Object.keys(rec).forEach(k => rec[k].forEach(r => { r.v4tier = k; recIds.add(r.p.id); }));
-  const pool = sorted.filter(r => !recIds.has(r.p.id));
+  /* 未填预估分的国内项目：按默认分归入对应档位，单独成块，不占名额、也不占院校上限 */
+  const domDefault = { safe: [], match: [], reach: [] };
+  domDefaultRows.slice()
+    .sort((a, b) => (b.dom.score || 0) - (a.dom.score || 0) || (b.m.pct || 0) - (a.m.pct || 0) || b.m.coverage - a.m.coverage)
+    .forEach(r => {
+      r.v4tier = r.dom.tier;
+      if (domDefault[r.dom.tier].length < MATCH_CFG.V5.DOM.DEFAULT_SHOW) domDefault[r.dom.tier].push(r);
+    });
+  const domShown = new Set([].concat(domDefault.safe, domDefault.match, domDefault.reach).map(r => r.p.id));
+  const domOverflow = domDefaultRows.filter(r => !domShown.has(r.p.id))
+    .sort((a, b) => (b.dom.score || 0) - (a.dom.score || 0));
+  const pool = sorted.filter(r => !recIds.has(r.p.id)).concat(domOverflow);
   const schoolKey = r => r.p.schoolZh || r.p.schoolEn || r.p.id;
   const catOfRow = {};
   safeCand.forEach(r => { catOfRow[r.p.id] = 'safe'; });
@@ -26186,7 +26287,17 @@ function mV5Recommend(programs, form, exps, opts) {
   const finalSchool = {};
   Object.keys(rec).forEach(k => rec[k].forEach(r => { const s = schoolKey(r); finalSchool[s] = (finalSchool[s] || 0) + 1; }));
   const catOf = r => {
-    if (r.v4.D == null) return t('项目未公布与学生口径一致的可比较要求，无法归入冲刺/匹配/保底', 'No comparable requirement in the same scale — cannot assign a tier');
+    if (r.v4.D == null) {
+      /* 国内统考（仅 v5 行带 dom）：说明应归档位与未入选原因 */
+      if (r.m.level === 'DOM' && r.dom && r.dom.tier) {
+        const dl = r.dom.tier === 'safe' ? t('保底', 'safe') : r.dom.tier === 'match' ? t('匹配', 'match') : t('冲刺', 'reach');
+        return t('国内统考：预估总分 ' + r.dom.total + ' vs 复试线 ' + r.dom.line + '（达线 ' + r.dom.ratio.toFixed(2) + '×），应归' + dl +
+          '，但该档名额已满或同档顺位靠后',
+          'Domestic exam: estimated ' + r.dom.total + ' vs score line ' + r.dom.line + ' (' + r.dom.ratio.toFixed(2) + '×) — ' + dl +
+          ' slots were filled by higher-ranked candidates');
+      }
+      return t('项目未公布与学生口径一致的可比较要求，无法归入冲刺/匹配/保底', 'No comparable requirement in the same scale — cannot assign a tier');
+    }
     const cat = catOfRow[r.p.id];
     const label = cat === 'safe' ? t('保底', 'safe') : cat === 'match' ? t('匹配', 'match') : t('冲刺', 'reach');
     const capBlocked = maxPerSchool > 0 && (finalSchool[schoolKey(r)] || 0) >= maxPerSchool;
@@ -26196,7 +26307,7 @@ function mV5Recommend(programs, form, exps, opts) {
     if (r.v4.n < cfg.SAFE_MIN_DIMS) why += t('；D 仅由 ' + r.v4.n + ' 个维度支撑，谨慎参考', '; D rests on only ' + r.v4.n + ' dimension(s)');
     return why;
   };
-  pool.forEach(r => { r.reason = catOf(r); });
+  pool.forEach(r => { if (!r.reason) r.reason = catOf(r); });
   const countLevel = lv => all.filter(r => r.m.level === lv).length;
   const avg = (arr, f) => arr.length ? Math.round(arr.reduce((s, r) => s + f(r), 0) / arr.length * 100) / 100 : 0;
   const dimsHist = {};
@@ -26206,7 +26317,7 @@ function mV5Recommend(programs, form, exps, opts) {
   const quadRec = { value: 0, safe: 0, match: 0, reach: 0, unknown: 0 };
   Object.keys(rec).forEach(k => rec[k].forEach(r => { quadRec[r.quadrant] = (quadRec[r.quadrant] || 0) + 1; }));
   return {
-    all, sorted, rec, pool, scales, buckets, cuts,
+    all, sorted, rec, pool, domDefault, domDefaultRows, scales, buckets, cuts,
     stats: {
       total: all.length,
       level: { A: countLevel('A'), B: countLevel('B'), C: countLevel('C'), X: countLevel('X'), DOM: countLevel('DOM') },
@@ -26221,6 +26332,8 @@ function mV5Recommend(programs, form, exps, opts) {
       strictLevel: eligible.reduce((o2, r) => { o2[r.strictLevel] = (o2[r.strictLevel] || 0) + 1; return o2; }, {}),
       quadrants: quad,
       quadrantsInRec: quadRec,
+      /* 未填预估分、按默认分归类的国内项目（不占名额） */
+      domDefault: { safe: domDefault.safe.length, match: domDefault.match.length, reach: domDefault.reach.length, total: domDefaultRows.length },
       qualInRec: Object.keys(rec).reduce((o2, k) => { const c = {}; rec[k].forEach(r => { c[r.m.qual] = (c[r.m.qual] || 0) + 1; }); o2[k] = c; return o2; }, {}),
       failInRec: Object.keys(rec).reduce((s, k) => s + rec[k].filter(r => r.m.qual === 'FAIL' || r.m.level === 'C' || r.m.level === 'X').length, 0)
     }
@@ -26410,11 +26523,22 @@ function v4ReasonText(r, cat) {
   const pts = [];
   pts.push(fitText(m));
   if (m.level === 'DOM') {
-    /* 国内统考：不与海外项目共用 GPA / 语言门槛，也没有相对优势分 */
-    pts.push(t('国内统考路径，按国家线 / 院校复试线准备', 'domestic exam route, national / institutional score lines'));
+    /* 国内统考：不与海外项目共用 GPA / 语言门槛，改看「预估总分 ÷ 复试线」 */
+    if (r.dom) {
+      const d = r.dom;
+      pts.push(t('国内统考路径，按国家线 / 院校复试线准备', 'domestic exam route, national / institutional score lines'));
+      pts.push(d.filled
+        ? t('预估总分 ' + d.total + ' vs 复试线 ' + d.line + '（达线 ' + d.ratio.toFixed(2) + '×）',
+            'estimated ' + d.total + ' vs score line ' + d.line + ' (' + d.ratio.toFixed(2) + '×)')
+        : t('未填预估分，按历年复试线均值 ' + d.total + ' 分估算（复试线 ' + d.line + '，达线 ' + d.ratio.toFixed(2) + '×）',
+            'no estimate provided — using the average score line (' + d.total + ') as the default (line ' + d.line + ', ' + d.ratio.toFixed(2) + '×)'));
+      if (!d.filled) pts.push(t('该档按默认分数推荐，不占用名额', 'default-score recommendation — outside the quota'));
+    } else {
+      pts.push(t('国内统考路径，按国家线 / 院校复试线准备', 'domestic exam route, national / institutional score lines'));
+    }
     if (m.pct != null) pts.push(t('背景竞争力 ', 'profile score ') + m.pct + t(' 分（覆盖 ', ' (coverage ') + m.coveragePct + '%）');
-    if (cat === 'safe') pts.push(t('背景匹配度高，可作保底参考', 'strong profile match, usable as a safe option'));
-    if (cat === 'reach') pts.push(t('背景与项目要求仍有差距，需按考试科目补齐', 'profile still short of the requirement — fill the exam subjects'));
+    if (cat === 'safe') pts.push(t('预估分高出复试线较多，可作保底参考', 'estimate is comfortably above the line — usable as a safe option'));
+    if (cat === 'reach') pts.push(t('预估分距复试线仍有差距，需按考试科目补齐', 'estimate still short of the line — strengthen the exam subjects'));
     return pts.join(t('，', ', '));
   }
   if (m.qual === 'PASS') pts.push(t('必要条件已核实', 'conditions verified'));
@@ -26438,16 +26562,22 @@ function v4ReasonText(r, cat) {
 function v4RecCard(r, cat) {
   const p = r.p, m = r.m, v4 = r.v4;
   const dom = m.level === 'DOM';
+  const dd = dom && r.dom ? r.dom : null;
+  const domMetrics = dd ? `<span title="${t('你的四科预估总分（政治 100 + 外语 100 + 业务课一 150 + 业务课二 150）。未填写时按历年复试线均值估算。', 'Your estimated four-subject total (100 + 100 + 150 + 150). When not provided, the historical average score line is used.')}">${t('预估总分', 'Estimate')} <b>${dd.total}${dd.filled ? '' : t('（默认）', ' (default)')}</b></span>
+      <span title="${t('该项目在项目库中的院校复试线。', 'The institutional score line recorded for this program.')}">${t('复试线', 'Score line')} <b>${dd.line == null ? '—' : dd.line}</b></span>
+      <span title="${t('达线比 = 预估总分 ÷ 复试线；≥1.10 记为保底，≥1.00 记为匹配，其余为冲刺。', 'Ratio = estimate ÷ score line; ≥1.10 safe, ≥1.00 match, otherwise reach.')}">${t('达线比', 'Vs line')} <b>${dd.ratio == null ? '—' : dd.ratio.toFixed(2) + '×'}</b></span>
+      <span title="${t('背景竞争力：GPA、语言、专业、经历等可评价维度得到的参考分（0–100），国内项目只用它做同档排序的次要权重。', 'Profile score (0–100) from the dimensions that can be assessed; used only as a secondary weight for domestic ordering.')}">${t('背景分', 'Profile')} <b>${m.pct == null ? '—' : m.pct}</b></span>` : '';
   return `<article class="v4-rec">
     <div class="v4-rec-top">
       <div style="min-width:0"><div class="v4-rec-name">${esc(pname(p))}</div><div class="v4-rec-prog">${esc(p.program)}</div></div>
-      <div class="v4-rec-tags">${pill(V4_CAT[cat][2], v4CatText(cat))}${fitPill(m)}${r.quadrant && r.quadrant !== 'unknown' ? pill(V5_QUAD[r.quadrant][2], v5QuadText(r.quadrant)) : ''}${intentPill(intentScore(p))}</div>
+      <div class="v4-rec-tags">${pill(V4_CAT[cat][2], v4CatText(cat))}${fitPill(m)}${dd && !dd.filled ? pill('slate', t('按默认分', 'Default score')) : ''}${r.quadrant && r.quadrant !== 'unknown' ? pill(V5_QUAD[r.quadrant][2], v5QuadText(r.quadrant)) : ''}${intentPill(intentScore(p))}</div>
     </div>
     <div class="v4-rec-metrics">
-      <span title="${dom ? t('国内统考项目不做海外门槛评分，因此没有相对优势分；同档内按背景竞争力排序。', 'Domestic exam programs are not scored against overseas thresholds, so no advantage value exists.') : t('相对优势：你相对项目最低申请门槛的领先程度（σ=标准差单位），基于 ' + v4.n + ' 个可比较维度，只反映相对位置，不代表录取概率。', 'Your advantage over the program minimum requirement (σ = standard-deviation units), based on ' + v4.n + ' comparable dimensions. Relative only — not admission probability.')}">${dom ? t('统考路径', 'Exam route') : t('相对优势', 'Advantage')} <b>${dom ? t('无门槛分', 'n/a') : dText(v4)}</b></span>
+      ${dom ? (domMetrics || `<span>${t('统考路径', 'Exam route')} <b>${t('无门槛分', 'n/a')}</b></span>`) : ''}
+      ${dom ? '' : `<span title="${t('相对优势：你相对项目最低申请门槛的领先程度（σ=标准差单位），基于 ' + v4.n + ' 个可比较维度，只反映相对位置，不代表录取概率。', 'Your advantage over the program minimum requirement (σ = standard-deviation units), based on ' + v4.n + ' comparable dimensions. Relative only — not admission probability.')}">${t('相对优势', 'Advantage')} <b>${dText(v4)}</b></span>
       <span title="${t('综合竞争力：系统综合 GPA、语言、专业、GRE、经历等多个维度得到的参考分（0–100）。', 'Composite competitiveness: a weighted reference score (0–100) across GPA, language, major, GRE and experience.')}">${t('竞争力', 'Score')} <b>${m.pct == null ? '—' : m.pct}</b></span>
-      <span title="${dom ? t('国内统考项目的申请门槛由统考科目与国家线决定，不与海外项目同尺度比较。', 'Domestic selectivity comes from exam subjects and national score lines — not comparable with overseas programs.') : t('申请门槛：该项目要求在同侪中的相对高低（低 / 中 / 高），只描述门槛，不代表录取率。', 'Program selectivity: how demanding its requirements are relative to peers (low / mid / high). Describes the threshold only — not the admit rate.')}">${t('申请门槛', 'Selectivity')} <b>${dom ? t('按统考线', 'score line') : v5StrictText(r.v5, r.strictLevel)}</b></span>
-      <span title="${t('依据覆盖：参与评分的维度占比，覆盖越全，综合分越可靠。', 'Coverage: share of dimensions used in scoring; fuller coverage means a more reliable score.')}">${t('依据覆盖', 'Coverage')} <b>${m.coveragePct}%</b></span>
+      <span title="${t('申请门槛：该项目要求在同侪中的相对高低（低 / 中 / 高），只描述门槛，不代表录取率。', 'Program selectivity: how demanding its requirements are relative to peers (low / mid / high). Describes the threshold only — not the admit rate.')}">${t('申请门槛', 'Selectivity')} <b>${v5StrictText(r.v5, r.strictLevel)}</b></span>
+      <span title="${t('依据覆盖：参与评分的维度占比，覆盖越全，综合分越可靠。', 'Coverage: share of dimensions used in scoring; fuller coverage means a more reliable score.')}">${t('依据覆盖', 'Coverage')} <b>${m.coveragePct}%</b></span>`}
     </div>
     <div class="v4-rec-why">${esc(v4ReasonText(r, cat))}</div>
     ${descExcerpt(p, 66) ? `<div style="margin-top:8px;font-size:var(--fs-3);color:#4c5560;line-height:1.6">${esc(descExcerpt(p, 66))}</div>` : ''}
@@ -26515,12 +26645,26 @@ function v4Panel() {
   const poolIn = matchVisiblePool();
   const R = v5Result(poolIn);
   const manual = [...(state.recManual || [])].map(id => R.sorted.find(r => r.p.id === id)).filter(Boolean);
+  const domCatBlock = (k, arr) => {
+    const D = MATCH_CFG.V5.DOM;
+    return `<div class="v4-dom-block">
+      <div class="v4-dom-head">
+        ${pill('slate', t('国内统考 · 按默认分数推荐', 'Domestic · default-score picks'))}
+        <span class="label">${arr.length} ${t('个 · 按历年复试线均值 ' + D.AVG_LINE + ' 分估算，不计入名额', 'programs · estimated from the average score line (' + D.AVG_LINE + '), outside the quota')}</span>
+      </div>
+      <div class="inline-note" style="margin:0 0 8px">${t('你还没有填写考研四科预估分，这一块用复试线均值与你的背景信息估算，可能与你实际能报的项目有偏差。填写预估分后，国内项目会改为按你的分数排序，并与国外项目共享名额。',
+        'You have not entered the four exam estimates yet, so this block is estimated from the average score line plus your background and may differ from what you can actually apply to. Once entered, domestic programs are ranked by your own scores and share the quota with overseas ones.')}</div>
+      <div class="v4-rec-grid">${arr.map(r => v4RecCard(r, k)).join('')}</div>
+    </div>`;
+  };
   const catBlock = k => {
     const arr = R.rec[k];
-    if (!arr.length) return '';
+    const domArr = (R.domDefault && R.domDefault[k]) || [];
+    if (!arr.length && !domArr.length) return '';
     return `<div class="v4-cat">
-      <div class="v4-cat-head">${pill(V4_CAT[k][2], v4CatText(k))}<span class="label">${arr.length} / ${MATCH_CFG.V4.QUOTA[k]} ${t('个名额', 'slots')}</span></div>
-      <div class="v4-rec-grid">${arr.map(r => v4RecCard(r, k)).join('')}</div>
+      <div class="v4-cat-head">${pill(V4_CAT[k][2], v4CatText(k))}<span class="label">${arr.length} / ${MATCH_CFG.V4.QUOTA[k]} ${t('个名额', 'slots')}${domArr.length ? t(' · 另有 ' + domArr.length + ' 个国内项目按默认分归类（不占名额）', ' · plus ' + domArr.length + ' domestic program(s) by default score (outside quota)') : ''}</span></div>
+      ${arr.length ? `<div class="v4-rec-grid">${arr.map(r => v4RecCard(r, k)).join('')}</div>` : `<div class="inline-note" style="margin:0 0 8px">${t('该档名额内暂无符合条件的国外项目。', 'No overseas program fills this tier’s quota.')}</div>`}
+      ${domArr.length ? domCatBlock(k, domArr) : ''}
     </div>`;
   };
   const manualBlock = manual.length ? `<div class="v4-cat">
@@ -26544,6 +26688,8 @@ function v4Panel() {
       ${pill('amber', v5QuadText('reach') + ' ' + st.quadrantsInRec.reach)}
       <span class="label" title="${t('P33 / P67：所有可比项目申请要求的分位数，用于把项目门槛划分为低 / 中 / 高三档。', 'P33 / P67: percentiles of comparable program requirements, used to split selectivity into low / mid / high tiers.')}">${t('门槛分级线', 'Selectivity cutoffs')} ${R.cuts.low.toFixed(2)} / ${R.cuts.high.toFixed(2)}</span>
     </div>
+    ${st.domDefault && st.domDefault.total ? `<div class="inline-note">${t('国内统考：' + st.domDefault.total + ' 个项目可解析院校复试线，已按默认分数（均值 ' + MATCH_CFG.V5.DOM.AVG_LINE + ' 分）归入冲刺 ' + st.domDefault.reach + ' / 匹配 ' + st.domDefault.match + ' / 保底 ' + st.domDefault.safe + '，单独成块展示，不占用上面的 5 / 8 / 5 名额。',
+      'Domestic exam: ' + st.domDefault.total + ' programs have a parseable score line and are grouped by default score (' + MATCH_CFG.V5.DOM.AVG_LINE + ') into reach ' + st.domDefault.reach + ' / match ' + st.domDefault.match + ' / safe ' + st.domDefault.safe + '. They are shown in separate blocks and do not consume the 5 / 8 / 5 quota.')}</div>` : ''}
     ${catBlock('reach')}${catBlock('match')}${catBlock('safe')}${manualBlock}
     ${intentRefBlock(R, poolIn)}
     ${st.recCount === 0 ? `<div class="inline-note">${t('当前筛选范围内没有满足正式推荐条件的项目，可在下方候选池手动加入，或清空筛选查看全部项目。', 'No program in the current filter range meets the recommendation criteria — add from the candidate pool below, or clear filters to see all programs.')}</div>` : ''}
@@ -27260,7 +27406,7 @@ function guideCard() {
         'My Profile has 7 sections. Complete the required (*) fields first — optional ones only improve accuracy.',
         'nav', 'profile')}
       ${step(2, '点「匹配项目」', 'Match programs',
-        '保存画像后点「匹配项目」，系统按目标学位与地区筛选，先给适配等级（A/B/C/暂不符合），再给正式推荐与候选池。国内统考项目单独展示且排在最前。',
+        '保存画像后点「匹配项目」，系统按目标学位与地区筛选，先给适配等级（A/B/C/暂不符合），再给正式推荐与候选池。国内统考项目按预估分归类：填了四科预估分就与国外项目同池竞争名额，没填则按默认分数单独成块展示、不占名额。',
         'Save your profile, then match. You get a fit tier first, then the recommendation list and candidate pool. Domestic exam programs are listed first in their own track.',
         'nav', 'match')}
       ${step(3, '看竞争力与差距', 'Check gaps',
@@ -27396,6 +27542,11 @@ function fieldError(key) {
     if (!Number.isNaN(n) && !Number.isNaN(top) && n > top) return t(`GPA ${v} 高于所选满分制 ${f.scale}，请核对数值或满分制`, `GPA ${v} exceeds the selected scale ${f.scale} — check the value or the scale`);
   }
   if(['grad','enroll'].includes(key)&&!/^\d{4}(-(?:0[1-9]|1[0-2]))?$/.test(v))return t('请输入年份或年月，如 2028 或 2028-06','Use YYYY or YYYY-MM');
+  if (/^exam/.test(key)) {
+    const sub = MATCH_CFG.V5.DOM.SUBJECTS.find(s => s.key === key);
+    if (!/^\d+(\.\d+)?$/.test(v)) return t('请输入数字分数', 'Enter a numeric score');
+    if (sub && +v > sub.full) return t(`该项满分 ${sub.full} 分，请核对分数`, `Full mark is ${sub.full} — check the score`);
+  }
   const limits={cet4:710,cet6:710,ielts:9,toefl:120,gmat:805,gre:340};
   if(Object.hasOwn(limits,key)&&(!/^\d+(?:\.\d+)?$/.test(v)||+v>limits[key]||key==='ielts'&&+v*2%1||key!=='ielts'&&+v%1||key==='gre'&&+v<260||key==='gmat'&&+v<200))return t('请核对考试类型和分数：','Check score: ')+key;
   if (key === 'grad' && f.enroll && (v.length===4?v+'-12':v)<f.enroll)
@@ -27636,6 +27787,15 @@ function pageProfile() {
         ${scoreField('GRE', 'gre')}${scoreField('GMAT', 'gmat')}
         ${formField(t('英语四级','CET-4'),'cet4',{ph:'0–710'})}${formField(t('英语六级','CET-6'),'cet6',{ph:'0–710'})}
       </div>
+      <h3 class="card-title" style="font-size:var(--fs-6);margin:22px 0 4px">${t('国内考研预估分（选填）', 'Domestic exam estimate (optional)')}</h3>
+      <p class="card-sub">${t('用于国内统考项目匹配：政治 100 / 外语 100 / 业务课一 150 / 业务课二 150，合计 500 分。四项都填才会按你的分数定档并占用名额；不填则按历年复试线均值（354 分）估算，国内项目仍会归类展示，但单独成块、不占名额。',
+        'Used for domestic exam programs: politics 100 + foreign language 100 + subject I 150 + subject II 150 = 500. Only when all four are filled are domestic programs ranked by your score and counted in the quota; otherwise they are estimated from the average score line (354) and shown in separate blocks outside the quota.')}</p>
+      <div class="form-grid">
+        ${formField(t('政治（满分 100）', 'Politics (100)'), 'examPolitics', { type: 'number', ph: '70' })}
+        ${formField(t('外语（满分 100）', 'Foreign language (100)'), 'examEnglish', { type: 'number', ph: '75' })}
+        ${formField(t('业务课一（满分 150）', 'Subject I (150)'), 'examPro1', { type: 'number', ph: '110' })}
+        ${formField(t('业务课二（满分 150）', 'Subject II (150)'), 'examPro2', { type: 'number', ph: '115' })}
+      </div>
       <div class="form-actions">${resumeButton('clear',t('清空当前栏目','Clear section'),'tab')}<button class="btn blue" data-act="save-continue">${t('保存并继续', 'Save & Continue')}</button>
         <button class="btn primary" data-act="match-go">${icon('target', 14)} ${t('匹配项目', 'Match Programs')}</button></div></section>`;
   } else {
@@ -27706,6 +27866,25 @@ const DB_SOURCE_TEXT = {
   cleared: ['已清空', 'Cleared']
 };
 function dbSourceLabel() { const x = DB_SOURCE_TEXT[DB.source] || DB_SOURCE_TEXT.builtin; return t(x[0], x[1]); }
+
+/* 未填考研预估分时点「匹配项目」的提示：不填也能匹配，但国内只能用均值估算且不占名额 */
+function domWarnModal() {
+  if (!state.domWarnOpen) return '';
+  const D = MATCH_CFG.V5.DOM;
+  return `<div class="modal-scrim"><div class="modal" role="dialog" aria-modal="true" style="max-width:560px">
+    <div class="modal-head">${icon('alert', 17)} <b>${t('还没有填写国内考研预估分', 'No domestic exam estimate yet')}</b></div>
+    <div class="modal-body">
+      <p style="margin:0 0 10px;line-height:1.75">${t('国内统考项目没有海外式的 GPA / 语言门槛，匹配依据是「预估总分 ÷ 院校复试线」。你没有填写政治、外语、业务课一、业务课二的预估分，系统会用历年复试线均值（约 ' + D.AVG_LINE + ' 分）加上你已有的背景信息来估算，国内项目的推荐结果可能与你的实际分数不一致。',
+        'Domestic exam programs have no overseas-style GPA or language thresholds, so matching relies on “estimated total ÷ score line”. You have not entered the four subject estimates, so the system will use the historical average score line (about ' + D.AVG_LINE + ') plus your existing background — the domestic results may not match your real scores.')}</p>
+      <div class="inline-note" style="margin:0">${t('这种情况下，国内项目仍会归入冲刺 / 匹配 / 保底，但单独成块展示、不占用名额；国外项目的 5 / 8 / 5 名额不受影响。填写预估分后，国内项目会按你的分数排序并与国外项目同池竞争名额。',
+        'In that case domestic programs are still grouped into reach / match / safe, but shown in separate blocks and excluded from the quota; overseas 5 / 8 / 5 slots are unaffected. Once you enter estimates, domestic programs are ranked by your own scores and share the quota.')}</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-act="dom-warn-fill">${t('去填写预估分', 'Enter estimates')}</button>
+      <button class="btn primary" data-act="dom-warn-go">${t('按默认分数继续', 'Continue with default')}</button>
+    </div>
+  </div></div>`;
+}
 
 function dataPanel() {
   if (!state.dataPanelOpen) return '';
@@ -29094,7 +29273,7 @@ function pageMatch() {
     ${filterTags()}
   </div>
   ${v4Panel()}
-  ${domesticPrograms.length ? `<div class="analysis-h" style="margin:26px 0 6px">${t('国内统考项目 Domestic Exam Programs', 'Domestic Exam Programs')} <span class="label">${domesticPrograms.length} ${t('个项目 · 统考路径，不适用海外门槛评分；已参与正式推荐', 'programs · exam route, no overseas threshold scoring; included in recommendations')}</span></div><div class="program-grid" id="programGridDomestic">${domesticPrograms.map(programCard).join('')}</div>` : ''}
+  ${domesticPrograms.length ? `<div class="analysis-h" style="margin:26px 0 6px">${t('国内统考项目 Domestic Exam Programs', 'Domestic Exam Programs')} <span class="label">${domesticPrograms.length} ${t('个项目 · 统考路径，不适用海外门槛评分；填了四科预估分后与国外项目同池竞争名额，未填时按默认分数归类（不占名额）', 'programs · exam route, no overseas threshold scoring; with four estimates they share the quota, otherwise grouped by default score (outside quota)')}</span></div><div class="program-grid" id="programGridDomestic">${domesticPrograms.map(programCard).join('')}</div>` : ''}
   <div class="analysis-h" style="margin:30px 0 6px">${t('筛选结果 · 按适配等级分组', 'Filtered results · grouped by fit tier')} <span class="label">${pool.length} / ${DB.programs.length} ${t('个项目 · 含 C 类与暂不符合（单独展示）', 'programs · including tier C and ineligible')}</span></div>
   ${fitBuckets.map(({ lv, items }) => items.length ? `<div class="analysis-h" style="margin:26px 0 6px">${lv === 'A' ? t('A 类 · 明确适配', 'Tier A · Clear fit') : lv === 'B' ? t('B 类 · 有条件适配', 'Tier B · Conditional fit') : lv === 'C' ? t('C 类 · 适配性较弱', 'Tier C · Weak fit') : t('明确不符合必要申请条件', 'Not eligible')} <span class="label">${items.length} ${t('个项目', 'programs')}${lv === 'C' ? ' · ' + t('不进入正常推荐', 'not recommended') : ''}</span></div><div class="program-grid" id="programGrid${lv}">${items.map(programCard).join('')}</div>` : '').join('')}
   <div id="emptyFilter" style="${pool.length ? 'display:none;' : ''}padding:40px 20px;text-align:center;color:#64748B;border:1px dashed #CBD5E1;border-radius:12px;margin-top:16px">
@@ -29128,6 +29307,7 @@ function pageDetail() {
   const v5info = v5row ? v5row.v5 : mV5Strictness(p, v4R.buckets);
   const v5level = mV5Level(v5info.strict, v4R.cuts);
   const recHit = ['safe', 'match', 'reach'].find(k => v4R.rec[k].some(r => r.p.id === p.id)) || null;
+  const domHit = [].concat(v4R.domDefault.safe, v4R.domDefault.match, v4R.domDefault.reach).find(r => r.p.id === p.id) || null;
   const poolHit = v4R.pool.find(r => r.p.id === p.id) || null;
   const has = v => v != null && String(v).trim() !== '';
   const nd = () => pill('slate tiny', t('待核验', 'Pending'));
@@ -29178,7 +29358,7 @@ function pageDetail() {
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">${fitPill(m)}${['A', 'B'].includes(m.level) ? matchPill(matchKind(m, p)) : ''}${['A', 'B', 'X'].includes(m.level) ? qualPill(m) : ''}${isDomesticExam(p) ? '' : confPill(m)}${intentPill(intentScore(p))}</div>
         <div class="inline-note" style="margin-top:10px;line-height:1.7">${esc(matchSummary(m, p))}</div>
         <div style="font-size:var(--fs-3);color:var(--muted);margin-top:8px;line-height:1.7">
-          <div><b>${t('推荐决策', 'Decision')}：</b>${recHit ? t('正式推荐（' + v4CatText(recHit) + '）', 'Recommended (' + v4CatText(recHit) + ')') : (state.recManual && state.recManual.has(p.id) ? t('手动加入推荐', 'Manually added') : (poolHit ? t('候选池：', 'Candidate pool: ') + poolHit.reason : t('不进入推荐（' + fitText(m) + '）', 'Not recommended (' + fitText(m) + ')')))}</div>
+          <div><b>${t('推荐决策', 'Decision')}：</b>${recHit ? t('正式推荐（' + v4CatText(recHit) + '）', 'Recommended (' + v4CatText(recHit) + ')') : (state.recManual && state.recManual.has(p.id) ? t('手动加入推荐', 'Manually added') : (domHit ? t('国内统考 · 按默认分数归入' + v4CatText(domHit.dom.tier) + '（不占名额）', 'Domestic · default score, ' + v4CatText(domHit.dom.tier) + ' (outside quota)') : (poolHit ? t('候选池：', 'Candidate pool: ') + poolHit.reason : t('不进入推荐（' + fitText(m) + '）', 'Not recommended (' + fitText(m) + ')'))))}</div>
           ${['A', 'B'].includes(m.level) && !recHit ? `<button class="btn sm" style="margin-top:8px" data-act="rec-add" data-id="${p.id}">${t('加入推荐列表', 'Add to recommendation')}</button>` : ''}
           <div><b>${t('资格状态', 'Eligibility')}：</b>${qualText(m)}</div>
           ${isDomesticExam(p) ? '' : `<div>${t('综合竞争力 = 五维加权得分（权重 30/20/20/15/15），仅对有效维度归一化，只在同一适配等级内排序。', 'Competitiveness = weighted five-dimension score (30/20/20/15/15), normalised over available dimensions; only used within the same fitness tier.')}</div>`}
@@ -30054,7 +30234,7 @@ function render(keepScroll = false) {
   document.body.classList.toggle('nav-open', state.navOpen);
   document.body.classList.toggle('dark-sidebar', state.darkSidebar);
   app.innerHTML = `<div class="app">${sidebar()}${`<main class="main">${topbar()}<div class="content">${(PAGES[state.page] || pageDashboard)()}</div></main>`}</div>
-    <div class="scrim" data-act="nav-close"></div>${dataPanel()}${verifyPanel()}${aiPanel()}${expModal()}${courseModal()}${taskModal()}${todoModal()}${confirmModal()}${resourceModal()}`;
+    <div class="scrim" data-act="nav-close"></div>${dataPanel()}${verifyPanel()}${aiPanel()}${expModal()}${courseModal()}${taskModal()}${todoModal()}${confirmModal()}${domWarnModal()}${resourceModal()}`;
   renderAdvisor();
   if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
   applySearch();
@@ -30499,11 +30679,21 @@ case 'ai-save': {
       const errs = collectErrors();
       applyErrors(errs);
       if (errs.length) { locateError(errs[0]); state.locateIdx = 0; toast(t(`请先修正必填信息（${errs.length} 处），已定位第一处`, `Fix ${errs.length} required item(s) first — jumped to the first issue`)); break; }
-      if(!saveProfile())break;
-      syncFiltersFromProfile();
-      state.filtersManual = false;
-      state.page = 'match'; setHash('match'); render();
-      toast(t('画像已保存，已按目标学位与地区筛选项目', 'Profile saved — programs filtered by your degree and region'));
+      /* 没填考研四科预估分：先提示国内匹配只能用均值估算，用户确认后再进匹配页 */
+      if (!domExamFilled(state.form) && !state.domDefaultAck) { state.domWarnOpen = true; render(true); break; }
+      goMatch();
+      break;
+    }
+    case 'dom-warn-fill': {
+      state.domWarnOpen = false; state.tab = 'tests'; render(true);
+      const box = $('[data-field="examPolitics"]');
+      if (box) { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); box.focus(); }
+      toast(t('填完四科预估分后，国内项目会按你的分数排序并占用名额', 'Once all four estimates are filled, domestic programs are ranked by your scores and share the quota'));
+      break;
+    }
+    case 'dom-warn-go': {
+      state.domWarnOpen = false; state.domDefaultAck = true;
+      goMatch();
       break;
     }
     case 'locate-next': {
@@ -30669,6 +30859,8 @@ document.addEventListener('input', e => {
   else if (el.id === 'advDraft') state.advisorDraft = el.value;
   else if (el.dataset.field) {
     state.form[el.dataset.field] = el.value;
+    /* 预估分一改，之前「按默认分数继续」的确认就作废，下次点匹配重新提示 */
+    if (/^exam/.test(el.dataset.field)) state.domDefaultAck = false;
     const errBox = $(`[data-err="${el.dataset.field}"]`);
     if (errBox) {
       const bad = el.dataset.field === 'gpa' && parseFloat(el.value) > parseFloat(state.form.scale);
