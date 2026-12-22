@@ -1,0 +1,3540 @@
+ ▐▛███▛█   Claude Code v2.1.284
+▝▜██████▀  deepseek-v4-pro · API Usage Billing
+ ▝▝   ▝▝   ~/AI-Academic-Planner-Team
+
+
+❯ git branch --show-current                                                     
+
+  Thought for 5s, ran 1 shell command (ctrl+o to expand)
+
+⏺ You're on branch main.
+
+✻ Cogitated for 8s · done 星期三 22:11
+
+❯ git switch -c docs/readme-claude                                              
+
+  Thought for 2s, ran 1 shell command (ctrl+o to expand)
+
+⏺ Done — created and switched to docs/readme-claude.
+
+✻ Churned for 9s · done 星期三 22:14
+
+❯ git remote -v                                                                 
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Your remote is:
+
+  - origin → https://github.com/arianatan521-cmd/AI-Academic-Planner-Team.git
+    (fetch & push)
+
+✻ Baked for 3s · done 星期三 22:14
+
+※ recap: You're setting up work in the AI-Academic-Planner-Team repo. I switched you to a new branch `docs/readme-claude` and confirmed your remote (origin → github.com/arianatan521-cmd). Next, tell me what change to make on this branch. (disable recaps in /config)
+
+❯ AI Academic Planner 项目文档体系全面审查                                      
+                                                                                
+  请对当前项目进行一次全面的 Documentation Audit（项目文档体系审查）。          
+                                                                                
+  一、项目背景与任务目标                                                        
+                                                                                
+  当前项目为 AI Academic Planner，是一个面向有境内外研究生升学需求的学生的 AI   
+  升学规划辅助工具。                                                            
+                                                                                
+  项目由多人协作开发，目前已经建立 GitHub                                       
+  仓库，并持续进行功能开发、数据整理和版本迭代。                                
+                                                                                
+  我目前正在负责项目文档的整理与完善，希望建立一套结构清晰、内容准确、便于团队  
+  协作和后续维护的文档体系。                                                    
+                                                                                
+  本次任务的核心目标不是简单地补充 README，而是：                               
+                                                                                
+  1. 全面理解项目现有架构和实现情况。                                           
+  2. 检查已有文档是否完整、准确、过时或重复。                                   
+  3. 判断项目还需要哪些文档。                                                   
+  4. 明确不同文档的职责和内容边界。                                             
+  5. 提出一套适合当前项目规模和多人协作模式的文档体系。                         
+                                                                                
+  本阶段只进行审查和分析，不修改任何文件。                                      
+                                                                                
+  二、第一部分：全面了解项目                                                    
+                                                                                
+  请从项目根目录开始，系统检查项目结构。                                        
+                                                                                
+  重点阅读和分析：                                                              
+                                                                                
+  - README.md                                                                   
+  - CLAUDE.md（如果存在）                                                       
+  - AGENTS.md / AGENT.md（如果存在）                                            
+  - DATA.md                                                                     
+  - .env.example                                                                
+  - .gitignore                                                                  
+  - .github/ 下的配置文件                                                       
+  - app/ 下的主要代码和功能模块                                                 
+  - data/ 下的数据文件及数据说明                                                
+  - members/ 下的成员相关文件                                                   
+  - archive/ 下的历史文件                                                       
+  - 其他实际存在的重要配置文件和文档                                            
+                                                                                
+  同时检查项目中的依赖配置、构建配置、部署配置和数据库相关文件。                
+                                                                                
+  对于文件较多的目录，可以先梳理目录结构，再有针对性地阅读核心文件，不必机械地  
+  逐一读取所有历史文件。                                                        
+                                                                                
+  请重点理解：                                                                  
+                                                                                
+  1. 项目的定位、目标用户和核心使用场景。                                       
+  2. 目前实际实现的功能模块及其相互关系。                                       
+  3. 前端、后端及数据库的技术架构。                                             
+  4. 数据来源、数据处理方式及数据存储结构。                                     
+  5. AI 功能的实现方式、模型调用方式及相关配置。                                
+  6. 项目的本地运行、调试和部署流程。                                           
+  7. GitHub Actions、GitHub Pages 等自动化工作流（如果存在）。                  
+  8. 当前多人协作的文件组织和开发方式。                                         
+                                                                                
+  所有结论必须尽量以实际代码、配置和文件为依据。                                
+                                                                                
+  不要将尚未实现的规划功能描述为已完成的功能。                                  
+                                                                                
+  三、第二部分：现有文档质量审查                                                
+                                                                                
+  请逐一检查已有文档，分析：                                                    
+                                                                                
+  1. 是否准确反映当前项目的实际情况？                                           
+  2. 是否存在过时内容或错误的文件路径？                                         
+  3. 是否遗漏重要的项目说明？                                                   
+  4. 是否存在内容重复、职责混乱的问题？                                         
+  5. 是否有表述过于笼统、无法指导实际开发的内容？                               
+  6. 是否存在与代码实现不一致的技术描述？                                       
+  7. 是否有不适合公开展示的敏感信息？                                           
+                                                                                
+  特别检查 README.md、CLAUDE.md 和 DATA.md                                      
+  之间是否存在内容重叠，以及是否需要调整它们的职责。                            
+                                                                                
+  四、第三部分：评估需要建立的文档体系                                          
+                                                                                
+  请重点评估以下文件是否适合当前项目：                                          
+                                                                                
+  1. README.md                                                                  
+                                                                                
+  面向项目评审老师、外部开发者及团队成员。                                      
+                                                                                
+  考虑是否需要包含：                                                            
+  - 项目简介与背景                                                              
+  - 项目目标及核心价值                                                          
+  - 目标用户及应用场景                                                          
+  - 核心功能介绍                                                                
+  - 系统架构                                                                    
+  - 技术栈                                                                      
+  - 项目目录结构                                                                
+  - 本地安装和运行指南                                                          
+  - 数据来源及相关说明                                                          
+  - 团队成员及贡献说明                                                          
+                                                                                
+  2. CLAUDE.md                                                                  
+                                                                                
+  面向 Claude Code。                                                            
+                                                                                
+  考虑是否需要包含：                                                            
+  - 项目整体背景                                                                
+  - 项目架构和模块关系                                                          
+  - 关键文件及目录说明                                                          
+  - 技术栈和开发环境                                                            
+  - 代码风格及开发规范                                                          
+  - 重要业务逻辑                                                                
+  - 数据库操作注意事项                                                          
+  - 常用开发、测试和调试命令                                                    
+  - 修改代码时的约束                                                            
+  - 项目安全要求                                                                
+                                                                                
+  3. AGENTS.md                                                                  
+                                                                                
+  面向其他 AI Coding Agents。                                                   
+                                                                                
+  请判断是否有必要建立独立的 AGENTS.md。                                        
+                                                                                
+  如果建立，应当与 CLAUDE.md                                                    
+  如何分工？哪些内容可以共享？是否可以通过引用或链接避免重复维护？              
+                                                                                
+  不要为了增加文件数量而机械地建立两份内容高度重复的文档。                      
+                                                                                
+  4. DATA.md                                                                    
+                                                                                
+  检查现有文件是否已经足够完整。                                                
+                                                                                
+  重点关注数据来源、字段定义、数据库结构、数据更新方式、数据质量和使用限制。    
+                                                                                
+  5. CONTRIBUTING.md                                                            
+                                                                                
+  评估是否需要专门建立团队协作规范。                                            
+                                                                                
+  重点考虑：                                                                    
+  - Git 分支管理                                                                
+  - Commit 命名                                                                 
+  - Pull Request 流程                                                           
+  - 代码审核                                                                    
+  - 文件命名                                                                    
+  - 多人协作注意事项                                                            
+                                                                                
+  6. CHANGELOG.md                                                               
+                                                                                
+  评估是否需要建立版本更新记录，以及是否有必要从现有 Git Commit                 
+  历史中整理重要版本节点。                                                      
+                                                                                
+  7. 其他可能需要的文档                                                         
+                                                                                
+  请根据项目实际情况判断是否需要：                                              
+  - docs/ 项目文档目录                                                          
+  - 系统架构说明                                                                
+  - 数据库设计文档                                                              
+  - API 接口说明                                                                
+  - 功能模块说明                                                                
+  - 用户使用手册                                                                
+  - 部署与维护指南                                                              
+  - 测试文档                                                                    
+                                                                                
+  只推荐真正有价值的文档，不要过度设计。                                        
+                                                                                
+  五、第四部分：输出审查报告                                                    
+                                                                                
+  请按照以下结构输出：                                                          
+                                                                                
+  A. 项目整体情况                                                               
+                                                                                
+  简要说明项目架构、技术栈、主要功能和当前开发状态。                            
+                                                                                
+  B. 现有文档盘点                                                               
+                                                                                
+  使用表格列出：                                                                
+  - 文件名称                                                                    
+  - 当前状态                                                                    
+  - 主要内容                                                                    
+  - 存在的问题                                                                  
+  - 是否需要修改                                                                
+                                                                                
+  C. 文档缺口分析                                                               
+                                                                                
+  指出当前项目缺少哪些重要文档，以及这些文档缺失可能带来的问题。                
+                                                                                
+  D. 文档体系设计建议                                                           
+                                                                                
+  提出推荐的最终文档目录结构，并解释每个文件的作用。                            
+                                                                                
+  E. 文档职责划分                                                               
+                                                                                
+  明确 README.md、CLAUDE.md、AGENTS.md、DATA.md、CONTRIBUTING.md                
+  等文件分别应该写什么、不应该写什么。                                          
+                                                                                
+  F. 修改优先级                                                                 
+                                                                                
+  分为：                                                                        
+  - 第一优先级：当前必须完善                                                    
+  - 第二优先级：建议建立                                                        
+  - 第三优先级：项目发展后再考虑                                                
+                                                                                
+  G. 具体实施方案                                                               
+                                                                                
+  给出分阶段的文档修改计划，说明修改顺序及文件之间的依赖关系。                  
+                                                                                
+  六、重要约束                                                                  
+                                                                                
+  1. 本次仅审查，不修改、新建、删除或移动任何文件。                             
+  2. 不修改项目代码、数据库、配置文件或 Git 分支。                              
+  3. 不执行可能改变项目状态的部署、迁移或数据写入操作。                         
+  4. 不要读取、输出或复制真实 API Key、密码、访问令牌等敏感信息。               
+  5. 不要把规划中的功能当作已经实现的功能。                                     
+  6. 不要凭空编造技术栈、命令、数据来源或项目功能。                             
+  7. 对无法确认的信息明确标注「待确认」。                                       
+  8. 尽可能区分实际实现、历史遗留内容和未来规划。                               
+                                                                                
+  最后，请给出你认为最适合当前 AI Academic Planner                              
+  项目的文档体系方案，而不是简单罗列所有可能的 Markdown 文件。                  
+
+  Thought for 2m 36s, searched for 3 patterns, read 24 files, listed 3 directories, ran 1 shell command (ctrl+o to expand)
+
+⏺ 以下是本次 Documentation Audit 的完整审查报告。所有结论均以实际文件、代码和数
+  据为准；无法确认之处已标注「待确认」。
+
+  ---
+
+  AI Academic Planner 项目文档体系审查报告
+
+  ▎ 审查日期：2026-12-16 · 审查方式：只读遍历 + 逐文件读取 + 数据实测统计 · 
+  ▎ 未修改任何文件
+
+  A. 项目整体情况
+
+  定位与用户
+
+  面向商科（经济/金融/管理/会计）本科生，解决研究生申请季的信息过载问题：科研/竞
+  赛/实习/语言考试四类资源分散、画像与目标项目匹配度不清晰、Deadline
+  与前置条件易遗漏。是中山大学岭南学院《经济金融 AI 智能体设计与开源》2026
+  秋期末项目。
+
+  技术架构（实测）
+
+  层: 前端
+  实现: app/index.html（单文件，~29k 行 / 1.5MB，内联 CSS/JS，无构建）
+  说明: 前端唯一入口，中英双语
+  ────────────────────────────────────────
+  层: 本地服务
+  实现: app/server.py（1017 行，Python 标准库 + pypdf/python-docx/openpyxl）
+  说明: 简历/成绩单解析、项目库导入导出、AI 转发；仅监听 127.0.0.1
+  ────────────────────────────────────────
+  层: 数据
+  实现: app/data/programs.json（294 条硕士项目、150 条录取条件）+
+  app/data/resources_v2.json（101 条资源）+ data/<分类>/（v4.2.0-submission-v2
+  子包）
+  说明: 静态 JSON，无数据库
+  ────────────────────────────────────────
+  层: 存储
+  实现: 浏览器 localStorage（画像/收藏/对比/待办等）+ 服务端 .env（仅存 API
+  Key）
+  说明: 无账号体系、无云端同步、无数据库
+  ────────────────────────────────────────
+  层: 部署
+  实现: .github/workflows/pages.yml 把 app/ 静态部署到 GitHub Pages
+  说明: Pages 只能浏览数据，简历解析/AI 需本地 Python 服务
+  ────────────────────────────────────────
+  层: 测试
+  实现: app/tests/match-engine.test.js（20 项，纯 Node，无浏览器）
+  说明: 匹配算法 v3.0 双层架构回归
+
+  主要功能（实测已实现）
+
+  画像填写（手填/简历导入/成绩单导入）→ 匹配引擎 v3.0（第一层 A/B/C/X 适配性 +
+  第二层五维竞争力）→ 项目库 294 条 → 资源库 101 条 → 项目对比 /
+  竞争力分析（六维雷达）→ 行动规划 / 近期行动 → 背景提升建议 → AI
+  升学顾问（OpenAI 兼容端点转发）。
+
+  版本演进与「历史遗留 vs 现状」的边界
+
+  仓库同时保留了三个阶段，必须在文档里明确区分，否则会互相误导：
+  1. archive/HTML原型迭代/ —— 15 个早期 HTML 原型（已归档）。
+  2. Pathfinder_AI_修改版_WorkBuddy/ —— v3 原型：7 个演示项目、无真实
+     AI、无导入导出、无 localStorage、简历解析 9 字段（无成绩单解析）。server.py
+     只提供 /health + /api/parse-resume。
+  3. app/ —— 最终交付版：294 真实项目、101 资源、真实 AI
+     转发、导入导出、成绩单解析、localStorage 持久化。server.py 额外提供
+     /api/programs/import|export、/api/ai/config|test|chat。
+
+  当前 README 把第 2 和第 3 阶段混用了（详见 B）。
+
+  ---
+
+  B. 现有文档盘点
+
+  #: 1
+  文件: README.md（10KB）
+  状态: 过时/自相矛盾
+  主要内容: 项目简介、在线访问、目录、启动、API Key
+  主要问题: 仓库名错、URL 错、项目数错、启动方式指向旧版（详见下方）
+  是否需改: 必须改
+  ────────────────────────────────────────
+  #: 2
+  文件: DATA.md（80KB/1005 行）
+  状态: 高质量但版本过时
+  主要内容: 数据字段字典、质量陷阱、D1-D17 决策、验证声明
+  主要问题: 路径指向飞书/Windows 目录（不在本仓库）；版本停在 v4.1.0
+  是否需改: 改头部/路径，正文保留
+  ────────────────────────────────────────
+  #: 3
+  文件: app/使用说明.md
+  状态: 最准确
+  主要内容: 最终版用户手册（怎么用）
+  主要问题: 引用仓库外路径；AI 只写 DeepSeek；项目数写 301
+  是否需改: 轻微改
+  ────────────────────────────────────────
+  #: 4
+  文件: members/成员3/README.md
+  状态: 准确
+  主要内容: 成员 3 分工、工作区约定、commit 规范
+  主要问题: 提到成员 1/2/4/5，但仓库只有成员 1、3 两个目录
+  是否需改: 不改（规范应提炼到 CONTRIBUTING）
+  ────────────────────────────────────────
+  #: 5
+  文件: members/成员3/过程记录/README.md
+  状态: 准确
+  主要内容: AI 交互日志命名规范
+  主要问题: 无
+  是否需改: 不改
+  ────────────────────────────────────────
+  #: 6
+  文件: members/成员3/过程记录/AI交互记录/*.md（5 篇 + 索引）
+  状态: 准确
+  主要内容: 阶段化 AI 协作留痕
+  主要问题: 无（评审必需材料）
+  是否需改: 不改
+  ────────────────────────────────────────
+  #: 7
+  文件: members/成员3/待上传/README.md
+  状态: 占位
+  主要内容: 目录用途说明
+  主要问题: 目录内无实际文件
+  是否需改: 不改
+  ────────────────────────────────────────
+  #: 8
+  文件: members/成员3/交付物/README.md
+  状态: 占位
+  主要内容: 交付清单（PPT/报告）
+  主要问题: 均为「待制作」
+  是否需改: 不改
+  ────────────────────────────────────────
+  #: 9
+  文件: members/成员1/过程记录/简历导入修改说明.md
+  状态: 准确
+  主要内容: 成员 1 对简历导入的改动说明
+  主要问题: 无
+  是否需改: 不改
+  ────────────────────────────────────────
+  #: 10
+  文件: Pathfinder_AI_修改版_WorkBuddy/组员使用说明.md
+  状态: 历史文档（准确）
+  主要内容: v3 原型启动/演示动线
+  主要问题: 描述 7 个演示项目、无真实 AI，已过时
+  是否需改: 标注为历史，不改内容
+  ────────────────────────────────────────
+  #: 11
+  文件: Pathfinder_AI_修改版_WorkBuddy/交付说明_边界与使用指南.md
+  状态: 历史文档（准确）
+  主要内容: v3 边界/公式/验证环境
+  主要问题: 同上
+  是否需改: 标注为历史
+  ────────────────────────────────────────
+  #: 12
+  文件: data/*/数据/README.md（4 篇）
+  状态: 准确
+  主要内容: 各子包结构、字段、上传说明
+  主要问题: 无
+  是否需改: 不改
+  ────────────────────────────────────────
+  #: 13
+  文件: data/*/数据来源/README.md（4 篇）
+  状态: 准确
+  主要内容: provenance 与快照说明
+  主要问题: 无
+  是否需改: 不改
+  ────────────────────────────────────────
+  #: 14
+  文件: .env.example
+  状态: 与代码不一致
+  主要内容: 环境变量模板
+  主要问题: 变量名 LLM_*/PORT 未被 server.py 使用（实际读 DEEPSEEK_API_KEY）
+  是否需改: 必须改
+
+  README.md 的具体问题清单（按严重度）
+
+  1. 仓库名/URL 全部写错：全文使用 ai-，实际仓库是
+     AI-Academic-Planner-Team。受影响：§2 的 Pages URL、htmlpreview URL、clone
+     URL，§3 目录树根节点 ai-/。这是最严重问题——按 README 操作全部 404。
+  2. 项目数错：多处写「301 条硕士项目」（§1 未提、§3 目录树、§2「内嵌 301
+     项目」），实测 app/data/programs.json 为 294 条、150 条条件（与 git 历史
+     [成员3] v3.0 …294 条真实数据回归 一致）。app/使用说明.md 也写 301（国内 105
+     + 境外 196 = 301）。待确认：301 是否为飞书全量，当前仓库文件确为 294。
+  3. 「内嵌数据、双击即可用」与实现矛盾：README 称「index.html 内嵌 301 项目 +
+     101 资源，双击即可用」；实测 index.html 通过 programs.json 路径加载数据，且
+     app/使用说明.md
+     明确写「直接双击只能看界面，资源库数据也不会加载」「项目库默认读取
+     data/programs.json」。README 与使用说明自相矛盾。
+  4. 启动方式指向旧版：README §6「启动方式/测试样例」仍以
+     Pathfinder_AI_修改版_WorkBuddy/ 为主入口，而 §3 已写 app/
+     是「主应用（最终交付版）」。§6 未同步，会把人引到 7 项目原型。
+  5. 依赖说明缺 openpyxl：README §4 只写旧版
+     requirements.txt（pypdf、python-docx），未写 app/requirements.txt（多了
+     openpyxl>=3.1，xlsx 导入导出必需）。
+  6. .env.example 与代码不一致：模板用
+     LLM_API_KEY/LLM_BASE_URL/LLM_MODEL_NAME/PORT；app/server.py 实际读
+     DEEPSEEK_API_KEY（写入脚本目录 .env），baseUrl/model 存
+     .ai-config.json，端口硬编码 8765。.env.example 四个变量全部没被代码读取。
+  7. Pages 能力表述错误：README §2 方式 A 说 Pages 上「AI
+     顾问、简历解析全部在浏览器内运行」，实际这些依赖 server.py（Python），Pages
+     静态部署下不可用；Pages 只能浏览静态数据。
+  8. 未提及测试：app/tests/match-engine.test.js（运行方式 node 
+     app/tests/match-engine.test.js）在 README 里完全没出现，也无 Node
+     版本要求说明（项目无 package.json）。
+
+  DATA.md 的问题（正文质量高，只改「外壳」）
+
+  - 路径过时：§1.1/§1.2/§2 大量引用
+    ...\history-resources\AI_Academic_Planner_Final_Accepted、AI_Academic_Planne
+    r_Final_Submission、final_master、data/master 等
+    Windows/飞书导出目录，这些目录不在本仓库。仓库实际结构是 data/<分类>/数据/ +
+    数据来源/。
+  - 版本未同步：标题核查日期 2026-12-05、正文讲 v4.1.0-submission /
+    v4.0.0-accepted；而仓库 data/*/数据/manifest.json 与子包 README 写的是
+    v4.2.0-submission-v2（version_basis: 
+    4.1.0-submission，normalization_version: D1-D17）。
+  - §8 决策记录仍然有效（被 manifest 以 decision_ref: DATA.md §8 D1-D17
+    引用），是数据规范化的权威来源，应保留并更新版本标注。
+  - 与 README 重叠：README「数据版本说明」段与 DATA.md「TL;DR」重复（101
+    条、31/22/37/11、可靠度 A/B）。
+
+  敏感信息检查
+
+  未发现真实 API Key、密码、token 泄漏。.env 已被 .gitignore 排除；测试简历/
+  为标注的虚拟脱敏数据；server.py 的密钥处理（写本地 .env、chmod 
+  600、不回传浏览器、日志不打印密钥）实现合理且文档有说明。DATA.md
+  中只有公开官网 URL，非敏感信息。
+
+  ---
+
+  C. 文档缺口分析
+
+  ┌────────────┬────────────────────────────────────────────────────────────┐
+  │  缺失文档  │                       缺失带来的问题                       │
+  ├────────────┼────────────────────────────────────────────────────────────┤
+  │            │ Claude Code / AI agent 无法快速理解架构、模块关系、数据加  │
+  │ CLAUDE.md  │ 载方式、安全红线；每次都会重新摸索或基于过时 README        │
+  │            │ 做错误假设。这是当前最急缺口。                             │
+  ├────────────┼────────────────────────────────────────────────────────────┤
+  │ CONTRIBUTI │ 协作规范散落在 members/成员3/README.md（commit             │
+  │ NG.md      │ 规范、members/ 目录约定、数据更新流程），新成员/评审无法从 │
+  │            │ 单一入口了解分支、commit、PR、数据入库流程。               │
+  ├────────────┼────────────────────────────────────────────────────────────┤
+  │            │ 其他 AI Coding Agent（成员 3 实际用                        │
+  │ AGENTS.md  │ Trae/Kimi）无统一入口；但可通过 CLAUDE.md                  │
+  │            │ 通用化覆盖，不一定需要单独文件（见 D/E）。                 │
+  ├────────────┼────────────────────────────────────────────────────────────┤
+  │ CHANGELOG. │ 版本迭代（v2 → v2.5 → v3.0 匹配算法、v4.x 数据）只在       │
+  │ md         │ commit 消息里，评审/团队难以一眼看到演进轨迹。             │
+  ├────────────┼────────────────────────────────────────────────────────────┤
+  │            │ 前端单文件 + 本地 Python 服务 + 静态 JSON + localStorage   │
+  │ 系统架构说 │ 的架构、以及「哪些功能在哪运行」没有一处集中讲清（当前散落 │
+  │ 明         │ 在 README、使用说明、server.py docstring                   │
+  │            │ 三处且相互矛盾）。                                         │
+  ├────────────┼────────────────────────────────────────────────────────────┤
+  │            │ server.py 的 8                                             │
+  │ API        │ 个接口（/health、/api/parse-resume、/api/programs/import|e │
+  │ 接口对照表 │ xport、/api/ai/config|test|chat）没有文档；好在 server.py  │
+  │            │ 头部 docstring 较完整，但缺「前端如何调用」的对照。        │
+  ├────────────┼────────────────────────────────────────────────────────────┤
+  │ 测试说明   │ 测试如何运行（node app/tests/match-engine.test.js）、依赖  │
+  │            │ 什么环境、覆盖什么，无文档。                               │
+  ├────────────┼────────────────────────────────────────────────────────────┤
+  │ 团队成员与 │ 成员 3 README 有分工表但只覆盖自己；仓库无项目级团队总表。 │
+  │ 分工总表   │                                                            │
+  └────────────┴────────────────────────────────────────────────────────────┘
+
+  明确不需要的文档（避免过度设计）：
+  - 数据库设计文档 —— 项目无数据库（静态 JSON + localStorage），用 DATA.md
+    字段字典 + 各子包 schema.json 即可。
+  - 独立用户手册 —— app/使用说明.md 已经很完善，保留即可。
+  - 大量 docs/ 拆分 —— 项目规模不适合拆成十几个文档，容易再次过时。
+
+  ---
+
+  D. 文档体系设计建议（推荐最终结构）
+
+  AI-Academic-Planner-Team/
+  ├── README.md                 # 
+  面向评审老师/外部开发者：是什么、怎么跑、怎么看
+  ├── CLAUDE.md                 # 面向 AI agent：架构、模块、约定、红线（NEW）
+  ├── CONTRIBUTING.md           # 面向团队成员：协作规范（NEW）
+  ├── CHANGELOG.md              # 版本演进记录（NEW，低优先）
+  ├── DATA.md                   # 数据字段字典 + 质量核查 + 
+  决策记录（已有，修外壳）
+  ├── .env.example              # 修正变量名（已有，改）
+  ├── app/
+  │   ├── index.html / server.py / requirements.txt / data/
+  │   ├── tests/match-engine.test.js
+  │   └── 使用说明.md            # 用户手册（已有，微调）
+  ├── data/                      # 数据子包（已有，每包自带 README）
+  ├── members/                   # 个人工作区（已有）
+  ├── archive/                   # 归档（已有）
+  └── .github/workflows/pages.yml
+
+  不新增 docs/ 目录、不新增 AGENTS.md。理由：
+  1. 项目文档总量应控制在「7 个根级文档 + 数据子包自带
+     README」，当前信息量足以承载，拆散只会再制造过时。
+  2. 架构/API/测试说明并入 CLAUDE.md（agent 最需要）与
+     README（人最需要）各一段，不单独成文。
+  3. AGENTS.md 与 CLAUDE.md 高度重叠；用一份语言通用的 CLAUDE.md 覆盖所有 agent
+     即可（Claude Code 读 CLAUDE.md，其他 agent
+     读同一份通用内容）。若将来确有需要，AGENTS.md 只写一行「见
+     CLAUDE.md」，不复制内容。
+
+  ---
+
+  E. 文档职责划分（每个文件写什么/不写什么）
+
+  文件: README.md
+  应该写: 一句话定位；目标用户与场景；做什么/不做什么（含「不预测录取概率」等红
+  线）；技术栈一览；在线访问（修正后的
+   URL）；目录结构；本地安装/启动（以 app/ 为唯一入口）；API Key
+  配置；数据版本一句话 + 指向 DATA.md；团队成员与分工；测试运行方式；已知限制。
+  不应该写: 字段字典、数据质量陷阱（→ DATA.md）；匹配算法内部规则（→
+  CLAUDE.md/代码）；协作规范（→ CONTRIBUTING）；历史原型细节。
+  ────────────────────────────────────────
+  文件: CLAUDE.md
+  应该写: 项目背景与目标；架构与模块关系（前端单文件 ↔ server.py ↔ 静态 JSON ↔
+  localStorage）；关键文件与数据加载方式（尤其「数据在独立
+  JSON、需服务器加载、双击受限」这一事实）；数据只读/敏感红线（不硬编码
+  key、不提交 .env）；简历解析/AI 的业务逻辑要点；开发/测试/启动命令（python3 
+  server.py、node  app/tests/match-engine.test.js）；改代码约束（如：改动需同步
+   index.html 内 MATCH-ENGINE 标记、数据字段只增不改）；安全要求。
+  不应该写: 面向评审老师的话术、营销式简介（→ README）；用户操作步骤（→
+  使用说明.md）；数据字段完整字典（→ DATA.md，CLAUDE.md 只指路）。
+  ────────────────────────────────────────
+  文件: AGENTS.md
+  应该写: （建议不建。若建）仅一行「本项目说明见 CLAUDE.md」。
+  不应该写: 复制 CLAUDE.md 内容。
+  ────────────────────────────────────────
+  文件: DATA.md
+  应该写: 数据字段字典、Schema、主键/关联、质量陷阱、D1-D17
+  决策记录、验证声明、最小读取示例。
+  不应该写: 项目功能宣传、安装启动、协作规范。
+  ────────────────────────────────────────
+  文件: CONTRIBUTING.md
+  应该写: Git 分支/commit 规范（提炼成员 3 的 [成员N] 简述 + 日期）；members/
+  目录约定；数据更新流程（飞书维护 → 导出 xlsx →
+  导入）；PR/代码审核约定；文件命名规范。
+  不应该写: 技术实现细节（→ CLAUDE.md）；字段定义（→ DATA.md）。
+  ────────────────────────────────────────
+  文件: CHANGELOG.md
+  应该写: 版本节点（匹配算法 v2/v2.5/v3.0、数据 v4.0→v4.2、双层匹配架构等），从
+  commit 历史整理。
+  不应该写: 详细技术说明。
+
+  核心边界一句话：README 给人看「是什么/怎么跑」，CLAUDE.md 给 agent
+  看「怎么改不踩坑」，DATA.md 给数据看「字段怎么定义/哪里脏」，CONTRIBUTING.md
+  给协作看「怎么提交」，使用说明.md 给最终用户看「怎么操作」。五者职责不重叠。
+
+  ---
+
+  F. 修改优先级
+
+  第一优先级（当前必须完善）
+
+  1. 修正 README.md：仓库名/URL（ai- → AI-Academic-Planner-Team）、项目数（301 →
+     294，或核实）、「内嵌/双击即可用」表述、启动方式统一到 app/、补 openpyxl
+     依赖、补测试说明。README 是评审第一眼，错 URL/错数量/错误启动方式属于硬伤。
+  2. 新建 CLAUDE.md：架构 + 数据加载真相 + 安全红线 + 常用命令 +
+     改代码约束。让后续任何 AI/人接手不再基于过时 README 误判。
+  3. 修正 .env.example：变量名对齐 server.py（DEEPSEEK_API_KEY），去掉无效的
+     LLM_*/PORT，或反向让代码兼容模板（二选一，建议以代码为准改模板）。
+
+  第二优先级（建议建立）
+
+  4. 修正 DATA.md 外壳：更新 §1/§2 的路径为仓库内
+     data/<分类>/数据|数据来源/，版本标注同步到 v4.2.0-submission-v2；保留
+     §4/§5/§8/§10 正文。
+  5. 新建 CONTRIBUTING.md：提炼现有分散的协作规范。
+  6. 微调 app/使用说明.md：修正引用路径（交付说明 §3/§11 指向 Pathfinder
+     目录）、项目数、AI 厂商口径与 README 统一。
+
+  第三优先级（项目发展后再考虑）
+
+  7. 新建 CHANGELOG.md（提交前从 git 历史整理版本节点）。
+  8. README 增加团队成员与分工总表（成员 3 README 已有部分，上提汇总）。
+  9. 给 Pathfinder_AI_修改版_WorkBuddy/ 加一行「历史版本，请以 app/ 
+     为准」的顶部说明，避免与最终版混淆（README 已标但启动方式仍在误导）。
+
+  ---
+
+  G. 具体实施方案（分阶段 + 依赖关系）
+
+  阶段 0（本次不执行，仅规划）：确认两个「待确认」事实 —— ① programs.json 当前
+  294 条是否为最终口径（vs 文档 301）；② 正式 Pages 部署域名（需 owner 在仓库
+  Settings 里确认，不是 ai-）。
+
+  阶段 1：修正现有文件（无新增依赖，可立即做）
+  1. 改 README.md（URL、项目数、启动方式、依赖、测试说明）。
+  2. 改 .env.example（对齐代码）。
+  3. 改 DATA.md 头部路径与版本（不动正文）。
+
+  阶段 2：新建 CLAUDE.md（依赖阶段 1 的「数据加载方式」事实已确认）
+  - 内容依赖阶段 0 的确认结果（294 vs 301）和阶段 1
+    修正后的启动方式，避免把错误事实写进 agent 文档。
+
+  阶段 3：新建 CONTRIBUTING.md + 微调使用说明
+  - 从 members/成员3/README.md、过程记录/README.md
+    提炼规范；修正使用说明引用路径。
+
+  阶段 4（提交前）：新建 CHANGELOG.md、补团队分工总表、给旧版目录加历史标注。
+
+  依赖关系总结：README 修正 → CLAUDE.md（依赖 README 修正后的事实）→
+  CONTRIBUTING/使用说明微调 → 提交前的 CHANGELOG/分工/历史标注。顺序不要反，否则
+  CLAUDE.md 会继承 README 的错误（这正是当前「文档互相矛盾」的根源）。
+
+  ---
+
+  最适合本项目的文档体系（一句话结论）
+
+  7 个根级文档 + 数据子包自带 README，不建 docs/、不建 AGENTS.md：
+
+  ▎ README（给人·修硬伤）→ CLAUDE.md（给 agent·架构与红线）→ 
+  ▎ CONTRIBUTING（给协作·规范）→ DATA.md（给数据·字段与决策）→ 
+  ▎ 使用说明.md（给用户·操作）→ .env.example（对齐代码）→ 
+  ▎ CHANGELOG（版本轨迹）。
+
+  这套结构的核心是先修 README 的事实性硬伤，再以 CLAUDE.md 
+  固化「数据如何加载、改动如何不踩坑」这两个当前最容易被误解的真相，其余文档各自
+  收敛职责、不互相重复。
+
+  ---
+
+  需要我进入下一步（例如先只修正 README.md 的硬伤，或先起草 CLAUDE.md
+  的结构）时告诉我即可；本阶段我没有修改任何文件。
+
+✻ Baked for 4m 0s · done 星期三 22:31
+
+※ recap: You asked for a read-only documentation audit of the AI Academic Planner repo; I delivered the full report. Next action: confirm the two open facts (294 vs 301 programs, real Pages URL) so I can start fixing README.md. (disable recaps in /config)
+
+❯ 先完成阶段1和2吧                                                              
+
+  Thought for 2m 23s, searched for 2 patterns, read 1 file, ran 4 shell commands (ctrl+o to expand)
+
+⏺ I've verified the key facts. Before writing, here's what the code actually
+  does (which corrects several doc claims):
+
+  - 项目数 = 294（国内/大陆 100 + 境外 194），不是 301。programs.json 的 _meta
+    明确写 programCount: 294、source: 国内 100 + 境外 194。
+  - 数据加载：index.html 内嵌了完整的 294 项目 + 101 资源兜底副本（<script 
+    id="programs-data"> / id="resources-data">）；http 模式下优先
+    fetch('data/programs.json') 与 data/resources_v2.json；file://
+    双击会用内嵌副本，浏览/匹配可用，但简历解析/成绩单/导入导出/AI 都依赖 
+    server.py。
+  - .env.example 四个变量全部失效：server.py 只读
+    DEEPSEEK_API_KEY（baseUrl/model 存 .ai-config.json，端口硬编码 8765）。
+
+  现在开始执行阶段 1 + 2。
+
+⏺ Write(README.md)
+  ⎿  Added 72 lines, removed 96 lines
+      14  ### 核心功能与任务边界
+      15  
+      16  **做什么：**
+      17 -1. 📚 **101 条资源数据库** — 覆盖 31 科研项目、22 竞赛、37 实习
+         -、11 语言考试，每条含来源、截止、要求、匹配标签                
+      18 -2. 🎯 **画像匹配引擎** — 输入学校/专业/GPA/目标地区，AI 计算各 
+         -资源的匹配度并推荐                                             
+      19 -3. 📄 **简历一键导入** — 解析 PDF/DOCX/TXT 简历自动填充学业画像
+      20 -4. 📅 **行动规划** — 基于匹配结果自动生成近期任务清单          
+      17 +1. 📚 **294 条硕士项目库** — 覆盖国内（大陆）100 + 境外（港澳及
+         +海外）194，共 150 条可计算的录取条件（GPA/语言/GRE/专业/量化） 
+         +，含来源、截止、核验状态                                       
+      18 +2. 📚 **101 条拓展资源库** — 覆盖 31 科研项目、22 竞赛、37 实习
+         +、11 语言考试，每条含来源、截止、要求、匹配标签                
+      19 +3. 🎯 **双层匹配引擎（v3.0）** — 第一层 A/B/C/X 适配性判断 + 第
+         +二层五维竞争力评分，适配优先排序，输入学校/专业/GPA/目标地区即 
+         +可推荐                                                         
+      20 +4. 📄 **简历/成绩单一键导入** — 解析 PDF/DOCX/TXT 简历自动填充 
+         +学业画像，解析成绩单自动提取课程                               
+      21 +5. 📅 **行动规划与竞争力分析** — 基于匹配结果生成任务清单，六维
+         +雷达对比差距并给背景提升建议                                   
+      22  
+      23  **不做什么：**
+      24  - ❌ 不输出录取概率（数据集中无 ML 标签）
+     ...
+      29  
+      30  ### 方式 A：GitHub Pages（推荐，需仓库管理员开启一次）
+      31  
+      31 -开启后固定网址：**https://arianatan521-cmd.github.io/ai-**     
+      32 +开启后固定网址：**https://arianatan521-cmd.github.io/AI-Academi
+         +c-Planner-Team/**（以仓库 Settings → Pages 实际显示为准）      
+      33  
+      34  开启步骤（仓库 owner 操作，只需一次）：
+      34 -1. 打开 https://github.com/arianatan521-cmd/ai-/settings/pages 
+      35 +1. 打开 https://github.com/arianatan521-cmd/AI-Academic-Planner
+         +-Team/settings/pages                                           
+      36  2. **Source** 选择 `GitHub Actions`
+      36 -3. 到 https://github.com/arianatan521-cmd/ai-/actions 点 `Deplo
+         -y app to GitHub Pages` → `Run workflow`                        
+      37 +3. 到 https://github.com/arianatan521-cmd/AI-Academic-Planner-T
+         +eam/actions 点 `Deploy app to GitHub Pages` → `Run workflow`   
+      38  4. 等 1 分钟后访问上面的网址
+      39  
+      39 -> 仓库里已内置 `.github/workflows/pages.yml`，之后每次改 `app/`
+         - 并 push 会自动重新部署。                                      
+      40 +> 仓库里已内置 `.github/workflows/pages.yml`（部署 `app/` 目录 
+         +），之后每次改 `app/` 并 push 会自动重新部署。                 
+      41 +> 注意：Pages 是**静态托管**，能浏览项目库/资源库/匹配（数据来 
+         +自 index.html 内嵌副本）；简历解析、成绩单解析、导入导出、AI 顾
+         +问需要本地 Python 服务（见第 6 节）。                          
+      42  
+      43  ### 方式 B：htmlpreview 即时预览（现在就能用，无需任何设置）
+      44  
+      45  打开这个链接即可直接看到网页：
+      46  
+      45 -**https://htmlpreview.github.io/?https://github.com/arianatan52
+         -1-cmd/ai-/blob/main/app/index.html**                           
+      47 +**https://htmlpreview.github.io/?https://github.com/arianatan52
+         +1-cmd/AI-Academic-Planner-Team/blob/main/app/index.html**      
+      48  
+      47 -> 该方式通过第三方代理渲染 GitHub 上的原始 HTML。项目库/资源库 
+         -数据已内嵌在 index.html 里；**AI 顾问、简历/成绩单解析、项目库 
+         -导入导出（含 Excel）全部在浏览器内运行**（AI 直连厂商 API，PDF 
+         -用 pdf.js，DOCX/Excel 用 JSZip / SheetJS），无需本地 Python。  
+      49 +> 该方式通过第三方代理渲染 GitHub 上的原始 HTML，浏览与匹配可用
+         +（数据来自内嵌副本）；简历解析、AI 顾问等依赖本地服务，此方式不
+         +可用。                                                         
+      50  
+      49 -### 方式 C：本地双击（功能最全的前端）                         
+      51 +### 方式 C：本地双击（快速预览前端）                           
+      52  
+      51 -下载 `app/index.html` 后双击打开即可。                         
+      53 +下载 `app/index.html` 后双击打开，即可浏览项目库/资源库/匹配（ 
+         +数据来自内嵌副本）。完整功能请按第 6 节启动本地服务。          
+      54  
+      55  ---
+      56  
+      57  ## 3. 目录结构
+      58  
+      59  ```
+      58 -ai-/                                                           
+      60 +AI-Academic-Planner-Team/                                      
+      61  ├── README.md                  # 本文件 — 项目说明与启动指南
+      62 +├── CLAUDE.md                  # 面向 AI 助手的开发说明（架构、
+         +红线、改代码约束）                                             
+      63 +├── DATA.md                    # 数据字段字典与质量核查文档    
+      64  ├── .gitignore                 # Git 忽略规则
+      65  ├── .env.example               # 环境变量模板（不含真实密钥）
+      62 -├── DATA.md                    # 数据字典与质量核查文档        
+      66  │
+      67  ├── app/                        # 🚀 主应用（最终交付版）
+      65 -│   ├── index.html              # 单页前端（内联 CSS/JS，内嵌 3
+         -01 项目 + 101 资源，双击即可用）                               
+      66 -│   ├── server.py               # 本地服务：简历解析 + 项目库导
+         -入导出 + AI 转发                                               
+      67 -│   ├── data/programs.json      # 301 条真实硕士项目           
+      68 -│   ├── data/resources_v2.json  # 101 条真实资源               
+      69 -│   └── 使用说明.md                                            
+      68 +│   ├── index.html              # 单页前端（内联 CSS/JS，内嵌 2
+         +94 项目 + 101 资源兜底副本）                                   
+      69 +│   ├── server.py               # 本地服务：简历/成绩单解析 +  
+         +项目库导入导出 + AI 转发                                       
+      70 +│   ├── requirements.txt        # Python 依赖（pypdf / python-d
+         +ocx / openpyxl）                                               
+      71 +│   ├── data/programs.json      # 294 条真实硕士项目（国内 100 
+         ++ 境外 194）                                                   
+      72 +│   ├── data/resources_v2.json  # 101 条真实拓展资源           
+      73 +│   ├── tests/match-engine.test.js  # 匹配算法 v3.0 单测（20 项
+         +，Node 运行）                                                  
+      74 +│   ├── vendor/                 # 离线 JS 库（jszip / pdf.js） 
+      75 +│   └── 使用说明.md             # 最终版用户手册（怎么用）     
+      76  │
+      71 -├── Pathfinder_AI_修改版_WorkBuddy/   # 🖥️ 早期版本（保留参考，
+         -功能少于 app/）                                                
+      72 -│   ├── index.html             # 单页前端（内联 CSS/JS，中英双 
+         -语）                                                           
+      73 -│   ├── server.py              # 简历解析本地服务（Python 3 标 
+         -准库）                                                         
+      74 -│   ├── requirements.txt       # Python 依赖（简历解析服务）   
+      75 -│   ├── 组员使用说明.md                                        
+      76 -│   ├── 交付说明_边界与使用指南.md                             
+      77 +├── Pathfinder_AI_修改版_WorkBuddy/   # 🖥️ 早期 v3 原型（历史保
+         +留，功能少于 app/，请以 app/ 为准）                            
+      78 +│   ├── index.html / server.py / requirements.txt              
+      79 +│   ├── 组员使用说明.md / 交付说明_边界与使用指南.md           
+      80  │   └── 测试简历/               # 测试用示例简历（已脱敏）
+      81  │
+      79 -├── data/                      # 📦 v2 资源数据库（4 大类 × 101
+         - 条）                                                          
+      82 +├── data/                      # 📦 拓展资源数据库（4 大类 × 10
+         +1 条，v4.2.0-submission-v2）                                   
+      83  │   ├── 科研/  数据/ 数据来源/  # 31 条科研项目
+      84  │   ├── 竞赛/  数据/ 数据来源/  # 22 条竞赛
+      85  │   ├── 实习/  数据/ 数据来源/  # 37 条实习
+     ...
+       87  │
+       88  ├── archive/                   # 🗄️ 归档目录（不删除，只移放）
+       89  │   ├── HTML原型迭代/           # 15 个历史 HTML（v1→最终版的
+           设计轨迹）
+       87 -│   └── 旧版server/server.py    # 根目录旧版简历解析服务（hash
+          - 与子目录版不同，保留参考）                                   
+       90 +│   └── 旧版server/server.py    # 根目录旧版简历解析服务（保留
+          +参考）                                                        
+       91  │
+       92  └── members/                   # 👥 组员个人工作区
+       93 +    ├── 成员1/过程记录/         # 简历导入修改说明            
+       94      └── 成员3/                 # 过程记录 / 交付物 / 待上传 三
+           栏
+       95  ```
+       96  
+       93 -**各文件用途：**                                              
+       97 +**关键文件用途：**                                            
+       98  
+       99  | 路径 | 用途 |
+      100  |------|------|
+       97 -| `Pathfinder_AI_修改版_WorkBuddy/index.html` | 主应用前端，直
+          -接双击打开即可使用大部分功能 |                                
+       98 -| `Pathfinder_AI_修改版_WorkBuddy/server.py` | 简历解析本地服 
+          -务（可选，需要时启动） |                                      
+       99 -| `data/科研/数据/all_resources.json` | 科研类资源 JSON（含 v2
+          - 归一化字段） |                                               
+      100 -| `data/竞赛/数据/all_resources.json` | 竞赛类资源 JSON |     
+      101 -| `data/实习/数据/all_resources.json` | 实习类资源 JSON |     
+      102 -| `data/语言考试/数据/all_resources.json` | 语言考试类资源 JSO
+          -N |                                                           
+      103 -| `DATA.md` | 完整字段字典、数据质量问题、版本决策记录 |      
+      104 -| `archive/HTML原型迭代/` | 15 个历史原型，完整展示从 chatgpt 
+          -第一版 到 Pathfinder_AI 修改版 的演化 |                       
+      105 -| `members/成员3/过程记录/` | AI 交互日志导出 + 迭代笔记 |    
+      106 -| `members/成员3/交付物/` | 最终提交的文件 |                  
+      101 +| `app/index.html` | 主应用前端（单文件，无构建），内嵌 294+10
+          +1 数据兜底副本 |                                              
+      102 +| `app/server.py` | 本地服务，完整功能必需（简历/成绩单解析、 
+          +导入导出、AI 转发） |                                         
+      103 +| `app/data/programs.json` | 硕士项目库（294 条），http 模式下
+          +优先加载此文件 |                                              
+      104 +| `app/data/resources_v2.json` | 拓展资源库（101 条） |       
+      105 +| `app/tests/match-engine.test.js` | 匹配算法单测，运行 `node 
+          +app/tests/match-engine.test.js` |                             
+      106 +| `data/*/数据/all_resources.json` | 各分类资源 JSON（v4.2.0-s
+          +ubmission-v2 归一化字段） |                                   
+      107 +| `DATA.md` | 完整字段字典、数据质量陷阱、D1–D17 规范化决策记 
+          +录 |                                                          
+      108 +| `CLAUDE.md` | 面向 AI 助手的架构说明与改代码约束 |          
+      109  
+      110  ## 4. 环境准备与依赖安装
+      111  
+     ...
+      114  | 组件 | 要求 |
+      115  |------|------|
+      116  | 操作系统 | Windows 10+ / macOS 12+ / Linux（已在 Windows + m
+           acOS 实测） |
+      115 -| Python | 3.10+（简历解析服务使用，标准库即可） |            
+      117 +| Python | 3.10+（本地服务使用） |                            
+      118 +| Node.js | 仅运行匹配算法单测时需要 |                        
+      119  | 浏览器 | Chrome / Edge / Firefox 最新版（推荐 Chromium 内核
+           ） |
+      120  
+      121  ### 安装命令
+      122  
+      123  ```bash
+      124  # 克隆仓库
+      122 -git clone https://github.com/arianatan521-cmd/ai-.git         
+      123 -cd ai-                                                        
+      125 +git clone https://github.com/arianatan521-cmd/AI-Academic-Plan
+          +ner-Team.git                                                  
+      126 +cd AI-Academic-Planner-Team                                   
+      127  
+      125 -# 简历解析服务（可选，仅在用上传简历功能时需要）              
+      126 -cd "Pathfinder_AI_修改版_WorkBuddy"                           
+      127 -python -m pip install -r requirements.txt -i https://pypi.tuna
+          -.tsinghua.edu.cn/simple                                       
+      128 +# 本地服务依赖（在 app/ 目录，简历解析 + 导入导出需要）       
+      129 +cd app                                                        
+      130 +python3 -m pip install -r requirements.txt -i https://pypi.tun
+          +a.tsinghua.edu.cn/simple                                      
+      131  
+      132  # 返回仓库根目录
+      133  cd ../
+      134  ```
+      135  
+      136 +> `app/requirements.txt` 依赖：`pypdf`（PDF 解析）、`python-do
+          +cx`（DOCX 解析）、`openpyxl`（xlsx 导入导出）。               
+      137 +                                                              
+      138  ## 5. API Key 配置说明
+      139  
+      140  ### 不需要任何 Key 也能用
+     ...
+      145  
+      146  把模型接到 AI 顾问上需要一把 Key，在网页里的 **左侧栏 → AI 设
+           置** 中配置：
+      147  
+      143 -1. **选择厂商**（下拉框，共 10 个预设）                       
+      148 +1. **选择厂商**（下拉框，共 10 个预设，均为 OpenAI 兼容格式） 
+      149     | 厂商 | Base URL（自动填充） |
+      150     |---|---|
+      151     | DeepSeek | `https://api.deepseek.com` |
+      152     | OpenAI | `https://api.openai.com` |
+      148 -   | Anthropic | `https://api.anthropic.com/v1` |             
+      153 +   | Anthropic（兼容模式） | `https://api.anthropic.com/v1` | 
+      154     | 通义千问 | `https://dashscope.aliyuncs.com/compatible-mod
+           e/v1` |
+      155     | 智谱清言 | `https://open.bigmodel.cn/api/paas/v4` |
+      156     | Kimi 月之暗面 | `https://api.moonshot.cn/v1` |
+     ...
+      163  3. **只填 API Key** — Base URL 已自动填好且锁定，不用手动输入
+      164  4. 点 **保存** → **测试连接**
+      165  
+      161 -> 🔐 **密钥安全**：Key 只写入运行 `server.py` 那台机器的 `.env
+          -` 文件，不会回传浏览器、不进 localStorage、不打印日志。       
+      166 +> 🔐 **密钥安全**：Key 只写入运行 `server.py` 那台机器的 `app/
+          +.env` 文件（变量名 `DEEPSEEK_API_KEY`），不会回传浏览器、不进 
+          +localStorage、不打印日志。Base URL 与模型名存在 `app/.ai-confi
+          +g.json`（不含密钥）。                                         
+      167  
+      168  ### 也支持手动写 .env
+      169  
+      170  ```env
+      171  DEEPSEEK_API_KEY=你的密钥
+      167 -# 或使用 .env.example 里的变量名                              
+      172  ```
+      173  
+      174 +（复制 `app/.env.example` 为 `app/.env` 再填入即可；变量名沿用
+          + `DEEPSEEK_API_KEY`，实际用于任意 OpenAI 兼容厂商。）         
+      175  
+      176  ### 安全红线
+      177  
+     ...
+      179  - ❌ **严禁**在代码中硬编码 API Key（如 `sk-` 开头的密钥字符串
+           ）
+      180  - ✅ 只能提交不含真实密钥的 `.env.example`
+      181  
+      177 -## 6. 启动方式与测试样例                                      
+      182 +## 6. 启动方式                                                
+      183  
+      179 -### 启动方式                                                  
+      184 +### 方式 A：完整功能（推荐）                                  
+      185  
+      181 -**方式 A：最简便 — 直接双击打开前端**                         
+      182 -```                                                           
+      183 -双击 Pathfinder_AI_修改版_WorkBuddy/index.html                
+      184 -```                                                           
+      185 -即可使用全部功能（画像填写、项目匹配、对比、行动规划），**除" 
+          -上传简历"外**。                                               
+      186 -                                                              
+      187 -**方式 B：完整功能（含简历上传）**                            
+      186  ```bash
+      189 -cd "Pathfinder_AI_修改版_WorkBuddy"                           
+      190 -python server.py                                              
+      191 -# 浏览器打开 http://127.0.0.1:8765                            
+      187 +cd app                                                        
+      188 +python3 server.py                                             
+      189 +# 浏览器打开终端打印的网址（默认 http://127.0.0.1:8765）      
+      190  ```
+      193 -端口被占用时自动顺延至 8766–8770，以终端打印为准。            
+      191  
+      195 -### 最小测试样例                                              
+      192 +端口被占用时自动顺延至 8766–8768，以终端打印为准。此方式下简历
+          +解析、成绩单解析、项目库导入导出、AI 顾问全部可用。           
+      193  
+      197 -**样例 1：画像匹配（不启动服务）**                            
+      194 +### 方式 B：只浏览/匹配（不用装环境）                         
+      195  
+      199 -1. 双击打开 `index.html`                                      
+      200 -2. 左侧导航点击"学业快照" → "编辑画像"                        
+      201 -3. 填写：                                                     
+      202 -   - 当前学校：中山大学                                       
+      203 -   - 本科专业：经济学                                         
+      204 -   - 当前年级：大三                                           
+      205 -   - GPA：3.85 / 4.0                                          
+      206 -   - 目标学位：授课型硕士                                     
+      207 -   - 目标地区：英国、美国                                     
+      208 -   - 感兴趣领域：经济与金融                                   
+      209 -4. 点击右上角"匹配项目"按钮                                   
+      210 -5. **预期输出**：推荐列表出现 LSE MSc Economics、华威大学 MSc 
+          -Finance 等匹配项目，每条带 AI 匹配度百分比和 deadline         
+      196 +双击打开 `app/index.html`，即可浏览项目库、资源库、画像匹配、 
+          +对比、行动规划（数据来自内嵌副本）。**简历解析、成绩单解析、导
+          +入导出、AI 顾问需方式 A。**                                   
+      197  
+      212 -**样例 2：简历解析（启动服务后）**                            
+      198 +> 详细的分步操作说明见 `app/使用说明.md`。                    
+      199  
+      214 -1. 在 `Pathfinder_AI_修改版_WorkBuddy/测试简历/` 目录下选择任 
+          -一测试简历                                                    
+      215 -2. 打开前端 → 学业画像 → 点击"上传简历"                       
+      216 -3. 选择测试简历文件                                           
+      217 -4. **预期输出**：系统自动识别学校/专业/GPA/语言分数等 9 个字段
+          -，显示为可编辑预览，确认后写入画像                            
+      200 +### 运行匹配算法单测                                          
+      201  
+      219 -**边界测试：**                                                
+      202 +```bash                                                       
+      203 +node app/tests/match-engine.test.js                           
+      204 +```                                                           
+      205  
+      221 -| 测试 | 操作 | 预期表现 |                                    
+      222 -|------|------|---------|                                     
+      223 -| 缺项画像 | 只填学校，跳过其他必填 | 系统红色提示缺失字段，跳
+          -转到对应位置 |                                                
+      224 -| GPA 超满分 | 填 GPA 3.99 / 4.0 | 系统拦截并提示 "GPA 不得超 
+          -过满分制" |                                                   
+      225 -| 对比 5 个项目 | 在匹配页勾选 5 个 | 系统拒绝，提示"最多对比 
+          -4 个"并恢复未选 |                                             
+      206 +预期输出 20 项全部 PASS，并打印 v2/v2.5/v3.0 对比指标。       
+      207  
+      208  ---
+      209  
+      210  ## 数据版本说明
+      211  
+      231 -**当前版本：v4.2.0-submission-v2** — 101 条资源，4 大类，所有 
+          -记录通过 Schema 校验，无空值 required 字段。                  
+      212 +| 数据 | 版本 | 记录数 | 说明 |                               
+      213 +|------|------|--------|------|                               
+      214 +| 硕士项目库 | 本地核查版 2.0 | **294**（国内 100 + 境外 194）
+          + | 150 条录取条件，全部 Master，核验状态 Verified |           
+      215 +| 拓展资源库 | v4.2.0-submission-v2 | **101**（科研 31 / 竞赛 
+          +22 / 实习 37 / 语言 11） | 所有记录通过 Schema 校验 |         
+      216  
+      233 -| 类别 | 记录数 | 数据来源数 |                                
+      234 -|------|--------|-----------|                                 
+      235 -| 科研（RES） | 31 | 5 批快照 |                               
+      236 -| 竞赛（COM） | 22 | 5 批快照 |                               
+      237 -| 实习（INT） | 37 | 5 批快照 |                               
+      238 -| 语言考试（LANG） | 11 | 4 批快照 |                          
+      239 -| **合计** | **101** | **—** |                                
+      240 -                                                              
+      217  详细字段字典、数据质量问题和版本迭代决策请见 [`DATA.md`](./DAT
+           A.md)。
+      218  
+      219  ## 评审说明
+     ...
+      224  |------|---------|
+      225  | ① 问题意识与价值（25分） | 商科研究生申请真实场景，同学/学长
+           经历支撑 |
+      226  | ② 人机协作过程（40分） | 完整 AI 交互日志在个人提交中 |
+      251 -| ③ 核心任务效果（15分） | 101 条数据可追溯来源，标注可靠度 A/
+          -B |                                                           
+      227 +| ③ 核心任务效果（15分） | 294 项目 + 101 资源可追溯来源，标注
+          +可靠度 A/B |                                                  
+      228  | ④ 他人可用性（15分） | 本 README + .env.example + .gitignore
+            + 一键启动 |
+      229  | ⑤ 试用验证（15分） | 两位非组员试用反馈在个人/小组表单中 |
+
+  Thought for 2s (ctrl+o to expand)
+
+⏺ Write(.env.example)
+  ⎿  Added 6 lines, removed 9 lines
+       1  # AI Academic Planner — 环境变量示例
+       2 -# 复制此文件为 .env，填入你自己的凭据。切勿将 .env 提交到仓库。
+       2 +# 复制为 app/.env（server.py 同目录），填入你自己的凭据。切勿将
+         + .env 提交到仓库（.gitignore 已排除）。                        
+       3  
+       4 -# 大模型 API 配置（供后端调用）                                
+       5 -# 支持 OpenAI 兼容格式（DeepSeek、智谱、通义等）               
+       6 -LLM_API_KEY=sk-your-api-key-here                               
+       7 -LLM_BASE_URL=https://api.deepseek.com/v1                       
+       8 -LLM_MODEL_NAME=deepseek-chat                                   
+       9 -                                                               
+      10 -# 服务端口（可选，默认 8765）                                  
+      11 -PORT=8765                                                      
+       4 +# AI 顾问用的大模型 API Key（OpenAI 兼容端点，任意厂商）。     
+       5 +# 变量名沿用 DEEPSEEK_API_KEY；server.py 只读取这一个变量作为 A
+         +uthorization: Bearer 密钥。                                    
+       6 +# 也可在网页「AI 设置」里填写，同样写入本文件。                
+       7 +# Base URL 与模型名不在这里配置，保存在 app/.ai-config.json（由
+         +网页「AI 设置」自动生成，不含密钥）。                          
+       8 +DEEPSEEK_API_KEY=sk-your-api-key-here                          
+
+  Thought for 5s (ctrl+o to expand)
+
+⏺ Update(DATA.md)
+  ⎿  Added 2 lines
+       6  > 核查方式：逐文件读取 JSON / CSV / Schema / Provenance / 变更
+          日志；只读，未修改任何原始数据。  
+       7  > 标记约定：**[实测]** = 直接从文件读取或统计得到；**[推断]** =
+           基于字段值按规则推导；**[待确认]** = 现有数据无法确认，需人工
+          决策或外部核验。
+       8  
+       9 +> **本仓库路径对照（2026-12-16 更新）**：本文档的字段字典（§4）
+         +、数据质量陷阱（§5）、人工决策记录（§8 D1–D17）与验证声明（§10 
+         +）仍是权威，继续适用。但 §1/§2 中提到的 `AI_Academic_Planner_Fi
+         +nal_Submission`、`history-resources/final_master`、`AI_Academic
+         +_Planner_Final_Accepted`、`data/master` 等路径是**核查时的飞书 
+         +导出工作目录，不在本仓库内**。本仓库实际数据位于 `data/<分类>/ 
+         +数据/`（业务数据，v4.2.0-submission-v2）与 `data/<分类>/数据来 
+         +源/`（溯源与快照）。下文 `version_basis` 即 v4.1.0-submission，
+         +规范化产出即 v4.2.0-submission-v2。                            
+      10 +                                                               
+      11  > **2026-12-05 已拍板（摘要）**：D1 数据集定位为科研/竞赛/实习/
+          语言考试的拓展性数据库；D2 正式提交版为 `AI_Academic_Planner_Fi
+          nal_Submission`（4 个独立子包，v4.1.0-submission），`history-re
+          sources/final_master` 为完整母版；`AI_Academic_Planner_Final_Ac
+          cepted`、`data/master` 等为过程文件。Accepted 与 Submission 仅 
+          `LANG-004` 的 `fee`/`fee_currency`/`verification_notes` 不同。
+          完整决策见 §8。
+      12  
+      13  ---
+
+  Thought for 8s (ctrl+o to expand)
+
+⏺ Update(DATA.md)
+  ⎿  Added 1 line
+      47  
+      48  | 角色 | 路径 | 说明 |
+      49  |---|---|---|
+      50 +| **本仓库实际数据（v4.2.0-submission-v2）** | `data/<科研\|竞 
+         +赛\|实习\|语言考试>/数据/` | 业务数据：`all_resources.json`/`al
+         +l_resources.csv`、分类 JSON、`schema.json`、`manifest.json`；` 
+         +数据来源/` 为 `provenance.json` 与快照。上表其余为核查时的外部 
+         +工作目录，不在本仓库内 |                                       
+      51  | **正式提交版（D2）** | `...\AI_Academic_Planner_Final_Submiss
+          ion\` | v4.1.0-submission；4 个独立子包：科研 31、竞赛 22、实习
+           37、语言考试 11；每包可单独上传 |
+      52  | **完整母版** | `...\history-resources\final_master\` | v4.1.0
+          -submission；101 条全量；与 Submission 四包并集逐条相同 [实测] 
+          |
+      53  | 本次核查对象 / 过程文件 | `...\history-resources\AI_Academic_
+          Planner_Final_Accepted\` | v4.0.0-accepted；与 Submission 仅 `L
+          ANG-004` 的 3 个字段不同 [实测] |
+
+  Thought for 2s (ctrl+o to expand)
+
+⏺ Write(CLAUDE.md)
+  ⎿  Wrote 98 lines to CLAUDE.md
+      1 # CLAUDE.md — 项目开发与协作说明（面向 AI 助手）
+      3 > 本文档面向在本仓库工作的 AI 编码助手（Claude Code 或其他 Coding
+         Agent），语言通用、不依赖特定工具。人类读者请优先看 `README.md`
+      4 
+      5 ## 1. 项目是什么
+      7 AI Academic Planner：面向商科（经济/金融/管理/会计）本科生的研究
+        生申请智能规划工具。中山大学岭南学院《经济金融 AI 智能体设计与开
+      8 
+      9 核心交付在 `app/`：单文件前端 + 本地 Python 服务 + 静态 JSON 数据
+        户数据存在浏览器 localStorage，API Key 存在本地 `.env`。
+     … +154 lines (ctrl+o to expand)
+
+  Thought for 13s, searched for 1 pattern (ctrl+o to expand)
+
+⏺ 阶段 1 + 2 已完成，共改动/新建 4
+  个文件。全部改动基于代码与数据的实测，未虚构。
+
+  已完成
+
+  文件: README.md
+  操作: 重写
+  核心修正: 仓库名 ai-→AI-Academic-Planner-Team（Pages/clone/htmlpreview 三处
+  URL）；项目数 301→294（国内 100 + 境外 194）；「内嵌 301 项目、双击即可用」→
+  改为「内嵌 294+101 兜底副本，双击可浏览/匹配，完整功能需
+  server.py」；启动方式从旧版 Pathfinder 统一到 app/；补 openpyxl
+  依赖、测试运行命令、CLAUDE.md/tests/ 目录说明
+  ────────────────────────────────────────
+  文件: .env.example
+  操作: 重写
+  核心修正: 删除失效的 LLM_*/PORT，只保留 DEEPSEEK_API_KEY（server.py
+  实际读取的唯一变量），注明 baseUrl/model 存 .ai-config.json
+  ────────────────────────────────────────
+  文件: DATA.md
+  操作: 定点增补
+  核心修正: 头部新增「本仓库路径对照」说明 + §1.1 表格首行指向仓库内
+  data/<分类>/数据/（v4.2.0-submission-v2）；正文字段字典/质量陷阱/D1–D17  
+  决策未动
+  ────────────────────────────────────────
+  文件: CLAUDE.md
+  操作: 新建
+  核心修正: 架构、模块关系、数据加载真相、运行/测试命令、匹配引擎 v3.0
+  改代码约束、数据「只增不改」约定、安全红线、协作规范指引
+
+  需要你留意的一点（影响阶段 3）
+
+  我在核实数据加载时发现 app/使用说明.md 里一句与当前代码不符：「直接双击
+  index.html……资源库数据也不会加载」。实际 index.html 内嵌了完整的 294+101
+  兜底副本，双击是能加载的——只是简历/成绩单解析、导入导出、AI
+  顾问不可用。这句属于阶段 3（使用说明微调）范围，我暂未改动，届时会一并修正。
+
+  顺带发现（不在本次范围，建议后续处理）
+
+  app/.ai-config.json（存 baseUrl/model，不含密钥）目前未被 .gitignore 
+  覆盖——组员跑一次「AI 设置」就会在本地生成，有随提交混入的风险。建议在阶段 3 把
+  .ai-config.json 加进 .gitignore。已在 CLAUDE.md §8 标注了这条。
+
+  待确认项（此前标记，仍未解决）
+
+  1. 项目数 294 vs 301：我按 programs.json 实测与 _meta（programCount: 
+     294、source: 国内 100 + 境外 194）改成了 294。若你们飞书全量其实是 301（有
+     7 条尚未同步进仓库），需再核对数据来源。
+  2. Pages 实际域名：按仓库名推的
+     https://arianatan521-cmd.github.io/AI-Academic-Planner-Team/，README
+     里已注明「以 Settings → Pages 实际显示为准」。
+
+  当前改动在 docs/readme-claude 分支，未提交。需要我继续做阶段
+  3（CONTRIBUTING.md + 使用说明微调 + .ai-config.json 进
+  .gitignore），还是先提交这批改动？
+
+✻ Cogitated for 4m 22s · done 星期三 22:44
+※ recap: You're auditing and fixing the project docs. I finished Stage 1+2: rewrote README and .env.example, updated DATA.md paths, and created CLAUDE.md, all on branch docs/readme-claude. Next: commit this batch or start Stage 3. (disable recaps in /config)
+
+❯ 继续改动吧 然后你告诉我你做了什么                                             
+
+  Thought for 2m 33s, searched for 2 patterns, read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ I found a critical correction while checking the git history — the app was
+  refactored on 12-15 to a dual-mode (server-first, pure-frontend fallback)
+  architecture, which invalidates several statements I made last turn. Let me
+  verify and then fix everything correctly.
+
+  The current truth (from app/index.html):
+  - AI 顾问: tries server.py (/api/ai/*) first, else browser-direct (BYOK key →
+    localStorage).
+  - 简历/成绩单解析: on localhost tries /api/parse-resume, else browser 
+    pdf.js/jszip (.doc only works via server on macOS).
+  - 导入导出: 纯前端 SheetJS（server.py 的 /api/programs/import|export
+    已被前端弃用，是遗留死代码）。
+
+  So the app works without server.py in most cases. My last-turn
+  README/CLAUDE.md over-stated "必须 server.py". Let me correct everything.
+
+⏺ Write(README.md)
+  ⎿  Added 62 lines, removed 74 lines
+      16  **做什么：**
+      17  1. 📚 **294 条硕士项目库** — 覆盖国内（大陆）100 + 境外（港澳及
+          海外）194，共 150 条可计算的录取条件（GPA/语言/GRE/专业/量化）
+          ，含来源、截止、核验状态
+      18  2. 📚 **101 条拓展资源库** — 覆盖 31 科研项目、22 竞赛、37 实习
+          、11 语言考试，每条含来源、截止、要求、匹配标签
+      19 -3. 🎯 **双层匹配引擎（v3.0）** — 第一层 A/B/C/X 适配性判断 + 第
+         -二层五维竞争力评分，适配优先排序，输入学校/专业/GPA/目标地区即 
+         -可推荐                                                         
+      20 -4. 📄 **简历/成绩单一键导入** — 解析 PDF/DOCX/TXT 简历自动填充 
+         -学业画像，解析成绩单自动提取课程                               
+      19 +3. 🎯 **双层匹配引擎（v3.0）** — 第一层 A/B/C/X 适配性判断 + 第
+         +二层五维竞争力评分，适配优先排序                               
+      20 +4. 📄 **简历/成绩单一键导入** — 解析 PDF/DOCX/TXT 简历自动填充 
+         +画像，解析成绩单自动提取课程                                   
+      21  5. 📅 **行动规划与竞争力分析** — 基于匹配结果生成任务清单，六维
+          雷达对比差距并给背景提升建议
+      22  
+      23 +> 以上功能**纯前端即可用**（双击 / GitHub Pages / htmlpreview  
+         +打开均可）；本地 Python 服务是**可选增强**（见 §6）。          
+      24 +                                                               
+      25  **不做什么：**
+      26  - ❌ 不输出录取概率（数据集中无 ML 标签）
+      27  - ❌ 不替代学校官网（所有信息标注来源，以官方为准）
+      28  - ❌ 不申请任何账号或代为提交申请材料
+      29  
+      28 -## 2. 在线访问（不用装任何环境）                               
+      30 +## 2. 在线访问（无需安装）                                     
+      31  
+      32 +本项目为「纯前端优先」架构：单文件 HTML + 内嵌数据副本，**不需 
+         +要安装任何环境即可用**。本地 `server.py` 只在需要「AI 免跨域转 
+         +发」「旧 .doc 简历解析」「读取最新 data/*.json」时才有用（见 §6
+         +）。                                                           
+      33 +                                                               
+      34  ### 方式 A：GitHub Pages（推荐，需仓库管理员开启一次）
+      35  
+      36  开启后固定网址：**https://arianatan521-cmd.github.io/AI-Academi
+          c-Planner-Team/**（以仓库 Settings → Pages 实际显示为准）
+     ...
+      41  3. 到 https://github.com/arianatan521-cmd/AI-Academic-Planner-T
+          eam/actions 点 `Deploy app to GitHub Pages` → `Run workflow`
+      42  4. 等 1 分钟后访问上面的网址
+      43  
+      40 -> 仓库里已内置 `.github/workflows/pages.yml`（部署 `app/` 目录 
+         -），之后每次改 `app/` 并 push 会自动重新部署。                 
+      41 -> 注意：Pages 是**静态托管**，能浏览项目库/资源库/匹配（数据来 
+         -自 index.html 内嵌副本）；简历解析、成绩单解析、导入导出、AI 顾
+         -问需要本地 Python 服务（见第 6 节）。                          
+      44 +> 仓库已内置 `.github/workflows/pages.yml`（部署 `app/` 目录） 
+         +，改 `app/` push 后自动重新部署。                              
+      45  
+      43 -### 方式 B：htmlpreview 即时预览（现在就能用，无需任何设置）   
+      46 +### 方式 B：htmlpreview 即时预览（无需任何设置）               
+      47  
+      45 -打开这个链接即可直接看到网页：                                 
+      46 -                                                               
+      48  **https://htmlpreview.github.io/?https://github.com/arianatan52
+          1-cmd/AI-Academic-Planner-Team/blob/main/app/index.html**
+      49  
+      49 -> 该方式通过第三方代理渲染 GitHub 上的原始 HTML，浏览与匹配可用
+         -（数据来自内嵌副本）；简历解析、AI 顾问等依赖本地服务，此方式不
+         -可用。                                                         
+      50 +> 通过第三方代理渲染 GitHub 原始 HTML，功能与 Pages 相同。     
+      51  
+      51 -### 方式 C：本地双击（快速预览前端）                           
+      52 +### 方式 C：本地双击                                           
+      53  
+      53 -下载 `app/index.html` 后双击打开，即可浏览项目库/资源库/匹配（ 
+         -数据来自内嵌副本）。完整功能请按第 6 节启动本地服务。          
+      54 +下载 `app/index.html` 后双击打开即可，无需任何环境。           
+      55  
+      56  ---
+      57  
+     ...
+      61  AI-Academic-Planner-Team/
+      62  ├── README.md                  # 本文件 — 项目说明与启动指南
+      63  ├── CLAUDE.md                  # 面向 AI 助手的开发说明（架构、
+          红线、改代码约束）
+      64 +├── CONTRIBUTING.md            # 团队协作规范                  
+      65 +├── CHANGELOG.md               # 版本演进记录                  
+      66  ├── DATA.md                    # 数据字段字典与质量核查文档
+      67  ├── .gitignore                 # Git 忽略规则
+      68  ├── .env.example               # 环境变量模板（不含真实密钥）
+      69  │
+      70  ├── app/                        # 🚀 主应用（最终交付版）
+      71  │   ├── index.html              # 单页前端（内联 CSS/JS，内嵌 2
+          94 项目 + 101 资源兜底副本）
+      69 -│   ├── server.py               # 本地服务：简历/成绩单解析 +  
+         -项目库导入导出 + AI 转发                                       
+      70 -│   ├── requirements.txt        # Python 依赖（pypdf / python-d
+         -ocx / openpyxl）                                               
+      72 +│   ├── server.py               # 可选本地服务：AI 转发 + 简历 
+         +解析（含 .doc）+ 托管数据                                      
+      73 +│   ├── requirements.txt        # 本地服务依赖（pypdf / python-
+         +docx / openpyxl）                                              
+      74  │   ├── data/programs.json      # 294 条真实硕士项目（国内 100 
+          + 境外 194）
+      75  │   ├── data/resources_v2.json  # 101 条真实拓展资源
+      76  │   ├── tests/match-engine.test.js  # 匹配算法 v3.0 单测（20 项
+          ，Node 运行）
+      77  │   ├── vendor/                 # 离线 JS 库（jszip / pdf.js）
+      78  │   └── 使用说明.md             # 最终版用户手册（怎么用）
+      79  │
+      77 -├── Pathfinder_AI_修改版_WorkBuddy/   # 🖥️ 早期 v3 原型（历史保
+         -留，功能少于 app/，请以 app/ 为准）                            
+      78 -│   ├── index.html / server.py / requirements.txt              
+      79 -│   ├── 组员使用说明.md / 交付说明_边界与使用指南.md           
+      80 -│   └── 测试简历/               # 测试用示例简历（已脱敏）     
+      81 -│                                                              
+      80 +├── Pathfinder_AI_修改版_WorkBuddy/   # 🖥️ 早期 v3 原型（历史保
+         +留，请以 app/ 为准）                                           
+      81  ├── data/                      # 📦 拓展资源数据库（4 大类 × 10
+          1 条，v4.2.0-submission-v2）
+      83 -│   ├── 科研/  数据/ 数据来源/  # 31 条科研项目                
+      84 -│   ├── 竞赛/  数据/ 数据来源/  # 22 条竞赛                    
+      85 -│   ├── 实习/  数据/ 数据来源/  # 37 条实习                    
+      86 -│   └── 语言考试/ 数据/数据来源/ # 11 条语言考试               
+      87 -│                                                              
+      88 -├── archive/                   # 🗄️ 归档目录（不删除，只移放） 
+      89 -│   ├── HTML原型迭代/           # 15 个历史 HTML（v1→最终版的设
+         -计轨迹）                                                       
+      90 -│   └── 旧版server/server.py    # 根目录旧版简历解析服务（保留 
+         -参考）                                                         
+      91 -│                                                              
+      92 -└── members/                   # 👥 组员个人工作区             
+      93 -    ├── 成员1/过程记录/         # 简历导入修改说明             
+      94 -    └── 成员3/                 # 过程记录 / 交付物 / 待上传 三 
+         -栏                                                             
+      82 +├── archive/                   # 🗄️ 归档目录（15 个 HTML 原型 +
+         + 旧 server，不删除）                                           
+      83 +└── members/                   # 👥 组员个人工作区（成员1、成员
+         +3）                                                            
+      84  ```
+      85  
+      86  **关键文件用途：**
+     ...
+       88  | 路径 | 用途 |
+       89  |------|------|
+       90  | `app/index.html` | 主应用前端（单文件，无构建），内嵌 294+10
+           1 数据兜底副本 |
+      102 -| `app/server.py` | 本地服务，完整功能必需（简历/成绩单解析、 
+          -导入导出、AI 转发） |                                         
+       91 +| `app/server.py` | 可选本地服务（AI 转发免跨域、.doc 解析、托
+          +管 data/*.json） |                                            
+       92  | `app/data/programs.json` | 硕士项目库（294 条），http 模式下
+           优先加载此文件 |
+       93  | `app/data/resources_v2.json` | 拓展资源库（101 条） |
+       94  | `app/tests/match-engine.test.js` | 匹配算法单测，运行 `node 
+           app/tests/match-engine.test.js` |
+      106 -| `data/*/数据/all_resources.json` | 各分类资源 JSON（v4.2.0-s
+          -ubmission-v2 归一化字段） |                                   
+       95  | `DATA.md` | 完整字段字典、数据质量陷阱、D1–D17 规范化决策记
+           录 |
+       96  | `CLAUDE.md` | 面向 AI 助手的架构说明与改代码约束 |
+       97  
+       98  ## 4. 环境准备与依赖安装
+       99  
+      112 -### 环境要求                                                  
+      100 +### 纯前端（推荐先试）—— 无任何依赖                           
+      101  
+      114 -| 组件 | 要求 |                                               
+      115 -|------|------|                                               
+      116 -| 操作系统 | Windows 10+ / macOS 12+ / Linux（已在 Windows + m
+          -acOS 实测） |                                                 
+      117 -| Python | 3.10+（本地服务使用） |                            
+      118 -| Node.js | 仅运行匹配算法单测时需要 |                        
+      119 -| 浏览器 | Chrome / Edge / Firefox 最新版（推荐 Chromium 内核 
+          -） |                                                          
+      102 +只需一个现代浏览器（Chrome / Edge / Firefox），双击 `app/index
+          +.html` 或用 §2 的在线方式打开即可。                           
+      103  
+      121 -### 安装命令                                                  
+      104 +### 本地服务（可选，增强功能）                                
+      105  
+      106 +| 组件 | 要求 | 何时需要 |                                    
+      107 +|------|------|----------|                                    
+      108 +| Python 3.10+ | 仅运行 `app/server.py` 时 | AI 免跨域转发、旧
+          + `.doc` 简历解析（macOS）、读最新 `data/*.json` |             
+      109 +| Node.js | 仅运行匹配算法单测时 | 开发时 |                   
+      110 +                                                              
+      111  ```bash
+      112  # 克隆仓库
+      113  git clone https://github.com/arianatan521-cmd/AI-Academic-Plan
+           ner-Team.git
+      114  cd AI-Academic-Planner-Team
+      115  
+      128 -# 本地服务依赖（在 app/ 目录，简历解析 + 导入导出需要）       
+      116 +# 本地服务依赖（可选，在 app/ 目录）                          
+      117  cd app
+      118  python3 -m pip install -r requirements.txt -i https://pypi.tun
+           a.tsinghua.edu.cn/simple
+      131 -                                                              
+      132 -# 返回仓库根目录                                              
+      119  cd ../
+      120  ```
+      121  
+      136 -> `app/requirements.txt` 依赖：`pypdf`（PDF 解析）、`python-do
+          -cx`（DOCX 解析）、`openpyxl`（xlsx 导入导出）。               
+      122 +> `app/requirements.txt`：`pypdf`（PDF）、`python-docx`（DOCX 
+          +）、`openpyxl`（xlsx 导入导出——历史遗留，见 §6 备注）。       
+      123  
+      124  ## 5. API Key 配置说明
+      125  
+      126  ### 不需要任何 Key 也能用
+      127  
+      142 -项目库浏览、画像匹配、行动规划、资源检索**全部在前端本地完成**
+          -，不调用任何外部 API，无需 Key。                              
+      128 +项目库浏览、画像匹配、行动规划、资源检索、简历/成绩单解析、导 
+          +入导出**全部无需 Key**。                                      
+      129  
+      130  ### AI 顾问（可选）需要填写 Key
+      131  
+      146 -把模型接到 AI 顾问上需要一把 Key，在网页里的 **左侧栏 → AI 设 
+          -置** 中配置：                                                 
+      132 +AI 顾问支持 **10 个预设厂商**（均为 OpenAI 兼容格式），在 **左
+          +侧栏 → AI 设置** 中配置：                                     
+      133  
+      148 -1. **选择厂商**（下拉框，共 10 个预设，均为 OpenAI 兼容格式） 
+      149 -   | 厂商 | Base URL（自动填充） |                            
+      150 -   |---|---|                                                  
+      151 -   | DeepSeek | `https://api.deepseek.com` |                  
+      152 -   | OpenAI | `https://api.openai.com` |                      
+      153 -   | Anthropic（兼容模式） | `https://api.anthropic.com/v1` | 
+      154 -   | 通义千问 | `https://dashscope.aliyuncs.com/compatible-mod
+          -e/v1` |                                                       
+      155 -   | 智谱清言 | `https://open.bigmodel.cn/api/paas/v4` |      
+      156 -   | Kimi 月之暗面 | `https://api.moonshot.cn/v1` |           
+      157 -   | 豆包 | `https://ark.cn-beijing.volces.com/api/v3` |      
+      158 -   | SiliconFlow | `https://api.siliconflow.cn/v1` |          
+      159 -   | **MiniMax 海螺** | `https://api.minimaxi.com/v1`（海外用 
+          -`https://api.minimax.io/v1`） |                               
+      160 -   | Custom 自定义 | 手动填写 |                               
+      134 +| 厂商 | Base URL（自动填充） |                               
+      135 +|---|---|                                                     
+      136 +| DeepSeek | `https://api.deepseek.com` |                     
+      137 +| OpenAI | `https://api.openai.com` |                         
+      138 +| Anthropic（兼容模式） | `https://api.anthropic.com/v1` |    
+      139 +| 通义千问 | `https://dashscope.aliyuncs.com/compatible-mode/v
+          +1` |                                                          
+      140 +| 智谱清言 | `https://open.bigmodel.cn/api/paas/v4` |         
+      141 +| Kimi 月之暗面 | `https://api.moonshot.cn/v1` |              
+      142 +| 豆包 | `https://ark.cn-beijing.volces.com/api/v3` |         
+      143 +| SiliconFlow | `https://api.siliconflow.cn/v1` |             
+      144 +| MiniMax 海螺 | `https://api.minimaxi.com/v1`（海外用 `https:
+          +//api.minimax.io/v1`） |                                      
+      145 +| Custom 自定义 | 手动填写 |                                  
+      146  
+      162 -2. **选择模型**（下拉框自动跟随厂商切换）                     
+      163 -3. **只填 API Key** — Base URL 已自动填好且锁定，不用手动输入 
+      164 -4. 点 **保存** → **测试连接**                                 
+      147 +### Key 存在哪里（取决于打开方式）                            
+      148  
+      166 -> 🔐 **密钥安全**：Key 只写入运行 `server.py` 那台机器的 `app/
+          -.env` 文件（变量名 `DEEPSEEK_API_KEY`），不会回传浏览器、不进 
+          -localStorage、不打印日志。Base URL 与模型名存在 `app/.ai-confi
+          -g.json`（不含密钥）。                                         
+      149 +| 打开方式 | Key 存放位置 | 说明 |                            
+      150 +|---|---|---|                                                 
+      151 +| 双击 / Pages / htmlpreview（纯前端） | **浏览器 localStorage
+          +**（BYOK） | AI **直连厂商**；需厂商允许跨域（CORS）。实测 Dee
+          +pSeek / MiniMax / 通义 / Kimi / 豆包 / SiliconFlow 可直连，Ope
+          +nAI / Anthropic 可能被 CORS 拦截，此时改用本地服务 |          
+      152 +| 本地 `server.py`（localhost） | **`app/.env`**（变量名 `DEEP
+          +SEEK_API_KEY`） | AI **经服务端转发**，不受 CORS 限制，密钥不 
+          +进浏览器 |                                                    
+      153  
+      168 -### 也支持手动写 .env                                         
+      154 +### 也支持手动写 .env（仅本地服务模式）                       
+      155  
+      156  ```env
+      157  DEEPSEEK_API_KEY=你的密钥
+      158  ```
+      159  
+      174 -（复制 `app/.env.example` 为 `app/.env` 再填入即可；变量名沿用
+          - `DEEPSEEK_API_KEY`，实际用于任意 OpenAI 兼容厂商。）         
+      160 +复制 `app/.env.example` 为 `app/.env` 再填入即可。            
+      161  
+      162  ### 安全红线
+      163  
+     ...
+      167  
+      168  ## 6. 启动方式
+      169  
+      184 -### 方式 A：完整功能（推荐）                                  
+      170 +### 方式 A：纯前端（零环境，推荐先试）                        
+      171  
+      172 +双击 `app/index.html`，或用 §2 的 Pages / htmlpreview 打开。项
+          +目库/资源库（内嵌副本）、匹配、对比、竞争力、行动规划、简历/成
+          +绩单解析（浏览器内）、导入导出（SheetJS）全部可用；AI 顾问为「
+          +浏览器直连 + 自己的 Key」。                                   
+      173 +                                                              
+      174 +### 方式 B：本地服务（可选增强）                              
+      175 +                                                              
+      176  ```bash
+      177  cd app
+      178  python3 server.py
+      189 -# 浏览器打开终端打印的网址（默认 http://127.0.0.1:8765）      
+      179 +# 浏览器打开终端打印的网址（默认 http://127.0.0.1:8765，被占用
+          +自动顺延 8766–8768）                                          
+      180  ```
+      181  
+      192 -端口被占用时自动顺延至 8766–8768，以终端打印为准。此方式下简历
+          -解析、成绩单解析、项目库导入导出、AI 顾问全部可用。           
+      182 +相比方式 A，额外获得：AI 经服务端转发（不受 CORS 限制）、旧 `.
+          +doc` 简历解析（macOS）、数据改读 `data/*.json`（而非内嵌副本）
+          +。                                                            
+      183  
+      194 -### 方式 B：只浏览/匹配（不用装环境）                         
+      184 +> 分步操作说明见 `app/使用说明.md`。                          
+      185  
+      196 -双击打开 `app/index.html`，即可浏览项目库、资源库、画像匹配、 
+          -对比、行动规划（数据来自内嵌副本）。**简历解析、成绩单解析、导
+          -入导出、AI 顾问需方式 A。**                                   
+      197 -                                                              
+      198 -> 详细的分步操作说明见 `app/使用说明.md`。                    
+      199 -                                                              
+      186  ### 运行匹配算法单测
+      187  
+      188  ```bash
+     ...
+      191  
+      192  预期输出 20 项全部 PASS，并打印 v2/v2.5/v3.0 对比指标。
+      193  
+      194 +> ⚠️ 备注：`app/server.py` 仍保留 `/api/programs/import|export
+          +` 两个接口，但当前前端已改用 SheetJS 纯前端导入导出，**这两个 
+          +接口已被前端弃用**，是历史遗留代码，勿依赖。                  
+      195 +                                                              
+      196  ---
+      197  
+      198  ## 数据版本说明
+     ...
+      213  | ① 问题意识与价值（25分） | 商科研究生申请真实场景，同学/学长
+           经历支撑 |
+      214  | ② 人机协作过程（40分） | 完整 AI 交互日志在个人提交中 |
+      215  | ③ 核心任务效果（15分） | 294 项目 + 101 资源可追溯来源，标注
+           可靠度 A/B |
+      228 -| ④ 他人可用性（15分） | 本 README + .env.example + .gitignore
+          - + 一键启动 |                                                 
+      216 +| ④ 他人可用性（15分） | 本 README + .env.example + .gitignore
+          + + 纯前端一键打开 |                                           
+      217  | ⑤ 试用验证（15分） | 两位非组员试用反馈在个人/小组表单中 |
+
+  Thought for 2s (ctrl+o to expand)
+
+⏺ Write(CLAUDE.md)
+  ⎿  Added 47 lines, removed 35 lines
+       6  
+       7  AI Academic Planner：面向商科（经济/金融/管理/会计）本科生的研
+          究生申请智能规划工具。中山大学岭南学院《经济金融 AI 智能体设计
+          与开源》2026 秋期末项目，多人协作，当前处于「最终交付打磨」阶段
+          。
+       8  
+       9 -核心交付在 `app/`：单文件前端 + 本地 Python 服务 + 静态 JSON 数
+         -据。**没有数据库、没有账号体系、没有云端同步、没有后端服务器** 
+         -，用户数据存在浏览器 localStorage，API Key 存在本地 `.env`。   
+       9 +核心交付在 `app/`：**纯前端优先**的单文件应用 + 一个**可选**的 
+         +本地 Python 服务 + 静态 JSON 数据。**没有数据库、没有账号体系、
+         +没有云端同步、没有常驻后端**，用户数据存在浏览器 localStorage。
+      10  
+      11 -## 2. 架构与模块关系                                           
+      11 +## 2. 架构与模块关系（双模式）                                 
+      12  
+      13  ```
+      14 -app/index.html（单文件前端，内联 CSS/JS，无构建）              
+      15 -   │  浏览/匹配/行动规划：纯前端本地计算                       
+      16 -   ├─ fetch data/programs.json（294 项目）    ← http 模式      
+      17 -   ├─ fetch data/resources_v2.json（101 资源） ← http 模式     
+      18 -   │  （file:// 双击则用内嵌 <script> 兜底副本）               
+      14 +app/index.html（单文件前端，内联 CSS/JS，无构建，唯一入口）    
+      15     │
+      20 -   └─ 需要完整功能时调用 app/server.py（本地 Python，127.0.0.1:
+         -8765–8768）                                                    
+      21 -        ├─ /api/parse-resume        简历解析（PDF/DOCX/TXT）   
+      22 -        ├─ /api/parse-resume        成绩单课程提取（同一接口返 
+         -回 courses）                                                   
+      23 -        ├─ /api/programs/import     xlsx/csv/json 导入（解析+校
+         -验，不写入）                                                   
+      24 -        ├─ /api/programs/export     导出 xlsx/csv/json         
+      25 -        ├─ /api/ai/config|test|chat AI 配置/测试/对话（OpenAI  
+         -兼容端点转发）                                                 
+      26 -        └─ /data/<file>             托管 index.html 与 data/*.j
+         -son                                                            
+      16 +   ├─ 纯前端模式（file:// 双击 / GitHub Pages / htmlpreview）  
+      17 +   │     · 数据：内嵌 <script> 兜底副本（294 项目 + 101 资源） 
+      18 +   │     · 简历/成绩单解析：浏览器内 pdf.js / jszip（vendor/ 或
+         + CDN）                                                         
+      19 +   │     · 项目库导入导出：SheetJS（纯前端）                   
+      20 +   │     · AI 顾问：直连厂商（BYOK，Key 存 localStorage pathfin
+         +der_v4_ai_key_local）                                          
+      21 +   │                                                           
+      22 +   └─ 本地服务模式（localhost，app/server.py 可选）            
+      23 +         · 数据：fetch data/programs.json + data/resources_v2.j
+         +son                                                            
+      24 +         · 简历解析：/api/parse-resume（服务端，额外支持旧 .doc
+         + → textutil）                                                  
+      25 +         · AI：/api/ai/config|test|chat（转发，Key 存 app/.env 
+         +，绕过 CORS）                                                  
+      26  ```
+      27  
+      29 -- **前端**：`app/index.html`（约 29k 行 / 1.5MB），单文件、无构
+         -建、无第三方前端框架（仅离线内嵌 pdf.js/jszip）。              
+      30 -- **服务**：`app/server.py`（约 1000 行），Python 标准库 + `pyp
+         -df`/`python-docx`/`openpyxl`。仅监听回环地址。                 
+      31 -- **数据**：静态 JSON。硕士项目库 `app/data/programs.json`（294
+         - 条，150 条录取条件）；拓展资源库 `app/data/resources_v2.json` 
+         -（101 条）。另有 `data/` 下按分类拆分的子包（v4.2.0-submission-
+         -v2）。                                                         
+      32 -- **存储**：浏览器 localStorage（画像/收藏/对比/筛选/待办/行动 
+         -规划任务）；服务端 `app/.env`（仅 `DEEPSEEK_API_KEY`）、`app/.a
+         -i-config.json`（baseUrl/model，不含密钥）。                    
+      28 +- **前端**：`app/index.html`（约 29k 行 / 1.5MB），单文件、无构
+         +建、无第三方前端框架。匹配引擎在 `MATCH-ENGINE-START`/`MATCH-EN
+         +GINE-END` 标记之间。                                           
+      29 +- **服务**：`app/server.py`（约 1000 行），Python 标准库 + `pyp
+         +df`/`python-docx`/`openpyxl`，仅监听 127.0.0.1:8765–8768。     
+      30 +- **数据**：静态 JSON。硕士项目库 `app/data/programs.json`（294
+         + 条，150 条录取条件）；拓展资源库 `app/data/resources_v2.json` 
+         +（101 条）。另有 `data/` 按分类拆分的子包（v4.2.0-submission-v2
+         +）。                                                           
+      31 +- **存储**：浏览器 localStorage（画像/收藏/对比/筛选/待办/任务 
+         ++ 纯前端模式的 AI Key）；服务端 `app/.env`（仅 `DEEPSEEK_API_KE
+         +Y`）、`app/.ai-config.json`（baseUrl/model，无密钥）。         
+      32  
+      33  ## 3. 关键文件与目录
+      34  
+      35  | 路径 | 作用 | 改动注意 |
+      36  |---|---|---|
+      38 -| `app/index.html` | 前端唯一入口 | 匹配引擎在 `MATCH-ENGINE-ST
+         -ART`/`MATCH-ENGINE-END` 标记之间 |                             
+      39 -| `app/server.py` | 本地服务 | 保持「密钥不回传、日志不打印正文
+         -」红线 |                                                       
+      37 +| `app/index.html` | 前端唯一入口 | 匹配引擎在 `MATCH-ENGINE-ST
+         +ART/END` 标记之间 |                                            
+      38 +| `app/server.py` | 可选本地服务 | 保持「密钥不回传、日志不打印
+         +正文」红线 |                                                   
+      39  | `app/data/programs.json` | 294 硕士项目 | 字段结构见 `app/ser
+          ver.py` 的 `PROG_FIELDS`/`COND_COLS` |
+      40  | `app/data/resources_v2.json` | 101 拓展资源 | 顶层 `{_meta, r
+          ecords}` |
+      41  | `app/tests/match-engine.test.js` | 匹配算法单测 | 从 index.ht
+          ml 抽取引擎代码，改引擎必须同步跑测试 |
+     ...
+      44  | `Pathfinder_AI_修改版_WorkBuddy/` | **历史 v3 原型**（7 个演
+          示项目） | 不要以它为准；主应用是 `app/` |
+      45  | `archive/` | 归档（15 个 HTML 原型 + 旧 server） | 只移放、不
+          删除 |
+      46  
+      48 -## 4. 数据如何加载（容易误解，改前端前必读）                   
+      47 +## 4. 数据加载与双模式判定（改前端前必读）                     
+      48  
+      50 -1. **项目库**：http/https 下 `fetch('data/programs.json')` → 成
+         -功用文件；失败或 file:// 时回退 localStorage 导入数据，再回退 `
+         -BUILTIN_DB`（`<script id="programs-data">` 内嵌副本）。        
+      51 -2. **资源库**：http/https 下 `fetch('data/resources_v2.json')` 
+         -→ 成功用文件；失败或 file:// 时回退 `EMBEDDED_RESOURCES`（`<scr
+         -ipt id="resources-data">` 内嵌副本）。                         
+      49 +### 数据加载优先级                                             
+      50  
+      53 -**结论**：index.html **内嵌了完整的 294 项目 + 101 资源兜底副本
+         -**，所以双击 `file://` 也能浏览/匹配；但**简历解析、成绩单解析 
+         -、项目库导入导出、AI 顾问都必须启动 `server.py`**（这些走 `/api
+         -/*`，file:// 下不可用）。                                      
+      51 +1. **项目库**：http/https 下 `fetch('data/programs.json')` → 成
+         +功用文件；失败或 file:// 时回退 localStorage 导入数据，再回退 `
+         +BUILTIN_DB`（`<script id="programs-data">` 内嵌副本，294 条）。
+      52 +2. **资源库**：http/https 下 `fetch('data/resources_v2.json')` 
+         +→ 成功用文件；失败或 file:// 时回退 `EMBEDDED_RESOURCES`（`<scr
+         +ipt id="resources-data">` 内嵌副本，101 条）。                 
+      53  
+      55 -**更新数据时的坑**：`data/programs.json` 与 `data/resources_v2.
+         -json` 既被 `fetch` 加载，又各有一份内嵌副本在 index.html 里。**
+         -改了 JSON 文件必须同步更新 index.html 里的 `<script id="program
+         -s-data">` / `<script id="resources-data">` 副本**，否则 http 模
+         -式与 file:// 模式数据不一致。                                  
+      54 +**结论**：index.html 内嵌了完整的 294 + 101 兜底副本，所以双击 
+         +`file://` 也能浏览/匹配；http 模式优先读独立 JSON 文件（更新文 
+         +件后需同步内嵌副本，见 §7）。                                  
+      55  
+      56 +### 双模式判定（关键）                                         
+      57 +                                                               
+      58 +前端用 `findApi()`（探测 `/health`，同源或 127.0.0.1:8765–8768 
+         +）判断本地服务是否存在：                                       
+      59 +                                                               
+      60 +- **有本地服务**：AI 走 `/api/ai/chat|test|config`（服务端转发 
+         +）；简历解析优先 `/api/parse-resume`；AI Key 存 `app/.env`。   
+      61 +- **无本地服务**：AI 直连厂商 `aiDirectChat`（Key 存 localStora
+         +ge，受 CORS 限制）；简历解析走浏览器内 `localParseResume`（pdf.
+         +js/jszip，**不支持旧 `.doc`**，会提示另存 .docx/txt）。        
+      62 +                                                               
+      63 +### 导入导出是纯前端                                           
+      64 +                                                               
+      65 +项目库导入/导出已改为 **SheetJS 纯前端**（`exportPrograms`/`imp
+         +ortProgramFile`，xlsx/csv/json）。**`server.py` 里的 `/api/prog
+         +rams/import|export` 已被前端弃用，是遗留死代码**——不要以为前端 
+         +还在用它们，也不要据此判断「导入导出需要 server.py」。         
+      66 +                                                               
+      67  ## 5. 本地运行 / 测试 / 调试
+      68  
+      69  ```bash
+      60 -# 完整功能（在 app/ 目录）                                     
+      70 +# 纯前端（无依赖）：双击 app/index.html 即可                   
+      71 +# 本地服务（可选，在 app/ 目录）                               
+      72  cd app
+      62 -python3 server.py            # 浏览器打开终端打印的 http://127.
+         -0.0.1:8765（占用自动顺延 8766–8768）                           
+      73 +python3 server.py            # 打开终端打印的 http://127.0.0.1:
+         +8765（占用自动顺延 8766–8768）                                 
+      74  
+      75  # 只跑匹配算法单测（仓库根目录，需要 Node.js）
+      76  node app/tests/match-engine.test.js
+      77  ```
+      78  
+      79  - 无构建步骤，改完 `index.html` 刷新浏览器即可。
+      69 -- 前端用同源相对路径（`/health`、`/api/*`），端口顺延无需改 HTM
+         -L；file:// 下回退探测 8765–8768。                              
+      80 +- 前端用同源相对路径（`/health`、`/api/*`）+ 端口探测（8765–876
+         +8）自动发现服务，端口顺延无需改 HTML。                         
+      81  
+      82  ## 6. 重要业务逻辑与约定
+      83  
+      84  - **匹配引擎 v3.0 双层架构**：第一层 A/B/C/X 适配性判断（要素化
+          ，不以分数为主），第二层五维竞争力评分（仅在同一适配等级内排序
+          ）。代码在 `app/index.html` 的 `MATCH-ENGINE-START/END` 标记之
+          间；`app/tests/match-engine.test.js` 用 `new Function` 从 index
+          .html 抽取这段做纯规则回归（20 项 + 294 条全量扫描）。**改引擎
+          必须同步改测试并 `node` 跑通**。
+      74 -- **数据字段「只增不改」**：原始字段保留，新增的规范化字段（`ta
+         -rget_majors_normalized`、`country`、`degree_level`、`gpa_rules`
+         -、`skill_requirements` 等，见 `DATA.md` §8 D1–D17）只追加、不覆
+         -盖原字段（如 `target_majors`、`region`、`fee`、`skills_requirem
+         -ent` 等 deprecated 兼容字段仍保留）。                          
+      75 -- **项目库导入导出**：Excel 需两个工作表 `项目基本信息` 与 `录 
+         -取条件`（第二个可无）；必需列 `id/university/program_name/regio
+         -n/degree/field/verification_status`；地区枚举 `UK/US/SG/HK/CN/E
+         -U/CA/AU/KR/MO`；核验状态 `Verified/Pending/Outdated`；条件类型 
+         -`gpa/english/major/quant/gre`。CSV 单表，条件放在 `conditions_j
+         -son` 列。                                                      
+      85 +- **数据字段「只增不改」**：原始字段保留，新增规范化字段（`targ
+         +et_majors_normalized`、`country`、`degree_level`、`gpa_rules`、
+         +`skill_requirements` 等，见 `DATA.md` §8 D1–D17）只追加、不覆盖
+         +原字段（`target_majors`、`region`、`fee`、`skills_requirement` 
+         +等 deprecated 兼容字段仍保留）。                               
+      86 +- **项目库导入（SheetJS）**：Excel 需两个工作表 `项目基本信息` 
+         +与 `录取条件`（第二个可无）；必需列 `id/university/program_name
+         +/region/degree/field/verification_status`；地区枚举 `UK/US/SG/H
+         +K/CN/EU/CA/AU/KR/MO`；核验状态 `Verified/Pending/Outdated`；条 
+         +件类型 `gpa/english/major/quant/gre`。CSV 单表，条件放 `conditi
+         +ons_json` 列。                                                 
+      87  - **localStorage 持久化**：画像/经历/课程/收藏/对比/筛选/任务勾
+          选/近期行动都存在浏览器本地；「导出全部数据」得到不含 API Key 
+          的 JSON，可换电脑恢复。
+      88  
+      89  ## 7. 改代码的约束
+      90  
+      91  1. **改匹配引擎** → 同步更新 `app/tests/match-engine.test.js`，
+          并跑 `node app/tests/match-engine.test.js` 确认全绿。
+      81 -2. **改数据 JSON** → 同步更新 index.html 内嵌副本（§4），并更新
+         -对应 `manifest.json`/`schema.json` 与 `DATA.md`。              
+      82 -3. **改 `server.py`** → 守住安全红线（§8）；接口字段变更要同步 
+         -前端调用方。                                                   
+      83 -4. **不要**引入构建步骤、第三方前端框架、npm 依赖、数据库、账号
+         -体系或云端服务——这些都在项目范围外，会破坏「单文件无构建、本地 
+         -即用」。                                                       
+      92 +2. **改数据 JSON** → 同步更新 index.html 内嵌副本（`<script id=
+         +"programs-data">` / `<script id="resources-data">`，见 §4），并
+         +更新对应 `manifest.json`/`schema.json` 与 `DATA.md`。          
+      93 +3. **改 `server.py`** → 守住安全红线（§8）；注意它现在是「可选 
+         +增强」，前端不依赖它也能跑，别把纯前端能力退回成「必须 server.p
+         +y」。                                                          
+      94 +4. **不要**引入构建步骤、第三方前端框架、npm 依赖、数据库、账号
+         +体系或常驻后端——会破坏「单文件无构建、纯前端即用」。           
+      95  5. **不要**把规划中/占位功能描述成已实现；`Pathfinder_AI_修改版
+          _WorkBuddy/` 是历史原型，不要以它的行为为准。
+      96  6. **commit 格式**：`[成员N] 简述做了什么 YYYY-MM-DD`（详见 `CO
+          NTRIBUTING.md`）。
+      97  
+     ...
+      100  - ❌ 严禁把 `.env`（真实密钥）提交到 Git；`.env.example` 只放
+           占位符。
+      101  - ❌ 严禁在代码里硬编码 API Key（`sk-` 开头字符串）。
+      102  - ✅ `server.py` 的约定（不要破坏）：密钥只存 `app/.env`（`chm
+           od 600`）、接口不回传密钥、日志不打印文件名/简历正文/成绩。
+       92 -- ⚠️ `app/.ai-config.json`（baseUrl/model，无密钥）**目前未被 
+          -.gitignore 覆盖**，运行 AI 设置后会在本地生成，建议加入 `.giti
+          -gnore`，避免随提交混入。                                      
+      103 +- ⚠️ **纯前端模式的 AI Key 存浏览器 localStorage**（BYOK）——这
+          +是设计如此，但要注意：换浏览器/隐私模式会丢失；不要把这把 key 
+          +写进任何日志或导出文件。                                      
+      104 +- ⚠️ `app/.ai-config.json`（baseUrl/model，无密钥）运行时会在 
+          +本地生成，**目前未被 .gitignore 覆盖**，建议已加入忽略（见 `.g
+          +itignore`）。                                                 
+      105  
+      106  ## 9. 协作约定
+      107  
+      108  - 分工与个人工作区见 `members/成员3/README.md`（成员 3）、`mem
+           bers/成员1/`。
+       97 -- 提交规范、数据入库流程、PR/审核约定见 `CONTRIBUTING.md`（若 
+          -尚未建立，先按 `[成员N] 简述 + 日期` 提交，并参考 `members/成 
+          -员3/过程记录/README.md` 的命名规范）。                        
+      109 +- 提交规范、数据入库流程、PR/审核约定见 `CONTRIBUTING.md`。   
+      110  - AI 交互日志归档规则见 `members/成员3/过程记录/AI交互记录/_索
+           引.md`（阶段化归档，勿覆盖旧文件）。
+
+  Thought for 3s (ctrl+o to expand)
+
+⏺ Update(.gitignore)
+  ⎿  Added 2 lines
+      20  .env
+      21  .env.local
+      22  .env.*.local
+      23 +# AI 设置生成的本地配置（Base URL / 模型名，不含密钥）         
+      24 +.ai-config.json                                                
+      25  
+      26  # IDE / 编辑器
+      27  .idea/
+
+  Thought for 3s (ctrl+o to expand)
+
+⏺ Write(CONTRIBUTING.md)
+  ⎿  Wrote 89 lines to CONTRIBUTING.md
+       1 # CONTRIBUTING.md — 团队协作规范
+       2 
+         DE.md`；数据字段与质量规范见 `DATA.md`。
+       4 
+       5 ## 1. 分支管理
+       7 - 默认分支：`main`。
+       8 - 日常开发建议按功能开分支（如 `docs/readme-claude`），完成后合
+         并回 `main`。
+      10 - `main` 上的工作流（GitHub Pages 部署）只监听 `app/**` 与 `.git
+         hub/workflows/pages.yml` 的 push，改这两处会触发自动部署。
+     … +95 lines (ctrl+o to expand)
+
+  Thought for 23s (ctrl+o to expand)
+
+⏺ Update(app/使用说明.md)
+  ⎿  Added 1 line, removed 1 line
+      1  # AI Academic Planner · 使用说明
+      2  
+      3 -这份说明只讲**怎么用**，每一步都写清楚「做什么 → 看到什么算成功 
+        -」。公式、判定规则、字段含义、边界与限制以页面和代码为准；数据核
+        -查结果见 `期末项目资料/飞书导出/数据核查报告.md`。              
+      3 +这份说明只讲**怎么用**，每一步都写清楚「做什么 → 看到什么算成功 
+        +」。公式、判定规则、字段含义、边界与限制以页面和代码为准；数据核
+        +查结果见 `DATA.md`（字段字典与质量核查）。                      
+      4  
+      5  ---
+      6  
+
+⏺ Update(app/使用说明.md)
+  ⎿  Added 4 lines, removed 1 line
+       6  
+       7  ## 1. 启动（照着做就行）
+       8  
+       9 -必须通过本地服务打开。直接双击 `index.html` 只能看界面，简历解 
+         -析、成绩单解析、项目库导入导出、AI 顾问都用不了，资源库数据也不
+         -会加载。                                                       
+       9 +**两种打开方式：**                                             
+      10  
+      11 +- **纯前端（双击 / 在线打开，无需装环境）**：直接双击 `index.ht
+         +ml`，或用 GitHub Pages / htmlpreview 打开。项目库/资源库（内嵌 
+         +副本）、画像、匹配、对比、竞争力、行动规划、简历/成绩单解析（浏
+         +览器内）、项目库导入导出（SheetJS）都能用；AI 顾问走「浏览器直 
+         +连 + 自己的 Key」，部分厂商会因跨域（CORS）连不上。            
+      12 +- **本地服务（可选，增强）**：按下面步骤启动 `server.py`，额外 
+         +获得 AI 免跨域转发、旧 `.doc` 简历解析（macOS）、数据改读 `data
+         +/*.json`。                                                     
+      13 +                                                               
+      14  ### macOS
+      15  
+      16  **第 1 步：打开终端**
+
+⏺ Update(app/使用说明.md)
+  ⎿  Added 1 line, removed 1 line
+      155  
+      156  ## 4. 项目库：换成真实数据
+      157  
+      158 -项目库现在默认读取 `data/programs.json`，已固化 **301 个项目**
+          -（国内 105 + 境外 196，共 150 条可计算条件），不再依赖浏览器里
+          -导入的临时数据。如果要换成另一份数据：                        
+      158 +项目库现在默认读取 `data/programs.json`，已固化 **294 个项目**
+          +（国内 100 + 境外 194，共 150 条可计算条件），不再依赖浏览器里
+          +导入的临时数据。如果要换成另一份数据：                        
+      159  
+      160  1. 在飞书共享表格里维护项目库，导出成 `.xlsx`。
+      161  2. 打开左下角「数据管理」→ 点「导入数据文件（xlsx / csv / json
+           ）」。
+
+⏺ Update(app/使用说明.md)
+  ⎿  Added 1 line, removed 1 line
+      175  - 条件类型只支持 `gpa` `english` `major` `quant` `gre`。
+      176  - CSV 只有一个表，条件放在最后一列 `conditions_json` 里；**建
+           议优先用 Excel**，CSV 更适合程序间流转。
+      177  
+      178 -完整字段清单见交付说明 §3。                                   
+      178 +完整字段清单见 `app/server.py` 的 `PROG_FIELDS` / `COND_COLS` 
+          +常量（项目库字段）与 `DATA.md`（资源库字段）。                
+      179  
+      180  ### 三个容易混淆的按钮
+      181  
+
+⏺ Update(app/使用说明.md)
+  ⎿  Added 1 line, removed 1 line
+      211  
+      212  ---
+      213  
+      214 -## 5. AI 顾问（DeepSeek）                                     
+      214 +## 5. AI 顾问（支持多厂商，默认 DeepSeek）                    
+      215  
+      216  1. 左下角「AI 设置」。
+      217  2. 填 Base URL（默认 `https://api.deepseek.com`）、模型（默认 
+           `deepseek-chat`）、API Key，点保存。
+
+⏺ Update(app/使用说明.md)
+  ⎿  Added 1 line, removed 1 line
+      214  ## 5. AI 顾问（支持多厂商，默认 DeepSeek）
+      215  
+      216  1. 左下角「AI 设置」。
+      217 -2. 填 Base URL（默认 `https://api.deepseek.com`）、模型（默认 
+          -`deepseek-chat`）、API Key，点保存。                          
+      217 +2. 填 Base URL（默认 `https://api.deepseek.com`）、模型（默认 
+          +`deepseek-chat`）、API Key，点保存。除 DeepSeek 外还可选 OpenA
+          +I / Anthropic / 通义 / 智谱 / Kimi / 豆包 / SiliconFlow / Mini
+          +Max 等厂商。                                                  
+      218  3. 点「测试连接」，显示「连接成功」即可。
+      219  4. 右下角「AI 升学顾问」打开对话。
+      220  
+
+⏺ Update(app/使用说明.md)
+  ⎿  Added 1 line, removed 1 line
+      220  
+      221  打开之后**只要你不点右上角的 ×，它会一直开着**，切换页面、点别
+           的地方都不会让它消失，输入框里没发出去的字也不会丢。
+      222  
+      223 -密钥只保存在你本机的 `server.py` 同目录 `.env` 里，浏览器里看 
+          -不到它，也不会随备份导出。**不要把 `.env` 传给任何人。**      
+      223 +密钥存放位置取决于打开方式：启动本地服务时存 `server.py` 同目 
+          +录 `.env`（经服务端转发）；纯前端（双击/在线）时存浏览器 local
+          +Storage（直连厂商，受 CORS 限制）。两种方式都不随备份导出，也*
+          +*不要把密钥传给任何人**。                                     
+      224  
+      225  换电脑或重新开终端后如果显示未配置，重新在这里填一次即可。
+      226  
+
+⏺ Update(app/使用说明.md)
+  ⎿  Added 1 line, removed 1 line
+      224  
+      225  换电脑或重新开终端后如果显示未配置，重新在这里填一次即可。
+      226  
+      227 -顾问只能解释系统算出来的结果，不能改分数；它也不会编造项目库里
+          -没有的信息。详细约束见交付说明 §11。                          
+      227 +顾问只能解释系统算出来的结果，不能改分数；它也不会编造项目库里
+          +没有的信息。                                                  
+      228  
+      229  ---
+      230  
+
+  Thought for 5s (ctrl+o to expand)
+
+⏺ Write(CHANGELOG.md)
+  ⎿  Wrote 26 lines to CHANGELOG.md
+      1 # CHANGELOG — 版本演进记录
+      3 > 从 Git 提交历史整理的重要版本节点（截至 2026-12-16，按时间从旧
+        到新）。详细技术说明见 `CLAUDE.md`，数据决策见 `DATA.md` §8。
+      5 ## 架构演进
+      6 
+        /X 适配性判断 + 第二层五维竞争力评分，适配优先排序；配套 20 项单
+        测 + 294 条真实数据回归。
+        优先 + 可选本地服务」双模式：AI 直连（BYOK）、简历/成绩单浏览器内
+        解析（pdf.js/jszip）、项目库导入导出纯前端（SheetJS）。
+        资源兜底副本，`file://` 双击即可用，无需 Python 服务。
+     … +34 lines (ctrl+o to expand)
+
+  Thought for 11s, read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ 阶段 3 + 4 已完成，并在过程中发现并纠正了一个重要错误。
+
+  关键发现（修正了上一轮的理解）
+
+  查 git 历史时发现项目在 12-15
+  做了一次「纯前端化」重构，实际架构是双模式，而非我上一轮写的「必须启动
+  server.py」：
+
+  ┌───────────────┬──────────────────────────────┬──────────────────────────┐
+  │     能力      │ 纯前端（双击/Pages/htmlprevi │  本地 server.py（可选）  │
+  │               │             ew）             │                          │
+  ├───────────────┼──────────────────────────────┼──────────────────────────┤
+  │ AI 顾问       │ 直连厂商（BYOK，Key 存       │ 服务端转发（Key 存       │
+  │               │ localStorage）               │ .env，免 CORS）          │
+  ├───────────────┼──────────────────────────────┼──────────────────────────┤
+  │ 简历/成绩单解 │ 浏览器内                     │ /api/parse-resume（支持  │
+  │ 析            │ pdf.js/jszip（不支持旧       │ .doc）                   │
+  │               │ .doc）                       │                          │
+  ├───────────────┼──────────────────────────────┼──────────────────────────┤
+  │ 项目库导入导  │ SheetJS 纯前端               │ （/api/programs/* 已被前 │
+  │ 出            │                              │ 端弃用，是遗留死代码）   │
+  ├───────────────┼──────────────────────────────┼──────────────────────────┤
+  │ 数据          │ 内嵌 <script>                │ fetch data/*.json        │
+  │               │ 副本（294+101）              │                          │
+  └───────────────┴──────────────────────────────┴──────────────────────────┘
+
+  所以我上一轮的 README/CLAUDE.md 关于「必须
+  server.py」的表述是错的，本轮已全部纠正。
+
+  本轮改动（8 个文件）
+
+  文件: README.md
+  操作: 重写
+  内容: 改成「纯前端优先」叙事：§2 在线访问无需环境、§5 Key 双存储（localStorage
+
+  vs .env）、§6 双启动方式；标注 server.py 的 /api/programs/* 是遗留死代码
+  ────────────────────────────────────────
+  文件: CLAUDE.md
+  操作: 重写
+  内容: §2 双模式架构图、§4 双模式判定逻辑、导入导出纯前端说明
+  ────────────────────────────────────────
+  文件: .env.example
+  操作: 重写
+  内容: 只留 DEEPSEEK_API_KEY，删除失效的 LLM_*/PORT
+  ────────────────────────────────────────
+  文件: DATA.md
+  操作: 定点增补
+  内容: 头部「本仓库路径对照」+ §1.1 首行指向仓库内 data/<分类>/数据/
+  ────────────────────────────────────────
+  文件: .gitignore
+  操作: 增补
+  内容: 加入 .ai-config.json
+  ────────────────────────────────────────
+  文件: CONTRIBUTING.md
+  操作: 新建
+  内容: 分支/commit 规范、members 三栏约定、数据入库流程、文件命名、分工速览
+  ────────────────────────────────────────
+  文件: app/使用说明.md
+  操作: 8 处修正
+  内容: 「必须本地服务」→ 双模式；301→294（国内100+境外194）；交付说明 §3/§11
+  悬空引用→指向 server.py/DATA.md；DeepSeek→多厂商；Key 双存储
+  ────────────────────────────────────────
+  文件: CHANGELOG.md
+  操作: 新建
+  内容: 从 git 历史整理架构/匹配算法/数据/文档四条演进线
+
+  校验结果
+
+  - 全库扫描 301、ai- 仓库名、必须通过本地服务、交付说明 §、飞书导出 等旧表述 →
+    仅剩 DATA.md 第 9 
+    行一条，是我故意保留的「旧路径说明」（解释这些路径不在仓库内），正确。
+  - .ai-config.json 已进 .gitignore（第 24 行）。
+
+  当前状态
+
+  - 8 个文件改动，都在 docs/readme-claude 分支，未提交。
+  - 数据口径按 programs.json 实测 + _meta 采用 294（国内 100 + 境外 
+    194）；若你们飞书全量其实是 301，需回填 7 条后再改回。
+
+  需要我 git add + 提交这批改动吗（用 [成员N] 文档体系：… 2026-12-16
+  的格式）？如果要提交，请告诉我用哪个成员编号。
+
+✻ Cooked for 4m 55s · done 星期三 22:55
+
+※ recap: We're building out the project's documentation system on branch docs/readme-claude. Eight files are now rewritten or added (README, CLAUDE, CONTRIBUTING, CHANGELOG, etc.), uncommitted. Next: commit them once you tell me which member number to use.
+
+❯ 本地的server.py标注为初版的遗留 这个已经被我们弃用了                          
+  所以不是双模式只关注纯前端就可以了 数据是294已核实                            
+  Thought for 2m 8s, searched for 2 patterns, read 2 files (ctrl+o to expand)
+
+⏺ Write(app/使用说明.md)
+  ⎿  Added 17 lines, removed 111 lines
+        4  
+        5  ---
+        6  
+        7 -## 1. 启动（照着做就行）                                      
+        7 +## 1. 打开（直接打开，无需安装）                              
+        8  
+        9 -**两种打开方式：**                                            
+        9 +双击 `app/index.html`，或用在线地址（GitHub Pages / htmlprevie
+          +w）打开即可，**无需安装 Python 或任何依赖**。                 
+       10  
+       11 -- **纯前端（双击 / 在线打开，无需装环境）**：直接双击 `index.h
+          -tml`，或用 GitHub Pages / htmlpreview 打开。项目库/资源库（内 
+          -嵌副本）、画像、匹配、对比、竞争力、行动规划、简历/成绩单解析 
+          -（浏览器内）、项目库导入导出（SheetJS）都能用；AI 顾问走「浏览
+          -器直连 + 自己的 Key」，部分厂商会因跨域（CORS）连不上。       
+       12 -- **本地服务（可选，增强）**：按下面步骤启动 `server.py`，额外
+          -获得 AI 免跨域转发、旧 `.doc` 简历解析（macOS）、数据改读 `dat
+          -a/*.json`。                                                   
+       13 -                                                              
+       14 -### macOS                                                     
+       15 -                                                              
+       16 -**第 1 步：打开终端**                                         
+       17 -                                                              
+       18 -按 `Command + 空格`，输入 `终端`（或 `Terminal`），回车。会出 
+          -现一个黑色/白色的窗口，底部有光标在闪。                       
+       19 -                                                              
+       20 -**第 2 步：进入文件夹**                                       
+       21 -                                                              
+       22 -在终端里输入 `cd `（注意 cd 后面**有一个空格**），然后把 `AI A
+          -cademic Planner` 这个文件夹**从访达拖进终端窗口**，路径会自动 
+          -补全，按回车。                                                
+       23 -                                                              
+       24 -```bash                                                       
+       25 -cd ~/Desktop/"AI Academic Planner"                            
+       26 -```                                                           
+       27 -                                                              
+       28 -✅ 成功标志：没有任何报错。                                   
+       29 -验证：输入 `pwd` 回车，屏幕上会出现一行以 `/Users/你的名字/Des
+          -ktop/AI Academic Planner` 结尾的路径。                        
+       30 -                                                              
+       31 -> 不要照抄 `/Users/你的用户名/...` 这种写法，终端不认「你的用 
+          -户名」这四个字。用 `~/Desktop/...` 或者直接拖文件夹最稳。     
+       32 -                                                              
+       33 -**第 3 步：安装依赖（每台电脑只需做一次）**                   
+       34 -                                                              
+       35 -一行一行粘贴，每行回车，等上一行跑完再粘下一行：              
+       36 -                                                              
+       37 -```bash                                                       
+       38 -python3 -m venv .venv                                         
+       39 -source .venv/bin/activate                                     
+       40 -pip install -r requirements.txt                               
+       41 -```                                                           
+       42 -                                                              
+       43 -✅ 成功标志：                                                 
+       44 -- 第 2 行执行后，终端每行开头多出 `(.venv)`。                 
+       45 -- 第 3 行执行完，最后会出现 `Successfully installed ...`（如果
+          -已经装过，会显示 `Requirement already satisfied`，也算成功）。
+       46 -                                                              
+       47 -❌ 常见报错：                                                 
+       48 -- `command not found: python3` → 这台电脑没装 Python。去 pytho
+          -n.org 下载 3.10 以上版本安装，装完**关掉终端重开**，从第 2 步 
+          -重来。                                                        
+       49 -- 提示权限不够 → 在命令前面加 `sudo `（注意有个空格），会要你 
+          -输开机密码，输的时候屏幕不显示字符，输完回车即可。            
+       50 -                                                              
+       51 -**第 4 步：启动服务**                                         
+       52 -                                                              
+       53 -```bash                                                       
+       54 -python3 server.py                                             
+       55 -```                                                           
+       56 -                                                              
+       57 -✅ 成功标志：终端打印出下面这三行（端口号以你屏幕上的为准）： 
+       58 -                                                              
+       59 -```                                                           
+       60 -AI Academic Planner 本地服务已启动：http://127.0.0.1:8765     
+       61 -仅监听本机回环地址；上传文件在临时目录处理并在请求结束后删除。
+          -Ctrl+C 退出。                                                 
+       62 -接口：/health  /api/parse-resume  /api/programs/import  /api/p
+          -rograms/export  /api/ai/config  /api/ai/test  /api/ai/chat    
+       63 -```                                                           
+       64 -                                                              
+       65 -**这个终端窗口不要关**，关掉服务就停了。要停服务就在这个窗口按
+          - `Ctrl + C`。                                                 
+       66 -                                                              
+       67 -**第 5 步：打开页面**                                         
+       68 -                                                              
+       69 -复制终端里打印的那个网址（默认 `http://127.0.0.1:8765`），粘到
+          - Chrome / Edge / Safari 的地址栏，回车。                      
+       70 -                                                              
+       11  ✅ 成功标志：左边是导航栏（个人总览 / 学业画像 / 项目匹配 / 资
+           源库 / 项目对比 / 竞争力分析 / 行动规划），中间提示「先建立学
+           业画像，再开始匹配」。
+       12  
+       73 -如果终端打印的端口不是 8765（比如 8766、8767、8768），说明 876
+          -5 被别的程序占了，**以终端打印的端口为准**。                  
+       13 +- 项目库 / 资源库数据会自动加载（在线打开读 `data/*.json`，双 
+          +击用内嵌副本）。                                              
+       14 +- 画像、匹配、对比、竞争力、行动规划、简历/成绩单解析、项目库 
+          +导入导出全部在浏览器内完成。                                  
+       15 +- AI 顾问：在「AI 设置」填 Key 后浏览器直连厂商（部分厂商可能 
+          +因跨域 CORS 连不上，换一个厂商即可）。                        
+       16  
+       75 -### Windows（PowerShell）                                     
+       17 +> 历史遗留的 `app/server.py` 已弃用，无需也不建议再启动它。   
+       18  
+       77 -**第 1 步**：按 `Win` 键，输入 `PowerShell`，回车。           
+       78 -                                                              
+       79 -**第 2 步**：输入 `cd `（cd 后有一个空格），把文件夹从资源管理
+          -器拖进窗口，回车。                                            
+       80 -                                                              
+       81 -```powershell                                                 
+       82 -cd "$HOME\Desktop\AI Academic Planner"                        
+       83 -```                                                           
+       84 -                                                              
+       85 -✅ 成功标志：没有报错。输入 `pwd` 回车会显示以 `\Desktop\AI Ac
+          -ademic Planner` 结尾的路径。                                  
+       86 -                                                              
+       87 -**第 3 步**：安装依赖（只需一次），一行一行粘：               
+       88 -                                                              
+       89 -```powershell                                                 
+       90 -python -m venv .venv                                          
+       91 -.\.venv\Scripts\Activate.ps1                                  
+       92 -pip install -r requirements.txt                               
+       93 -```                                                           
+       94 -                                                              
+       95 -✅ 成功标志：命令行开头出现 `(.venv)`；最后显示 `Successfully 
+          -installed ...` 或 `Requirement already satisfied`。           
+       96 -                                                              
+       97 -❌ 如果第 2 行报「无法加载文件，因为在此系统上禁止运行脚本」，
+          -先粘这一行回车，再重试第 2 行：                               
+       98 -                                                              
+       99 -```powershell                                                 
+      100 -Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass    
+      101 -```                                                           
+      102 -                                                              
+      103 -**第 4 步**：`python server.py`，看到 `AI Academic Planner 本 
+          -地服务已启动：http://127.0.0.1:8765` 就是成功了。**窗口不要关 
+          -。**                                                          
+      104 -                                                              
+      105 -**第 5 步**：用浏览器打开终端里打印的网址。                   
+      106 -                                                              
+      107 -### 每次重新使用                                              
+      108 -                                                              
+      109 -只需要两步：打开终端 → `cd` 进文件夹 → `python3 server.py`（ma
+          -c）/ `python server.py`（Windows）。第 3 步的依赖安装不用重做 
+          -。                                                            
+      110 -                                                              
+       19  ---
+       20  
+       21  ## 2. 第一次使用
+     ...
+       23  打开后默认是**空白画像**。三条路任选：
+       24  
+       25  1. **手动填**：左边「学业画像」，按标签页逐栏填（基本信息 / 学
+           业成绩 / 科研与项目 / 实习与实践 / 竞赛与获奖 / 标化成绩 / 兴
+           趣与目标）。顶部进度条会显示信息完成度，蓝色表示必填还没齐。
+      118 -2. **导入简历**：画像页点「上传简历（真实解析）」，支持 PDF / 
+          -DOCX / TXT。解析结果会先弹出**预览**，你可以逐项取消勾选、手改
+          -候选值，确认后才会写入画像。取消或解析失败不会改动已有内容。  
+       26 +2. **导入简历**：画像页点「上传简历」，支持 PDF / DOCX / TXT。
+          +解析结果会先弹出**预览**，你可以逐项取消勾选、手改候选值，确认
+          +后才会写入画像。取消或解析失败不会改动已有内容。              
+       27  3. **先看效果**：左下角头像菜单里可以切到「示例画像 A / B」，
+           它们是虚拟测试数据，用完记得切回「空白画像」。
+       28  
+       29  导入成绩单：画像页「学业成绩」栏点「上传成绩单自动提取」，识别
+           出的课程会先进入复核弹窗，确认后才写入课程列表。识别不到时会提
+           示手动添加。
+     ...
+       63  
+       64  ## 4. 项目库：换成真实数据
+       65  
+      158 -项目库现在默认读取 `data/programs.json`，已固化 **294 个项目**
+          -（国内 100 + 境外 194，共 150 条可计算条件），不再依赖浏览器里
+          -导入的临时数据。如果要换成另一份数据：                        
+       66 +项目库默认加载 **294 个项目**（国内 100 + 境外 194，共 150 条 
+          +可计算条件）；在线打开读 `data/programs.json`，双击用内嵌副本 
+          +。如果要换成另一份数据：                                      
+       67  
+       68  1. 在飞书共享表格里维护项目库，导出成 `.xlsx`。
+       69  2. 打开左下角「数据管理」→ 点「导入数据文件（xlsx / csv / json
+           ）」。
+     ...
+       83  - 条件类型只支持 `gpa` `english` `major` `quant` `gre`。
+       84  - CSV 只有一个表，条件放在最后一列 `conditions_json` 里；**建
+           议优先用 Excel**，CSV 更适合程序间流转。
+       85  
+      178 -完整字段清单见 `app/server.py` 的 `PROG_FIELDS` / `COND_COLS` 
+          -常量（项目库字段）与 `DATA.md`（资源库字段）。                
+       86 +项目库字段以导入/导出表格的列为准；资源库字段见 `DATA.md`。   
+       87  
+       88  ### 三个容易混淆的按钮
+       89  
+     ...
+       91  | --- | --- |
+       92  | 清空简历数据 | 只清画像、经历、课程、收藏、对比、任务勾选和
+           近期行动。**项目库不动**。换一个人测试时用 |
+       93  | 清空项目数据 | 只清项目库（连同收藏、对比、筛选）。**画像不
+           动**。准备换真实项目库时用 |
+      186 -| 恢复内置虚拟项目库 | 把项目库换回内置的 7 个虚拟项目 |      
+       94 +| 恢复默认项目库 | 把项目库换回内嵌的 294 条真实项目 |        
+       95  
+       96  三个都会先弹确认框。清空前建议先「导出全部数据」备份。
+       97  
+       98  ### 4.5 资源库（实习 / 科研 / 竞赛 / 语言考试）
+       99  
+      192 -左侧导航「资源库」是独立的资源/机会库，不属于项目库。资源库数 
+          -据随网页端一起加载（`data/resources_v2.json`），不需要在页面上
+          -手动导入。                                                    
+      100 +左侧导航「资源库」是独立的资源/机会库，不属于项目库。资源库数 
+          +据随网页端一起加载（在线读 `data/resources_v2.json`，双击用内 
+          +嵌副本），不需要在页面上手动导入。                            
+      101  
+      102  - 四个分类 Tab：实习、科研、竞赛、语言考试。
+      103  - 筛选项：地区、本科可申、语言。
+     ...
+      128  
+      129  打开之后**只要你不点右上角的 ×，它会一直开着**，切换页面、点别
+           的地方都不会让它消失，输入框里没发出去的字也不会丢。
+      130  
+      223 -密钥存放位置取决于打开方式：启动本地服务时存 `server.py` 同目 
+          -录 `.env`（经服务端转发）；纯前端（双击/在线）时存浏览器 local
+          -Storage（直连厂商，受 CORS 限制）。两种方式都不随备份导出，也*
+          -*不要把密钥传给任何人**。                                     
+      131 +密钥只保存在你本机浏览器的 localStorage 里（AI 直连厂商，不经 
+          +过任何服务器），不会随备份导出，也**不要把密钥传给任何人**。  
+      132  
+      225 -换电脑或重新开终端后如果显示未配置，重新在这里填一次即可。    
+      133 +换电脑或换浏览器后如果显示未配置，重新在这里填一次即可。      
+      134  
+      135  顾问只能解释系统算出来的结果，不能改分数；它也不会编造项目库里
+           没有的信息。
+      136  
+     ...
+      139  ## 6. 备份与换电脑
+      140  
+      141  - 「数据管理」→「导出全部数据」得到一个 JSON，里面是画像、经历
+           、课程、项目库、收藏、对比、筛选、行动规划任务、近期行动待办（
+           **不含 API Key**）。
+      234 -- 换电脑后先启动服务，再用「导入全部数据」选这个 JSON，会覆盖 
+          -当前全部数据。                                                
+      142 +- 换电脑后用「导入全部数据」选这个 JSON，会覆盖当前全部数据。 
+      143  
+      144  ---
+      145  
+     ...
+      153  
+      154  | 现象 | 处理 |
+      155  | --- | --- |
+      248 -| 打开是空白页 / 提示服务未启动 | 确认 `python3 server.py` 那 
+          -个终端窗口还开着，并用它打印的网址打开 |                      
+      249 -| 端口被占用 | 服务会自动顺延，用终端里打印的新端口 |         
+      250 -| 终端提示 `command not found: python3` | 没装 Python，装 3.10
+          -+ 后关掉终端重开 |                                            
+      156 +| 打开是空白页 | 换 Chrome / Edge / Firefox 最新版重试 |      
+      157  | 上传 PDF 提示「未包含可提取文本」 | 这是扫描件，需要手动填写
+            |
+      158  | 提示「需 UTF-8 编码」 | 把 TXT 另存为 UTF-8 |
+      253 -| `.doc` 上传失败 | 先用 Word / LibreOffice 另存为 `.docx` |  
+      159 +| `.doc` 上传失败 | 浏览器不支持旧 .doc，先用 Word / LibreOffi
+          +ce 另存为 `.docx` |                                           
+      160  | 导入项目库报「缺少必需列」 | 表格第一行表头必须和字段名完全
+           一致 |
+      161  | 导入后匹配全变成「暂无法计算」 | 多半是条件没导入进来，检查 
+           Excel 的「录取条件」工作表，或改用 Excel 而不是手写 CSV |
+      162  | AI 显示未配置 | 在「AI 设置」里重新填密钥并保存 |
+      257 -| AI 报错 / 连不上 | 先点「测试连接」；仍失败就检查网络和密钥 
+          -余额 |                                                        
+      163 +| AI 报错 / 连不上 | 先点「测试连接」；部分厂商浏览器直连会被 
+          +CORS 拦截，换 DeepSeek / MiniMax / 通义 / Kimi / 豆包 / Silico
+          +nFlow 试试 |                                                  
+      164  | 刷新后数据没了 | 检查是否换了浏览器或开了隐私模式；数据是按
+           浏览器存的 |
+      165  | 首页「近期行动」是空的 | 该画像的行动规划还没有任务。去「行
+           动规划」新建任务，或点「添加待办」自己加 |
+      166  | 想彻底重来 | 「数据管理」里两个清空都点一遍，或清除浏览器站
+           点数据 |
+
+  Thought for 10s (ctrl+o to expand)
+
+⏺ Write(README.md)
+  ⎿  Added 22 lines, removed 62 lines
+      17  1. 📚 **294 条硕士项目库** — 覆盖国内（大陆）100 + 境外（港澳及
+          海外）194，共 150 条可计算的录取条件（GPA/语言/GRE/专业/量化）
+          ，含来源、截止、核验状态
+      18  2. 📚 **101 条拓展资源库** — 覆盖 31 科研项目、22 竞赛、37 实习
+          、11 语言考试，每条含来源、截止、要求、匹配标签
+      19  3. 🎯 **双层匹配引擎（v3.0）** — 第一层 A/B/C/X 适配性判断 + 第
+          二层五维竞争力评分，适配优先排序
+      20 -4. 📄 **简历/成绩单一键导入** — 解析 PDF/DOCX/TXT 简历自动填充 
+         -画像，解析成绩单自动提取课程                                   
+      20 +4. 📄 **简历/成绩单一键导入** — 浏览器内解析 PDF/DOCX/TXT 简历 
+         +自动填充画像，解析成绩单自动提取课程                           
+      21  5. 📅 **行动规划与竞争力分析** — 基于匹配结果生成任务清单，六维
+          雷达对比差距并给背景提升建议
+      22  
+      23 -> 以上功能**纯前端即可用**（双击 / GitHub Pages / htmlpreview  
+         -打开均可）；本地 Python 服务是**可选增强**（见 §6）。          
+      23 +> 以上功能**全部纯前端运行**（单文件 HTML + 内嵌数据），双击或 
+         +在线打开即可，无需安装任何环境、无需后端。                     
+      24  
+      25  **不做什么：**
+      26  - ❌ 不输出录取概率（数据集中无 ML 标签）
+     ...
+      29  
+      30  ## 2. 在线访问（无需安装）
+      31  
+      32 -本项目为「纯前端优先」架构：单文件 HTML + 内嵌数据副本，**不需 
+         -要安装任何环境即可用**。本地 `server.py` 只在需要「AI 免跨域转 
+         -发」「旧 .doc 简历解析」「读取最新 data/*.json」时才有用（见 §6
+         -）。                                                           
+      32 +本项目为**纯前端单文件应用**，不需要安装任何环境即可用。       
+      33  
+      34  ### 方式 A：GitHub Pages（推荐，需仓库管理员开启一次）
+      35  
+     ...
+      65  ├── CHANGELOG.md               # 版本演进记录
+      66  ├── DATA.md                    # 数据字段字典与质量核查文档
+      67  ├── .gitignore                 # Git 忽略规则
+      68 -├── .env.example               # 环境变量模板（不含真实密钥）  
+      68 +├── .env.example               # 环境变量模板（已随 server.py  
+         +弃用，仅作历史参考）                                           
+      69  │
+      70 -├── app/                        # 🚀 主应用（最终交付版）      
+      70 +├── app/                        # 🚀 主应用（最终交付版，纯前端
+         +）                                                             
+      71  │   ├── index.html              # 单页前端（内联 CSS/JS，内嵌 2
+          94 项目 + 101 资源兜底副本）
+      72 -│   ├── server.py               # 可选本地服务：AI 转发 + 简历 
+         -解析（含 .doc）+ 托管数据                                      
+      73 -│   ├── requirements.txt        # 本地服务依赖（pypdf / python-
+         -docx / openpyxl）                                              
+      72 +│   ├── server.py               # 🗄️ 历史遗留（已弃用，勿依赖）
+      73 +│   ├── requirements.txt        # 历史遗留（server.py 的依赖， 
+         +已弃用）                                                       
+      74  │   ├── data/programs.json      # 294 条真实硕士项目（国内 100 
+          + 境外 194）
+      75  │   ├── data/resources_v2.json  # 101 条真实拓展资源
+      76  │   ├── tests/match-engine.test.js  # 匹配算法 v3.0 单测（20 项
+          ，Node 运行）
+     ...
+       87  
+       88  | 路径 | 用途 |
+       89  |------|------|
+       90 -| `app/index.html` | 主应用前端（单文件，无构建），内嵌 294+10
+          -1 数据兜底副本 |                                              
+       91 -| `app/server.py` | 可选本地服务（AI 转发免跨域、.doc 解析、托
+          -管 data/*.json） |                                            
+       92 -| `app/data/programs.json` | 硕士项目库（294 条），http 模式下
+          -优先加载此文件 |                                              
+       90 +| `app/index.html` | 主应用前端（单文件，无构建），内嵌 294+10
+          +1 数据兜底副本，唯一入口 |                                    
+       91 +| `app/data/programs.json` | 硕士项目库（294 条），在线模式下 
+          +优先加载此文件 |                                              
+       92  | `app/data/resources_v2.json` | 拓展资源库（101 条） |
+       93  | `app/tests/match-engine.test.js` | 匹配算法单测，运行 `node 
+           app/tests/match-engine.test.js` |
+       94  | `DATA.md` | 完整字段字典、数据质量陷阱、D1–D17 规范化决策记
+           录 |
+       95  | `CLAUDE.md` | 面向 AI 助手的架构说明与改代码约束 |
+       96  
+       98 -## 4. 环境准备与依赖安装                                      
+       97 +> `app/server.py` 与 `app/requirements.txt` 是初版遗留的本地服
+          +务，**已被弃用**，保留仅作历史参考，不要依赖。                
+       98  
+      100 -### 纯前端（推荐先试）—— 无任何依赖                           
+       99 +## 4. 环境要求                                                
+      100  
+      102 -只需一个现代浏览器（Chrome / Edge / Firefox），双击 `app/index
+          -.html` 或用 §2 的在线方式打开即可。                           
+      103 -                                                              
+      104 -### 本地服务（可选，增强功能）                                
+      105 -                                                              
+      101  | 组件 | 要求 | 何时需要 |
+      102  |------|------|----------|
+      108 -| Python 3.10+ | 仅运行 `app/server.py` 时 | AI 免跨域转发、旧
+          - `.doc` 简历解析（macOS）、读最新 `data/*.json` |             
+      109 -| Node.js | 仅运行匹配算法单测时 | 开发时 |                   
+      103 +| 浏览器 | Chrome / Edge / Firefox 最新版 | 使用应用（唯一必需
+          +） |                                                          
+      104 +| Node.js | 任意较新版本 | 仅开发时运行匹配算法单测 |         
+      105  
+      111 -```bash                                                       
+      112 -# 克隆仓库                                                    
+      113 -git clone https://github.com/arianatan521-cmd/AI-Academic-Plan
+          -ner-Team.git                                                  
+      114 -cd AI-Academic-Planner-Team                                   
+      106 +**使用应用无需安装任何环境**；只有开发时跑单测才需要 Node.js。
+      107  
+      116 -# 本地服务依赖（可选，在 app/ 目录）                          
+      117 -cd app                                                        
+      118 -python3 -m pip install -r requirements.txt -i https://pypi.tun
+          -a.tsinghua.edu.cn/simple                                      
+      119 -cd ../                                                        
+      120 -```                                                           
+      121 -                                                              
+      122 -> `app/requirements.txt`：`pypdf`（PDF）、`python-docx`（DOCX 
+          -）、`openpyxl`（xlsx 导入导出——历史遗留，见 §6 备注）。       
+      123 -                                                              
+      108  ## 5. API Key 配置说明
+      109  
+      110  ### 不需要任何 Key 也能用
+     ...
+      128  | MiniMax 海螺 | `https://api.minimaxi.com/v1`（海外用 `https:
+           //api.minimax.io/v1`） |
+      129  | Custom 自定义 | 手动填写 |
+      130  
+      147 -### Key 存在哪里（取决于打开方式）                            
+      131 +**Key 存放位置**：只保存在**你本机浏览器的 localStorage**（BYO
+          +K，AI 直连厂商，不经过任何服务器），不随备份导出，换浏览器/换 
+          +电脑需重新填写。                                              
+      132  
+      149 -| 打开方式 | Key 存放位置 | 说明 |                            
+      150 -|---|---|---|                                                 
+      151 -| 双击 / Pages / htmlpreview（纯前端） | **浏览器 localStorage
+          -**（BYOK） | AI **直连厂商**；需厂商允许跨域（CORS）。实测 Dee
+          -pSeek / MiniMax / 通义 / Kimi / 豆包 / SiliconFlow 可直连，Ope
+          -nAI / Anthropic 可能被 CORS 拦截，此时改用本地服务 |          
+      152 -| 本地 `server.py`（localhost） | **`app/.env`**（变量名 `DEEP
+          -SEEK_API_KEY`） | AI **经服务端转发**，不受 CORS 限制，密钥不 
+          -进浏览器 |                                                    
+      133 +> 部分厂商不允许浏览器直连（CORS 限制）；实测 DeepSeek / MiniM
+          +ax / 通义 / Kimi / 豆包 / SiliconFlow 可直连，OpenAI / Anthrop
+          +ic 可能被拦截，届时换一个厂商即可。                           
+      134  
+      154 -### 也支持手动写 .env（仅本地服务模式）                       
+      155 -                                                              
+      156 -```env                                                        
+      157 -DEEPSEEK_API_KEY=你的密钥                                     
+      158 -```                                                           
+      159 -                                                              
+      160 -复制 `app/.env.example` 为 `app/.env` 再填入即可。            
+      161 -                                                              
+      135  ### 安全红线
+      136  
+      164 -- ❌ **严禁**将 `.env`（含真实密钥）提交到 Git 仓库           
+      137  - ❌ **严禁**在代码中硬编码 API Key（如 `sk-` 开头的密钥字符串
+           ）
+      166 -- ✅ 只能提交不含真实密钥的 `.env.example`                    
+      138 +- ✅ 密钥只存在用户自己的浏览器 localStorage，不进仓库、不进日
+          +志                                                            
+      139  
+      140  ## 6. 启动方式
+      141  
+      170 -### 方式 A：纯前端（零环境，推荐先试）                        
+      142 +### 使用（零环境）                                            
+      143  
+      172 -双击 `app/index.html`，或用 §2 的 Pages / htmlpreview 打开。项
+          -目库/资源库（内嵌副本）、匹配、对比、竞争力、行动规划、简历/成
+          -绩单解析（浏览器内）、导入导出（SheetJS）全部可用；AI 顾问为「
+          -浏览器直连 + 自己的 Key」。                                   
+      144 +双击 `app/index.html`，或用 §2 的 Pages / htmlpreview 打开即可
+          +。                                                            
+      145  
+      174 -### 方式 B：本地服务（可选增强）                              
+      146 +### 开发：运行匹配算法单测                                    
+      147  
+      148  ```bash
+      177 -cd app                                                        
+      178 -python3 server.py                                             
+      179 -# 浏览器打开终端打印的网址（默认 http://127.0.0.1:8765，被占用
+          -自动顺延 8766–8768）                                          
+      180 -```                                                           
+      181 -                                                              
+      182 -相比方式 A，额外获得：AI 经服务端转发（不受 CORS 限制）、旧 `.
+          -doc` 简历解析（macOS）、数据改读 `data/*.json`（而非内嵌副本）
+          -。                                                            
+      183 -                                                              
+      184 -> 分步操作说明见 `app/使用说明.md`。                          
+      185 -                                                              
+      186 -### 运行匹配算法单测                                          
+      187 -                                                              
+      188 -```bash                                                       
+      149  node app/tests/match-engine.test.js
+      150  ```
+      151  
+      152  预期输出 20 项全部 PASS，并打印 v2/v2.5/v3.0 对比指标。
+      153  
+      194 -> ⚠️ 备注：`app/server.py` 仍保留 `/api/programs/import|export
+          -` 两个接口，但当前前端已改用 SheetJS 纯前端导入导出，**这两个 
+          -接口已被前端弃用**，是历史遗留代码，勿依赖。                  
+      154 +> 分步操作说明见 `app/使用说明.md`。                          
+      155  
+      156  ---
+      157  
+     ...
+      173  | ① 问题意识与价值（25分） | 商科研究生申请真实场景，同学/学长
+           经历支撑 |
+      174  | ② 人机协作过程（40分） | 完整 AI 交互日志在个人提交中 |
+      175  | ③ 核心任务效果（15分） | 294 项目 + 101 资源可追溯来源，标注
+           可靠度 A/B |
+      216 -| ④ 他人可用性（15分） | 本 README + .env.example + .gitignore
+          - + 纯前端一键打开 |                                           
+      176 +| ④ 他人可用性（15分） | 本 README + 纯前端一键打开 |         
+      177  | ⑤ 试用验证（15分） | 两位非组员试用反馈在个人/小组表单中 |
+
+  Thought for 2s (ctrl+o to expand)
+
+⏺ Write(CLAUDE.md)
+  ⎿  Added 27 lines, removed 45 lines
+       6  
+       7  AI Academic Planner：面向商科（经济/金融/管理/会计）本科生的研
+          究生申请智能规划工具。中山大学岭南学院《经济金融 AI 智能体设计
+          与开源》2026 秋期末项目，多人协作，当前处于「最终交付打磨」阶段
+          。
+       8  
+       9 -核心交付在 `app/`：**纯前端优先**的单文件应用 + 一个**可选**的 
+         -本地 Python 服务 + 静态 JSON 数据。**没有数据库、没有账号体系、
+         -没有云端同步、没有常驻后端**，用户数据存在浏览器 localStorage。
+       9 +核心交付在 `app/`：**纯前端单文件应用** + 静态 JSON 数据。**没 
+         +有数据库、没有账号体系、没有云端同步、没有后端服务**，用户数据 
+         +存在浏览器 localStorage。                                      
+      10  
+      11 -## 2. 架构与模块关系（双模式）                                 
+      11 +> `app/server.py`、`app/requirements.txt`、`.env.example` 是** 
+         +初版遗留的本地服务**，已被团队弃用，保留仅作历史参考。**不要依 
+         +赖它们，也不要把功能退回成「需要 server.py」。**               
+      12  
+      13 +## 2. 架构与模块关系（纯前端）                                 
+      14 +                                                               
+      15  ```
+      16  app/index.html（单文件前端，内联 CSS/JS，无构建，唯一入口）
+      17     │
+      16 -   ├─ 纯前端模式（file:// 双击 / GitHub Pages / htmlpreview）  
+      17 -   │     · 数据：内嵌 <script> 兜底副本（294 项目 + 101 资源） 
+      18 -   │     · 简历/成绩单解析：浏览器内 pdf.js / jszip（vendor/ 或
+         - CDN）                                                         
+      19 -   │     · 项目库导入导出：SheetJS（纯前端）                   
+      20 -   │     · AI 顾问：直连厂商（BYOK，Key 存 localStorage pathfin
+         -der_v4_ai_key_local）                                          
+      18 +   ├─ 数据：http/https 下 fetch data/programs.json + data/resou
+         +rces_v2.json；                                                 
+      19 +   │        file:// 双击 / 无网络时用内嵌 <script> 兜底副本（29
+         +4 项目 + 101 资源）                                            
+      20     │
+      22 -   └─ 本地服务模式（localhost，app/server.py 可选）            
+      23 -         · 数据：fetch data/programs.json + data/resources_v2.j
+         -son                                                            
+      24 -         · 简历解析：/api/parse-resume（服务端，额外支持旧 .doc
+         - → textutil）                                                  
+      25 -         · AI：/api/ai/config|test|chat（转发，Key 存 app/.env 
+         -，绕过 CORS）                                                  
+      21 +   ├─ 简历/成绩单解析：浏览器内 pdf.js / jszip（app/vendor/ 优 
+         +先，回退 CDN）                                                 
+      22 +   ├─ 项目库导入导出：SheetJS（xlsx / csv / json，纯前端）     
+      23 +   ├─ AI 顾问：直连厂商（BYOK，Key 存 localStorage pathfinder_v
+         +4_ai_key_local）                                               
+      24 +   └─ 画像/匹配/对比/竞争力/行动规划：纯前端本地计算           
+      25  ```
+      26  
+      27  - **前端**：`app/index.html`（约 29k 行 / 1.5MB），单文件、无构
+          建、无第三方前端框架。匹配引擎在 `MATCH-ENGINE-START`/`MATCH-EN
+          GINE-END` 标记之间。
+      29 -- **服务**：`app/server.py`（约 1000 行），Python 标准库 + `pyp
+         -df`/`python-docx`/`openpyxl`，仅监听 127.0.0.1:8765–8768。     
+      28  - **数据**：静态 JSON。硕士项目库 `app/data/programs.json`（294
+           条，150 条录取条件）；拓展资源库 `app/data/resources_v2.json`
+          （101 条）。另有 `data/` 按分类拆分的子包（v4.2.0-submission-v2
+          ）。
+      31 -- **存储**：浏览器 localStorage（画像/收藏/对比/筛选/待办/任务 
+         -+ 纯前端模式的 AI Key）；服务端 `app/.env`（仅 `DEEPSEEK_API_KE
+         -Y`）、`app/.ai-config.json`（baseUrl/model，无密钥）。         
+      29 +- **存储**：浏览器 localStorage（画像/收藏/对比/筛选/待办/任务 
+         ++ AI Key）。                                                   
+      30  
+      31  ## 3. 关键文件与目录
+      32  
+      33  | 路径 | 作用 | 改动注意 |
+      34  |---|---|---|
+      35  | `app/index.html` | 前端唯一入口 | 匹配引擎在 `MATCH-ENGINE-ST
+          ART/END` 标记之间 |
+      38 -| `app/server.py` | 可选本地服务 | 保持「密钥不回传、日志不打印
+         -正文」红线 |                                                   
+      39 -| `app/data/programs.json` | 294 硕士项目 | 字段结构见 `app/ser
+         -ver.py` 的 `PROG_FIELDS`/`COND_COLS` |                         
+      36 +| `app/data/programs.json` | 294 硕士项目 | 顶层 `{_meta, progr
+         +ams}`，字段含 `gpa_requirement` 等结构化对象 + `conditions` |  
+      37  | `app/data/resources_v2.json` | 101 拓展资源 | 顶层 `{_meta, r
+          ecords}` |
+      38  | `app/tests/match-engine.test.js` | 匹配算法单测 | 从 index.ht
+          ml 抽取引擎代码，改引擎必须同步跑测试 |
+      39 +| `app/vendor/` | 离线 JS 库（jszip / pdf.js） | 浏览器内解析 P
+         +DF/DOCX 用 |                                                   
+      40 +| `app/server.py` | **历史遗留，已弃用** | 勿依赖、勿维护 |    
+      41  | `data/<分类>/数据/` | 各分类资源子包 | 字段**只增不改**（见 §
+          6） |
+      42  | `DATA.md` | 字段字典 + 质量陷阱 + D1–D17 决策 | 数据事实的权
+          威来源 |
+      43  | `Pathfinder_AI_修改版_WorkBuddy/` | **历史 v3 原型**（7 个演
+          示项目） | 不要以它为准；主应用是 `app/` |
+      44  | `archive/` | 归档（15 个 HTML 原型 + 旧 server） | 只移放、不
+          删除 |
+      45  
+      47 -## 4. 数据加载与双模式判定（改前端前必读）                     
+      46 +## 4. 数据加载（改前端前必读）                                 
+      47  
+      49 -### 数据加载优先级                                             
+      50 -                                                               
+      48  1. **项目库**：http/https 下 `fetch('data/programs.json')` → 成
+          功用文件；失败或 file:// 时回退 localStorage 导入数据，再回退 `
+          BUILTIN_DB`（`<script id="programs-data">` 内嵌副本，294 条）。
+      49  2. **资源库**：http/https 下 `fetch('data/resources_v2.json')` 
+          → 成功用文件；失败或 file:// 时回退 `EMBEDDED_RESOURCES`（`<scr
+          ipt id="resources-data">` 内嵌副本，101 条）。
+      50  
+      54 -**结论**：index.html 内嵌了完整的 294 + 101 兜底副本，所以双击 
+         -`file://` 也能浏览/匹配；http 模式优先读独立 JSON 文件（更新文 
+         -件后需同步内嵌副本，见 §7）。                                  
+      51 +**结论**：index.html 内嵌了完整的 294 + 101 兜底副本，所以双击 
+         +`file://` 也能浏览/匹配；http 模式优先读独立 JSON 文件。       
+      52  
+      56 -### 双模式判定（关键）                                         
+      53 +**更新数据时的坑**：`data/programs.json` 与 `data/resources_v2.
+         +json` 既被 `fetch` 加载，又各有一份内嵌副本在 index.html 里。**
+         +改了 JSON 文件必须同步更新 index.html 里的 `<script id="program
+         +s-data">` / `<script id="resources-data">` 副本**，否则 http 模
+         +式与 file:// 模式数据不一致。                                  
+      54  
+      58 -前端用 `findApi()`（探测 `/health`，同源或 127.0.0.1:8765–8768 
+         -）判断本地服务是否存在：                                       
+      55 +## 5. 运行 / 测试 / 调试                                       
+      56  
+      60 -- **有本地服务**：AI 走 `/api/ai/chat|test|config`（服务端转发 
+         -）；简历解析优先 `/api/parse-resume`；AI Key 存 `app/.env`。   
+      61 -- **无本地服务**：AI 直连厂商 `aiDirectChat`（Key 存 localStora
+         -ge，受 CORS 限制）；简历解析走浏览器内 `localParseResume`（pdf.
+         -js/jszip，**不支持旧 `.doc`**，会提示另存 .docx/txt）。        
+      62 -                                                               
+      63 -### 导入导出是纯前端                                           
+      64 -                                                               
+      65 -项目库导入/导出已改为 **SheetJS 纯前端**（`exportPrograms`/`imp
+         -ortProgramFile`，xlsx/csv/json）。**`server.py` 里的 `/api/prog
+         -rams/import|export` 已被前端弃用，是遗留死代码**——不要以为前端 
+         -还在用它们，也不要据此判断「导入导出需要 server.py」。         
+      66 -                                                               
+      67 -## 5. 本地运行 / 测试 / 调试                                   
+      68 -                                                               
+      57  ```bash
+      70 -# 纯前端（无依赖）：双击 app/index.html 即可                   
+      71 -# 本地服务（可选，在 app/ 目录）                               
+      72 -cd app                                                         
+      73 -python3 server.py            # 打开终端打印的 http://127.0.0.1:
+         -8765（占用自动顺延 8766–8768）                                 
+      74 -                                                               
+      75 -# 只跑匹配算法单测（仓库根目录，需要 Node.js）                 
+      58 +# 使用：双击 app/index.html，或部署到 GitHub Pages（.github/wor
+         +kflows/pages.yml 部署 app/）                                   
+      59 +# 开发：跑匹配算法单测（仓库根目录，需要 Node.js）             
+      60  node app/tests/match-engine.test.js
+      61  ```
+      62  
+      63  - 无构建步骤，改完 `index.html` 刷新浏览器即可。
+      80 -- 前端用同源相对路径（`/health`、`/api/*`）+ 端口探测（8765–876
+         -8）自动发现服务，端口顺延无需改 HTML。                         
+      64 +- 简历解析依赖的 pdf.js/jszip 优先读 `app/vendor/`，读不到回退 
+         +CDN；完全离线可运行。                                          
+      65  
+      66  ## 6. 重要业务逻辑与约定
+      67  
+      68  - **匹配引擎 v3.0 双层架构**：第一层 A/B/C/X 适配性判断（要素化
+          ，不以分数为主），第二层五维竞争力评分（仅在同一适配等级内排序
+          ）。代码在 `app/index.html` 的 `MATCH-ENGINE-START/END` 标记之
+          间；`app/tests/match-engine.test.js` 用 `new Function` 从 index
+          .html 抽取这段做纯规则回归（20 项 + 294 条全量扫描）。**改引擎
+          必须同步改测试并 `node` 跑通**。
+      69 +- **简历解析（浏览器内）**：`extractTextLocal` 支持 PDF（pdf.js
+         +）/ DOCX（jszip）/ TXT；**旧 `.doc` 不支持**，会提示另存 `.docx
+         +`/TXT。字段匹配在 `matchFieldsLocal`，成绩单课程提取在 `extract
+         +CoursesLocal`。                                                
+      70  - **数据字段「只增不改」**：原始字段保留，新增规范化字段（`targ
+          et_majors_normalized`、`country`、`degree_level`、`gpa_rules`、
+          `skill_requirements` 等，见 `DATA.md` §8 D1–D17）只追加、不覆盖
+          原字段（`target_majors`、`region`、`fee`、`skills_requirement` 
+          等 deprecated 兼容字段仍保留）。
+      71  - **项目库导入（SheetJS）**：Excel 需两个工作表 `项目基本信息` 
+          与 `录取条件`（第二个可无）；必需列 `id/university/program_name
+          /region/degree/field/verification_status`；地区枚举 `UK/US/SG/H
+          K/CN/EU/CA/AU/KR/MO`；核验状态 `Verified/Pending/Outdated`；条
+          件类型 `gpa/english/major/quant/gre`。CSV 单表，条件放 `conditi
+          ons_json` 列。
+      72  - **localStorage 持久化**：画像/经历/课程/收藏/对比/筛选/任务勾
+          选/近期行动都存在浏览器本地；「导出全部数据」得到不含 API Key 
+          的 JSON，可换电脑恢复。
+     ...
+       75  
+       76  1. **改匹配引擎** → 同步更新 `app/tests/match-engine.test.js`
+           ，并跑 `node app/tests/match-engine.test.js` 确认全绿。
+       77  2. **改数据 JSON** → 同步更新 index.html 内嵌副本（`<script id
+           ="programs-data">` / `<script id="resources-data">`，见 §4），
+           并更新对应 `manifest.json`/`schema.json` 与 `DATA.md`。
+       93 -3. **改 `server.py`** → 守住安全红线（§8）；注意它现在是「可选
+          -增强」，前端不依赖它也能跑，别把纯前端能力退回成「必须 server.
+          -py」。                                                        
+       94 -4. **不要**引入构建步骤、第三方前端框架、npm 依赖、数据库、账 
+          -号体系或常驻后端——会破坏「单文件无构建、纯前端即用」。        
+       95 -5. **不要**把规划中/占位功能描述成已实现；`Pathfinder_AI_修改 
+          -版_WorkBuddy/` 是历史原型，不要以它的行为为准。               
+       96 -6. **commit 格式**：`[成员N] 简述做了什么 YYYY-MM-DD`（详见 `C
+          -ONTRIBUTING.md`）。                                           
+       78 +3. **不要**引入构建步骤、第三方前端框架、npm 依赖、数据库、账 
+          +号体系或后端服务——会破坏「单文件无构建、纯前端即用」。        
+       79 +4. **不要**把规划中/占位功能描述成已实现；`Pathfinder_AI_修改 
+          +版_WorkBuddy/`、`app/server.py` 都是历史遗留，不要以它们的行为
+          +为准，也不要重新引入 server.py。                              
+       80 +5. **commit 格式**：`[成员N] 简述做了什么 YYYY-MM-DD`（详见 `C
+          +ONTRIBUTING.md`）。                                           
+       81  
+       82  ## 8. 安全红线
+       83  
+      100 -- ❌ 严禁把 `.env`（真实密钥）提交到 Git；`.env.example` 只放 
+          -占位符。                                                      
+       84  - ❌ 严禁在代码里硬编码 API Key（`sk-` 开头字符串）。
+      102 -- ✅ `server.py` 的约定（不要破坏）：密钥只存 `app/.env`（`chm
+          -od 600`）、接口不回传密钥、日志不打印文件名/简历正文/成绩。   
+      103 -- ⚠️ **纯前端模式的 AI Key 存浏览器 localStorage**（BYOK）——这
+          -是设计如此，但要注意：换浏览器/隐私模式会丢失；不要把这把 key 
+          -写进任何日志或导出文件。                                      
+      104 -- ⚠️ `app/.ai-config.json`（baseUrl/model，无密钥）运行时会在 
+          -本地生成，**目前未被 .gitignore 覆盖**，建议已加入忽略（见 `.g
+          -itignore`）。                                                 
+       85 +- ✅ AI Key 只存在**用户自己的浏览器 localStorage**（BYOK，AI 
+          +直连厂商），不进仓库、不进日志、不随备份导出。                
+       86 +- ⚠️ 换浏览器/隐私模式 localStorage 会丢，属预期；不要把这把 k
+          +ey 写进任何日志或导出文件。                                   
+       87  
+       88  ## 9. 协作约定
+       89  
+
+  Thought for 5s (ctrl+o to expand)
+
+⏺ Write(.env.example)
+  ⎿  Added 4 lines, removed 7 lines
+      1 -# AI Academic Planner — 环境变量示例                            
+      2 -# 复制为 app/.env（server.py 同目录），填入你自己的凭据。切勿将 
+        -.env 提交到仓库（.gitignore 已排除）。                          
+      3 -                                                                
+      4 -# AI 顾问用的大模型 API Key（OpenAI 兼容端点，任意厂商）。      
+      5 -# 变量名沿用 DEEPSEEK_API_KEY；server.py 只读取这一个变量作为 Au
+        -thorization: Bearer 密钥。                                      
+      6 -# 也可在网页「AI 设置」里填写，同样写入本文件。                 
+      7 -# Base URL 与模型名不在这里配置，保存在 app/.ai-config.json（由 
+        -网页「AI 设置」自动生成，不含密钥）。                           
+      1 +# AI Academic Planner — 环境变量示例（已弃用，仅历史参考）      
+      2 +# 本文件原用于初版的本地 server.py；该服务已被弃用，当前应用为纯
+        +前端，                                                          
+      3 +# AI 顾问的 API Key 直接保存在用户浏览器 localStorage，不再使用 
+        +本文件。                                                        
+      4 +# 保留此文件仅供历史参考；切勿提交任何真实密钥。                
+      5  DEEPSEEK_API_KEY=sk-your-api-key-here
+
+⏺ Update(CHANGELOG.md)
+  ⎿  Added 1 line, removed 1 line
+       5  ## 架构演进
+       6  
+       7  - **v3.0（2026-12-16）** 匹配算法升级为**双层架构**：第一层 A/B
+          /C/X 适配性判断 + 第二层五维竞争力评分，适配优先排序；配套 20 
+          项单测 + 294 条真实数据回归。
+       8 -- **纯前端化（2026-12-15）** 去掉本地 Python 强依赖，改为「纯前
+         -端优先 + 可选本地服务」双模式：AI 直连（BYOK）、简历/成绩单浏览
+         -器内解析（pdf.js/jszip）、项目库导入导出纯前端（SheetJS）。    
+       8 +- **纯前端化（2026-12-15）** 去掉本地 Python 依赖，弃用 `server
+         +.py`，改为纯前端：AI 直连（BYOK，Key 存浏览器 localStorage）、 
+         +简历/成绩单浏览器内解析（pdf.js/jszip）、项目库导入导出纯前端（
+         +SheetJS）。                                                    
+       9  - **内嵌真实数据（2026-12-15）** index.html 内嵌 294 项目 + 101
+           资源兜底副本，`file://` 双击即可用，无需 Python 服务。
+      10  
+      11  ## 匹配算法
+
+  Thought for 5s (ctrl+o to expand)
+
+⏺ Update(CHANGELOG.md)
+  ⎿  Added 1 line, removed 1 line
+      23  
+      24  ## 文档
+      25  
+      26 -- **2026-12-16** 建立文档体系：重写 `README.md`（修正仓库名/URL
+         -/项目数/双模式说明）、新建 `CLAUDE.md`、`CONTRIBUTING.md`、`CHA
+         -NGELOG.md`，修正 `.env.example` 与 `DATA.md` 路径/版本，修正 `a
+         -pp/使用说明.md` 过时表述。                                     
+      26 +- **2026-12-17** 建立文档体系：重写 `README.md`（修正仓库名/URL
+         +/项目数，明确纯前端架构、标注 `server.py` 已弃用）、新建 `CLAUD
+         +E.md`、`CONTRIBUTING.md`、`CHANGELOG.md`，修正 `.env.example`（
+         +标注弃用）与 `DATA.md` 路径/版本，修正 `app/使用说明.md` 过时表
+         +述（纯前端 + 294 项目）。                                      
+
+  Thought for 13s, ran 1 shell command (ctrl+o to expand)
+
+⏺ 已按你的澄清全部改完：server.py
+  标注为初版遗留、已弃用，文档全部改为「纯前端」叙事，数据统一为 294（国内 100 +
+  境外 194）。
+
+  本轮改动
+
+  文件: README.md
+  改动: 去掉「双模式/可选本地服务」，改为纯前端单一叙事；目录树把
+  server.py/requirements.txt 标注「历史遗留（已弃用）」；.env.example
+  标注弃用；§4 环境只剩浏览器（Node 仅跑单测）；§5 Key 只存 localStorage；§6
+  只保留「双击/在线打开 + 单测命令」
+  ────────────────────────────────────────
+  文件: CLAUDE.md
+  改动: 架构图改为纯前端；§1/§3/§7/§8 明确 server.py
+  已弃用、勿依赖、勿重新引入；删除 server.py 相关命令与安全红线
+  ────────────────────────────────────────
+  文件: app/使用说明.md
+  改动: §1 从整套 macOS/Windows
+  启动服务的步骤，改成「直接双击/在线打开，无需安装」；§5 密钥改为
+  localStorage；§6/§8 删除端口占用、command not found: python3 等 server 相关
+  FAQ；顺带修正了「恢复内置虚拟项目库 / 7 个虚拟项目」→「恢复默认项目库 / 294
+  条真实项目」（实测 BUILTIN_DB 是 294）
+  ────────────────────────────────────────
+  文件: .env.example
+  改动: 标注「已弃用，仅历史参考」
+  ────────────────────────────────────────
+  文件: CHANGELOG.md
+  改动: 「纯前端化」条目去掉「可选本地服务」；文档条目日期改 12-17、明确纯前端
+
+  校验
+
+  - 全库扫描 双模式 / 可选增强 / 启动服务 / python3 server / server.py 同目录 / 
+    经服务端转发 → 全部清除。
+  - 剩余 server.py 提及均为「已弃用 / 历史遗留 / 勿依赖」。
+  - 数据口径统一 294（国内 100 + 境外 194）、101 资源。
+
+  当前状态
+
+  8 个文件改动，仍在 docs/readme-claude 分支、未提交。
+
+  需要我提交吗？如果提交，请告诉我用哪个成员编号（commit 格式 [成员N] 
+  文档体系：… 2026-12-17）。
+
+✻ Cogitated for 3m 58s · done 10:10
+
+❯ 提交 成员4                                                                    
+
+  Thought for 11s, committed f1fcfb0 (ctrl+o to expand)
+
+⏺ 已提交，工作区干净。
+
+  - Commit：f1fcfb0
+  - 分支：docs/readme-claude
+  - 变更：8 个文件，+323 / −284（新增
+    CLAUDE.md、CONTRIBUTING.md、CHANGELOG.md；修正
+    README.md、DATA.md、.env.example、.gitignore、app/使用说明.md）
+
+  未 push（你只说了提交）。需要的话我再 git push -u origin 
+  docs/readme-claude，或帮你开 PR 合并到 main。
+
+✻ Sautéed for 24s · done 10:14
+
+❯ git fetch origin                                                              
+
+  Thought for 2s, ran 1 shell command (ctrl+o to expand)
+
+⏺ origin/main 有更新：5e11349..83d6751（远程多了新提交）。让我看下远程 main
+  多了什么。
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ git fetch origin 完成。远程 main 领先本地 8 个提交（都是成员 3 的匹配算法 v4.0
+  / v5.0 工作）：
+
+  - 6a9fcfe v4.0 推荐决策层（标准化差异 D_i、名额分配、候选池、帕累托实验）
+  - 11d0bb5 v4.0 第三层单测（15 项 + 全量回归 + 敏感性分析）
+  - 8700ba1 v4.0 算法设计文档
+  - 6de1f00 v4.0 验证文档
+  - f72addd v5.0 第二轴：项目严格度、二维象限
+  - 838a37c v5.0 单测（13 项）
+  - 83d6751 v5.0 验证文档
+
+  你的本地 main 还停在 5e11349，我的文档改动在 docs/readme-claude
+  分支（f1fcfb0），尚未 push。
+
+  ⚠️ 提醒：远程 main 上新增了 v4.0/v5.0 算法设计文档和验证文档——我这次写的
+  CLAUDE.md/CHANGELOG.md 里把匹配引擎描述为「v3.0
+  双层架构」，但实际团队已经推进到 v5.0（第二轴项目严格度 +
+  二维象限）。如果要合并，这些描述需要对齐最新版本。
+
+  需要我做什么？比如：
+  1. git push -u origin docs/readme-claude 先推上去；
+  2. 或先把本地 main 合并到远程（git pull / git merge 
+     origin/main），再基于最新代码重对齐文档里的算法版本。
+
+✻ Sautéed for 21s · done 10:15
+
+※ recap: You're building out the AI Academic Planner's documentation; the doc changes are committed on branch docs/readme-claude but not pushed, and origin/main has 8 new matching-algorithm commits. Next: tell me whether to push your branch or first pull main and realign the docs to v5.0.
+
+❯ 请按照以下步骤继续操作，注意保护我和其他组员的工作。                          
+                                                                                
+  第一步：备份并 Push 当前文档分支                                              
+                                                                                
+  1. 确认当前分支为 docs/readme-claude。                                        
+  2. 检查工作区，确认 8 个文件的修改已经全部 Commit。                           
+  3. 将当前分支 Push 到 origin：                                                
+                                                                                
+  git push -u origin docs/readme-claude                                         
+                                                                                
+  第二步：同步远程 main                                                         
+                                                                                
+  1. 确认 Push 成功。                                                           
+  2. 将 origin/main 合并到当前 docs/readme-claude 分支：                        
+                                                                                
+  git merge origin/main                                                         
+                                                                                
+  3. 如果出现冲突，不要直接选择 ours 或                                         
+  theirs，也不要覆盖任何一方的内容。逐项分析冲突，保留双方有效信息。            
+  4. 如果无法确定某项内容的正确版本，暂停并向我报告。                           
+                                                                                
+  第三步：重新审查项目文档                                                      
+                                                                                
+  重点关注本轮新增的 v4.0 / v5.0 匹配算法成果：                                 
+                                                                                
+  - 推荐决策层                                                                  
+  - 标准化差异 D_i                                                              
+  - 名额分配与候选池                                                            
+  - 帕累托实验                                                                  
+  - 项目严格度                                                                  
+  - 二维象限                                                                    
+  - 算法单元测试及验证文档                                                      
+                                                                                
+  请重新阅读相关算法代码、设计文档和验证文档，不能仅根据 Commit                 
+  信息推断算法实现。                                                            
+                                                                                
+  重点检查：                                                                    
+  1. README.md 中的功能和算法介绍是否准确。                                     
+  2. CLAUDE.md 中的项目架构、匹配引擎说明是否需要更新。                         
+  3. CHANGELOG.md 是否准确记录 v4.0、v5.0 的演进。                              
+  4. DATA.md 是否受到最新数据结构或字段调整的影响。                             
+  5. CONTRIBUTING.md 是否仍然符合当前团队协作方式。                             
+                                                                                
+  第四步：修改与检查                                                            
+                                                                                
+  仅在确实需要时修改文档，不要擅自改动成员3的算法代码、测试代码和数据文件。     
+                                                                                
+  修改完成后：                                                                  
+  - 检查所有文档与实际代码的一致性。                                            
+  - 检查 Markdown 格式和文件链接。                                              
+  - 汇报修改的文件及具体内容。                                                  
+  - 列出仍需人工确认的问题。                                                    
+                                                                                
+  本次先不要再次 Push，也不要创建或合并 Pull Request。完成后等我检查。          
+
+  Thought for 25s, pushed to docs/readme-claude, merged origin/main, ran 2 shell commands (ctrl+o to expand)
+
+⏺ 合并成功，无冲突（我的文档文件与成员 3
+  的算法/测试/设计文档没有重叠）。现在进入第三步——重新阅读 v4.0/v5.0
+  的实际代码与文档。
+
+  Thought for 58s, searched for 1 pattern, read 6 files (ctrl+o to expand)
+
+⏺ 合并后的代码已核对清楚：v4.0/v5.0 是增量加在 v3.0
+  之上，不改变前两层结论。现在先取准各文档的当前原文，再改。
+
+  Thought for 31s, searched for 1 pattern (ctrl+o to expand)
+
+⏺ 现在按 v5.0 实际内容更新文档（只改文档，不动成员 3 的算法/测试/数据）。
+
+  README.md：
+
+⏺ Update(README.md)
+  ⎿  Added 1 line, removed 1 line
+      16  **做什么：**
+      17  1. 📚 **294 条硕士项目库** — 覆盖国内（大陆）100 + 境外（港澳及
+          海外）194，共 150 条可计算的录取条件（GPA/语言/GRE/专业/量化）
+          ，含来源、截止、核验状态
+      18  2. 📚 **101 条拓展资源库** — 覆盖 31 科研项目、22 竞赛、37 实习
+          、11 语言考试，每条含来源、截止、要求、匹配标签
+      19 -3. 🎯 **双层匹配引擎（v3.0）** — 第一层 A/B/C/X 适配性判断 + 第
+         -二层五维竞争力评分，适配优先排序                               
+      19 +3. 🎯 **匹配引擎 v5.0（三层 + 第二轴）** — 第一层 A/B/C/X 适配 
+         +性 + 第二层五维竞争力 + 第三层推荐决策（标准化差异 D、名额分配 
+         +、候选池）+ 第二轴项目严格度（二维象限），适配优先排序         
+      20  4. 📄 **简历/成绩单一键导入** — 浏览器内解析 PDF/DOCX/TXT 简历
+          自动填充画像，解析成绩单自动提取课程
+      21  5. 📅 **行动规划与竞争力分析** — 基于匹配结果生成任务清单，六维
+          雷达对比差距并给背景提升建议
+      22  
+⏺ Update(README.md)
+  ⎿  Added 4 lines
+      63  ├── CLAUDE.md                  # 面向 AI 助手的开发说明（架构、
+          红线、改代码约束）
+      64  ├── CONTRIBUTING.md            # 团队协作规范
+      65  ├── CHANGELOG.md               # 版本演进记录
+      66 +├── MATCH-V4-DESIGN.md          # 匹配算法 v4.0 设计（第三层推 
+         +荐决策）                                                       
+      67 +├── MATCH-V4-VALIDATION.md      # v4.0 回归与敏感性分析        
+      68 +├── MATCH-V5-DESIGN.md          # 匹配算法 v5.0 设计（第二轴项 
+         +目严格度）                                                     
+      69 +├── MATCH-V5-VALIDATION.md      # v5.0 回归与验证              
+      70  ├── DATA.md                    # 数据字段字典与质量核查文档
+      71  ├── .gitignore                 # Git 忽略规则
+      72  ├── .env.example               # 环境变量模板（已随 server.py 
+          弃用，仅作历史参考）
+
+⏺ Update(README.md)
+  ⎿  Added 1 line, removed 1 line
+      77  │   ├── requirements.txt        # 历史遗留（server.py 的依赖，
+          已弃用）
+      78  │   ├── data/programs.json      # 294 条真实硕士项目（国内 100 
+          + 境外 194）
+      79  │   ├── data/resources_v2.json  # 101 条真实拓展资源
+      80 -│   ├── tests/match-engine.test.js  # 匹配算法 v3.0 单测（20 项
+         -，Node 运行）                                                  
+      80 +│   ├── tests/                  # 匹配算法单测：match-engine(v3
+         +.0 20项) / match-v4(15项) / match-v5(13项)，Node 运行          
+      81  │   ├── vendor/                 # 离线 JS 库（jszip / pdf.js）
+      82  │   └── 使用说明.md             # 最终版用户手册（怎么用）
+      83  │
+
+⏺ Update(README.md)
+  ⎿  Added 3 lines, removed 1 line
+       94  | `app/index.html` | 主应用前端（单文件，无构建），内嵌 294+10
+           1 数据兜底副本，唯一入口 |
+       95  | `app/data/programs.json` | 硕士项目库（294 条），在线模式下
+           优先加载此文件 |
+       96  | `app/data/resources_v2.json` | 拓展资源库（101 条） |
+       97 -| `app/tests/match-engine.test.js` | 匹配算法单测，运行 `node 
+          -app/tests/match-engine.test.js` |                             
+       97 +| `app/tests/` | 匹配算法单测：`match-engine.test.js`(v3.0 20 
+          +项) / `match-v4.test.js`(15项) / `match-v5.test.js`(13项) |   
+       98 +| `MATCH-V4-DESIGN.md` / `MATCH-V5-DESIGN.md` | 匹配算法 v4.0 
+          +/ v5.0 设计说明 |                                             
+       99 +| `MATCH-V4-VALIDATION.md` / `MATCH-V5-VALIDATION.md` | v4.0 /
+          + v5.0 真实数据回归、敏感性与抽检 |                            
+      100  | `DATA.md` | 完整字段字典、数据质量陷阱、D1–D17 规范化决策记
+           录 |
+      101  | `CLAUDE.md` | 面向 AI 助手的架构说明与改代码约束 |
+      102  
+
+⏺ Update(README.md)
+  ⎿  Added 4 lines, removed 2 lines
+      152  ### 开发：运行匹配算法单测
+      153  
+      154  ```bash
+      155 -node app/tests/match-engine.test.js                           
+      155 +node app/tests/match-engine.test.js   # v3.0 回归（20 项）    
+      156 +node app/tests/match-v4.test.js       # v4.0 推荐决策层（15 项
+          +）                                                            
+      157 +node app/tests/match-v5.test.js       # v5.0 第二轴严格度（13 
+          +项）                                                          
+      158  ```
+      159  
+      158 -预期输出 20 项全部 PASS，并打印 v2/v2.5/v3.0 对比指标。       
+      160 +三套单测全部 PASS。算法设计与验证详见 `MATCH-V4-DESIGN.md` / `
+          +MATCH-V4-VALIDATION.md` / `MATCH-V5-DESIGN.md` / `MATCH-V5-VAL
+          +IDATION.md`。                                                 
+      161  
+      162  > 分步操作说明见 `app/使用说明.md`。
+      163  
+
+⏺ CLAUDE.md：
+
+⏺ Update(CLAUDE.md)
+  ⎿  Added 5 lines, removed 1 line
+      35  | `app/index.html` | 前端唯一入口 | 匹配引擎在 `MATCH-ENGINE-ST
+          ART/END` 标记之间 |
+      36  | `app/data/programs.json` | 294 硕士项目 | 顶层 `{_meta, progr
+          ams}`，字段含 `gpa_requirement` 等结构化对象 + `conditions` |
+      37  | `app/data/resources_v2.json` | 101 拓展资源 | 顶层 `{_meta, r
+          ecords}` |
+      38 -| `app/tests/match-engine.test.js` | 匹配算法单测 | 从 index.ht
+         -ml 抽取引擎代码，改引擎必须同步跑测试 |                        
+      38 +| `app/tests/match-engine.test.js` | 匹配算法 v3.0 单测（20 项 
+         +） | 从 index.html 抽取引擎代码 |                              
+      39 +| `app/tests/match-v4.test.js` | v4.0 第三层单测（15 项） | 同 
+         +上 |                                                           
+      40 +| `app/tests/match-v5.test.js` | v5.0 第二轴单测（13 项） | 同 
+         +上 |                                                           
+      41 +| `MATCH-V4-DESIGN.md` / `MATCH-V5-DESIGN.md` | v4.0 / v5.0 设 
+         +计说明 | 算法公式与参数权威来源 |                              
+      42 +| `MATCH-V4-VALIDATION.md` / `MATCH-V5-VALIDATION.md` | v4.0 / 
+         +v5.0 验证文档 | 回归、敏感性、人工抽检 |                       
+      43  | `app/vendor/` | 离线 JS 库（jszip / pdf.js） | 浏览器内解析 P
+          DF/DOCX 用 |
+      44  | `app/server.py` | **历史遗留，已弃用** | 勿依赖、勿维护 |
+      45  | `data/<分类>/数据/` | 各分类资源子包 | 字段**只增不改**（见 §
+          6） |
+
+⏺ Update(CLAUDE.md)
+  ⎿  Added 3 lines, removed 1 line
+      61  ```bash
+      62  # 使用：双击 app/index.html，或部署到 GitHub Pages（.github/wor
+          kflows/pages.yml 部署 app/）
+      63  # 开发：跑匹配算法单测（仓库根目录，需要 Node.js）
+      64 -node app/tests/match-engine.test.js                            
+      64 +node app/tests/match-engine.test.js   # v3.0（20 项）          
+      65 +node app/tests/match-v4.test.js       # v4.0（15 项）          
+      66 +node app/tests/match-v5.test.js       # v5.0（13 项）          
+      67  ```
+      68  
+      69  - 无构建步骤，改完 `index.html` 刷新浏览器即可。
+
+⏺ Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      71  
+      72  ## 6. 重要业务逻辑与约定
+      73  
+      74 -- **匹配引擎 v3.0 双层架构**：第一层 A/B/C/X 适配性判断（要素化
+         -，不以分数为主），第二层五维竞争力评分（仅在同一适配等级内排序 
+         -）。代码在 `app/index.html` 的 `MATCH-ENGINE-START/END` 标记之 
+         -间；`app/tests/match-engine.test.js` 用 `new Function` 从 index
+         -.html 抽取这段做纯规则回归（20 项 + 294 条全量扫描）。**改引擎 
+         -必须同步改测试并 `node` 跑通**。                               
+      74 +- **匹配引擎 v5.0（三层 + 第二轴）**：第一层 A/B/C/X 适配性判断
+         +（要素化，不以分数为主）；第二层五维竞争力评分（S + Coverage， 
+         +仅在同一适配等级内排序）；第三层推荐决策（v4.0：标准化差异 z、 
+         +相对要求优势 D_i、名额冲刺 5/匹配 8/保底 5 上限 18、候选池、帕 
+         +累托实验）；第二轴项目严格度（v5.0：同体系分位、二维象限优选/稳
+         +妥/匹配/冲刺，匹配名额内优先优选象限）。代码在 `app/index.html`
+         + 的 `MATCH-ENGINE-START/END` 标记之间；三套单测都用 `new Functi
+         +on` 从 index.html 抽取这段做纯规则回归（v3.0 20 项 / v4.0 15 项
+         + / v5.0 13 项 + 294 条全量扫描）。设计见 `MATCH-V4-DESIGN.md` /
+         + `MATCH-V5-DESIGN.md`，验证见 `MATCH-V4-VALIDATION.md` / `MATCH
+         +-V5-VALIDATION.md`。**改引擎必须同步改测试并全部 `node` 跑通** 
+         +。                                                             
+      75  - **简历解析（浏览器内）**：`extractTextLocal` 支持 PDF（pdf.js
+          ）/ DOCX（jszip）/ TXT；**旧 `.doc` 不支持**，会提示另存 `.docx
+          `/TXT。字段匹配在 `matchFieldsLocal`，成绩单课程提取在 `extract
+          CoursesLocal`。
+      76  - **数据字段「只增不改」**：原始字段保留，新增规范化字段（`targ
+          et_majors_normalized`、`country`、`degree_level`、`gpa_rules`、
+          `skill_requirements` 等，见 `DATA.md` §8 D1–D17）只追加、不覆盖
+          原字段（`target_majors`、`region`、`fee`、`skills_requirement` 
+          等 deprecated 兼容字段仍保留）。
+      77  - **项目库导入（SheetJS）**：Excel 需两个工作表 `项目基本信息` 
+          与 `录取条件`（第二个可无）；必需列 `id/university/program_name
+          /region/degree/field/verification_status`；地区枚举 `UK/US/SG/H
+          K/CN/EU/CA/AU/KR/MO`；核验状态 `Verified/Pending/Outdated`；条
+          件类型 `gpa/english/major/quant/gre`。CSV 单表，条件放 `conditi
+          ons_json` 列。
+
+⏺ Update(CLAUDE.md)
+  ⎿  Added 1 line, removed 1 line
+      79  
+      80  ## 7. 改代码的约束
+      81  
+      82 -1. **改匹配引擎** → 同步更新 `app/tests/match-engine.test.js`，
+         -并跑 `node app/tests/match-engine.test.js` 确认全绿。          
+      82 +1. **改匹配引擎** → 同步更新对应单测（`match-engine.test.js` / 
+         +`match-v4.test.js` / `match-v5.test.js`），并跑全部三套确认全绿
+         +。                                                             
+      83  2. **改数据 JSON** → 同步更新 index.html 内嵌副本（`<script id=
+          "programs-data">` / `<script id="resources-data">`，见 §4），并
+          更新对应 `manifest.json`/`schema.json` 与 `DATA.md`。
+      84  3. **不要**引入构建步骤、第三方前端框架、npm 依赖、数据库、账号
+          体系或后端服务——会破坏「单文件无构建、纯前端即用」。
+      85  4. **不要**把规划中/占位功能描述成已实现；`Pathfinder_AI_修改版
+          _WorkBuddy/`、`app/server.py` 都是历史遗留，不要以它们的行为为
+          准，也不要重新引入 server.py。
+
+⏺ CHANGELOG.md 和 CONTRIBUTING.md：
+
+⏺ Update(CHANGELOG.md)
+  ⎿  Added 2 lines
+      13  - **v2（2026-12-15）** 接入五维加权匹配算法：硬性筛选 + 权重归
+          一化 + 分层排序 + 覆盖率；配套 16 项单测。
+      14  - **v2.5（2026-12-15）** 可用性优化：匹配程度与可信度解耦、资格
+          状态独立、维度状态细分；19 项单测。
+      15  - **v3.0（2026-12-16）** 双层架构（见上）；20 项单测 + v2/v2.5/
+          v3 对比。
+      16 +- **v4.0（2026-12-17）** 第三层「推荐决策层」：标准化差异 z、相
+         +对要求优势 D_i、名额分配（冲刺 5/匹配 8/保底 5，上限 18）、候选
+         +池、帕累托实验；15 项单测 + 敏感性分析。见 `MATCH-V4-DESIGN.md`
+         + / `MATCH-V4-VALIDATION.md`。                                  
+      17 +- **v5.0（2026-12-17）** 第二轴「项目严格度」：同体系分位、二维
+         +象限（优选/稳妥/匹配/冲刺）、匹配名额内优先优选象限；13 项单测 
+         +。见 `MATCH-V5-DESIGN.md` / `MATCH-V5-VALIDATION.md`。         
+      18  
+      19  ## 数据
+      20  
+
+⏺ Update(CONTRIBUTING.md)
+  ⎿  Added 1 line, removed 1 line
+      67  
+      68  - **不要**把 `.env`（真实密钥）、`node_modules/`、`.venv/`、`.a
+          i-config.json` 提交进仓库（`.gitignore` 已覆盖）。
+      69  - **不要**提交真实 API Key、密码、token。
+      70 -- 改动 `app/index.html`（匹配引擎）后必须跑 `node app/tests/mat
+         -ch-engine.test.js` 确认全绿。                                  
+      70 +- 改动 `app/index.html`（匹配引擎）后必须跑全部单测确认全绿：`n
+         +ode app/tests/match-engine.test.js`（v3.0）、`node app/tests/ma
+         +tch-v4.test.js`（v4.0）、`node app/tests/match-v5.test.js`（v5.
+         +0）。                                                          
+      71  - 归档只移放、不删除：历史文件放 `archive/`，旧版本放对应目录，
+          勿直接 `rm`。
+      72  - 提交前先自查：`git status` 确认没有误提交敏感文件或无关文件。
+      73  
+
+  Thought for 29s, searched for 1 pattern, ran 2 shell commands (ctrl+o to expand)
+
+⏺ 三步都已完成，工作区留给你检查（未再 push、未建 PR）。
+
+  步骤 1–2：备份 + 同步（已完成）
+
+  - 确认分支 docs/readme-claude、工作区干净、8 文件已提交 → git push -u origin 
+    docs/readme-claude ✅
+  - git merge origin/main ✅ 无冲突（我的文档文件与成员 3
+    的算法/测试/设计文档零重叠）
+  - 合并引入：MATCH-V4/V5-DESIGN.md、MATCH-V4/V5-VALIDATION.md、app/index.html(+
+    785 行匹配引擎)、app/tests/match-v4.test.js、app/tests/match-v5.test.js
+
+  步骤 3：审查结论（读了实际代码/文档，非只看 commit）
+
+  v4.0/v5.0 是在 v3.0 上增量叠加、不改前两层结论：
+
+  ┌──────────┬─────────────────────────────────────────────────┬────────────┐
+  │  层/轴   │                      内容                       │  来源文档  │
+  ├──────────┼─────────────────────────────────────────────────┼────────────┤
+  │ 第一层（ │ A/B/C/X 适配性判断                              │ 不变       │
+  │ v3.0）   │                                                 │            │
+  ├──────────┼─────────────────────────────────────────────────┼────────────┤
+  │ 第二层（ │ 五维竞争力 S + Coverage                         │ 不变       │
+  │ v3.0）   │                                                 │            │
+  ├──────────┼─────────────────────────────────────────────────┼────────────┤
+  │ 第三层（ │ 标准化差异 z、相对优势 D_i、名额（冲刺5/匹配8/  │ MATCH-V4-D │
+  │ v4.0）   │ 保底5，上限18）、候选池、帕累托实验             │ ESIGN.md   │
+  ├──────────┼─────────────────────────────────────────────────┼────────────┤
+  │ 第二轴（ │ 项目严格度（同体系分位）、二维象限（优选/稳妥/  │ MATCH-V5-D │
+  │ v5.0）   │ 匹配/冲刺）、匹配名额内优先优选象限             │ ESIGN.md   │
+  └──────────┴─────────────────────────────────────────────────┴────────────┘
+
+  三套单测实测全部通过：v3.0 20 项 / v4.0 15 项 / v5.0 13 项（与文档数字一致）。
+
+  步骤 4：文档修改（4 个文件）
+
+  ┌─────────────────┬────────────────────────────────────────────────────────┐
+  │      文件       │                        具体改动                        │
+  ├─────────────────┼────────────────────────────────────────────────────────┤
+  │                 │ §1 功能点「双层匹配引擎 v3.0」→「匹配引擎 v5.0（三层 + │
+  │ README.md       │  第二轴）」；目录树/关键文件表新增 4 个 MATCH          │
+  │                 │ 设计/验证文档 + 2 个新测试；§6 单测命令改为三套        │
+  ├─────────────────┼────────────────────────────────────────────────────────┤
+  │                 │ §3 文件表新增 5 行（v4/v5 测试 + MATCH 文档）；§5      │
+  │ CLAUDE.md       │ 命令补三套单测；§6 匹配引擎说明从「v3.0 双层」扩写为   │
+  │                 │ v5.0 三层+第二轴全貌；§7 改引擎约束改为「跑三套」      │
+  ├─────────────────┼────────────────────────────────────────────────────────┤
+  │ CHANGELOG.md    │ 「匹配算法」段新增 v4.0、v5.0                          │
+  │                 │ 两条（含公式/名额/象限要点 + 指向设计/验证文档）       │
+  ├─────────────────┼────────────────────────────────────────────────────────┤
+  │ CONTRIBUTING.md │ 改引擎后必跑的单测从 1 个改成 3 个                     │
+  └─────────────────┴────────────────────────────────────────────────────────┘
+
+  未改动：成员 3 的 app/index.html、全部测试、数据文件、4 个 MATCH
+  设计/验证文档。
+
+  一致性校验
+
+  - 三套单测通过（20/15/13）；残留「双层匹配引擎/v3.0 作为当前引擎」扫描 →
+    干净；文档引用的 MATCH-V*.md 与 match-v4/v5.test.js 均存在。
+  - DATA.md 无需改动：合并 diff 只动了 app/index.html + tests/ +
+    MATCH-*.md，data/ 与字段/schema 无任何变化。
+
+  需人工确认的问题
+
+  1. v4.0/v5.0 的日期：commit 消息无日期，我在 CHANGELOG 标了
+     2026-12-17（推测）。若实际完成日不同请纠正。
+  2. 命名习惯：我用「三层 + 第二轴」这一与成员 3
+     设计文档一致的表述（而非「五层」）。如团队另有叫法可再调。
+  3. README 内算法细节的详略：目前 README 一句概括 + 指向
+     MATCH-V*.md。若评审需要在 README 正文展开名额/严格度/象限细节，可再补。
+
+  当前 git 状态（待你检查）
+
+  - origin/docs/readme-claude = f1fcfb0（已 push 的文档提交）
+  - 本地 docs/readme-claude = a64b515（合并 commit，未 push）+ 工作区 4
+    个文档改动（未 commit）
+
+  等你检查后告诉我下一步（提交这批改动 / push / 调整内容均可）。
+
+✻ Crunched for 3m 54s · done 10:23
+
+※ recap: 文档体系整理：已把 server.py 标注弃用、统一纯前端和 294 数据，并合并了成员3的 v4/v5 算法、更新了 README/CLAUDE/CHANGELOG/CONTRIBUTING。当前 4 个文档改动未提交、未 push，等你检查后决定提交或调整。
+
+❯ 确认，直接提交并推送当前 4 个文档文件的修改。                                 
+                                                                                
+  1. 将 README.md、CLAUDE.md、CHANGELOG.md、CONTRIBUTING.md 加入暂存区。        
+  2. commit，提交信息使用：docs: sync documentation with matching engine v5.0   
+  3. push 到当前分支 docs/readme-claude。                                       
+  4. 不要修改其他文件，不要 amend 已有 commit，不要强制 push。                  
+  5. 完成后汇报 commit hash、push 状态和最终 git status。                       
+
+  Thought for 8s, committed 1b34fb6, pushed to docs/readme-claude, ran 1 shell command (ctrl+o to expand)
+
+⏺ 完成。
+
+  ┌─────────┬───────────────────────────────────────────────────────────────┐
+  │   项    │                             结果                              │
+  ├─────────┼───────────────────────────────────────────────────────────────┤
+  │ 暂存    │ 仅 README.md、CLAUDE.md、CHANGELOG.md、CONTRIBUTING.md（4     │
+  │         │ 个，无其他文件）                                              │
+  ├─────────┼───────────────────────────────────────────────────────────────┤
+  │ commit  │ 1b34fb6 · docs: sync documentation with matching engine       │
+  │         │ v5.0（4 files changed, +26 / −10）                            │
+  ├─────────┼───────────────────────────────────────────────────────────────┤
+  │ push    │ 成功：f1fcfb0..1b34fb6  docs/readme-claude ->                 │
+  │         │ docs/readme-claude                                            │
+  ├─────────┼───────────────────────────────────────────────────────────────┤
+  │ amend / │ 未使用                                                        │
+  │  force  │                                                               │
+  ├─────────┼───────────────────────────────────────────────────────────────┤
+  │ 最终    │                                                               │
+  │ git     │ 干净（无未提交改动）                                          │
+  │ status  │                                                               │
+  └─────────┴───────────────────────────────────────────────────────────────┘
+
+  当前 docs/readme-claude 领先 main 的两个提交都已推送到 origin：a64b515（合并
+  origin/main）+ 1b34fb6（本次文档同步）。未建 PR，等你后续指示。
+
+✻ Cogitated for 34s · done 10:39
+
+※ recap: 你在整理 AI Academic Planner 的文档体系，已把文档同步到匹配引擎 v5.0 并推送到 docs/readme-claude 分支。下一步是等你检查后决定是否开 PR 合并到 main。
+
+❯ 创建 PR 合并到 main                                                           
+
+  Thought for 26s, ran 1 shell command (ctrl+o to expand)
+
+⏺ gh CLI 未安装。让我检查是否有可用的 GitHub 凭据或其他方式。
+
+  Thought for 30s, ran 2 shell commands (ctrl+o to expand)
+
+⏺ gh 未安装（但有 brew），且没有 GH_TOKEN。我先装 gh，再尝试创建 PR——若 GitHub
+  认证缺失会停下告诉你。
+
+  Thought for 12s, ran 2 shell commands (ctrl+o to expand)
+
+⏺ 已装好 gh（2.108.0），但它还没有 GitHub 认证（gh auth status →
+  未登录），而且环境里没有 GH_TOKEN。创建 PR 需要你的 GitHub
+  身份，这一步只能你来完成认证。
+
+  请二选一：
+
+  方式 A（推荐，认证后我来建 
+  PR）：在会话里运行下面命令完成一次性登录（会打开浏览器授权）：
+  !gh auth login
+  登录成功后告诉我，我就用 gh pr create 创建并给你 PR 链接。
+
+  方式 B（最快，浏览器直接建）：直接打开这个地址（push 时 GitHub 已生成）：
+  https://github.com/arianatan521-cmd/AI-Academic-Planner-Team/pull/new/docs/rea
+  dme-claude
+
+  无论哪种方式，标题和正文我都给你备好了：
+
+  标题：docs: 项目文档体系建立与修正（纯前端架构 + v5.0 匹配引擎同步）
+
+  正文：
+  ## 概述
+  建立并修正项目文档体系：明确纯前端架构、对齐数据口径（294 项目 + 101 资源）、
+  标注 app/server.py 已弃用，并同步成员 3 的匹配引擎 v4.0/v5.0 成果。
+
+  ## 主要改动
+  - 重写 README.md：修正仓库名/URL、项目数 301→294（国内 100 + 境外 194）、
+    改为纯前端叙事、标注 server.py 弃用、补 v5.0 匹配引擎与三套单测说明
+  - 新建 CLAUDE.md：架构与模块关系、数据加载、匹配引擎 
+  v5.0、安全红线、改代码约束
+  - 新建 CONTRIBUTING.md：分支/commit 规范、数据入库流程、协作约定
+  - 新建 CHANGELOG.md：架构 / 匹配算法（v2→v5.0）/ 数据 / 文档演进
+  - 修正 DATA.md、app/使用说明.md、.env.example（标注弃用）、.gitignore
+
+  ## 验证
+  - 三套匹配算法单测全部通过：v3.0 20 项 / v4.0 15 项 / v5.0 13 项
+  - 未改动任何算法代码、测试代码、数据文件
+
+  要我继续，就先完成方式 A 的登录（或告诉我你已建好）。
+
+✻ Baked for 3m 20s · done 10:47
+
+※ recap: 文档体系已建好并推送到 docs/readme-claude 分支，就差创建合并到 main 的 PR。gh 已装好但缺少 GitHub 认证，请运行 `!gh auth login` 完成登录，我再帮你建 PR。
+❯ 我已经自己merge了 我想保留上面的会话记录怎么搞呢 就是存在我自己的本地         
+
+  Thought for 17s, listed 1 directory (ctrl+o to expand)
+
+⏺ 好的，PR 你自己 merge 了就行，这边无需再操作。
+
+  关于保留会话记录——其实 Claude Code
+  已经自动帮你存在本地了，不用额外操作，我确认给你看：
+
+  1. 原始记录已经在你本地
+
+  路径：
+  ~/.claude/projects/-Users-sophiezhang-AI-Academic-Planner-Team/
+
+  里面有本次会话的完整原始记录（机器可读的 JSONL 格式）：
+  - 0844c512-140a-4a19-a549-9e660b6b7e40.jsonl（约 2.4MB，就是当前这次对话）
+
+  每个项目一个目录，每次会话一个 .jsonl 文件，只要不清掉 ~/.claude 
+  目录，这些记录就一直在。
+
+  2. 导出成「可读的 Markdown」（适合提交/留档）
+
+  原始 .jsonl 是给程序读的，人看不太友好。要导出成普通文本，在 Claude Code
+  里输入：
+
+  /export
+
+  它会把你当前这整段对话导出来（复制到剪贴板 / 可保存成 .md
+  文件）。这正是你们项目里 members/成员3/过程记录/README.md 写的那个「Claude
+  Code：/export 导出对话」的做法。
+
+  3. 如果想连同原始文件一起备份
+
+  直接复制那个 .jsonl 文件到你想留档的位置即可，例如：
+
+  cp ~/.claude/projects/-Users-sophiezhang-AI-Academic-Planner-Team/0844c512-*.j
+  sonl ~/Desktop/会话备份/
+
+  ---
+
+  小结：记录已经在本地了（.jsonl），要「给人看的版本」用
+  /export，要「原始留档」直接拷贝那个文件即可。需要我帮你把某个会话导出或整理成
+  markdown 文件的话，告诉我一声就行。
+
+✻ Crunched for 22s · done 11:53
