@@ -24443,6 +24443,22 @@ function domLineOf(p) {
   const m = /复试线\s*(\d{3})/.exec(String((p && p.description) || ''));
   return m ? parseInt(m[1], 10) : null;
 }
+/* 国内三科单科线（政治 / 外语 / 业务课），按 3.0 表原样解析，缺失返回 null */
+function domSubjectLines(p) {
+  const d = String((p && p.description) || '');
+  const m = /（政治\s*(—|\d+)\s*\/\s*外语\s*(—|\d+)\s*\/\s*业务课\s*(—|\d+)\s*）/.exec(d);
+  const num = v => (v && v !== '—') ? parseInt(v, 10) : null;
+  return m
+    ? { politics: num(m[1]), english: num(m[2]), pro: num(m[3]) }
+    : { politics: null, english: null, pro: null };
+}
+/* 国内描述首段「层次 · 地区 · 学院」 */
+function domProfileParts(p) {
+  const m = /^([^·。]+)·([^·。]+)·([^。]+)。/.exec(String((p && p.description) || ''));
+  return m
+    ? { level: m[1].trim(), city: m[2].trim(), college: m[3].trim() }
+    : { level: '', city: '', college: '' };
+}
 function domExam(p, form, sScore) {
   const D = MATCH_CFG.V5.DOM;
   const vals = D.SUBJECTS.map(s => {
@@ -28423,18 +28439,34 @@ function pageDetail() {
   const poolHit = v4R.pool.find(r => r.p.id === p.id) || null;
   const has = v => v != null && String(v).trim() !== '';
   const nd = () => pill('slate tiny', t('待核验', 'Pending'));
-  const regionParts = [p.countryZh || p.country, p.degreeZh || p.degree, p.field].filter(has);
+  const isDom = isDomesticExam(p);
+  const domL = isDom ? domLineOf(p) : null;
+  const domS = isDom ? domSubjectLines(p) : null;
+  const domP = isDom ? domProfileParts(p) : null;
+  const regionParts = isDom
+    ? [domP.level, domP.city, domP.college, p.degreeZh || p.degree].filter(has)
+    : [p.countryZh || p.country, p.degreeZh || p.degree, p.field].filter(has);
   const regionLine = regionParts.length
     ? `<span class="meta-split">${regionParts.map(v => `<span>${esc(String(v))}</span>`).join('')}</span>`
     : esc(t('地区与学位待核验', 'Region and degree pending'));
-  const req = [
-    [t('GPA 要求', 'GPA Requirement'), p.gpaReq.display, p.gpaReq.official_text],
-    [t('语言要求', 'Language Requirement'), p.langReq.display, p.langReq.official_text],
-    ['GRE / GMAT', p.greReq.display, p.greReq.official_text],
-    [t('学术背景', 'Academic Background'), p.academicBackground, ''],
-    [t('申请截止日期', 'Application Deadline'), p.deadline, ''],
-    [t('学制', 'Duration'), p.duration, '']
-  ];
+  /* 国内：只展示 3.0 表内的复试线与三科单科线；境外：沿用原要求字段 */
+  const score = v => (v == null ? '' : v + t(' 分', ' pts'));
+  const req = isDom
+    ? [
+        [t('复试线（总分）', 'Re-exam line (total)'), score(domL), ''],
+        [t('政治线', 'Politics line'), score(domS.politics), ''],
+        [t('外语线', 'Foreign-language line'), score(domS.english), ''],
+        [t('业务课线', 'Subject-test line'), score(domS.pro), ''],
+        [t('学制', 'Duration'), p.duration, '']
+      ]
+    : [
+        [t('GPA 要求', 'GPA Requirement'), p.gpaReq.display, p.gpaReq.official_text],
+        [t('语言要求', 'Language Requirement'), p.langReq.display, p.langReq.official_text],
+        ['GRE / GMAT', p.greReq.display, p.greReq.official_text],
+        [t('学术背景', 'Academic Background'), p.academicBackground, ''],
+        [t('申请截止日期', 'Application Deadline'), p.deadline, ''],
+        [t('学制', 'Duration'), p.duration, '']
+      ];
   if(state.form.minor&&/辅修|minor/i.test(p.gpaReq.display+' '+p.academicBackground))req.push([t('辅修核对','Minor review'),state.form.minor+t(' · 请对照上列学科和先修课要求，未自动计分',' · Check field and prerequisites manually'),'']);
   const fav = state.fav.has(p.id), cmp = state.compare.has(p.id);
   return `<button class="back-btn" data-act="nav" data-id="match">${icon('arrowL', 15)} ${t('返回项目匹配', 'Back to Program Match')}</button>
@@ -28450,14 +28482,15 @@ function pageDetail() {
         <div class="divider"></div>
         ${has(p.description) ? `<p style="font-size:var(--fs-4);color:#4c5560;line-height:var(--lh-relaxed);margin:0">${esc(p.description)}</p>`
           : `<p style="font-size:var(--fs-4);color:var(--muted);line-height:var(--lh-relaxed);margin:0">${t('项目库未填写简介。', 'No description in the library.')}</p>`}
-        <div class="analysis-h">${t('结构化条件', 'Structured conditions')} <span class="label">${p.conds.length} ${t('条', 'items')}</span></div>
+        ${isDom ? '' : `<div class="analysis-h">${t('结构化条件', 'Structured conditions')} <span class="label">${p.conds.length} ${t('条', 'items')}</span></div>
         <div class="curriculum">${p.conds.length ? p.conds.map(c => `<div class="curr-item">${icon('check', 13)} ${esc(t(c.zh, c.en))}${c.min ? ` <span class="label">${t('最低要求', 'minimum')}</span>` : ''}</div>`).join('')
-          : `<div class="curr-item">${icon('info', 13)} ${isDomesticExam(p) ? t('国内统考项目：没有海外式 GPA / 语言条件，请按国家线 / 院校复试线准备。', 'Domestic exam route: no overseas-style GPA/language conditions; follow national / institutional score lines.') : t('该项目没有结构化申请条件；五维评分仅使用专业方向等可评价维度。', 'No structured admission conditions — scoring uses the dimensions that can still be assessed.')}</div>`}</div>
+          : `<div class="curr-item">${icon('info', 13)} ${t('该项目没有结构化申请条件；五维评分仅使用专业方向等可评价维度。', 'No structured admission conditions — scoring uses the dimensions that can still be assessed.')}</div>`}</div>`}
       </section>
       <section class="card"><div class="source-line"><div><h2 class="card-title">${t('官方招生要求 Official Admissions Requirements', 'Official Admissions Requirements')}</h2>
         ${has(p.officialUrl) ? `<a class="source-link" href="${esc(p.officialUrl)}" target="_blank" rel="noopener">${esc(p.officialUrl)} ${icon('external', 12)}</a>` : `<span class="label">${t('官方链接待核验', 'Official link pending verification')}</span>`}</div>
         ${verifyBadge(p.verification, p.lastVerified)}</div>
         ${req.map(r => reqRow(r[0], has(r[1]) ? esc(String(r[1])) : nd(), has(r[2]) && r[2] !== r[1] ? esc(String(r[2])) : '')).join('')}
+        ${isDom && domL != null && domL < 250 ? `<div class="inline-note" style="margin-top:10px">${t('管理类联考（300 分制）：表中「政治线」列对应综合能力、「外语线」列对应外语，此处按表原样展示，请以院校原文为准。', 'Management joint exam (300-point scale): the “politics” column corresponds to the comprehensive test and “foreign language” to English; values are shown as-is — check the school’s original notice.')}</div>` : ''}
         ${has(p.sourceUrl) ? `<div class="inline-note" style="margin-top:12px">${t('信息来源', 'Source')}：<a class="source-link" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">${esc(p.sourceUrl)}</a></div>` : ''}
       </section>
     </div>
