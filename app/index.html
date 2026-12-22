@@ -28310,15 +28310,24 @@ function descExcerpt(p, n = 70) {
   const d = String(p.description || '').replace(/\s+/g, ' ').trim();
   return d.length > n ? d.slice(0, n) + '…' : d;
 }
-/* 卡片级关键差异：地区 / 学位 / 学制 / GPA / 语言，全部取自项目库字段，缺失不推测 */
+/* 卡片级关键差异：境外看 地区/学位/学制/GPA/语言；国内看 地区/学位/学制/复试线/达线比（3.0 表口径），缺失不推测 */
 function quickFacts(p) {
-  const items = [
+  const isDom = isDomesticExam(p);
+  const d = isDom ? domExam(p, state.form, null) : null;
+  const dp = isDom ? domProfileParts(p) : null;
+  const items = (isDom ? [
+    [t('地区', 'Region'), dp.city || p.countryZh || p.country || p.region],
+    [t('学位', 'Degree'), p.degreeZh || p.degree],
+    [t('学制', 'Duration'), p.duration],
+    [t('复试线', 'Cut-off'), d.line == null ? '' : d.line + t(' 分', ' pts')],
+    [t('达线比', 'Cut-off ratio'), d.ratio == null ? '' : d.ratio.toFixed(2) + (d.filled ? '' : t('（按默认 354 分）', ' (default 354)'))]
+  ] : [
     [t('地区', 'Region'), p.countryZh || p.country || p.region],
     [t('学位', 'Degree'), p.degreeZh || p.degree],
     [t('学制', 'Duration'), p.duration],
     ['GPA', p.gpaReq && p.gpaReq.display],
     [t('语言', 'Language'), p.langReq && p.langReq.display]
-  ].filter(([, v]) => v != null && String(v).trim() !== '');
+  ]).filter(([, v]) => v != null && String(v).trim() !== '');
   if (!items.length) return '';
   return `<div style="display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:10px;font-size:var(--fs-3);color:var(--muted)">${items.map(([k, v]) => `<span><b style="color:#4c5560">${esc(k)}</b> ${esc(String(v).replace(/\s+/g, ' ').slice(0, 42))}</span>`).join('')}</div>`;
 }
