@@ -75,7 +75,7 @@ node app/tests/match-v5.test.js       # v5.0（15 项）
 - **简历解析（浏览器内）**：`extractTextLocal` 支持 PDF（pdf.js）/ DOCX（jszip）/ TXT；**旧 `.doc` 不支持**，会提示另存 `.docx`/TXT。字段匹配在 `matchFieldsLocal`，成绩单课程提取在 `extractCoursesLocal`。
 - **数据字段「只增不改」**：原始字段保留，新增规范化字段（`target_majors_normalized`、`country`、`degree_level`、`gpa_rules`、`skill_requirements` 等，见 `DATA.md` §8 D1–D17）只追加、不覆盖原字段（`target_majors`、`region`、`fee`、`skills_requirement` 等 deprecated 兼容字段仍保留）。
 - **项目库导入（SheetJS）**：Excel 需两个工作表 `项目基本信息` 与 `录取条件`（第二个可无）；必需列 `id/university/program_name/region/degree/field/verification_status`；地区枚举 `UK/US/SG/HK/CN/EU/CA/AU/KR/MO`；核验状态 `Verified/Pending/Outdated`；条件类型 `gpa/english/major/quant/gre`。CSV 单表，条件放 `conditions_json` 列。
-- **国内项目展示口径**：详情页「官方招生要求」只显示复试线（总分）＋政治/外语/业务课单科线＋学制，不显示 GPA/语言/GRE/学术背景/申请截止日期；头部副标题为「层次 · 地区 · 学院 · 学位」；匹配卡片信息行为「地区（表内城市）· 学位 · 学制 · 复试线 · 达线比」（未填四科预估分时按默认 354 分并标注）；管理类联考（复试线 < 250）按表原样展示单科线并加注说明。相关解析函数：`domLineOf` / `domSubjectLines` / `domProfileParts`，展示在 `pageDetail` 与 `quickFacts`。
+- **国内项目展示口径**：详情页「官方招生要求」只显示复试线（总分）＋政治/外语/业务课单科线＋学制，不显示 GPA/语言/GRE/学术背景/申请截止日期；头部副标题为「层次 · 地区 · 学院 · 学位」；匹配卡片信息行为「地区（表内城市）· 学位 · 学制 · 复试线 · 达线比」（未填四科预估分时按默认 354 分并标注）；匹配分析里国内走专属「达线分析（国内统考）」块（`domAnalysisHtml`：达线比拆解 + 单科线对照 + 可评分维度），海外五维/严格度块对国内不渲染；管理类联考（复试线 < 250）按表原样展示单科线并加注说明。相关解析函数：`domLineOf` / `domSubjectLines` / `domProfileParts`。
 - **localStorage 持久化**：画像/经历/课程/收藏/对比/筛选/任务勾选/近期行动都存在浏览器本地；「导出全部数据」得到不含 API Key 的 JSON，可换电脑恢复。
 
 ## 7. 改代码的约束

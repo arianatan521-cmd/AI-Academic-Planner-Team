@@ -28430,6 +28430,38 @@ function ring(pct) {
 function reqRow(k, v, sub = '') {
   return `<div class="req-row"><div class="k">${k}</div><div class="v"><b>${v}</b>${sub ? `<span class="sub">${sub}</span>` : ''}</div></div>`;
 }
+/* 国内统考专属分析块：达线比拆解 + 单科线对照 + 可评分维度（不展示不适用的 GPA/语言/GRE 维度） */
+function domAnalysisHtml(p, m) {
+  const d = domExam(p, state.form, null);
+  const subs = domSubjectLines(p);
+  const tierTxt = d.tier ? v4CatText(d.tier) : t('待判定', 'N/A');
+  const ratioTxt = d.ratio == null ? '—' : d.ratio.toFixed(2);
+  const est = key => (d.filled ? fnum(state.form[key]) : null);
+  const subRows = [];
+  if (subs.politics != null) subRows.push([t('政治', 'Politics'), subs.politics, est('examPolitics')]);
+  if (subs.english != null) subRows.push([t('外语', 'Foreign language'), subs.english, est('examEnglish')]);
+  if (subs.pro != null) subRows.push([t('业务课', 'Subject test'), subs.pro, null]);
+  const dims = m.dims || [];
+  const okDims = dims.filter(x => x.valid), skipDims = dims.filter(x => !x.valid);
+  return `<details class="match-layer" open>
+          <summary>${t('达线分析（国内统考）', 'Score-line analysis (domestic)')}</summary>
+          <div class="analysis-h">${t('达线比', 'Cut-off ratio')} <span class="label">${ratioTxt} · ${tierTxt}</span></div>
+          <ul class="fit-list">
+            <li>${icon('info', 13)} <span>${t('预估总分', 'Estimated total')} — <b>${d.total} ${t('分', 'pts')}</b>${d.filled ? '' : t('（未填四科预估分，按全库复试线均值 354 分计算）', ' (no estimates; library mean 354 used)')}</span></li>
+            <li>${icon('info', 13)} <span>${t('院校复试线', 'Programme cut-off')} — <b>${d.line == null ? t('待核验', 'Pending') : d.line + t(' 分', ' pts')}</b>${d.line == null ? '' : t('（' + d.full + ' 分制）', ' (' + d.full + '-point scale)')}</span></li>
+            ${subRows.length ? `<li>${icon('info', 13)} <span>${t('单科线（表内）', 'Subject minimums (table)')} — ${subRows.map(r => `${r[0]} ${r[1]}${r[2] == null ? '' : t('（你的预估 ' + r[2] + '）', ' (yours ' + r[2] + ')')}`).join(' · ')}</span></li>` : ''}
+            <li>${icon('info', 13)} <span>${t('达线比 = (预估总分 ÷ 500) ÷ (复试线 ÷ 该项目满分制)；≥1.10 保底、≥1.00 匹配、其余冲刺', 'Ratio = (total ÷ 500) ÷ (cut-off ÷ scale); ≥1.10 safe, ≥1.00 match, else reach')}</span></li>
+          </ul>
+          ${d.line != null && d.line < 250 ? `<div class="inline-note">${t('管理类联考（300 分制）：表中「政治线」列对应综合能力、「外语线」列对应外语，此处按表原样展示。', 'Management joint exam (300-point scale): “politics” column = comprehensive test, “foreign language” = English; shown as-is.')}</div>` : ''}
+          <div class="analysis-h">${t('可评分维度', 'Scorable dimensions')} <span class="label">${t('覆盖', 'coverage')} ${m.coveragePct}%</span></div>
+          <ul class="fit-list">
+            ${okDims.length ? okDims.map(x => `<li>${x.score >= 80 ? icon('check', 13) : x.score >= 65 ? icon('info', 13) : icon('alert', 13)} <span><b>${esc(t(MATCH_DIM_LABEL[x.key][0], MATCH_DIM_LABEL[x.key][1]))}</b> ${Math.round(x.score)} ${t('分', 'pts')} <span class="muted">（${t('权重', 'weight')} ${Math.round(x.weight * 100)}% · ${esc(x.why)}）</span></span></li>`).join('')
+              : `<li>${icon('info', 13)} <span>${t('画像尚未提供可用于评分的维度。', 'No scorable dimension from the current profile.')}</span></li>`}
+          </ul>
+          ${skipDims.length ? `<div class="inline-note">${t('未参与评分：', 'Not scored: ')}${skipDims.map(x => esc(t(MATCH_DIM_LABEL[x.key][0], MATCH_DIM_LABEL[x.key][1]))).join('、')}${t('（国内统考不适用或项目未披露，不计 0 分）', ' (not applicable / not disclosed; not treated as zero)')}</div>` : ''}
+          <div class="red-note">* ${t('只反映分数位置与可评维度的相对匹配，不代表录取概率', 'Reflects score position and scorable dimensions only — not admission probability')}</div>
+        </details>`;
+}
 function pageDetail() {
   const p = prog(state.detailId);
   if (!p) return `<button class="back-btn" data-act="nav" data-id="match">${icon('arrowL', 15)} ${t('返回项目匹配', 'Back to Program Match')}</button>
@@ -28516,7 +28548,7 @@ function pageDetail() {
         </div>
         <div class="red-note">* ${t('反映背景与项目要求的相对适配程度，不代表录取概率', 'Reflects relative alignment with requirements — not admission probability')}</div>
         ${m.qual === 'UNVERIFIED' ? `<div class="red-note">${icon('alert', 12)} ${t('仍有必要申请条件待核实，申请资格尚未确认。', 'Some necessary conditions remain unverified; eligibility is not confirmed.')}</div>` : ''}
-        ${isDomesticExam(p) ? '' : `
+        ${isDomesticExam(p) ? domAnalysisHtml(p, m) : `
         <details class="match-layer" open>
           <summary>${t('五维匹配分析', 'Five-dimension analysis')}</summary>
           <div class="analysis-h">${t('项目适配性判断 Fitness Elements', 'Fitness Elements')} <span class="label">${fitText(m)}</span></div>
