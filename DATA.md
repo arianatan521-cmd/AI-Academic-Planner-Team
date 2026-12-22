@@ -8,6 +8,8 @@
 
 > **本仓库路径对照（2026-12-16 更新）**：本文档的字段字典（§4）、数据质量陷阱（§5）、人工决策记录（§8 D1–D17）与验证声明（§10）仍是权威，继续适用。但 §1/§2 中提到的 `AI_Academic_Planner_Final_Submission`、`history-resources/final_master`、`AI_Academic_Planner_Final_Accepted`、`data/master` 等路径是**核查时的飞书导出工作目录，不在本仓库内**。本仓库实际数据位于 `data/<分类>/数据/`（业务数据，v4.2.0-submission-v2）与 `data/<分类>/数据来源/`（溯源与快照）。下文 `version_basis` 即 v4.1.0-submission，规范化产出即 v4.2.0-submission-v2。
 
+> **2026-12-22 更新（硕士项目库）**：本文 §1–§10 的对象是「拓展资源库（101 条）」。另一套数据「硕士项目库（`app/data/programs.json`，294 条）」已于 2026-12-22 按本地核查版 **xlsx 3.0** 完成逐条对齐（表内字段 0 处差异），并删除全部表外派生信息（学费、备注、初试科目、描述里的招生计划/学费等叙述）。字段对照、删除清单与保留字段见 **§11 附录**，本节以下内容不涉及项目库。
+
 > **2026-12-05 已拍板（摘要）**：D1 数据集定位为科研/竞赛/实习/语言考试的拓展性数据库；D2 正式提交版为 `AI_Academic_Planner_Final_Submission`（4 个独立子包，v4.1.0-submission），`history-resources/final_master` 为完整母版；`AI_Academic_Planner_Final_Accepted`、`data/master` 等为过程文件。Accepted 与 Submission 仅 `LANG-004` 的 `fee`/`fee_currency`/`verification_notes` 不同。完整决策见 §8。
 
 ---
@@ -25,6 +27,7 @@
 - [8. 人工决策记录（2026-12-05）](#8-人工决策记录2026-12-05)
 - [9. 清单之外值得关注的问题](#9-清单之外值得关注的问题)
 - [10. 验证声明](#10-验证声明)
+- [11. 附录：硕士项目库（294 条）字段口径与 3.0 对齐记录](#11-附录硕士项目库294-条字段口径与-30-对齐记录)
 
 ---
 
@@ -1006,3 +1009,69 @@ print(len(open_biz))   # 仅统计显式标注商科专业的记录；未标注�
 ### 10.4 只读声明
 
 本次核查**未修改、未删除、未覆盖** `AI_Academic_Planner_Final_Accepted/`、`AI_Academic_Planner_Final_Submission/`、`history-resources/final_master/` 及任何原始数据文件；只新增了本 `DATA.md`。所有统计均为读取操作。
+
+---
+
+## 11. 附录：硕士项目库（294 条）字段口径与 3.0 对齐记录
+
+> 补记于 2026-12-22。§1–§10 的对象是拓展资源库（101 条），本节单独说明硕士项目库（`app/data/programs.json`，294 条）。
+
+### 11.1 数据源与版本
+
+| 项 | 值 |
+|---|---|
+| 数据源 | 本地核查版 xlsx **3.0**（国内 100 + 境外 194） |
+| 源文件 | `国内经济金融硕士升学项目库3.0.xlsx` + `境外经济金融硕士升学项目库3.0.xlsx` |
+| 仓库内载体 | `app/data/programs.json` 与 `app/index.html` 内嵌副本 `<script id="programs-data">`（两份必须内容等价） |
+| 记录数 | **294**（国内 100 / 境外 194），`id` 唯一，全部 `Master` |
+| 元信息 | `_meta.source` = 本地核查版 xlsx 3.0；`_meta.lastUpdated` = 2026-12-22；`conditionCount` = 150 |
+| 对齐结论 | 表内字段逐条精确比对**0 处差异** [实测 2026-12-22] |
+
+### 11.2 表内字段与库字段对照（全部保留）
+
+| 3.0 表列 | 库字段 | 说明 |
+|---|---|---|
+| 院校 | `university` | 派生 `country` / `country_zh` / `region` / `mark` |
+| 层次 | 并入 `description` 首段 | 985 / 211 / 顶尖 等 |
+| 地区 | 并入 `description` 首段 | 北京 / 深圳 / 中国香港 等 |
+| 学院 | 并入 `program_name` 与 `description` | 国内写作「项目（学院）」 |
+| 项目/专业 | `program_name` | — |
+| 学位类型 | `degree_zh`（`degree` 统一 `Master`） | 专硕 / 学硕 / 授课硕士 / 研究硕士 |
+| 2026复试线、政治线、外语线、业务课线 | 并入 `description`；外语线另存 `language_requirement.normalized_value` | 供国内「达线比」定档使用 |
+| 学制 | `duration` | 文本原样（如「2 年」「2年(全日制)」） |
+| GPA/均分要求 | `gpa_requirement.display` / `official_text` | — |
+| 语言成绩 | `language_requirement.display` / `official_text` | — |
+| GRE/GMAT | `gre_gmat_requirement.display` / `official_text` | — |
+| 专业背景/先修课 | `academic_background` | — |
+| 核查链接 | `source_url`（`official_url` 仅保留同值） | 8 条例外官网二级页链接已清空 |
+
+### 11.3 已删除的表外信息（2026-12-22）
+
+| 内容 | 原规模 | 处理方式 |
+|---|---|---|
+| 学费 `tuition` | 225 条有实质值（国内 31 / 境外 194），其余为「未查到官方数据」占位 | 字段整体删除 |
+| 备注 `notes` | 294 条（来源编号、来源等级、本科直申适配、核验结论） | 字段整体删除 |
+| 初试科目 `prerequisites` | 100 条（14 条具体科目 + 86 条「详见招生专业目录」占位） | 字段整体删除 |
+| 描述中的「招生计划 / 推免 / 统考 / 复录比」 | 国内 100 句（招生计划有值 27、复录比有值 10） | 从 `description` 移除 |
+| 描述中的「初试科目：…」 | 国内 100 句 | 从 `description` 移除 |
+| 境外描述中的学费/留位费/申请费/奖学金/方向/认证/排名等叙述 | 境外 194 条 | 从 `description` 移除，仅保留「地区 · 层次 · 学院。」 |
+| 8 条额外官网二级页链接 | 8 条（上交高金、中大岭南/管理、同济 5 条） | `official_url` 清空，仅保留与表内核查链接一致的值 |
+
+删除后项目描述只保留表内可溯源信息：境外为「地区 · 层次 · 学院。」；国内为「层次 · 地区 · 学院。2026 复试线 N（政治 a / 外语 b / 业务课 c）。」。
+
+### 11.4 保留的系统 / 派生字段（不在表内，但功能必需）
+
+| 字段 | 用途 | 说明 |
+|---|---|---|
+| `id` / `region` / `degree` / `country` / `country_zh` | 主键与枚举 | 由院校、地区、学位类型规范化得到 |
+| `field` | 专业方向分类 | 支撑匹配第一层适配性与筛选，规则生成 |
+| `conditions` | 结构化录取条件（150 条 / 140 条记录） | 供第二层五维评分，来源为表内 GPA、语言、GRE、专业背景文本 |
+| `university_en` / `logo` / `mark` | 展示 | 空值或由院校名派生 |
+| `verification_status` / `last_verified` | 核验状态与核验日期 | 全库当前均为 `Verified` |
+| `application_deadline` | 申请截止 | 全库为空，保留字段位 |
+
+### 11.5 维护约定
+
+- 表里没有的信息不再入库；确需新增（如学费、招生计划），先在 3.0 表加列，再改库与前端。
+- 改库必须同时更新 `app/data/programs.json` 与 `app/index.html` 内嵌副本，并同步 `_meta.source` / `_meta.sourceFile` / `_meta.lastUpdated`。
+- 旧数据（含学费、备注等）保留在 git 历史中（`ffeb921` 及之前），追溯可按 commit 找回。

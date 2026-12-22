@@ -14,7 +14,7 @@
 ### 核心功能与任务边界
 
 **做什么：**
-1. 📚 **294 条硕士项目库** — 覆盖国内（大陆）100 + 境外（港澳及海外）194，共 150 条可计算的录取条件（GPA/语言/GRE/专业/量化），含来源、截止、核验状态
+1. 📚 **294 条硕士项目库** — 覆盖国内（大陆）100 + 境外（港澳及海外）194，共 150 条可计算的录取条件（GPA/语言/GRE/专业/量化）。字段严格对齐「本地核查版 3.0」表：院校、层次、地区、学院、项目、学位类型、学制、GPA/语言/GRE/专业背景、国内复试线与三科单科线、核查链接；每条含来源与核验状态
 2. 📚 **101 条拓展资源库** — 覆盖 31 科研项目、22 竞赛、37 实习、11 语言考试，每条含来源、截止、要求、匹配标签
 3. 🎯 **匹配引擎 v5.0（三层 + 第二轴）** — 第一层 A/B/C/X 适配性 + 第二层五维竞争力 + 第三层推荐决策（标准化差异 D、名额分配、候选池）+ 第二轴项目严格度（二维象限），适配优先排序
 4. 📄 **简历/成绩单一键导入** — 浏览器内解析 PDF/DOCX/TXT 简历自动填充画像，解析成绩单自动提取课程
@@ -77,7 +77,7 @@ AI-Academic-Planner-Team/
 │   ├── requirements.txt        # 历史遗留（server.py 的依赖，已弃用）
 │   ├── data/programs.json      # 294 条真实硕士项目（国内 100 + 境外 194）
 │   ├── data/resources_v2.json  # 101 条真实拓展资源
-│   ├── tests/                  # 匹配算法单测：match-engine(v3.0 20项) / match-v4(15项) / match-v5(13项)，Node 运行
+│   ├── tests/                  # 匹配算法单测：match-engine(v3.0 20项) / match-v4(15项) / match-v5(15项)，Node 运行
 │   ├── vendor/                 # 离线 JS 库（jszip / pdf.js）
 │   └── 使用说明.md             # 最终版用户手册（怎么用）
 │
@@ -94,7 +94,7 @@ AI-Academic-Planner-Team/
 | `app/index.html` | 主应用前端（单文件，无构建），内嵌 294+101 数据兜底副本，唯一入口 |
 | `app/data/programs.json` | 硕士项目库（294 条），在线模式下优先加载此文件 |
 | `app/data/resources_v2.json` | 拓展资源库（101 条） |
-| `app/tests/` | 匹配算法单测：`match-engine.test.js`(v3.0 20项) / `match-v4.test.js`(15项) / `match-v5.test.js`(13项) |
+| `app/tests/` | 匹配算法单测：`match-engine.test.js`(v3.0 20项) / `match-v4.test.js`(15项) / `match-v5.test.js`(15项) |
 | `MATCH-V4-DESIGN.md` / `MATCH-V5-DESIGN.md` | 匹配算法 v4.0 / v5.0 设计说明 |
 | `MATCH-V4-VALIDATION.md` / `MATCH-V5-VALIDATION.md` | v4.0 / v5.0 真实数据回归、敏感性与抽检 |
 | `DATA.md` | 完整字段字典、数据质量陷阱、D1–D17 规范化决策记录 |
@@ -154,7 +154,7 @@ AI 顾问支持 **10 个预设厂商**（均为 OpenAI 兼容格式），在 **�
 ```bash
 node app/tests/match-engine.test.js   # v3.0 回归（20 项）
 node app/tests/match-v4.test.js       # v4.0 推荐决策层（15 项）
-node app/tests/match-v5.test.js       # v5.0 第二轴严格度（13 项）
+node app/tests/match-v5.test.js       # v5.0 第二轴严格度（15 项）
 ```
 
 三套单测全部 PASS。算法设计与验证详见 `MATCH-V4-DESIGN.md` / `MATCH-V4-VALIDATION.md` / `MATCH-V5-DESIGN.md` / `MATCH-V5-VALIDATION.md`。
@@ -167,8 +167,10 @@ node app/tests/match-v5.test.js       # v5.0 第二轴严格度（13 项）
 
 | 数据 | 版本 | 记录数 | 说明 |
 |------|------|--------|------|
-| 硕士项目库 | 本地核查版 2.0 | **294**（国内 100 + 境外 194） | 150 条录取条件，全部 Master，核验状态 Verified |
+| 硕士项目库 | 本地核查版 3.0（2026-12-22 对齐） | **294**（国内 100 + 境外 194） | 150 条录取条件，全部 Master，核验状态 Verified；字段与 3.0 表逐条比对 0 处差异 |
 | 拓展资源库 | v4.2.0-submission-v2 | **101**（科研 31 / 竞赛 22 / 实习 37 / 语言 11） | 所有记录通过 Schema 校验 |
+
+**项目库口径（2026-12-22）**：以「国内/境外经济金融硕士升学项目库 3.0」为唯一标准，表内字段一条一条对齐，表外派生信息一律不入库——已移除学费（`tuition`）、备注（`notes`）、初试科目（`prerequisites`），以及描述里的招生计划/推免/统考/复录比、学费/留位费/申请费/奖学金等叙述；项目描述只保留表内可溯源信息（国内为「层次 · 地区 · 学院 + 复试线与单科线」，境外为「地区 · 层次 · 学院」）。官网链接字段只保留与表内「核查链接」一致的值。
 
 详细字段字典、数据质量问题和版本迭代决策请见 [`DATA.md`](./DATA.md)。
 
