@@ -24,7 +24,7 @@ app/index.html（单文件前端，内联 CSS/JS，无构建，唯一入口）
    └─ 画像/匹配/对比/竞争力/行动规划：纯前端本地计算
 ```
 
-- **前端**：`app/index.html`（约 29k 行 / 1.5MB），单文件、无构建、无第三方前端框架。匹配引擎在 `MATCH-ENGINE-START`/`MATCH-ENGINE-END` 标记之间。
+- **前端**：`app/index.html`（约 2.98 万行 / 2.5MB），单文件、无构建、无第三方前端框架。匹配引擎在 `MATCH-ENGINE-START`/`MATCH-ENGINE-END` 标记之间。
 - **数据**：静态 JSON。硕士项目库 `app/data/programs.json`（294 条，150 条录取条件）；拓展资源库 `app/data/resources_v2.json`（101 条）。另有 `data/` 按分类拆分的子包（v4.2.0-submission-v2）。
 - **存储**：浏览器 localStorage（画像/收藏/对比/筛选/待办/任务 + AI Key）。
 
@@ -32,8 +32,8 @@ app/index.html（单文件前端，内联 CSS/JS，无构建，唯一入口）
 
 | 路径 | 作用 | 改动注意 |
 |---|---|---|
-| `app/index.html` | 前端唯一入口 | 匹配引擎在 `MATCH-ENGINE-START/END` 标记之间 |
-| `app/data/programs.json` | 294 硕士项目 | 顶层 `{_meta, programs}`。字段以「本地核查版 3.0」表为准：`tuition`/`notes`/`prerequisites` 已按表外信息移除；`description` 只含表内信息（境外=地区·层次·学院，国内=再加 2026 复试线与三科单科线）；`official_url` 与核查链接同值，国内 8 条另带官网二级页链接 |
+| `app/index.html` | 前端唯一入口 | 匹配引擎在 `MATCH-ENGINE-START/END` 标记之间；项目库旧字段（截止日期/学费/先修课等）展示与逻辑已全链路清理，资源库截止日期逻辑独立保留 |
+| `app/data/programs.json` | 294 硕士项目 | 顶层 `{_meta, programs}`。字段以「本地核查版 3.0」表为准：`tuition`/`notes`/`prerequisites`/`application_deadline` 已按表外信息移除；`description` 只含表内信息（境外=地区·层次·学院，国内=再加 2026 复试线与三科单科线）；`official_url` 与核查链接同值，国内 8 条另带官网二级页链接；ID 按分区连续编号、行序与 3.0 表一致 |
 | `app/data/resources_v2.json` | 101 拓展资源 | 顶层 `{_meta, records}` |
 | `app/tests/match-engine.test.js` | 匹配算法 v3.0 单测（20 项） | 从 index.html 抽取引擎代码 |
 | `app/tests/match-v4.test.js` | v4.0 第三层单测（15 项） | 同上 |
@@ -75,14 +75,15 @@ node app/tests/match-v5.test.js       # v5.0（15 项）
 - **简历解析（浏览器内）**：`extractTextLocal` 支持 PDF（pdf.js）/ DOCX（jszip）/ TXT；**旧 `.doc` 不支持**，会提示另存 `.docx`/TXT。字段匹配在 `matchFieldsLocal`，成绩单课程提取在 `extractCoursesLocal`。
 - **数据字段「只增不改」**：原始字段保留，新增规范化字段（`target_majors_normalized`、`country`、`degree_level`、`gpa_rules`、`skill_requirements` 等，见 `DATA.md` §8 D1–D17）只追加、不覆盖原字段（`target_majors`、`region`、`fee`、`skills_requirement` 等 deprecated 兼容字段仍保留）。
 - **项目库导入（SheetJS）**：Excel 需两个工作表 `项目基本信息` 与 `录取条件`（第二个可无）；必需列 `id/university/program_name/region/degree/field/verification_status`；地区枚举 `UK/US/SG/HK/CN/EU/CA/AU/KR/MO`；核验状态 `Verified/Pending/Outdated`；条件类型 `gpa/english/major/quant/gre`。CSV 单表，条件放 `conditions_json` 列。
-- **国内项目展示口径**：详情页「官方招生要求」只显示复试线（总分）＋政治/外语/业务课单科线＋学制，不显示 GPA/语言/GRE/学术背景/申请截止日期；头部副标题为「层次 · 地区 · 学院 · 学位」；匹配卡片信息行为「地区（表内城市）· 学位 · 学制 · 复试线 · 达线比」（未填四科预估分时按默认 354 分并标注）；匹配分析里国内走专属「达线分析（国内统考）」块（`domAnalysisHtml`：达线比拆解 + 单科线对照 + 可评分维度），海外五维/严格度块对国内不渲染；管理类联考（复试线 < 250）按表原样展示单科线并加注说明。相关解析函数：`domLineOf` / `domSubjectLines` / `domProfileParts`。
+- **国内项目展示口径**：详情页「官方招生要求」只显示复试线（总分）＋政治/外语/业务课单科线＋学制，不显示 GPA/语言/GRE/学术背景；头部副标题为「层次 · 地区 · 学院 · 学位」；匹配卡片信息行为「地区（表内城市）· 学位 · 学制 · 复试线 · 达线比」（未填四科预估分时按默认 354 分并标注）；匹配分析里国内走专属「达线分析（国内统考）」块（`domAnalysisHtml`：达线比拆解 + 单科线对照 + 可评分维度），海外五维/严格度块对国内不渲染；管理类联考（复试线 < 250）按表原样展示单科线并加注说明。相关解析函数：`domLineOf` / `domSubjectLines` / `domProfileParts`。
+- **项目库旧字段全链路清理（2026-12-22）**：国内与境外项目库均不得出现 `application_deadline` / `tuition` / `notes` / `prerequisites` 等表外字段；前端推荐卡「截止 / Deadline」行与标签、详情页「申请截止日期」行、更多筛选「截止月份」及过滤逻辑、对照组与导出对比表「学费 / 先修课程 / 截止日期」行、项目库导出列与数据适配层相关引用、背景判定对 `prerequisites` 的依赖均已移除。**拓展资源库（101 条）自身的 `deadline` 逻辑属另一套数据，独立保留，勿一并删除。** 清理明细见 `DATA.md` §11.7。
 - **localStorage 持久化**：画像/经历/课程/收藏/对比/筛选/任务勾选/近期行动都存在浏览器本地；「导出全部数据」得到不含 API Key 的 JSON，可换电脑恢复。
 
 ## 7. 改代码的约束
 
 1. **改匹配引擎** → 同步更新对应单测（`match-engine.test.js` / `match-v4.test.js` / `match-v5.test.js`），并跑全部三套确认全绿。
 2. **改数据 JSON** → 同步更新 index.html 内嵌副本（`<script id="programs-data">` / `<script id="resources-data">`，见 §4），并更新对应 `manifest.json`/`schema.json` 与 `DATA.md`。
-   - 项目库（294 条）另有一条硬口径：**以「本地核查版 3.0」表为唯一标准**，逐条逐字段对齐；表内没有的信息不得入库，也不得回填已删除的字段（`tuition` / `notes` / `prerequisites`、描述里的招生计划/学费等），改完同步 `_meta.source`、`_meta.sourceFile`、`_meta.lastUpdated`。
+   - 项目库（294 条）另有一条硬口径：**以「本地核查版 3.0」表为唯一标准**，逐条逐字段对齐；表内没有的信息不得入库，也不得回填已删除的字段（`tuition` / `notes` / `prerequisites` / `application_deadline`、描述里的招生计划/学费等），前端展示/筛选/导出/对比与数据适配层也不得残留旧字段引用；ID 按分区连续编号、行序与 3.0 表一致（增删记录须同步重编）；改完同步 `_meta.source`、`_meta.sourceFile`、`_meta.lastUpdated`。
    - 两条数据源不一致时（`programs.json` vs index.html 内嵌副本），以文件 JSON 为准重刷内嵌副本，避免 http 模式与 file:// 模式看到不同数据。
 3. **不要**引入构建步骤、第三方前端框架、npm 依赖、数据库、账号体系或后端服务——会破坏「单文件无构建、纯前端即用」。
 4. **不要**把规划中/占位功能描述成已实现；`Pathfinder_AI_修改版_WorkBuddy/`、`app/server.py` 都是历史遗留，不要以它们的行为为准，也不要重新引入 server.py。
