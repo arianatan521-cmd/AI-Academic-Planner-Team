@@ -38,6 +38,7 @@ app/index.html（单文件前端，内联 CSS/JS，无构建，唯一入口）
 | `app/tests/match-engine.test.js` | 匹配算法 v3.0 单测（20 项） | 从 index.html 抽取引擎代码 |
 | `app/tests/match-v4.test.js` | v4.0 第三层单测（15 项） | 同上 |
 | `app/tests/match-v5.test.js` | v5.0 第二轴单测（13 项） | 同上 |
+| `app/tests/match-score-status.test.js` | 成绩状态（正式/预期）单测（12 项） | 同上 |
 | `MATCH-V4-DESIGN.md` / `MATCH-V5-DESIGN.md` | v4.0 / v5.0 设计说明 | 算法公式与参数权威来源 |
 | `MATCH-V4-VALIDATION.md` / `MATCH-V5-VALIDATION.md` | v4.0 / v5.0 验证文档 | 回归、敏感性、人工抽检 |
 | `app/vendor/` | 离线 JS 库（jszip / pdf.js） | 浏览器内解析 PDF/DOCX 用 |
@@ -64,6 +65,7 @@ app/index.html（单文件前端，内联 CSS/JS，无构建，唯一入口）
 node app/tests/match-engine.test.js   # v3.0（20 项）
 node app/tests/match-v4.test.js       # v4.0（15 项）
 node app/tests/match-v5.test.js       # v5.0（13 项）
+node app/tests/match-score-status.test.js  # 成绩状态（12 项）
 ```
 
 - 无构建步骤，改完 `index.html` 刷新浏览器即可。
@@ -71,7 +73,7 @@ node app/tests/match-v5.test.js       # v5.0（13 项）
 
 ## 6. 重要业务逻辑与约定
 
-- **匹配引擎 v5.0（三层 + 第二轴）**：第一层 A/B/C/X 适配性判断（要素化，不以分数为主）；第二层五维竞争力评分（S + Coverage，仅在同一适配等级内排序）；第三层推荐决策（v4.0：标准化差异 z、相对要求优势 D_i、名额冲刺 5/匹配 8/保底 5 上限 18、候选池、帕累托实验）；第二轴项目严格度（v5.0：同体系分位、二维象限优选/稳妥/匹配/冲刺，匹配名额内优先优选象限）。代码在 `app/index.html` 的 `MATCH-ENGINE-START/END` 标记之间；三套单测都用 `new Function` 从 index.html 抽取这段做纯规则回归（v3.0 20 项 / v4.0 15 项 / v5.0 13 项 + 294 条全量扫描）。设计见 `MATCH-V4-DESIGN.md` / `MATCH-V5-DESIGN.md`，验证见 `MATCH-V4-VALIDATION.md` / `MATCH-V5-VALIDATION.md`。**改引擎必须同步改测试并全部 `node` 跑通**。
+- **匹配引擎 v5.0（三层 + 第二轴）**：第一层 A/B/C/X 适配性判断（要素化，不以分数为主）；第二层五维竞争力评分（S + Coverage，仅在同一适配等级内排序）；第三层推荐决策（v4.0：标准化差异 z、相对要求优势 D_i、名额冲刺 5/匹配 8/保底 5 上限 18、候选池、帕累托实验）；第二轴项目严格度（v5.0：同体系分位、二维象限优选/稳妥/匹配/冲刺，匹配名额内优先优选象限）。代码在 `app/index.html` 的 `MATCH-ENGINE-START/END` 标记之间；四套单测都用 `new Function` 从 index.html 抽取这段做纯规则回归（v3.0 20 项 / v4.0 15 项 / v5.0 13 项 / 成绩状态 12 项；前三套另做 294 条全量扫描）。设计见 `MATCH-V4-DESIGN.md` / `MATCH-V5-DESIGN.md`，验证见 `MATCH-V4-VALIDATION.md` / `MATCH-V5-VALIDATION.md`。**改引擎必须同步改测试并全部 `node` 跑通**。
 - **简历解析（浏览器内）**：`extractTextLocal` 支持 PDF（pdf.js）/ DOCX（jszip）/ TXT；**旧 `.doc` 不支持**，会提示另存 `.docx`/TXT。字段匹配在 `matchFieldsLocal`，成绩单课程提取在 `extractCoursesLocal`。
 - **数据字段「只增不改」**：原始字段保留，新增规范化字段（`target_majors_normalized`、`country`、`degree_level`、`gpa_rules`、`skill_requirements` 等，见 `DATA.md` §8 D1–D17）只追加、不覆盖原字段（`target_majors`、`region`、`fee`、`skills_requirement` 等 deprecated 兼容字段仍保留）。
 - **项目库导入（SheetJS）**：Excel 需两个工作表 `项目基本信息` 与 `录取条件`（第二个可无）；必需列 `id/university/program_name/region/degree/field/verification_status`；地区枚举 `UK/US/SG/HK/CN/EU/CA/AU/KR/MO`；核验状态 `Verified/Pending/Outdated`；条件类型 `gpa/english/major/quant/gre`。CSV 单表，条件放 `conditions_json` 列。
@@ -81,7 +83,7 @@ node app/tests/match-v5.test.js       # v5.0（13 项）
 
 ## 7. 改代码的约束
 
-1. **改匹配引擎** → 同步更新对应单测（`match-engine.test.js` / `match-v4.test.js` / `match-v5.test.js`），并跑全部三套确认全绿。
+1. **改匹配引擎** → 同步更新对应单测（`match-engine.test.js` / `match-v4.test.js` / `match-v5.test.js` / `match-score-status.test.js`），并跑全部四套确认全绿。
 2. **改数据 JSON** → 同步更新 index.html 内嵌副本（`<script id="programs-data">` / `<script id="resources-data">`，见 §4），并更新对应 `manifest.json`/`schema.json` 与 `DATA.md`。
    - 项目库（294 条）另有一条硬口径：**以「本地核查版 3.0」表为唯一标准**，逐条逐字段对齐；表内没有的信息不得入库，也不得回填已删除的字段（`tuition` / `notes` / `prerequisites` / `application_deadline`、描述里的招生计划/学费等），前端展示/筛选/导出/对比与数据适配层也不得残留旧字段引用；ID 按分区连续编号、行序与 3.0 表一致（增删记录须同步重编）；改完同步 `_meta.source`、`_meta.sourceFile`、`_meta.lastUpdated`。
    - 两条数据源不一致时（`programs.json` vs index.html 内嵌副本），以文件 JSON 为准重刷内嵌副本，避免 http 模式与 file:// 模式看到不同数据。

@@ -79,7 +79,7 @@
 
 - **不要**把 `.env`（真实密钥）、`node_modules/`、`.venv/`、`.ai-config.json` 提交进仓库（`.gitignore` 已覆盖）。
 - **不要**提交真实 API Key、密码、token。
-- 改动 `app/index.html`（匹配引擎）后必须跑全部单测确认全绿：`node app/tests/match-engine.test.js`（v3.0）、`node app/tests/match-v4.test.js`（v4.0）、`node app/tests/match-v5.test.js`（v5.0）。
+- 改动 `app/index.html`（匹配引擎）后必须跑全部单测确认全绿：`node app/tests/match-engine.test.js`（v3.0）、`node app/tests/match-v4.test.js`（v4.0）、`node app/tests/match-v5.test.js`（v5.0）、`node app/tests/match-score-status.test.js`（成绩状态）。
 - 归档只移放、不删除：历史文件放 `archive/`，旧版本放对应目录，勿直接 `rm`。
 - 提交前先自查：`git status` 确认没有误提交敏感文件或无关文件。
 
