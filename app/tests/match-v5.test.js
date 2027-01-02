@@ -143,14 +143,14 @@ test('8. 第一层 / 第二层与 v3.0 一致', () => {
 });
 
 /* 9. 名额与排除 */
-test('9. 名额不超限；C/X/国内统考与 FAIL 不进入推荐/候选池', () => {
+test('9. 名额不超限；C/X 与 FAIL 不进入推荐/候选池（国内统考按默认分溢出进候选池属预期）', () => {
   assert.ok(R.stats.recCount <= MATCH_CFG.V4.MAX_REC);
   assert.ok(R.rec.safe.length <= MATCH_CFG.V4.QUOTA.safe);
   assert.ok(R.rec.match.length <= MATCH_CFG.V4.QUOTA.match);
   assert.ok(R.rec.reach.length <= MATCH_CFG.V4.QUOTA.reach);
   assert.strictEqual(R.stats.failInRec, 0);
   [...R.rec.safe, ...R.rec.match, ...R.rec.reach, ...R.pool].forEach(r => {
-    assert.ok(['A', 'B'].includes(r.m.level));
+    assert.ok(['A', 'B', 'DOM'].includes(r.m.level), r.p.id + ' level=' + r.m.level);
     assert.notStrictEqual(r.m.qual, 'FAIL');
   });
 });
@@ -169,8 +169,12 @@ test('10. 保底仍要求 A + PASS + D≥1 + Coverage≥60% + ≥2 维', () => {
 /* 11. 候选池 */
 test('11. 候选池覆盖剩余 A/B 且逐条有原因', () => {
   const recIds = new Set([...R.rec.safe, ...R.rec.match, ...R.rec.reach].map(r => r.p.id));
-  const eligible = R.all.filter(r => ['A', 'B'].includes(r.m.level));
-  assert.strictEqual(R.pool.length, eligible.length - recIds.size);
+  const abEligible = R.all.filter(r => ['A', 'B'].includes(r.m.level));
+  const domShown = new Set([].concat(R.domDefault.safe, R.domDefault.match, R.domDefault.reach).map(r => r.p.id));
+  const domOverflow = R.domDefaultRows.filter(r => !domShown.has(r.p.id));
+  const abInPool = R.pool.filter(r => ['A', 'B'].includes(r.m.level));
+  assert.strictEqual(abInPool.length, abEligible.length - recIds.size);
+  assert.strictEqual(R.pool.length, abInPool.length + domOverflow.length);
   R.pool.forEach(r => assert.ok(r.reason && r.reason.length > 4, r.p.id + ' 缺少原因'));
 });
 
